@@ -24,6 +24,9 @@ import {
   getStepData,
   getDougongLayout,
   getDgFangData,
+  getBeamData,
+  beamProfile,
+  tieEndExtend,
   SPEC_DEPS,
   type TaimingItem,
   type StepPrism,
@@ -31,6 +34,8 @@ import {
   type DgPlacement,
   type PingbanfangItem,
   type DgFangItem,
+  type BeamItem,
+  type TieItem,
   roofOrigin,
   type BData,
 } from '../core/spec'
@@ -127,6 +132,7 @@ function BuildingInstanceView({
       <group position={[0, roofOrigin(inst.b), 0]}>
         <PurlinSkeleton b={inst.b} />
         <RafterSkeleton b={inst.b} />
+        <Beams b={inst.b} />
       </group>
     </group>
   )
@@ -648,6 +654,25 @@ function DgKindLayer({
 }) {
   const tpl = useDgTemplate(kind, style)
   const clones = useMemo(() => items.map(() => tpl.clone(true)), [tpl, items.length])
+  /**
+   * 朝向一律**按位置重算**，不用 placement 的 rz。
+   *
+   * 依据：资产在 `rz = 0` 时昂嘴朝 **−y**（源码柱头科就摆在 `net_y[0]` 且 rz=0，
+   * 而 `net_y[0] < 0`，两者对得上）。据此每个面只有一个正确角度：
+   *   · 前后檐（rz ≡ 0 mod π）：y < 0 → 0，y > 0 → π
+   *   · 两山（rz ≡ π/2 mod π）：x > 0 → π/2，x < 0 → −π/2
+   *
+   * 之前照抄 placement 的 rz 会有一整排反掉：平身科两侧都是 π（−y 那侧反），
+   * 柱头科两侧都是 0（+y 那侧反）。源码靠 Mirror modifier 解决，我们按位置算。
+   *
+   * 角科单独处理：资产建模朝向比源码的 `n·90°` 少一格，补 +90°（俯视逆时针）。
+   */
+  const rzOf = (it: DgPlacement) => {
+    if (kind === 'corner') return -it.rz + Math.PI / 2
+    const frontBack = Math.abs(Math.sin(it.rz)) < 1e-6
+    if (frontBack) return it.y < 0 ? Math.PI : 0
+    return it.x > 0 ? Math.PI / 2 : -Math.PI / 2
+  }
   return (
     <group position={[0, baseZ, 0]}>
       {items.map((it, i) => (
@@ -655,7 +680,7 @@ function DgKindLayer({
           key={it.id}
           name={`dg.${it.id}`}
           position={up(it.x, it.y, 0)}
-          rotation={[0, -it.rz, 0]}
+          rotation={[0, rzOf(it), 0]}
           scale={scale}
         >
           <primitive object={clones[i]} />
@@ -721,13 +746,120 @@ function DgFangs({ items }: { items: DgFangItem[] }) {
           castShadow
           receiveShadow
         >
-          <boxGeometry args={[f.len, f.w, f.h]} />
+          {/*
+            轴序：three 的 y 是「高」、z 是「进深」，而 item 的 w 是局部 y 厚、h 是局部 z 高。
+            所以必须是 [len, h, w]，写成 [len, w, h] 会把截面转 90°——枋就变成「平放」的扁条。
+            平板枋那边是 [len, lh, lw]，同一个口径。
+          */}
+          <boxGeometry args={[f.len, f.h, f.w]} />
           <meshStandardMaterial color={FANG_COLOR[f.kind]} roughness={0.72} />
         </mesh>
       ))}
     </group>
   )
 }
+
+/**
+ * 梁架第一层：桃尖梁 / 抱头梁 / 通檐大梁 + 穿插枋（`core/spec/beam.ts`，docs/38）
+ *
+ * 断面按源码 `__drawBeam` 的 8 点挤出，不推导、不近似：
+ *   梁头上皮 z=0（= 桁中心）、梁头高 = 桁半径 + 檐桁垫板、梁身再高出 offset（桁椀肩）、
+ *   45° 肩的水平投影 = 1.5 桁径。
+ *
+ * 轴序沿用 PrismMesh 那套置换：shape 的 (a=b→z 高, b=u 进深) → three(y, z)，挤出 → x。
+ */
+const BEAM_COLOR: Record<BeamItem['kind'], string> = {
+  // 桃尖梁本来就属于柱头科，跟着斗栱用青绿
+  taojian: '#2f5d4a',
+  // 抱头梁 / 通檐大梁：无斗栱时源码刷漆，这里用木色
+  baotou: '#8a5a35',
+  daliang: '#8a5a35',
+}
+
+function BeamMesh({ item }: { item: BeamItem }) {
+  const geo = useMemo(() => {
+    const pts = beamProfile(item).map(([u, z]) => [z, u] as [number, number])
+    let area = 0
+    for (let i = 0; i < pts.length; i++) {
+      const [x1, y1] = pts[i]
+      const [x2, y2] = pts[(i + 1) % pts.length]
+      area += x1 * y2 - x2 * y1
+    }
+    if (area < 0) pts.reverse()
+
+    const shape = new Shape()
+    pts.forEach(([a, b], i) => (i === 0 ? shape.moveTo(a, b) : shape.lineTo(a, b)))
+    shape.closePath()
+    const g = new ExtrudeGeometry(shape, { depth: item.width, bevelEnabled: false, curveSegments: 1 })
+    g.applyMatrix4(
+      new Matrix4().set(
+        0, 0, 1, -item.width / 2,
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 0, 1,
+      ),
+    )
+    g.computeVertexNormals()
+    return g
+  }, [item])
+
+  useEffect(() => () => geo.dispose(), [geo])
+
+  return (
+    <group
+      name={`beam.${item.id}`}
+      position={up(item.x, item.y, item.z)}
+      rotation={[0, -item.rz, 0]}
+    >
+      <mesh geometry={geo} castShadow receiveShadow>
+        <meshStandardMaterial color={BEAM_COLOR[item.kind]} roughness={0.78} />
+      </mesh>
+    </group>
+  )
+}
+
+function Ties({ items, ext }: { items: TieItem[]; ext: number }) {
+  return (
+    <group>
+      {items.map((t) => {
+        const dx = t.x1 - t.x0
+        const dy = t.y1 - t.y0
+        const len = Math.hypot(dx, dy) + ext * 2
+        const alongX = Math.abs(dx) > Math.abs(dy)
+        return (
+          <mesh
+            key={t.id}
+            name={`tie.${t.id}`}
+            position={up((t.x0 + t.x1) / 2, (t.y0 + t.y1) / 2, t.z)}
+            rotation={[0, alongX ? Math.PI / 2 : 0, 0]}
+            castShadow
+            receiveShadow
+          >
+            {/* 长度沿 three z（= Blender y），宽沿 x；沿 x 走的那几根靠 rotation 转 90° */}
+            <boxGeometry args={[t.w, t.h, len]} />
+            <meshStandardMaterial color="#2c5648" roughness={0.75} />
+          </mesh>
+        )
+      })}
+    </group>
+  )
+}
+
+const Beams = memo(
+  function Beams({ b }: { b: BData }) {
+    const D = useFieldMemo(b, getBeamData, SPEC_DEPS.getBeamData)
+    if (!D.beams.length && !D.ties.length) return null
+    return (
+      <group>
+        {D.beams.map((it) => (
+          <BeamMesh key={it.id} item={it} />
+        ))}
+        <Ties items={D.ties} ext={tieEndExtend(b)} />
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getBeamData),
+)
 
 const DougongLayer = memo(
   function DougongLayer({ b }: { b: BData }) {
