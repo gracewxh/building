@@ -14,6 +14,7 @@ import {
   getRafterData,
   getCornerRafterData,
   getTaimingData,
+  getStepData,
   getPillarData,
   roofOrigin,
   resolveDougong,
@@ -58,6 +59,7 @@ const targets: [string, (b: BData) => unknown][] = [
   ['roofOrigin', (b) => roofOrigin(b)],
   ['getRafterData', (b) => getRafterData(b, getPurlinPos(b))],
   ['getTaimingData', (b) => getTaimingData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
+  ['getStepData', (b) => getStepData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getPillarData', (b) => getPillarData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getCornerRafterData', (b) => {
     const pts = getPurlinPos(b)

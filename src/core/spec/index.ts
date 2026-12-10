@@ -16,6 +16,7 @@
  *   ✅ rafter    椽位（檩位去掉挑檐桁），diff:rafter 50/50（Q48 原始 double 实测表，docs/24）
  *   ✅ platform  台明（5 类盒体，源码几何层逐行翻译），diff:platform 40/40（docs/21）
  *   ✅ pillar    柱网柱（柱位/柱高/柱顶/垂花/预留），diff:pillar 59/59（docs/22）
+ *   ✅ step      踏跺（台阶 / 垂带 / 象眼石），尺寸链来自 buildPlatform.py（docs/33）
  */
 
 export * from './bdata'
@@ -28,3 +29,4 @@ export * from './pillar'
 export * from './purlin'
 export * from './q48-widths'
 export * from './rafter'
+export * from './step'

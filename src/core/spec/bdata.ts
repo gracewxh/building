@@ -18,6 +18,14 @@
 /** 举折系数档位（ui 枚举，data.py:867） */
 export type JuZhe = 0 | 1 | 2 | 3
 
+/** 踏跺朝向（本层参数化扩展，见 step.ts） */
+export type StepSide = 'none' | 'front' | 'front_back' | 'east_west' | 'all'
+/** 踏跺分布：明间单座 / 每间一座 */
+export type StepSpan = 'center' | 'each'
+
+export const STEP_SIDE_OPTIONS: StepSide[] = ['none', 'front', 'front_back', 'east_west', 'all']
+export const STEP_SPAN_OPTIONS: StepSpan[] = ['center', 'each']
+
 /** 屋顶类型（ui 枚举 roof_style） */
 export const ROOF_STYLE = {
   WUDIAN: 1, // 庑殿
@@ -73,6 +81,17 @@ export interface BData {
   y_3: number
   /** 柱网占用位图，形如 `0/0,0/1,...`，空柱位用 `x` 标记 */
   pillar_net: string
+
+  // ---------- 踏跺（台基前台阶） ----------
+  /**
+   * 以下三枚是本层参数化扩展：ACA 侧踏跺是 `step_list` 的逐开间点选，
+   * 导出后只剩 IDPropertyGroup 的 repr（无信息量），故改用等效的参数化描述。
+   * 尺寸链见 `core/spec/step.ts`（buildPlatform.py:276-700）。
+   */
+  step_side: StepSide
+  step_span: StepSpan
+  /** 宽度比例（ACA `stepData.width`，0.3~1；1 = 与开间同宽、可连做） */
+  step_width: number
 
   // ---------- 斗栱 ----------
   use_dg: boolean
@@ -166,6 +185,14 @@ export const DEFAULT_BDATA: BData = {
    * 语义与 pyd 一致——`buildFloor.py:490-497` 会在算完柱网后回写该字段。
    */
   pillar_net: 'auto',
+
+  /**
+   * 踏跺：黄金样本「三间悬山」的 step_list 长度为 1（正面明间一座），
+   * 所以默认就是 front / center / 1。
+   */
+  step_side: 'front',
+  step_span: 'center',
+  step_width: 1,
 
   use_dg: true,
   use_pingbanfang: true,
@@ -261,5 +288,8 @@ export function normalizeBData(raw: Record<string, unknown>): BData {
   }
   // 老预设/老导出里的 4×4 字面量 → 'auto'（对 3×3 行为完全一致，对更大柱网是修复）
   if (out.pillar_net === LEGACY_FULL_NET_3X3) out.pillar_net = 'auto'
+  // 踏跺三字段是本层扩展：老预设没有它们 → 落在默认值；非法值回落到默认
+  if (!STEP_SIDE_OPTIONS.includes(out.step_side as StepSide)) out.step_side = 'front'
+  if (!STEP_SPAN_OPTIONS.includes(out.step_span as StepSpan)) out.step_span = 'center'
   return out as unknown as BData
 }

@@ -12,7 +12,7 @@ import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, FrontSide, Object3D, Quaternion, Vector3 } from 'three'
+import { Box3, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -21,8 +21,10 @@ import {
   getCornerRafterData,
   getRafterData,
   getTaimingData,
+  getStepData,
   SPEC_DEPS,
   type TaimingItem,
+  type StepPrism,
   type BuildingInstance,
   roofOrigin,
   type BData,
@@ -86,6 +88,8 @@ function BuildingInstanceView({ inst }: { inst: BuildingInstance }) {
   return (
     <group position={up(...inst.location)} quaternion={q}>
       <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />
+      {/* 踏跺：台明外沿的台阶（buildPlatform.py:276-700，见 docs/33） */}
+      <Steps b={inst.b} netX={inst.netX} netY={inst.netY} />
       {/*
         柱脚基准 = 台明顶面（z = platform_height）。
         getPillarData 的 location.z 是相对柱脚的局部值（0 = 柱脚，负值 = 插柱），
@@ -248,6 +252,110 @@ const TaimingPlatform = memo(
   },
   (prev, next) =>
     bEqual(prev.b, next.b, SPEC_DEPS.getTaimingData) &&
+    prev.netX === next.netX &&
+    prev.netY === next.netY,
+)
+
+/** 踏跺石材：比阶条石略暖，与方砖缦地区分 */
+const STEP_STONE = '#cdc4b0'
+
+/**
+ * 三角棱柱（垂带 / 象眼石）。
+ *
+ * 剖面定义在 Blender 的 (y, z) 平面、沿 x 挤出。three 的 ExtrudeGeometry
+ * 把 shape 放在 XY 平面沿 +Z 挤出，所以 shape 点取 `(z, y)`：
+ *   shape.x = Blender z → three y
+ *   shape.y = Blender y → three z
+ *   挤出方向          → three x
+ * 置换 `(a, b, t) → (t, a, b)` 是循环置换（det=+1），法线不翻转，可用 FrontSide。
+ * 注意点序要转成 shape 平面内的逆时针，否则端面法线朝内。
+ */
+function PrismMesh({ prism }: { prism: StepPrism }) {
+  const geo = useMemo(() => {
+    const pts = prism.pts.map(([y, z]) => [z, y] as [number, number])
+    let area = 0
+    for (let i = 0; i < pts.length; i++) {
+      const [x1, y1] = pts[i]
+      const [x2, y2] = pts[(i + 1) % pts.length]
+      area += x1 * y2 - x2 * y1
+    }
+    if (area < 0) pts.reverse()
+
+    const shape = new Shape()
+    pts.forEach(([a, b], i) => (i === 0 ? shape.moveTo(a, b) : shape.lineTo(a, b)))
+    shape.closePath()
+    const g = new ExtrudeGeometry(shape, {
+      depth: prism.width,
+      bevelEnabled: false,
+      curveSegments: 1,
+    })
+    g.applyMatrix4(
+      new Matrix4().set(
+        0, 0, 1, prism.cx - prism.width / 2,
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 0, 1,
+      ),
+    )
+    g.computeVertexNormals()
+    return g
+  }, [prism])
+
+  // 参数一变就重建几何，旧的必须显式释放（每个踏跺 4 条棱柱）
+  useEffect(() => () => geo.dispose(), [geo])
+
+  return (
+    <mesh geometry={geo} name="step.prism" castShadow receiveShadow>
+      <meshStandardMaterial color={STEP_STONE} roughness={0.95} />
+    </mesh>
+  )
+}
+
+/**
+ * 踏跺（台阶）。
+ *
+ * 每座 = count 级踏步盒体 + 两侧「垂带 + 象眼石」三角棱柱；
+ * 朝向用 group 的 yaw 统一处理，局部坐标里 +y 永远指向台明内侧
+ * （与源码 stepProxy 的局部系一致，buildPlatform.py:445-470）。
+ */
+const Steps = memo(
+  function Steps({ b, netX, netY }: { b: BData; netX?: number[]; netY?: number[] }) {
+    const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
+    const nx = netX ?? g.netX
+    const ny = netY ?? g.netY
+    const units = useFieldMemo(
+      b,
+      (bb) => getStepData(bb, nx, ny),
+      SPEC_DEPS.getStepData,
+      [nx, ny],
+    )
+
+    return (
+      <group>
+        {units.map((u, i) => (
+          <group
+            key={`${u.dir}${i}`}
+            name={`step.${u.dir}`}
+            position={up(...u.center)}
+            rotation={[0, u.yaw, 0]}
+          >
+            {u.boxes.map((bx, j) => (
+              <mesh key={`bx${j}`} name="step.box" position={up(...bx.loc)} castShadow receiveShadow>
+                {/* Blender (dx,dy,dz) → three (dx,dz,dy) */}
+                <boxGeometry args={[bx.size[0], bx.size[2], bx.size[1]]} />
+                <meshStandardMaterial color={STEP_STONE} roughness={0.95} />
+              </mesh>
+            ))}
+            {u.prisms.map((p, j) => (
+              <PrismMesh key={`pm${j}`} prism={p} />
+            ))}
+          </group>
+        ))}
+      </group>
+    )
+  },
+  (prev, next) =>
+    bEqual(prev.b, next.b, SPEC_DEPS.getStepData) &&
     prev.netX === next.netX &&
     prev.netY === next.netY,
 )

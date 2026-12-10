@@ -97,6 +97,8 @@ export default function App() {
     // 第二批活参数（插柱 pillar_insert 属拼装层级，故不在此列）
     'rafter_count', 'luding_rafterspan', 'liangtou',
     'use_hallway', 'use_pie', 'use_pingbanfang', 'dg_withbeam',
+    // 踏跺：跟着各子建筑自己的台明走（docs/33）
+    'step_side', 'step_span', 'step_width',
   ] as const
   /** 组合实例 = 预设实例结构 + 当前安全参数覆盖（仅在用户动过参数后） */
   const comboInstances = useMemo(() => {

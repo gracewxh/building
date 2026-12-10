@@ -33,12 +33,19 @@ interface BoolParam {
   note?: string
 }
 
+interface SelectParam {
+  key: keyof BData
+  label: string
+  options: { v: string | number; label: string }[]
+  note?: string
+}
+
 interface Group {
   title: string
   nums?: NumParam[]
   bools?: BoolParam[]
-  /** 屋顶形式等枚举单独放 */
-  enum?: { key: 'roof_style'; label: string; options: { v: number; label: string }[] }[]
+  /** 枚举/字符串档位统一走 select */
+  selects?: SelectParam[]
 }
 
 const GROUPS: Group[] = [
@@ -48,9 +55,36 @@ const GROUPS: Group[] = [
       { key: 'DK', label: '斗口', min: 0.04, max: 0.12, step: 0.001, unit: 'mm', scale: 1000 },
       { key: 'pillar_height', label: '柱高', min: 2, max: 7, step: 0.05, unit: 'm' },
       { key: 'pillar_diameter', label: '柱径', min: 0.2, max: 0.7, step: 0.01, unit: 'm' },
+      { key: 'pillar_insert', label: '柱插入', min: -2, max: 0, step: 0.05, unit: 'm', note: '楼阁插柱（负值）' },
+    ],
+  },
+  {
+    title: '台基与踏跺',
+    nums: [
       { key: 'platform_height', label: '台明高', min: 0, max: 1.5, step: 0.05, unit: 'm' },
       { key: 'platform_extend', label: '台明出', min: 0.2, max: 2, step: 0.05, unit: 'm' },
-      { key: 'pillar_insert', label: '柱插入', min: -2, max: 0, step: 0.05, unit: 'm', note: '楼阁插柱（负值）' },
+      { key: 'step_width', label: '踏跺宽', min: 0.3, max: 1, step: 0.05, note: '占开间比例' },
+    ],
+    selects: [
+      {
+        key: 'step_side',
+        label: '踏跺位置',
+        options: [
+          { v: 'none', label: '无' },
+          { v: 'front', label: '南（前檐）' },
+          { v: 'front_back', label: '南北' },
+          { v: 'east_west', label: '东西' },
+          { v: 'all', label: '四周' },
+        ],
+      },
+      {
+        key: 'step_span',
+        label: '踏跺分布',
+        options: [
+          { v: 'center', label: '明间一座' },
+          { v: 'each', label: '每间一座' },
+        ],
+      },
     ],
   },
   {
@@ -69,7 +103,7 @@ const GROUPS: Group[] = [
   },
   {
     title: '屋顶与举架',
-    enum: [
+    selects: [
       {
         key: 'roof_style',
         label: '屋顶形式',
@@ -158,22 +192,31 @@ export function ParamPanel({
         {GROUPS.map((grp) => (
           <div className="param-group" key={grp.title}>
             <div className="param-group-title">{grp.title}</div>
-            {grp.enum?.map((e) => (
-              <div className="row" key={e.key}>
-                <span className="k">{e.label}</span>
-                <select
-                  value={b[e.key]}
-                  disabled={locked(e.key)}
-                  onChange={(ev) => onChange({ [e.key]: Number(ev.target.value) } as Partial<BData>)}
-                >
-                  {e.options.map((o) => (
-                    <option key={o.v} value={o.v}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ))}
+            {grp.selects?.map((e) => {
+              const cur = b[e.key]
+              const isNum = typeof cur === 'number'
+              return (
+                <div className="row" key={String(e.key)}>
+                  <span className="k">{e.label}</span>
+                  <select
+                    value={String(cur)}
+                    disabled={locked(String(e.key))}
+                    onChange={(ev) =>
+                      onChange({
+                        [e.key]: isNum ? Number(ev.target.value) : ev.target.value,
+                      } as Partial<BData>)
+                    }
+                  >
+                    {e.options.map((o) => (
+                      <option key={String(o.v)} value={String(o.v)}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  {e.note && <span className="note">{e.note}</span>}
+                </div>
+              )
+            })}
             {grp.nums?.map((p) => {
               const raw = b[p.key] as number
               const shown = p.scale ? raw * p.scale : raw
