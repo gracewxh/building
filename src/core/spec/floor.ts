@@ -109,6 +109,32 @@ function outerBay(list: number[]): number {
   return s[s.length - 1] - s[s.length - 2]
 }
 
+/**
+ * 最外柱距由**哪一间**的宽度决定（即「廊宽」到底是谁）。
+ *
+ * 源码没有独立的廊宽参数：廊占的永远是柱网最外那一间，所以廊宽就是那一间的
+ * 间宽（`data.py:356-382` 的累加顺序决定）：
+ *   x_rooms 3 → x_2（次间）；5 → x_3（梢间）；7/9 → x_4（尽间）
+ *   y_rooms 3/4 → y_2（进深次间）；5 以上 → y_3（进深梢间）
+ * 源码 `data.py:485` 对尽间的说明也印证这点：「如果做四面廊，一般取 2 攒斗栱」。
+ */
+export type XBayKey = 'x_1' | 'x_2' | 'x_3' | 'x_4'
+export type YBayKey = 'y_1' | 'y_2' | 'y_3'
+
+export function outerBayKeyX(b: BData): XBayKey {
+  if (b.x_rooms >= 7) return 'x_4'
+  if (b.x_rooms >= 5) return 'x_3'
+  if (b.x_rooms >= 3) return 'x_2'
+  return 'x_1'
+}
+
+export function outerBayKeyY(b: BData): YBayKey {
+  // 梢间只在「>3 间（奇数）/ >4 间（偶数）」时出现，落到值上就是 ≥5
+  if (b.y_rooms >= 5) return 'y_3'
+  if (b.y_rooms >= 3) return 'y_2'
+  return 'y_1'
+}
+
 export function getFloorGrid(b: BData): FloorGrid {
   const netX = netXList(b)
   const netY = netYList(b)

@@ -666,3 +666,29 @@ select {
   border-left: 2px solid #d9cdb8;
   border-radius: 2px;
 }
+
+/* 廊宽：不是独立参数，而是「廊占的那一间的间宽」（docs/35） */
+.corridor-box {
+  margin: 8px 0 6px;
+  padding: 7px 8px 4px;
+  background: rgba(168, 122, 74, 0.055);
+  border: 1px dashed rgba(168, 122, 74, 0.32);
+  border-radius: 3px;
+}
+.corridor-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.corridor-head span {
+  font-weight: 400;
+  font-size: 10px;
+  color: #8d8371;
+}
+.corridor-box .row {
+  margin-top: 2px;
+}

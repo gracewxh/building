@@ -10,7 +10,13 @@
  *   · 局部级（颜色、瓦作…）：只影响外观，暂不暴露。
  */
 import { useMemo } from 'react'
-import { getFloorGrid, matchStepSide, type BData } from '../core/spec'
+import {
+  getFloorGrid,
+  matchStepSide,
+  outerBayKeyX,
+  outerBayKeyY,
+  type BData,
+} from '../core/spec'
 
 type NumKey = {
   [K in keyof BData]: BData[K] extends number ? K : never
@@ -95,7 +101,7 @@ const GROUPS: Group[] = [
       { key: 'x_rooms', label: '面阔间数', min: 1, max: 9, step: 2, unit: '间', note: '奇数档 1/3/5/7/9' },
       { key: 'x_1', label: '明间', min: 1.2, max: 6, step: 0.05, unit: 'm' },
       { key: 'x_2', label: '次间', min: 1, max: 5, step: 0.05, unit: 'm' },
-      { key: 'x_3', label: '梢间', min: 1, max: 5, step: 0.05, unit: 'm' },
+      { key: 'x_3', label: '梢间', min: 1, max: 6, step: 0.05, unit: 'm' },
       { key: 'x_4', label: '尽间', min: 1, max: 5, step: 0.05, unit: 'm' },
       { key: 'y_rooms', label: '进深间数', min: 1, max: 9, step: 1, unit: '间' },
       { key: 'y_1', label: '进深明间', min: 1, max: 5, step: 0.05, unit: 'm' },
@@ -201,6 +207,34 @@ export function ParamPanel({
   const grid = useMemo(() => getFloorGrid(b), [b])
   const stepSideShown = useMemo(() => matchStepSide(b, grid.netX, grid.netY), [b, grid])
   const valueOf = (key: keyof BData) => (key === 'step_side' ? stepSideShown : b[key])
+  /**
+   * 廊宽（= 廊占的那一间的间宽）。
+   *
+   * 源码没有「廊宽」这个参数：廊永远占柱网最外一圈，宽度就是最外一间的间宽
+   * （`data.py:356-419` 的累加顺序；`data.py:485` 尽间说明「做四面廊一般取 2 攒斗栱」）。
+   * 所以这里不新增字段，只把「现在廊占的是哪一间」翻出来，让用户能直接改它，
+   * 保证柱网 / 檩位 / 台明 / 柱高的口径始终只有一个数。
+   */
+  const corridor = useMemo(() => {
+    const hasDepth =
+      b.hallway_side === 'front' ||
+      b.hallway_side === 'back' ||
+      b.hallway_side === 'front_back' ||
+      b.hallway_side === 'all'
+    const hasSide = b.hallway_side === 'east_west' || b.hallway_side === 'all'
+    const depthKey = outerBayKeyY(b)
+    const sideKey = outerBayKeyX(b)
+    const LABEL: Record<string, string> = {
+      x_1: '明间', x_2: '次间', x_3: '梢间', x_4: '尽间',
+      y_1: '进深明间', y_2: '进深次间', y_3: '进深梢间',
+    }
+    /** 与上面 nums 里同一字段的滑块范围保持一致，避免两处控件量程不一样 */
+    const RANGE: Record<string, [number, number]> = {
+      x_1: [1.2, 6], x_2: [1, 5], x_3: [1, 6], x_4: [1, 5],
+      y_1: [1, 5], y_2: [0.8, 4], y_3: [0.8, 4],
+    }
+    return { hasDepth, hasSide, depthKey, sideKey, label: LABEL, range: RANGE }
+  }, [b])
   /**
    * 源头门控（panel.py:1357）：进深 <3 间时柱网没有内圈金柱，
    * 原版面板连「廊间举架做法」这一行都不显示。这里改成选项不可选 + 说明。
@@ -334,6 +368,56 @@ export function ParamPanel({
                 </label>
               )
             })}
+            {grp.title === '柱网（面阔 / 进深）' && (corridor.hasDepth || corridor.hasSide) && (
+              <div className="corridor-box">
+                <div className="corridor-head">
+                  廊宽
+                  <span>廊占柱网最外一间，改动等于改该间间宽</span>
+                </div>
+                {corridor.hasDepth && (
+                  <div className="row">
+                    <span className="k">廊深（前后）</span>
+                    <input
+                      type="range"
+                      min={corridor.range[corridor.depthKey][0]}
+                      max={corridor.range[corridor.depthKey][1]}
+                      step={0.05}
+                      value={b[corridor.depthKey] as number}
+                      disabled={locked(corridor.depthKey)}
+                      onChange={(ev) =>
+                        onChange({ [corridor.depthKey]: Number(ev.target.value) } as Partial<BData>)
+                      }
+                    />
+                    <b className="v">
+                      {(b[corridor.depthKey] as number).toFixed(2)}
+                      <span className="unit"> m</span>
+                    </b>
+                    <span className="note">= {corridor.label[corridor.depthKey]}</span>
+                  </div>
+                )}
+                {corridor.hasSide && (
+                  <div className="row">
+                    <span className="k">廊宽（两山）</span>
+                    <input
+                      type="range"
+                      min={corridor.range[corridor.sideKey][0]}
+                      max={corridor.range[corridor.sideKey][1]}
+                      step={0.05}
+                      value={b[corridor.sideKey] as number}
+                      disabled={locked(corridor.sideKey)}
+                      onChange={(ev) =>
+                        onChange({ [corridor.sideKey]: Number(ev.target.value) } as Partial<BData>)
+                      }
+                    />
+                    <b className="v">
+                      {(b[corridor.sideKey] as number).toFixed(2)}
+                      <span className="unit"> m</span>
+                    </b>
+                    <span className="note">= {corridor.label[corridor.sideKey]}</span>
+                  </div>
+                )}
+              </div>
+            )}
             {grp.title === '柱网（面阔 / 进深）' && <div className="row-note">{hallNote}</div>}
           </div>
         ))}
