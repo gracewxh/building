@@ -37,14 +37,6 @@ const ROOF_NAME: Record<number, string> = {
   8: '卷棚勾连搭',
 }
 
-/** 可切换的四种屋面：悬山无撒头，歇山一步撒头，庑殿多架推山，卷棚无正脊 */
-const STYLE_TABS: { v: number; label: string; note: string }[] = [
-  { v: 3, label: '悬山', note: '两山为山墙，无撒头椽' },
-  { v: 2, label: '歇山', note: '收山一步，山面仅檐步一架' },
-  { v: 1, label: '庑殿', note: '推山，山面按架续椽' },
-  { v: 6, label: '卷棚', note: '脊部两檩平行，无正脊' },
-]
-
 export default function App() {
   /** 可编辑参数：单体模式下这就是唯一的 BData 来源 */
   const [params, setParams] = useState<BData>({ ...DEFAULT_BDATA, roof_style: 3 })
@@ -174,18 +166,6 @@ export default function App() {
               </option>
             ))}
           </select>
-          <div className="tabs">
-            {STYLE_TABS.map((t) => (
-              <button
-                key={t.v}
-                className={b.roof_style === t.v ? 'tab on' : 'tab'}
-                onClick={() => patchParams({ roof_style: t.v })}
-                title={t.note}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
           <span className="loading">
             {preset ? '组合 · 参数同步到所有子建筑（柱网锁定）' : '参数化 · 改参数即重建整栋建筑'}
           </span>
