@@ -6,7 +6,7 @@
  *
  * 用法：npx tsx scripts/analyze/probe-spec-deps.ts
  */
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import {
   normalizeBData,
   getFloorGrid,
@@ -16,6 +16,7 @@ import {
   getTaimingData,
   getStepData,
   getPillarData,
+  getDougongLayout,
   roofOrigin,
   resolveDougong,
   purlinStepCount,
@@ -61,6 +62,7 @@ const targets: [string, (b: BData) => unknown][] = [
   ['getTaimingData', (b) => getTaimingData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getStepData', (b) => getStepData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getPillarData', (b) => getPillarData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
+  ['getDougongLayout', (b) => getDougongLayout(b)],
   ['getCornerRafterData', (b) => {
     const pts = getPurlinPos(b)
     const base = getRafterData(b, pts)
@@ -80,3 +82,15 @@ for (const [name, keys] of Object.entries(result)) {
   console.log(`  ${name}: [${keys.map((k) => `'${k}'`).join(', ')}],`)
 }
 console.log('}')
+
+// `--write` 直接把结果写回 src/core/spec/deps.ts（保留文件头注释）
+if (process.argv.includes('--write')) {
+  const path = 'src/core/spec/deps.ts'
+  const before = readFileSync(path, 'utf8')
+  const head = before.slice(0, before.indexOf('export const SPEC_DEPS'))
+  const body = Object.entries(result)
+    .map(([name, keys]) => `  ${name}: [${keys.map((k) => `'${k}'`).join(', ')}],`)
+    .join('\n')
+  writeFileSync(path, `${head}export const SPEC_DEPS: Record<string, readonly (keyof BData)[]> = {\n${body}\n}\n`)
+  console.log('\n已写入', path)
+}

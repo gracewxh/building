@@ -22,10 +22,13 @@ import {
   getRafterData,
   getTaimingData,
   getStepData,
+  getDougongLayout,
   SPEC_DEPS,
   type TaimingItem,
   type StepPrism,
   type BuildingInstance,
+  type DgPlacement,
+  type PingbanfangItem,
   roofOrigin,
   type BData,
 } from '../core/spec'
@@ -114,6 +117,10 @@ function BuildingInstanceView({
           onPick={onPickPillar}
           picked={picked}
         />
+      </group>
+      {/* 斗栱层根节点 = 柱顶（buildDougong.py:31-36 的 zLoc），dev 里 baseZ 再抬平板枋 */}
+      <group position={[0, inst.b.platform_height + inst.b.pillar_height, 0]}>
+        <DougongLayer b={inst.b} />
       </group>
       <group position={[0, roofOrigin(inst.b), 0]}>
         <PurlinSkeleton b={inst.b} />
@@ -590,6 +597,135 @@ function ProceduralBodies({ items }: { items: BodyItem[] }) {
     </group>
   )
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 斗栱层：平板枋 + 角科 / 柱头科 / 平身科（布局见 core/spec/dg-layout.ts）
+// ─────────────────────────────────────────────────────────────────────────────
+
+type DgAssetKind = 'corner' | 'pillar' | 'fillgap'
+
+/**
+ * 已导出到 `public/models/dg/` 的档位（6 档全导，见 scripts/blender/export-dougong.py）。
+ * 留这个集合是安全阀：万一某档文件缺失，回退到 style 2 而不是让整个 Canvas 进 error。
+ */
+const DG_STYLE_EXPORTED = new Set<number>([0, 1, 2, 3, 4, 5])
+const dgStyleOf = (style: number) => (DG_STYLE_EXPORTED.has(style) ? style : 2)
+
+/**
+ * 斗栱资产：导出时保留了 blend 里的展示位偏移（根节点 translation ≈ (−22.5, 0, −6.5)）。
+ * 其中 z = −6.5 正是**正心线**（`单翘单昂.正心枋.中` 的 Blender y 中心 = 6.5），
+ * x 是资产在图标库里排开的列位，y = 0 是斗栱底面。
+ * 因此把根节点 position 归零即可得到「柱心 / 正心 / 底面」为原点的标准斗栱，
+ * 直接落到柱位，不需要 Box3 求中心（那样反而会把正心对到几何中心，偏半跳）。
+ */
+function useDgTemplate(kind: DgAssetKind, style: number) {
+  const { scene } = useGLTF(`/models/dg/${kind}-${style}.glb`)
+  return useMemo(() => {
+    const obj = scene.clone(true)
+    const root = obj.children[0] as Object3D | undefined
+    if (root) root.position.set(0, 0, 0)
+    prepareAsset(obj)
+    return obj
+  }, [scene])
+}
+
+/** 同一种斗栱摆 N 朵：克隆池按数量复用，位置全在外层 group 上 */
+function DgKindLayer({
+  kind,
+  style,
+  items,
+  scale,
+  baseZ,
+}: {
+  kind: DgAssetKind
+  style: number
+  items: DgPlacement[]
+  scale: [number, number, number]
+  /** 斗栱底面相对柱顶：有平板枋时 = 2 DK */
+  baseZ: number
+}) {
+  const tpl = useDgTemplate(kind, style)
+  const clones = useMemo(() => items.map(() => tpl.clone(true)), [tpl, items.length])
+  return (
+    <group position={[0, baseZ, 0]}>
+      {items.map((it, i) => (
+        <group
+          key={it.id}
+          name={`dg.${it.id}`}
+          position={up(it.x, it.y, 0)}
+          rotation={[0, -it.rz, 0]}
+          scale={scale}
+        >
+          <primitive object={clones[i]} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** 平板枋：贯穿整栋的扁枋（宽 3.5 DK × 高 2 DK），两坡顶山面裁到内圈柱位 */
+function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
+  return (
+    <group>
+      {items.flatMap((p, i) =>
+        (p.mirrorX ? [-1, 1] : [1]).flatMap((sx) =>
+          (p.mirrorY ? [-1, 1] : [1]).map((sy) => {
+            // 裁剪：山面只保留 |y| ≤ cutHalf 的一段（源码 buildDougong.py:118-139 的 bisect）
+            const len = p.cutHalf !== undefined ? Math.abs(p.cutHalf) * 2 : p.lx
+            return (
+              <mesh
+                key={`pbf${i}.${sx}.${sy}`}
+                position={up(p.cx * sx, p.cy * sy, p.cz)}
+                rotation={[0, -p.rz, 0]}
+                castShadow
+                receiveShadow
+              >
+                <boxGeometry args={[len, p.lh, p.lw]} />
+                <meshStandardMaterial color="#2f5d4a" roughness={0.72} />
+              </mesh>
+            )
+          }),
+        ),
+      )}
+    </group>
+  )
+}
+
+const DougongLayer = memo(
+  function DougongLayer({ b }: { b: BData }) {
+    const L = useFieldMemo(b, getDougongLayout, SPEC_DEPS.getDougongLayout)
+    const style = dgStyleOf(b.dg_style)
+    const byKind = (k: DgAssetKind) => L.items.filter((i) => i.kind === k)
+    const corner = byKind('corner')
+    const pillar = byKind('pillar')
+    const fillgap = byKind('fillgap')
+    if (!L.items.length && !L.pingbanfang.length) return null
+    return (
+      <group>
+        {/* 平板枋在柱顶 [0, 2DK]，斗栱坐在它上面（baseZ） */}
+        <Pingbanfangs items={L.pingbanfang} />
+        <Suspense fallback={null}>
+          {corner.length > 0 && (
+            <DgKindLayer kind="corner" style={style} items={corner} scale={b.dg_scale} baseZ={L.baseZ} />
+          )}
+          {/*
+            柱头科暂借同档的平身科资产：柱头科专用资产（`单翘单昂.柱头科`）的 mesh 里
+            烘死着一根「挑尖梁 / 抱头梁」，长度由 dgPillarGN 按建筑（廊步 / 通檐）现算，
+            导成静态 GLB 必然对不上；那根梁属于梁架层，等 buildBeam 那条链接手。
+            同档下两者斗栱本体同宽（0.776 m），只差 0.09 m 高，柱头处看不出。
+          */}
+          {pillar.length > 0 && (
+            <DgKindLayer kind="fillgap" style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
+          )}
+          {fillgap.length > 0 && (
+            <DgKindLayer kind="fillgap" style={style} items={fillgap} scale={b.dg_scale} baseZ={L.baseZ} />
+          )}
+        </Suspense>
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, mergeDeps(SPEC_DEPS.getDougongLayout, ['dg_scale', 'dg_style'])),
+)
 
 const PillarGrid = memo(
   function PillarGrid({

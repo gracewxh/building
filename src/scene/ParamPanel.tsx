@@ -172,8 +172,22 @@ const GROUPS: Group[] = [
       { key: 'dg_withbeam', label: '斗栱带梁', note: '金桁垫板' },
     ],
     nums: [
-      { key: 'dg_style', label: '斗栱做法', min: 0, max: 6, step: 1 },
       { key: 'dg_gap', label: '攒当', min: 0.2, max: 1.5, step: 0.02, unit: 'm' },
+    ],
+    selects: [
+      {
+        // 六档按 DOUGONG_TABLE 顺序（dougong.ts），与 public/models/dg/*-{0..5}.glb 下标一一对应
+        key: 'dg_style',
+        label: '斗栱做法',
+        options: [
+          { v: 0, label: '一斗三升' },
+          { v: 1, label: '斗口单昂' },
+          { v: 2, label: '单翘单昂' },
+          { v: 3, label: '斗口重昂' },
+          { v: 4, label: '单翘重昂' },
+          { v: 5, label: '宋·四铺作' },
+        ],
+      },
     ],
   },
 ]
