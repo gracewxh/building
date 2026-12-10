@@ -636,6 +636,7 @@ function DgKindLayer({
   items,
   scale,
   baseZ,
+  yawOffset = 0,
 }: {
   kind: DgAssetKind
   style: number
@@ -643,6 +644,17 @@ function DgKindLayer({
   scale: [number, number, number]
   /** 斗栱底面相对柱顶：有平板枋时 = 2 DK */
   baseZ: number
+  /**
+   * 额外偏航修正（弧度，俯视逆时针为正）。
+   *
+   * `up()` 是 `(x, z, y)`，把 Blender 的 y 直接映射成 three 的 +z，这是一次**反射**
+   * （手性为负）；而模型几何是经 glTF 的 `(x, z, −y)` 转过来的（纯旋转）。
+   * 两者对不上，于是「位置」与「模型朝向」差了一个镜像：轴对称的构件（柱、檩、
+   * 平板枋）看不出来，角科这种带明确指向的就露馅 —— `corner-2.glb` 的顶点最远处
+   * 落在局部 (+x, +z)（距原点 1.368 m，比反向的 1.086 m 明显长，是斜昂/斜耍头），
+   * 摆到转角后要绕 Y 再转 +90°（俯视逆时针），斜昂才朝向建筑外的对角线。
+   */
+  yawOffset?: number
 }) {
   const tpl = useDgTemplate(kind, style)
   const clones = useMemo(() => items.map(() => tpl.clone(true)), [tpl, items.length])
@@ -653,7 +665,7 @@ function DgKindLayer({
           key={it.id}
           name={`dg.${it.id}`}
           position={up(it.x, it.y, 0)}
-          rotation={[0, -it.rz, 0]}
+          rotation={[0, -it.rz + yawOffset, 0]}
           scale={scale}
         >
           <primitive object={clones[i]} />
@@ -706,7 +718,14 @@ const DougongLayer = memo(
         <Pingbanfangs items={L.pingbanfang} />
         <Suspense fallback={null}>
           {corner.length > 0 && (
-            <DgKindLayer kind="corner" style={style} items={corner} scale={b.dg_scale} baseZ={L.baseZ} />
+            <DgKindLayer
+              kind="corner"
+              style={style}
+              items={corner}
+              scale={b.dg_scale}
+              baseZ={L.baseZ}
+              yawOffset={Math.PI / 2}
+            />
           )}
           {/*
             柱头科暂借同档的平身科资产：柱头科专用资产（`单翘单昂.柱头科`）的 mesh 里
