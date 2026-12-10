@@ -33,7 +33,7 @@ import { PINGBANFANG_H_DK, resolveDougongGap } from './dougong'
  * （项目把 5 叫「重檐下层顶」、9 叫「盝顶」，源码 5 是盝顶、9 是平坐）。
  * 但**数字集合完全一致**，斗栱分支只关心集合，所以按数字判断，不受命名影响。
  */
-const FOUR_SLOPE = new Set([1, 2, 5, 8, 9])
+export const FOUR_SLOPE = new Set([1, 2, 5, 8, 9])
 
 /** 平板枋宽 3.5 DK（`const.py:161-162`）；高 2 DK 见 `dougong.ts` 的 PINGBANFANG_H_DK */
 export const PINGBANFANG_W_DK = 3.5

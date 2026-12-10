@@ -17,6 +17,7 @@ import {
   getStepData,
   getPillarData,
   getDougongLayout,
+  getDgFangData,
   roofOrigin,
   resolveDougong,
   purlinStepCount,
@@ -63,6 +64,7 @@ const targets: [string, (b: BData) => unknown][] = [
   ['getStepData', (b) => getStepData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getPillarData', (b) => getPillarData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getDougongLayout', (b) => getDougongLayout(b)],
+  ['getDgFangData', (b) => getDgFangData(b)],
   ['getCornerRafterData', (b) => {
     const pts = getPurlinPos(b)
     const base = getRafterData(b, pts)

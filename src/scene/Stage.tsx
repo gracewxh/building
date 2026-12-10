@@ -23,12 +23,14 @@ import {
   getTaimingData,
   getStepData,
   getDougongLayout,
+  getDgFangData,
   SPEC_DEPS,
   type TaimingItem,
   type StepPrism,
   type BuildingInstance,
   type DgPlacement,
   type PingbanfangItem,
+  type DgFangItem,
   roofOrigin,
   type BData,
 } from '../core/spec'
@@ -691,9 +693,46 @@ function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
   )
 }
 
+/**
+ * 斗栱层之间的连接枋（正心枋 / 拽枋 / 挑檐枋 / 井口枋 / 栱垫板）
+ *
+ * 全是方料，直接 box 出，不走 GLB：截面与分层取自 `acaAssets.blend` 里
+ * 柱头科子对象的实测尺寸（`core/spec/dg-fang.ts` 的 FANG_TABLE）。
+ * 配色按源码 `mat.paint` 的三套材质分：
+ *  · fang     斗栱连接件（青绿）
+ *  · tiaoyan  挑檐枋（偏蓝，源码 M_FANG_TIAOYAN 带工王云）
+ *  · board    栱垫板（垫栱板，赭红）
+ */
+const FANG_COLOR: Record<DgFangItem['kind'], string> = {
+  fang: '#2f5d4a',
+  tiaoyan: '#345a86',
+  board: '#7a2f24',
+}
+
+function DgFangs({ items }: { items: DgFangItem[] }) {
+  return (
+    <group>
+      {items.map((f) => (
+        <mesh
+          key={f.id}
+          name={`fang.${f.id}`}
+          position={up(f.x, f.y, f.z)}
+          rotation={[0, -f.rz, 0]}
+          castShadow
+          receiveShadow
+        >
+          <boxGeometry args={[f.len, f.w, f.h]} />
+          <meshStandardMaterial color={FANG_COLOR[f.kind]} roughness={0.72} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 const DougongLayer = memo(
   function DougongLayer({ b }: { b: BData }) {
     const L = useFieldMemo(b, getDougongLayout, SPEC_DEPS.getDougongLayout)
+    const F = useFieldMemo(b, getDgFangData, SPEC_DEPS.getDgFangData)
     const style = dgStyleOf(b.dg_style)
     const byKind = (k: DgAssetKind) => L.items.filter((i) => i.kind === k)
     const corner = byKind('corner')
@@ -721,10 +760,17 @@ const DougongLayer = memo(
             <DgKindLayer kind="fillgap" style={style} items={fillgap} scale={b.dg_scale} baseZ={L.baseZ} />
           )}
         </Suspense>
+        {/* 枋子夹在斗栱之间，把散落的朵连成整体 */}
+        <DgFangs items={F.items} />
       </group>
     )
   },
-  (a, b) => bEqual(a.b, b.b, mergeDeps(SPEC_DEPS.getDougongLayout, ['dg_scale', 'dg_style'])),
+  (a, b) =>
+    bEqual(
+      a.b,
+      b.b,
+      mergeDeps(SPEC_DEPS.getDougongLayout, SPEC_DEPS.getDgFangData, ['dg_scale', 'dg_style']),
+    ),
 )
 
 const PillarGrid = memo(
