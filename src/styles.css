@@ -645,3 +645,24 @@ select {
   color: var(--red);
   border-color: rgba(150, 60, 40, 0.35);
 }
+
+/* 廊步架：进深 <3 间时禁用（与源码 panel.py:1357 的门控一致） */
+.toggle input:disabled + .sw {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.toggle.is-off .k {
+  color: #b3a894;
+}
+
+/* 柱网组底部：廊的形态由柱网反推，不是独立开关 */
+.row-note {
+  margin-top: 6px;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #8d8371;
+  background: rgba(0, 0, 0, 0.028);
+  border-left: 2px solid #d9cdb8;
+  border-radius: 2px;
+}

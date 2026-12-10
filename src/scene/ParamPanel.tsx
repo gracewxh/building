@@ -102,6 +102,12 @@ const GROUPS: Group[] = [
       { key: 'y_2', label: '进深次间', min: 0.8, max: 4, step: 0.05, unit: 'm' },
       { key: 'y_3', label: '进深梢间', min: 0.8, max: 4, step: 0.05, unit: 'm' },
     ],
+    /**
+     * `use_hallway`（源码 data.py:680「做廊步架」/ panel.py:1357「廊间举架做法」）
+     * 归到柱网组：它不改屋顶几何，只把**金柱**升到金桁、让外圈成廊，
+     * 而「前后廊 / 周围廊」不是开关，是柱网自己决定的（见下方说明）。
+     */
+    bools: [{ key: 'use_hallway', label: '廊步架', note: '金柱升到金桁' }],
   },
   {
     title: '屋顶与举架',
@@ -136,7 +142,6 @@ const GROUPS: Group[] = [
     bools: [
       { key: 'use_flyrafter', label: '飞椽', note: '关掉只剩檐椽' },
       { key: 'use_double_eave', label: '重檐' },
-      { key: 'use_hallway', label: '廊步', note: '周围廊/金柱举架' },
       { key: 'use_pie', label: '撇椽', note: '翼角椽排布' },
     ],
   },
@@ -183,6 +188,24 @@ export function ParamPanel({
   const grid = useMemo(() => getFloorGrid(b), [b])
   const stepSideShown = useMemo(() => matchStepSide(b, grid.netX, grid.netY), [b, grid])
   const valueOf = (key: keyof BData) => (key === 'step_side' ? stepSideShown : b[key])
+  /**
+   * 源头门控（panel.py:1357）：进深 <3 间时柱网没有内圈金柱，「廊间举架做法」在
+   * 原版面板里直接不显示。这里改成禁用 + 说明，免得勾了没反应还以为坏了。
+   */
+  const blocked = (key: string) => locked(key) || (key === 'use_hallway' && b.y_rooms < 3)
+  /**
+   * 廊的形态**不是独立参数**：进深 ≥3 间 = 有金柱圈 = 前后廊；面阔也 ≥3 间 →
+   * 两山同样有廊 = 周围廊。源码就是靠柱网判的（buildFloor.__buildCCFang 要求
+   * x_rooms≥3 且 y_rooms≥3），所以这里只做反推说明，不另开开关。
+   */
+  const hallNote =
+    b.y_rooms < 3
+      ? '进深 < 3 间：柱网没有金柱圈，廊步架无处可做'
+      : !b.use_hallway
+        ? '未做廊步架。勾选后金柱升到金桁，前后各成一间廊'
+        : b.x_rooms >= 3
+          ? '周围廊：前后廊 + 两山廊，四面各一间（金柱通高到金桁）'
+          : '前后廊：面阔 < 3 间，两山没有廊间'
   return (
     <section className="sec">
       <div className="sec-head">
@@ -249,19 +272,26 @@ export function ParamPanel({
                 </div>
               )
             })}
-            {grp.bools?.map((p) => (
-              <label className="row toggle" key={p.key}>
-                <span className="k">{p.label}</span>
-                <input
-                  type="checkbox"
-                  checked={b[p.key] as boolean}
-                  disabled={locked(p.key)}
-                  onChange={(ev) => onChange({ [p.key]: ev.target.checked } as Partial<BData>)}
-                />
-                <span className="sw" />
-                {p.note && <span className="note">{p.note}</span>}
-              </label>
-            ))}
+            {grp.bools?.map((p) => {
+              const dis = blocked(p.key)
+              return (
+                <label className={`row toggle${dis ? ' is-off' : ''}`} key={p.key}>
+                  <span className="k">{p.label}</span>
+                  <input
+                    type="checkbox"
+                    checked={b[p.key] as boolean}
+                    disabled={dis}
+                    onChange={(ev) => {
+                      if (dis) return
+                      onChange({ [p.key]: ev.target.checked } as Partial<BData>)
+                    }}
+                  />
+                  <span className="sw" />
+                  {p.note && <span className="note">{p.note}</span>}
+                </label>
+              )
+            })}
+            {grp.title === '柱网（面阔 / 进深）' && <div className="row-note">{hallNote}</div>}
           </div>
         ))}
       </div>
