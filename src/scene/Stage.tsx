@@ -8,11 +8,11 @@
  *
  * 檩位 / 椽件仍按中心线显示，便于观察反推结果；台明与柱网已是实体几何。
  */
-import { memo, Suspense, useEffect, useMemo } from 'react'
+import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, Quaternion, Vector3 } from 'three'
+import { Box3, FrontSide, Object3D, Quaternion, Vector3 } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -252,6 +252,27 @@ const TaimingPlatform = memo(
     prev.netY === next.netY,
 )
 
+/**
+ * 资产统一处理：投影 + 只画正面。
+ * 源 blend 的材质都是 doubleSided，但柱、柱础都是封闭网格，
+ * 背面永远看不到，关掉可省一半光栅化。
+ */
+function prepareAsset(obj: Object3D) {
+  obj.traverse((o) => {
+    const m = o as unknown as {
+      isMesh?: boolean
+      castShadow?: boolean
+      receiveShadow?: boolean
+      material?: { side?: number } | { side?: number }[]
+    }
+    if (!m.isMesh) return
+    m.castShadow = true
+    m.receiveShadow = true
+    const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : []
+    for (const mat of mats) mat.side = FrontSide
+  })
+}
+
 /** 柱础资产（acaAssets.blend → PlainColumnBase，1.037×1.037×0.3）；pyd 里是「柱础」，不是柱顶石 */
 const PILLARBASE_URL = '/models/pillarbase.glb'
 useGLTF.preload(PILLARBASE_URL)
@@ -287,13 +308,7 @@ function PillarBases({ items }: { items: BaseItem[] }) {
     const c = box.getCenter(new Vector3())
     // 导出保留了源文件世界位置（x≈−13），平移到「底面中心 = 原点」
     obj.position.set(-c.x, -box.min.y, -c.z)
-    obj.traverse((o) => {
-      const m = o as unknown as { isMesh?: boolean; castShadow?: boolean; receiveShadow?: boolean }
-      if (m.isMesh) {
-        m.castShadow = true
-        m.receiveShadow = true
-      }
-    })
+    prepareAsset(obj)
     return obj
   }, [scene])
 
@@ -347,6 +362,79 @@ function ProceduralBases({ items }: { items: BaseItem[] }) {
   )
 }
 
+/**
+ * 柱身资产（acaAssets.blend → Pillar.Paint）。
+ *
+ * 源资产：0.618 × 0.618 × 5.0，两个材质槽
+ *   · `Paint.Red`         —— 柱身红漆（color / roughness / normal 三张 1024 贴图）
+ *   · `Paint.Pillar.Head` —— 柱头彩画带（z 4.0–4.985，青绿旋子）
+ * pyd 的做法（buildFloor.py:344-370）：`pillarObj.dimensions = pillarData['dimensions']`，
+ * 即把 5 m 资产**整体拉伸**成（柱径, 柱径, 柱高），彩画带随柱高等比伸缩。
+ */
+const PILLAR_URL = '/models/pillar.glb'
+useGLTF.preload(PILLAR_URL)
+
+interface BodyItem {
+  x: number
+  y: number
+  /** 柱底（台明面）标高 */
+  z: number
+  /** 数据层 dimensions：(柱径, 柱径, 柱高) */
+  dim: [number, number, number]
+}
+
+function PillarBodies({ items }: { items: BodyItem[] }) {
+  const { scene } = useGLTF(PILLAR_URL)
+  const tpl = useMemo(() => {
+    const obj = scene.clone(true)
+    const box = new Box3().setFromObject(obj)
+    const c = box.getCenter(new Vector3())
+    const size = box.getSize(new Vector3())
+    // 导出保留了源文件世界位置（x≈−13），平移到「底面中心 = 原点」
+    obj.position.set(-c.x, -box.min.y, -c.z)
+    prepareAsset(obj)
+    return { obj, size }
+  }, [scene])
+
+  // 克隆池：柱数不变时复用节点，改柱高只更新外层变换，避免每次拖动都深拷贝整棵资产
+  const pool = useRef<{ tpl: Object3D | null; list: Object3D[] }>({ tpl: null, list: [] })
+  const clones = useMemo(() => {
+    if (pool.current.tpl !== tpl.obj) pool.current = { tpl: tpl.obj, list: [] }
+    const list = pool.current.list
+    while (list.length < items.length) list.push(tpl.obj.clone(true))
+    if (list.length > items.length) list.length = items.length
+    return list.slice()
+  }, [tpl, items.length])
+
+  return (
+    <group>
+      {items.map((it, i) => (
+        <group
+          key={`body${i}`}
+          position={up(it.x, it.y, it.z)}
+          scale={[it.dim[0] / tpl.size.x, it.dim[2] / tpl.size.y, it.dim[1] / tpl.size.z]}
+        >
+          <primitive object={clones[i]} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** 资产加载前的程序化占位（同一位置、同一尺寸，避免闪烁空档） */
+function ProceduralBodies({ items }: { items: BodyItem[] }) {
+  return (
+    <group>
+      {items.map((it, i) => (
+        <mesh key={`pb${i}`} position={up(it.x, it.y, it.z + it.dim[2] / 2)} castShadow>
+          <cylinderGeometry args={[it.dim[0] / 2, it.dim[0] / 2, it.dim[2], 16]} />
+          <meshStandardMaterial color="#8f2f22" roughness={0.85} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 const PillarGrid = memo(
   function PillarGrid({
     b,
@@ -388,11 +476,27 @@ const PillarGrid = memo(
     }
     return out
   }, [pillars, pillarBase, b.pillar_diameter])
+  /** 柱身（资产版）：只取真柱；垂花柱 dim.z=0，由 GN 资产单独处理 */
+  const bodies = useMemo<BodyItem[]>(() => {
+    const out: BodyItem[] = []
+    for (const it of pillars) {
+      if (it.type !== 'pillar') continue
+      const D = it.dimensions
+      if (!(D[2] > 0)) continue
+      out.push({ x: it.location[0], y: it.location[1], z: it.location[2], dim: D })
+    }
+    return out
+  }, [pillars])
   return (
     <group>
       {bases.length > 0 && (
         <Suspense fallback={<ProceduralBases items={bases} />}>
           <PillarBases items={bases} />
+        </Suspense>
+      )}
+      {bodies.length > 0 && (
+        <Suspense fallback={<ProceduralBodies items={bodies} />}>
+          <PillarBodies items={bodies} />
         </Suspense>
       )}
       {pillars.map((it, i) => {
@@ -417,13 +521,8 @@ const PillarGrid = memo(
             </mesh>
           )
         }
-        // 普通柱：Blender 柱底在 L.z，高 D[2]，three Y 轴向上
-        return (
-          <mesh key={`p${i}`} position={up(L[0], L[1], L[2] + D[2] / 2)} castShadow>
-            <cylinderGeometry args={[D[0] / 2, D[0] / 2, D[2], 16]} />
-            <meshStandardMaterial color="#8f2f22" roughness={0.85} />
-          </mesh>
-        )
+        // 普通柱：由 PillarBodies（资产）渲染，带红漆贴图与柱头彩画
+        return null
       })}
       {/* 柱网轴线 */}
       {ys.map((y, i) => (

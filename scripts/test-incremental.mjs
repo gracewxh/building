@@ -36,22 +36,30 @@ const setParam = (label, value) =>
     { label, value },
   )
 
-/** 场景指纹：柱数 + 柱身高度最大值 + 屋顶层组 Y + 所有 Line 顶点数之和 */
+/** 场景指纹：真柱数 + 柱身世界高度最大值 + 屋顶层组 Y + 所有 Line 顶点数之和 */
 const fingerprint = () =>
   page.evaluate(() => {
     // @ts-ignore
     const scene = window.__aca?.scene
     if (!scene) return null
-    let maxCylH = 0
+    scene.updateMatrixWorld(true)
+    let maxBodyH = 0
     let lineVerts = 0
     let roofY = 0
     let pillarCount = 0
     scene.traverse((o) => {
-      if (o.isMesh && o.geometry?.type === 'CylinderGeometry') {
-        const h = o.geometry.parameters?.height ?? 0
-        // 柱身是长圆柱；柱顶石上的鼓镜（高 ≈ PD/4）也用小圆柱画，统计时排除
-        if (h > 0.5) pillarCount++
-        if (h > maxCylH) maxCylH = h
+      // 柱身现在是 GLB 资产（不是 CylinderGeometry），按世界包围盒识别：
+      // 细高构件（高 > 1.5 且 平面尺寸 < 高的一半）才算柱身，排除柱头彩画带/柱础/台明
+      if (o.isMesh && o.geometry) {
+        const g = o.geometry
+        if (!g.boundingBox) g.computeBoundingBox()
+        const bb = g.boundingBox.clone().applyMatrix4(o.matrixWorld)
+        const h = bb.max.y - bb.min.y
+        const foot = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z)
+        if (h > 1.5 && foot < h * 0.5) {
+          pillarCount++
+          if (h > maxBodyH) maxBodyH = h
+        }
       }
       if (o.isLine || o.isLine2) {
         const g = o.geometry
@@ -59,12 +67,12 @@ const fingerprint = () =>
       }
       if (o.isGroup && o.position.y > 1 && o.children.length >= 2) roofY = o.position.y
     })
-    return { maxCylH: +maxCylH.toFixed(3), roofY: +roofY.toFixed(3), lineVerts, pillarCount }
+    return { maxBodyH: +maxBodyH.toFixed(3), roofY: +roofY.toFixed(3), lineVerts, pillarCount }
   })
 
 const cases = [
   // [标签, 原值, 新值, 指纹字段, 说明]
-  ['柱高', 3.944, 5.2, 'maxCylH', '改柱高 → 柱身高度变化'],
+  ['柱高', 3.944, 5.2, 'maxBodyH', '改柱高 → 柱身高度变化'],
   ['柱高', 3.944, 5.2, 'roofY', '改柱高 → 屋顶层整体抬升'],
   ['面阔间数', 3, 5, 'lineVerts', '改面阔间数 → 柱网轴线/椽线顶点数变化'],
   // 回归：曾因 pillar_net 写死 3 间柱位表，增加间数时新柱位变预留柱（台明变宽但柱不增）
