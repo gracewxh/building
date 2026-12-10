@@ -48,9 +48,9 @@ const fingerprint = () =>
     let pillarCount = 0
     scene.traverse((o) => {
       if (o.isMesh && o.geometry?.type === 'CylinderGeometry') {
-        // 柱身是圆柱；柱顶石/台明/预留柱都是 Box
-        pillarCount++
         const h = o.geometry.parameters?.height ?? 0
+        // 柱身是长圆柱；柱顶石上的鼓镜（高 ≈ PD/4）也用小圆柱画，统计时排除
+        if (h > 0.5) pillarCount++
         if (h > maxCylH) maxCylH = h
       }
       if (o.isLine || o.isLine2) {

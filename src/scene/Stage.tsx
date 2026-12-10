@@ -86,7 +86,15 @@ function BuildingInstanceView({ inst }: { inst: BuildingInstance }) {
   return (
     <group position={up(...inst.location)} quaternion={q}>
       <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />
-      <PillarGrid b={inst.b} netX={inst.netX} netY={inst.netY} />
+      {/*
+        柱脚基准 = 台明顶面（z = platform_height）。
+        getPillarData 的 location.z 是相对柱脚的局部值（0 = 柱脚，负值 = 插柱），
+        roofOrigin = platform_height + pillar_height + dgLift 用的也是这个基准；
+        不抬这一层，柱子会整根埋进台明（0.8 m），柱顶石和柱脚全部看不见。
+      */}
+      <group position={[0, inst.b.platform_height, 0]}>
+        <PillarGrid b={inst.b} netX={inst.netX} netY={inst.netY} />
+      </group>
       <group position={[0, roofOrigin(inst.b), 0]}>
         <PurlinSkeleton b={inst.b} />
         <RafterSkeleton b={inst.b} />
@@ -278,11 +286,27 @@ const PillarGrid = memo(
           const bx = (parent?.[0] ?? 0) + L[0]
           const by = (parent?.[1] ?? 0) + L[1]
           const bz = (parent?.[2] ?? 0) + L[2]
+          /**
+           * 柱顶石 + 鼓镜（古镜）。
+           * 数据只给了方形柱顶石（2PD 见方、高 0.3，顶面比柱脚高 0.02），
+           * 大部分石身埋在台明里；清式柱顶石顶面还要凸起一圈鼓镜托住柱脚，
+           * pyd 侧由 GN 资产补齐，这里按《清式营造则例》的比例补几何：
+           * 径 ≈ 1.2 PD、高 ≈ PD/4。
+           */
+          const drumR = b.pillar_diameter * 0.6
+          const drumH = b.pillar_diameter * 0.25
+          const stoneTop = bz + D[2] / 2
           return (
-            <mesh key={`zd${i}`} position={up(bx, by, bz)}>
-              <boxGeometry args={[D[0], D[2], D[1]]} />
-              <meshStandardMaterial color="#b8b2a4" roughness={0.95} />
-            </mesh>
+            <group key={`zd${i}`}>
+              <mesh position={up(bx, by, bz)} receiveShadow>
+                <boxGeometry args={[D[0], D[2], D[1]]} />
+                <meshStandardMaterial color="#b8b2a4" roughness={0.95} />
+              </mesh>
+              <mesh position={up(bx, by, stoneTop + drumH / 2)} castShadow receiveShadow>
+                <cylinderGeometry args={[drumR, drumR, drumH, 24]} />
+                <meshStandardMaterial color="#a29a88" roughness={0.9} />
+              </mesh>
+            </group>
           )
         }
         if (it.type === 'pillar_reserve') {
@@ -353,8 +377,8 @@ function CameraRig({ view }: { view: { camera: [number, number, number]; target:
       c.target.set(...view.target)
       c.update?.()
     }
-    // 供截图脚本 / 增量更新验证读取场景对象
-    ;(window as unknown as { __aca: unknown }).__aca = { camera, gl, scene }
+    // 供截图脚本 / 增量更新验证读取场景对象（controls 供近景取景用）
+    ;(window as unknown as { __aca: unknown }).__aca = { camera, gl, scene, controls }
   }, [camera, gl, controls, scene, view])
   return null
 }
