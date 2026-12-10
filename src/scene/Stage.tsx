@@ -12,7 +12,7 @@ import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape } from 'three'
+import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -83,7 +83,17 @@ function instanceQuaternion(rotation: [number, number, number]): Quaternion {
 }
 
 /** 单个建筑实例：台明 + 柱网 + 屋顶层（檩椽骨线） */
-function BuildingInstanceView({ inst }: { inst: BuildingInstance }) {
+function BuildingInstanceView({
+  inst,
+  onPickPillar,
+  picked,
+}: {
+  inst: BuildingInstance
+  onPickPillar?: (id: string) => void
+  picked?: string[]
+  /** 点空白处（取消点选） */
+  onMissPick?: () => void
+}) {
   const q = useMemo(() => instanceQuaternion(inst.rotation), [inst.rotation])
   return (
     <group position={up(...inst.location)} quaternion={q}>
@@ -97,7 +107,13 @@ function BuildingInstanceView({ inst }: { inst: BuildingInstance }) {
         不抬这一层，柱子会整根埋进台明（0.8 m），柱顶石和柱脚全部看不见。
       */}
       <group position={[0, inst.b.platform_height, 0]}>
-        <PillarGrid b={inst.b} netX={inst.netX} netY={inst.netY} />
+        <PillarGrid
+          b={inst.b}
+          netX={inst.netX}
+          netY={inst.netY}
+          onPick={onPickPillar}
+          picked={picked}
+        />
       </group>
       <group position={[0, roofOrigin(inst.b), 0]}>
         <PurlinSkeleton b={inst.b} />
@@ -483,6 +499,8 @@ const PILLAR_URL = '/models/pillar.glb'
 useGLTF.preload(PILLAR_URL)
 
 interface BodyItem {
+  /** 柱位 ID `x/y`（与 pillarID、踏跺 step_list 同一套编号） */
+  id: string
   x: number
   y: number
   /** 柱底（台明面）标高 */
@@ -491,7 +509,13 @@ interface BodyItem {
   dim: [number, number, number]
 }
 
-function PillarBodies({ items }: { items: BodyItem[] }) {
+function PillarBodies({
+  items,
+  onPick,
+}: {
+  items: BodyItem[]
+  onPick?: (id: string) => void
+}) {
   const { scene } = useGLTF(PILLAR_URL)
   const tpl = useMemo(() => {
     const obj = scene.clone(true)
@@ -519,8 +543,32 @@ function PillarBodies({ items }: { items: BodyItem[] }) {
       {items.map((it, i) => (
         <group
           key={`body${i}`}
+          name={`pillar.${it.id}`}
           position={up(it.x, it.y, it.z)}
           scale={[it.dim[0] / tpl.size.x, it.dim[2] / tpl.size.y, it.dim[1] / tpl.size.z]}
+          onClick={
+            onPick
+              ? (e) => {
+                  e.stopPropagation()
+                  onPick(it.id)
+                }
+              : undefined
+          }
+          onPointerOver={
+            onPick
+              ? (e) => {
+                  e.stopPropagation()
+                  document.body.style.cursor = 'pointer'
+                }
+              : undefined
+          }
+          onPointerOut={
+            onPick
+              ? () => {
+                  document.body.style.cursor = 'default'
+                }
+              : undefined
+          }
         >
           <primitive object={clones[i]} />
         </group>
@@ -548,11 +596,17 @@ const PillarGrid = memo(
     b,
     netX,
     netY,
+    onPick,
+    picked,
   }: {
-  b: BData
-  netX?: number[]
-  netY?: number[]
-}) {
+    b: BData
+    netX?: number[]
+    netY?: number[]
+    /** 点选柱位（踏跺交互用） */
+    onPick?: (id: string) => void
+    /** 已选中的柱位 ID */
+    picked?: string[]
+  }) {
   const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
   const xs = netX ?? g.netX
   const ys = netY ?? g.netY
@@ -591,10 +645,12 @@ const PillarGrid = memo(
       if (it.type !== 'pillar') continue
       const D = it.dimensions
       if (!(D[2] > 0)) continue
-      out.push({ x: it.location[0], y: it.location[1], z: it.location[2], dim: D })
+      out.push({ id: it.pillarID ?? '', x: it.location[0], y: it.location[1], z: it.location[2], dim: D })
     }
     return out
   }, [pillars])
+  const pickedSet = useMemo(() => new Set(picked ?? []), [picked])
+  const marked = useMemo(() => bodies.filter((it) => pickedSet.has(it.id)), [bodies, pickedSet])
   return (
     <group>
       {bases.length > 0 && (
@@ -604,9 +660,26 @@ const PillarGrid = memo(
       )}
       {bodies.length > 0 && (
         <Suspense fallback={<ProceduralBodies items={bodies} />}>
-          <PillarBodies items={bodies} />
+          <PillarBodies items={bodies} onPick={onPick} />
         </Suspense>
       )}
+      {/* 点选高亮：柱脚 + 柱顶各一圈黄环（比套一层筒更醒目，也不遮柱身贴图） */}
+      {marked.map((it) => (
+        <group key={`mark-${it.id}`} name={`mark.${it.id}`}>
+          {[it.z + 0.02, it.z + it.dim[2] - 0.02].map((y, k) => (
+            <mesh key={k} position={up(it.x, it.y, y)} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+              <ringGeometry args={[it.dim[0] * 0.62, it.dim[0] * 1.05, 28]} />
+              <meshBasicMaterial
+                color="#ffcc33"
+                side={DoubleSide}
+                transparent
+                opacity={0.95}
+                depthWrite={false}
+              />
+            </mesh>
+          ))}
+        </group>
+      ))}
       {pillars.map((it, i) => {
         const L = it.location
         const D = it.dimensions
@@ -661,7 +734,9 @@ const PillarGrid = memo(
   (prev, next) =>
     bEqual(prev.b, next.b, SPEC_DEPS.getPillarData) &&
     prev.netX === next.netX &&
-    prev.netY === next.netY,
+    prev.netY === next.netY &&
+    prev.onPick === next.onPick &&
+    prev.picked === next.picked,
 )
 
 function CameraRig({ view }: { view: { camera: [number, number, number]; target: [number, number, number] } }) {
@@ -922,7 +997,21 @@ const RafterSkeleton = memo(
   (prev, next) => bEqual(prev.b, next.b, RAFT_DEPS),
 )
 
-export function Stage({ b, instances }: { b: BData; instances?: BuildingInstance[] }) {
+export function Stage({
+  b,
+  instances,
+  onPickPillar,
+  picked,
+  onMissPick,
+}: {
+  b: BData
+  instances?: BuildingInstance[]
+  /** 点选柱位（踏跺：选两根相邻檐柱 → 加/删台阶） */
+  onPickPillar?: (id: string) => void
+  picked?: string[]
+  /** 点空白处（取消点选） */
+  onMissPick?: () => void
+}) {
   // 单栋实例：b 本身要传下去（构件按字段各自缓存），但 netX/netY 只在柱网字段变化时重算
   const grid = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
   const solo = useMemo<BuildingInstance[]>(
@@ -982,7 +1071,12 @@ export function Stage({ b, instances }: { b: BData; instances?: BuildingInstance
   }, [list])
 
   return (
-    <Canvas shadows camera={{ position: view.camera, fov: 34 }} dpr={[1, 2]}>
+    <Canvas
+      shadows
+      camera={{ position: view.camera, fov: 34 }}
+      dpr={[1, 2]}
+      onPointerMissed={() => onMissPick?.()}
+    >
       <color attach="background" args={['#cfd8de']} />
       <hemisphereLight args={['#ffffff', '#8d8375', 1.1]} />
       <directionalLight position={[9, 14, 7]} intensity={2.1} castShadow />
@@ -998,8 +1092,14 @@ export function Stage({ b, instances }: { b: BData; instances?: BuildingInstance
         infiniteGrid
         position={[0, -0.13, 0]}
       />
-      {list.map((inst) => (
-        <BuildingInstanceView key={inst.id} inst={inst} />
+      {list.map((inst, i) => (
+        <BuildingInstanceView
+          key={inst.id}
+          inst={inst}
+          // 组合建筑有多套柱网，柱位 ID 无法跨实例消歧 → 只在单体下开放点选
+          onPickPillar={list.length === 1 && i === 0 ? onPickPillar : undefined}
+          picked={list.length === 1 && i === 0 ? picked : undefined}
+        />
       ))}
       <OrbitControls makeDefault target={view.target} maxPolarAngle={Math.PI / 2.05} />
     </Canvas>

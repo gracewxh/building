@@ -1,13 +1,19 @@
 /**
  * 踏跺（台基前台阶）—— 复刻 `buildPlatform.py:276-700` 的尺寸链
  * ---------------------------------------------------------------------------
- * ACA 侧 `bData.step_list` 是逐开间的 ID 列表（`"1/0#2/0"` = 第 1↔2 号柱之间），
- * golden 导出成了 `<IDPropertyGroup ...>` 的 repr 字符串（无信息量，已丢弃），
- * 因此本层用三枚**参数化字段**代替逐间点选：
+ * 交互与原版一致（`operators.py:296-325` / `buildPlatform.addStep:826-906`）：
+ * **先选两根相邻的檐柱，再在柱间加踏跺**，数据落在 `bData.step_list`：
  *
- *   step_side  踏跺朝向：none / front(南) / front_back(南北) / east_west(东西) / all(四周)
- *   step_span  分布：center(明间一座) / each(每间一座)
- *   step_width 宽度比例：ACA `stepData.width`（0.3~1，1 = 与开间同宽）
+ *   step_list = "1/0#2/0,2/0#3/0,"        // 每项 = 一对相邻柱位 ID
+ *
+ * 柱位 ID 就是柱网索引 `x/y`（x: 0..x_rooms，y: 0..y_rooms），与 `pillarID`
+ * 同一套编号。合法性判据也与源码相同：
+ *   · 两柱必须**相邻**（|Δx|+|Δy| = 1）
+ *   · 必须在**外檐线**上（y=0 / y=y_rooms / x=0 / x=x_rooms），否则无方向
+ *   · 同一位置只允许一座（`pFrom#pTo` 与 `pTo#pFrom` 视为同一座）
+ *
+ * 面板上的「踏跺位置 / 分布」下拉是**批量填充器**：改动时按整排重写
+ * `step_list`；逐间点选后 `step_side` 变成 `custom`，下拉不再覆盖。
  *
  * ## 尺寸事实（全部来自源码，非拟合）
  *
@@ -54,6 +60,8 @@ export interface StepPrism {
 }
 
 export interface StepUnit {
+  /** 柱对 ID，如 `1/0#2/0` */
+  id: string
   /** 踏跺中心（Blender 轴序；z=0 为地面） */
   center: [number, number, number]
   dir: 'S' | 'N' | 'E' | 'W'
@@ -68,7 +76,7 @@ export interface StepUnit {
   prisms: StepPrism[]
 }
 
-const SIDES_OF: Record<Exclude<StepSide, 'none'>, StepUnit['dir'][]> = {
+const SIDES_OF: Record<Exclude<StepSide, 'none' | 'custom'>, StepUnit['dir'][]> = {
   front: ['S'],
   front_back: ['S', 'N'],
   east_west: ['E', 'W'],
@@ -83,6 +91,143 @@ export function stepStoneWidth(b: BData): number {
   return sw > max ? max : sw
 }
 
+/** 柱对 ID 规范化：按 (x, y) 字典序，小端在前（与源码的 stepID_alt 去重一致） */
+export function normalizeStepId(a: string, c: string): string {
+  const [ax, ay] = a.split('/').map(Number)
+  const [cx, cy] = c.split('/').map(Number)
+  const before = ax < cx || (ax === cx && ay < cy)
+  return before ? `${a}#${c}` : `${c}#${a}`
+}
+
+/** 解析 `step_list`；同时容忍 ACA 的尾逗号与重复项 */
+export function parseStepList(list: string): [string, string][] {
+  const out: [string, string][] = []
+  const seen = new Set<string>()
+  for (const raw of (list || '').split(',')) {
+    const item = raw.trim()
+    if (!item) continue
+    const [a, c] = item.split('#')
+    if (!a || !c) continue
+    const key = normalizeStepId(a, c)
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(key.split('#') as [string, string])
+  }
+  return out
+}
+
+/**
+ * 判断柱对能落成哪一向的踏跺（源码 `buildPlatform.py:407-427`）。
+ * 返回 null 表示：不在外檐线上 / 不相邻 / 索引越界 —— 都生成不了。
+ */
+export function stepDirOf(
+  a: string,
+  c: string,
+  xRooms: number,
+  yRooms: number,
+): StepUnit['dir'] | null {
+  const pa = a.split('/').map(Number)
+  const pc = c.split('/').map(Number)
+  if (pa.length !== 2 || pc.length !== 2) return null
+  const [ax, ay] = pa
+  const [cx, cy] = pc
+  if (![ax, ay, cx, cy].every((v) => Number.isInteger(v))) return null
+  if (ax < 0 || ay < 0 || cx < 0 || cy < 0) return null
+  if (ax > xRooms || cx > xRooms || ay > yRooms || cy > yRooms) return null
+  // 必须相邻
+  if (Math.abs(ax - cx) + Math.abs(ay - cy) !== 1) return null
+  // 同一檐线，且必须是外檐（内檐没有"外面"可以下台阶）
+  if (ay === cy) {
+    if (ay === 0) return 'S'
+    if (ay === yRooms) return 'N'
+    return null
+  }
+  if (ax === cx) {
+    if (ax === 0) return 'W'
+    if (ax === xRooms) return 'E'
+    return null
+  }
+  return null
+}
+
+/**
+ * 批量生成 `step_list`（面板下拉）。
+ * `custom` 不改表，返回原值 —— 逐间点选的表由 add/remove 维护。
+ */
+export function buildStepList(
+  b: BData,
+  netX: number[],
+  netY: number[],
+  side: StepSide = b.step_side as StepSide,
+  span: StepSpan = b.step_span as StepSpan,
+): string {
+  const dirs = SIDES_OF[side as Exclude<StepSide, 'none' | 'custom'>]
+  if (!dirs) return side === 'custom' ? b.step_list : ''
+  const xRooms = netX.length - 1
+  const yRooms = netY.length - 1
+  const pick = (bays: number) =>
+    span === 'each' ? Array.from({ length: bays }, (_, i) => i) : [Math.floor((bays - 1) / 2)]
+
+  const ids: string[] = []
+  for (const dir of dirs) {
+    if (dir === 'S' || dir === 'N') {
+      const y = dir === 'S' ? 0 : yRooms
+      for (const i of pick(xRooms)) ids.push(`${i}/${y}#${i + 1}/${y}`)
+    } else {
+      const x = dir === 'W' ? 0 : xRooms
+      for (const i of pick(yRooms)) ids.push(`${x}/${i}#${x}/${i + 1}`)
+    }
+  }
+  return ids.length ? ids.join(',') + ',' : ''
+}
+
+/**
+ * 反推下拉档位：当前 `step_list` 与哪一组「位置 + 分布」的批量结果一致。
+ * 都不一致（逐间点选、或删掉了其中几座）→ `custom`。
+ */
+export function matchStepSide(b: BData, netX: number[], netY: number[]): StepSide {
+  const cur = parseStepList(b.step_list)
+    .map(([a, c]) => normalizeStepId(a, c))
+    .sort()
+    .join(',')
+  if (!cur) return 'none'
+  const sides: StepSide[] = ['front', 'front_back', 'east_west', 'all']
+  const spans: StepSpan[] = ['center', 'each']
+  for (const side of sides) {
+    for (const span of spans) {
+      const gen = parseStepList(buildStepList(b, netX, netY, side, span))
+        .map(([a, c]) => normalizeStepId(a, c))
+        .sort()
+        .join(',')
+      if (gen && gen === cur) return side
+    }
+  }
+  return 'custom'
+}
+
+/** 在 `step_list` 上增删一座踏跺（点选交互）：已存在则删，不存在则加 */
+export function toggleStepId(list: string, a: string, c: string): string {
+  const key = normalizeStepId(a, c)
+  const items = parseStepList(list).map(([p, q]) => normalizeStepId(p, q))
+  const i = items.indexOf(key)
+  if (i >= 0) items.splice(i, 1)
+  else items.push(key)
+  return items.length ? items.join(',') + ',' : ''
+}
+
+/**
+ * 裁掉非法/越界的踏跺项（改开间数后表里可能残留旧 ID）。
+ * 判据与 `getStepData` 一致，避免"表里有一项但什么也不画"。
+ */
+export function pruneStepList(b: BData, netX: number[], netY: number[]): string {
+  const xRooms = netX.length - 1
+  const yRooms = netY.length - 1
+  const items = parseStepList(b.step_list)
+    .filter(([a, c]) => stepDirOf(a, c, xRooms, yRooms) !== null)
+    .map(([a, c]) => normalizeStepId(a, c))
+  return items.length ? items.join(',') + ',' : ''
+}
+
 /**
  * 生成全部踏跺。
  *
@@ -90,12 +235,10 @@ export function stepStoneWidth(b: BData): number {
  * @param netY 同 Y
  */
 export function getStepData(b: BData, netX: number[], netY: number[]): StepUnit[] {
-  const side = b.step_side as StepSide
   const ph = b.platform_height
   if (!ph || ph <= 0) return []
-  if (!side || side === 'none') return []
-  const dirs = SIDES_OF[side]
-  if (!dirs) return []
+  const pairs = parseStepList(b.step_list)
+  if (!pairs.length) return []
 
   const pe = b.platform_extend
   const sw = stepStoneWidth(b)
@@ -106,18 +249,25 @@ export function getStepData(b: BData, netX: number[], netY: number[]): StepUnit[
   const bevel = STEP_BEVEL
   const ratio = Math.min(1, Math.max(0.3, b.step_width || 1))
 
-  const xTotal = netX[netX.length - 1] - netX[0]
-  const yTotal = netY[netY.length - 1] - netY[0]
-  const span = (b.step_span as StepSpan) === 'each' ? 'each' : 'center'
+  const xRooms = netX.length - 1
+  const yRooms = netY.length - 1
+  const xTotal = netX[xRooms] - netX[0]
+  const yTotal = netY[yRooms] - netY[0]
 
   const out: StepUnit[] = []
 
-  const buildUnit = (
-    dir: StepUnit['dir'],
-    center: [number, number, number],
-    yaw: number,
-    pitch: number,
-  ) => {
+  for (const [a, c] of pairs) {
+    const dir = stepDirOf(a, c, xRooms, yRooms)
+    if (!dir) continue
+    const [ax, ay] = a.split('/').map(Number)
+    const [cx, cy] = c.split('/').map(Number)
+
+    // 开间净宽（两柱中距）
+    const pitch =
+      dir === 'S' || dir === 'N'
+        ? Math.abs(netX[cx] - netX[ax])
+        : Math.abs(netY[cy] - netY[ay])
+
     /**
      * 不连做时（width<1）踏跺做在柱边线内侧：先扣一条阶条石宽，再乘缩放
      * （buildPlatform.py:539-543）。下限保证踏步仍有净宽。
@@ -171,7 +321,22 @@ export function getStepData(b: BData, netX: number[], netY: number[]): StepUnit[
       }
     }
 
+    // 朝向 → 中心 + yaw（局部 +y 永远指向台明内侧，与源码 stepProxy 一致）
+    let center: [number, number, number]
+    let yaw: number
+    if (dir === 'S' || dir === 'N') {
+      const sign = dir === 'S' ? -1 : 1
+      center = [(netX[ax] + netX[cx]) / 2, sign * (yTotal / 2 + pe + D / 2), 0]
+      yaw = dir === 'S' ? 0 : Math.PI
+    } else {
+      const sign = dir === 'E' ? 1 : -1
+      center = [sign * (xTotal / 2 + pe + D / 2), (netY[ay] + netY[cy]) / 2, 0]
+      // 东：Rz(90°) → yaw −π/2；西：Rz(270°) → yaw +π/2
+      yaw = dir === 'E' ? -Math.PI / 2 : Math.PI / 2
+    }
+
     out.push({
+      id: normalizeStepId(a, c),
       center,
       dir,
       yaw,
@@ -181,32 +346,6 @@ export function getStepData(b: BData, netX: number[], netY: number[]): StepUnit[
       boxes,
       prisms,
     })
-  }
-
-  const pick = (bays: number) => {
-    if (span === 'each') return Array.from({ length: bays }, (_, i) => i)
-    return [Math.floor((bays - 1) / 2)]
-  }
-
-  for (const dir of dirs) {
-    if (dir === 'S' || dir === 'N') {
-      const sign = dir === 'S' ? -1 : 1
-      const y = sign * (yTotal / 2 + pe + D / 2)
-      const yaw = dir === 'S' ? 0 : Math.PI
-      for (const i of pick(netX.length - 1)) {
-        const x = (netX[i] + netX[i + 1]) / 2
-        buildUnit(dir, [x, y, 0], yaw, netX[i + 1] - netX[i])
-      }
-    } else {
-      const sign = dir === 'E' ? 1 : -1
-      const x = sign * (xTotal / 2 + pe + D / 2)
-      // 东：Rz(90°) → yaw −π/2；西：Rz(270°) → yaw +π/2
-      const yaw = dir === 'E' ? -Math.PI / 2 : Math.PI / 2
-      for (const i of pick(netY.length - 1)) {
-        const y = (netY[i] + netY[i + 1]) / 2
-        buildUnit(dir, [x, y, 0], yaw, netY[i + 1] - netY[i])
-      }
-    }
   }
 
   return out

@@ -18,12 +18,19 @@
 /** 举折系数档位（ui 枚举，data.py:867） */
 export type JuZhe = 0 | 1 | 2 | 3
 
-/** 踏跺朝向（本层参数化扩展，见 step.ts） */
-export type StepSide = 'none' | 'front' | 'front_back' | 'east_west' | 'all'
+/** 踏跺朝向（`custom` = 逐间点选，见 step.ts） */
+export type StepSide = 'none' | 'front' | 'front_back' | 'east_west' | 'all' | 'custom'
 /** 踏跺分布：明间单座 / 每间一座 */
 export type StepSpan = 'center' | 'each'
 
-export const STEP_SIDE_OPTIONS: StepSide[] = ['none', 'front', 'front_back', 'east_west', 'all']
+export const STEP_SIDE_OPTIONS: StepSide[] = [
+  'none',
+  'front',
+  'front_back',
+  'east_west',
+  'all',
+  'custom',
+]
 export const STEP_SPAN_OPTIONS: StepSpan[] = ['center', 'each']
 
 /** 屋顶类型（ui 枚举 roof_style） */
@@ -84,9 +91,16 @@ export interface BData {
 
   // ---------- 踏跺（台基前台阶） ----------
   /**
-   * 以下三枚是本层参数化扩展：ACA 侧踏跺是 `step_list` 的逐开间点选，
-   * 导出后只剩 IDPropertyGroup 的 repr（无信息量），故改用等效的参数化描述。
-   * 尺寸链见 `core/spec/step.ts`（buildPlatform.py:276-700）。
+   * 踏跺表：与 ACA `bData.step_list` 同语义 —— 每项是**一对相邻柱位 ID**
+   * （`"1/0#2/0"` 表示 x=1..2、y=0 的那一间），逗号分隔。
+   * ACA 里由「先选 2 根柱子 → 添加踏跺」写入（operators.py:296-325）。
+   * 这里是踏跺几何的**唯一真相**。
+   */
+  step_list: string
+  /**
+   * 批量生成器状态：`none / front / front_back / east_west / all` 对应
+   * 面板下拉的整排生成；`custom` = 用户逐间点选（此时 step_list 为准，
+   * 下拉不再覆盖）。尺寸链见 `core/spec/step.ts`（buildPlatform.py:276-700）。
    */
   step_side: StepSide
   step_span: StepSpan
@@ -187,9 +201,10 @@ export const DEFAULT_BDATA: BData = {
   pillar_net: 'auto',
 
   /**
-   * 踏跺：黄金样本「三间悬山」的 step_list 长度为 1（正面明间一座），
-   * 所以默认就是 front / center / 1。
+   * 踏跺：黄金样本「三间悬山」的 step_list 长度为 1，即正面明间一座
+   * （y=0 的檐线上，x=1↔2）。
    */
+  step_list: '1/0#2/0,',
   step_side: 'front',
   step_span: 'center',
   step_width: 1,
@@ -278,7 +293,9 @@ export function normalizeBData(raw: Record<string, unknown>): BData {
     } else if (Array.isArray(def)) {
       if (Array.isArray(v) && v.length === def.length) out[k] = v.map(Number)
     } else {
-      out[k] = v
+      // 字符串字段（pillar_net / step_list / combo_type …）：只接受字符串，
+      // 防止老预设里把 `step_list` 存成数组（ACA 导出的 IDPropertyGroup repr）
+      if (typeof v === 'string') out[k] = v
     }
   }
   if (raw.roof_qiao_point === null || raw.roof_qiao_point === undefined) {
@@ -291,5 +308,8 @@ export function normalizeBData(raw: Record<string, unknown>): BData {
   // 踏跺三字段是本层扩展：老预设没有它们 → 落在默认值；非法值回落到默认
   if (!STEP_SIDE_OPTIONS.includes(out.step_side as StepSide)) out.step_side = 'front'
   if (!STEP_SPAN_OPTIONS.includes(out.step_span as StepSpan)) out.step_span = 'center'
+  if (typeof out.step_list !== 'string') {
+    out.step_list = out.step_side === 'none' ? '' : (DEFAULT_BDATA.step_list as string)
+  }
   return out as unknown as BData
 }

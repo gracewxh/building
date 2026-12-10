@@ -6397,7 +6397,7 @@ export const COMBO_PRESETS: ComboPreset[] = RAW.map((preset) => ({
     name: it.name,
     // 组合建筑的分段踏跺在 golden 里只剩 IDPropertyGroup repr（无法还原哪一段有台阶），
     // 默认关闭，避免虚构；需要时在参数面板里开启（docs/33）
-    b: { ...normalizeBData(it.bdata as unknown as Record<string, unknown>), step_side: 'none' as const },
+    b: { ...normalizeBData(it.bdata as unknown as Record<string, unknown>), step_side: 'none' as const, step_list: '' },
     netX: [...it.netX],
     netY: [...it.netY],
     location: [...it.location] as [number, number, number],

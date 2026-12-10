@@ -7,7 +7,7 @@
  * 当前已接入 `core/spec` 严格复刻层的台明实体、柱网柱实体，
  * 檩位 / 椽件仍以中心线显示，用来肉眼确认「反推公式」的剖面形状。
  */
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Stage } from './scene/Stage'
 import { ParamPanel } from './scene/ParamPanel'
 import { PresetPanel } from './scene/PresetPanel'
@@ -23,6 +23,12 @@ import {
   getTaimingData,
   resolveDougong,
   purlinStepCount,
+  buildStepList,
+  normalizeStepId,
+  parseStepList,
+  pruneStepList,
+  stepDirOf,
+  toggleStepId,
   type BData,
 } from './core/spec'
 
@@ -62,8 +68,23 @@ export default function App() {
     setDirty(true)
   }
   const b = params
+  /** 踏跺点选：已选柱位（最多 2 根）与操作提示 */
+  const [picked, setPicked] = useState<string[]>([])
+  const [tip, setTip] = useState('')
+  const tipTimer = useRef<number | undefined>(undefined)
+  const flashTip = useCallback((msg: string) => {
+    setTip(msg)
+    window.clearTimeout(tipTimer.current)
+    tipTimer.current = window.setTimeout(() => setTip(''), 2800)
+  }, [])
+  useEffect(() => () => window.clearTimeout(tipTimer.current), [])
+  // 切换样例 / 载入预设时清空未完成的选择
+  useEffect(() => {
+    setPicked([])
+  }, [presetId])
+
   /** 更新单个参数并让整栋建筑重算（柱网/檩位/椽件都由 useMemo 派生） */
-  const patchParams = (patch: Partial<BData>) => {
+  const patchParams = useCallback((patch: Partial<BData>) => {
     setDirty(true)
     setParams((prev) => {
       const next = { ...prev, ...patch }
@@ -78,9 +99,75 @@ export default function App() {
       ) {
         next.pillar_net = 'auto'
       }
+      /**
+       * 踏跺表同步（docs/33）：
+       * · 下拉改了位置/分布 → 按整排重写 step_list
+       * · 改开间数 → 已有的 id 可能越界，裁掉非法项
+       * · `custom`（逐间点选）不被下拉覆盖
+       */
+      const netChanged = patch.x_rooms !== undefined || patch.y_rooms !== undefined
+      if (patch.step_side !== undefined || patch.step_span !== undefined || netChanged) {
+        const g = getFloorGrid(next)
+        next.step_list =
+          next.step_side === 'custom'
+            ? pruneStepList(next, g.netX, g.netY)
+            : buildStepList(next, g.netX, g.netY)
+      }
       return next
     })
-  }
+  }, [])
+
+  /**
+   * 点柱子 = 选柱位；选到第 2 根相邻檐柱时，在柱间**加/删踏跺**
+   * （对应 Blender `aca.add_step`：先选 2 根柱子再执行，见 docs/33）。
+   *
+   * 依赖表故意留空：回调里要用的 `picked / params / preset` 全部走 ref，
+   * 否则每次改参数都会生成新函数 → PillarGrid 的 memo 失效 → 柱网整棵重渲染。
+   */
+  const pickedRef = useRef(picked)
+  pickedRef.current = picked
+  const paramsRef = useRef(params)
+  paramsRef.current = params
+  const presetRef = useRef(preset)
+  presetRef.current = preset
+  const pickPillar = useCallback(
+    (id: string) => {
+      if (presetRef.current) {
+        flashTip('组合建筑有多套柱网，请用「踏跺位置」下拉批量设置')
+        return
+      }
+      const picked = pickedRef.current
+      const params = paramsRef.current
+      if (picked.length === 0) {
+        setPicked([id])
+        flashTip(`已选 ${id}（1/2），再点相邻的一根檐柱 → 加/删踏跺`)
+        return
+      }
+      if (picked[0] === id) {
+        setPicked([])
+        return
+      }
+      const a = picked[0]
+      const grid = getFloorGrid(params)
+      const dir = stepDirOf(a, id, grid.netX.length - 1, grid.netY.length - 1)
+      if (!dir) {
+        flashTip(`${a} 与 ${id} 不相邻或不在外檐线上，加不了踏跺`)
+        setPicked([])
+        return
+      }
+      const key = normalizeStepId(a, id)
+      const exists = parseStepList(params.step_list).some(
+        ([p, q]) => normalizeStepId(p, q) === key,
+      )
+      patchParams({
+        step_list: toggleStepId(params.step_list, a, id),
+        step_side: 'custom',
+      })
+      flashTip(exists ? `已删除踏跺 ${key}` : `已添加踏跺 ${key}`)
+      setPicked([])
+    },
+    [flashTip, patchParams],
+  )
 
   /**
    * 组合模式参数联动：把参数增量应用到每个子实例的 BData。
@@ -104,10 +191,16 @@ export default function App() {
   const comboInstances = useMemo(() => {
     if (!preset || !dirty) return preset?.instances
     const patch = Object.fromEntries(COMBO_SAFE_KEYS.map((k) => [k, params[k]])) as Partial<BData>
-    return preset.instances.map((inst) => ({
-      ...inst,
-      b: { ...inst.b, ...patch },
-    }))
+    return preset.instances.map((inst) => {
+      const nb = { ...inst.b, ...patch }
+      // 踏跺表要按**各子建筑自己的柱网**重算，不能共用一个字符串
+      if (patch.step_side !== undefined || patch.step_span !== undefined) {
+        if (nb.step_side !== 'custom') {
+          nb.step_list = buildStepList(nb, inst.netX, inst.netY)
+        }
+      }
+      return { ...inst, b: nb }
+    })
   }, [preset, params, dirty])
 
   const resetParams = () => {
@@ -175,7 +268,23 @@ export default function App() {
       </header>
 
       <div className="stage">
-        <Stage b={b} instances={comboInstances} />
+        <Stage
+          b={b}
+          instances={comboInstances}
+          onPickPillar={pickPillar}
+          picked={picked}
+          onMissPick={() => setPicked([])}
+        />
+        {/* 踏跺点选提示（对应 Blender：选 2 根柱子 → 添加踏跺） */}
+        <div className={`pick-tip${tip ? ' warn' : ''}`}>
+          {tip
+            ? tip
+            : preset
+              ? '组合建筑有多套柱网：踏跺请用右侧「踏跺位置」下拉批量设置'
+              : picked.length
+                ? `已选 ${picked[0]}（1/2），再点相邻的一根檐柱 → 加/删踏跺`
+                : '点两根相邻檐柱 → 加/删踏跺；点空白处取消'}
+        </div>
         <div className="legend">
           <span>
             <b>—</b> 檐椽

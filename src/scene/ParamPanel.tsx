@@ -9,7 +9,8 @@
  *   · 重建级（间数、斗口、柱高…）：改了整栋重算；
  *   · 局部级（颜色、瓦作…）：只影响外观，暂不暴露。
  */
-import type { BData } from '../core/spec'
+import { useMemo } from 'react'
+import { getFloorGrid, matchStepSide, type BData } from '../core/spec'
 
 type NumKey = {
   [K in keyof BData]: BData[K] extends number ? K : never
@@ -75,6 +76,7 @@ const GROUPS: Group[] = [
           { v: 'front_back', label: '南北' },
           { v: 'east_west', label: '东西' },
           { v: 'all', label: '四周' },
+          { v: 'custom', label: '自定义（点选）' },
         ],
       },
       {
@@ -174,6 +176,13 @@ export function ParamPanel({
 }) {
   /** 某字段当前是否禁用 */
   const locked = (key: string) => !!(comboMode && COMBO_LOCKED.has(key))
+  /**
+   * 「踏跺位置」的真实状态从 `step_list` 反推：逐间点选出来的表如果恰好等于
+   * 某一档批量结果，就显示那一档（而不是永远停在"自定义"）。
+   */
+  const grid = useMemo(() => getFloorGrid(b), [b])
+  const stepSideShown = useMemo(() => matchStepSide(b, grid.netX, grid.netY), [b, grid])
+  const valueOf = (key: keyof BData) => (key === 'step_side' ? stepSideShown : b[key])
   return (
     <section className="sec">
       <div className="sec-head">
@@ -193,7 +202,7 @@ export function ParamPanel({
           <div className="param-group" key={grp.title}>
             <div className="param-group-title">{grp.title}</div>
             {grp.selects?.map((e) => {
-              const cur = b[e.key]
+              const cur = valueOf(e.key)
               const isNum = typeof cur === 'number'
               return (
                 <div className="row" key={String(e.key)}>
