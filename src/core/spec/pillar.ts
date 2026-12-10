@@ -64,6 +64,36 @@ const ROOF_2 = new Set([3, 4, 6, 7])
 const ROOF_4 = new Set([1, 2, 5, 8, 9])
 
 /**
+ * 某根柱是否因廊步架而升高（`buildFloor.py:1000-1029` + 逐面扩展，见 docs/34）
+ *
+ * · `'all'` 完全照源码：2 坡顶只判 y（山面 x 边界的柱也升），4 坡顶要 x,y 都内圈；
+ *   golden 的「五间歇山前后廊 / 七间歇山周围廊 / 九间庑殿周围廊」都是这条路径。
+ * · 其余档位是本层扩展：先要求是金柱（x,y 都内圈），再按面过滤。
+ */
+export function hallwayLifts(b: BData, x: number, y: number): boolean {
+  const hs = b.hallway_side
+  if (hs === 'none' || b.y_rooms < 3) return false
+  const xr = b.x_rooms
+  const yr = b.y_rooms
+  const inX = x !== 0 && x !== xr
+  const inY = y !== 0 && y !== yr
+  if (hs === 'all') return ROOF_2.has(b.roof_style) ? inY : inX && inY
+  if (!inX || !inY) return false
+  switch (hs) {
+    case 'front':
+      return y === 1
+    case 'back':
+      return y === yr - 1
+    case 'front_back':
+      return y === 1 || y === yr - 1
+    case 'east_west':
+      return x === 1 || x === xr - 1
+    default:
+      return false
+  }
+}
+
+/**
  * 单根柱高（buildFloor.py:937-1029）
  * @param lift0 举架系数首项 getLiftRatio(b)[0]
  */
@@ -99,16 +129,8 @@ export function getPillarHeightAt(
     }
   }
 
-  // ② 廊步举架
-  let needResize = false
-  if (yr >= 3 && b.use_hallway) {
-    if (ROOF_2.has(rs)) {
-      if (y !== 0 && y !== yr) needResize = true
-    }
-    if (ROOF_4.has(rs)) {
-      if (x !== 0 && x !== xr && y !== 0 && y !== yr) needResize = true
-    }
-  }
+  // ② 廊步举架（按 hallway_side 逐面判定，'all' = 源码口径）
+  const needResize = hallwayLifts(b, x, y)
   if (needResize) {
     let span = Math.abs(netY[1] - netY[0])
     if (b.use_dg) span += b.dg_extend

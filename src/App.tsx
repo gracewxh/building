@@ -105,6 +105,10 @@ export default function App() {
        * · 改开间数 → 已有的 id 可能越界，裁掉非法项
        * · `custom`（逐间点选）不被下拉覆盖
        */
+      // 廊：hallway_side 是真相，use_hallway 供檩位/步架读取，必须同步回写
+      if (patch.hallway_side !== undefined) {
+        next.use_hallway = patch.hallway_side !== 'none'
+      }
       const netChanged = patch.x_rooms !== undefined || patch.y_rooms !== undefined
       if (patch.step_side !== undefined || patch.step_span !== undefined || netChanged) {
         const g = getFloorGrid(next)
@@ -183,7 +187,7 @@ export default function App() {
     'roof_style', 'use_flyrafter', 'use_double_eave', 'use_dg', 'dg_style', 'dg_gap',
     // 第二批活参数（插柱 pillar_insert 属拼装层级，故不在此列）
     'rafter_count', 'luding_rafterspan', 'liangtou',
-    'use_hallway', 'use_pie', 'use_pingbanfang', 'dg_withbeam',
+    'hallway_side', 'use_pie', 'use_pingbanfang', 'dg_withbeam',
     // 踏跺：跟着各子建筑自己的台明走（docs/33）
     'step_side', 'step_span', 'step_width',
   ] as const
@@ -193,6 +197,10 @@ export default function App() {
     const patch = Object.fromEntries(COMBO_SAFE_KEYS.map((k) => [k, params[k]])) as Partial<BData>
     return preset.instances.map((inst) => {
       const nb = { ...inst.b, ...patch }
+      // 廊的派生布尔要跟着 hallway_side 走，否则檩位（读 use_hallway）不同步
+      if (patch.hallway_side !== undefined) {
+        nb.use_hallway = patch.hallway_side !== 'none'
+      }
       // 踏跺表要按**各子建筑自己的柱网**重算，不能共用一个字符串
       if (patch.step_side !== undefined || patch.step_span !== undefined) {
         if (nb.step_side !== 'custom') {

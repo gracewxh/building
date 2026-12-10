@@ -37,7 +37,7 @@ interface BoolParam {
 interface SelectParam {
   key: keyof BData
   label: string
-  options: { v: string | number; label: string }[]
+  options: { v: string | number; label: string; disabled?: boolean }[]
   note?: string
 }
 
@@ -103,11 +103,24 @@ const GROUPS: Group[] = [
       { key: 'y_3', label: '进深梢间', min: 0.8, max: 4, step: 0.05, unit: 'm' },
     ],
     /**
-     * `use_hallway`（源码 data.py:680「做廊步架」/ panel.py:1357「廊间举架做法」）
-     * 归到柱网组：它不改屋顶几何，只把**金柱**升到金桁、让外圈成廊，
-     * 而「前后廊 / 周围廊」不是开关，是柱网自己决定的（见下方说明）。
+     * 廊（源码 `data.py:680` 的 `use_hallway`「做廊步架」）。
+     * 原版只有「有/没有」，柱高上不区分哪一面——golden 的「前后廊」与「周围廊」
+     * 两样本内圈柱高完全相同。本层按用户要求做成逐面枚举，`周围廊` 走源码原逻辑。
      */
-    bools: [{ key: 'use_hallway', label: '廊步架', note: '金柱升到金桁' }],
+    selects: [
+      {
+        key: 'hallway_side',
+        label: '廊',
+        options: [
+          { v: 'none', label: '无' },
+          { v: 'front', label: '前廊（南）' },
+          { v: 'back', label: '后廊（北）' },
+          { v: 'front_back', label: '前后廊' },
+          { v: 'east_west', label: '两山廊（左右）' },
+          { v: 'all', label: '周围廊' },
+        ],
+      },
+    ],
   },
   {
     title: '屋顶与举架',
@@ -189,23 +202,49 @@ export function ParamPanel({
   const stepSideShown = useMemo(() => matchStepSide(b, grid.netX, grid.netY), [b, grid])
   const valueOf = (key: keyof BData) => (key === 'step_side' ? stepSideShown : b[key])
   /**
-   * 源头门控（panel.py:1357）：进深 <3 间时柱网没有内圈金柱，「廊间举架做法」在
-   * 原版面板里直接不显示。这里改成禁用 + 说明，免得勾了没反应还以为坏了。
+   * 源头门控（panel.py:1357）：进深 <3 间时柱网没有内圈金柱，
+   * 原版面板连「廊间举架做法」这一行都不显示。这里改成选项不可选 + 说明。
    */
-  const blocked = (key: string) => locked(key) || (key === 'use_hallway' && b.y_rooms < 3)
+  const blocked = (key: string) => locked(key)
+  /** 廊的档位在当前柱网下是否可用（金柱圈必须存在：前后档要进深，两山档还要面阔） */
+  const hallOptionOff = (v: string) => {
+    if (v === 'none') return false
+    if (v === 'east_west') return b.x_rooms < 3 || b.y_rooms < 3
+    return b.y_rooms < 3
+  }
   /**
-   * 廊的形态**不是独立参数**：进深 ≥3 间 = 有金柱圈 = 前后廊；面阔也 ≥3 间 →
-   * 两山同样有廊 = 周围廊。源码就是靠柱网判的（buildFloor.__buildCCFang 要求
-   * x_rooms≥3 且 y_rooms≥3），所以这里只做反推说明，不另开开关。
+   * 廊的形态说明。源码不分面（`use_hallway` 一个布尔，内圈金柱全升），
+   * 这里的逐面档位是本层扩展（docs/34）。
    */
-  const hallNote =
-    b.y_rooms < 3
-      ? '进深 < 3 间：柱网没有金柱圈，廊步架无处可做'
-      : !b.use_hallway
-        ? '未做廊步架。勾选后金柱升到金桁，前后各成一间廊'
-        : b.x_rooms >= 3
-          ? '周围廊：前后廊 + 两山廊，四面各一间（金柱通高到金桁）'
-          : '前后廊：面阔 < 3 间，两山没有廊间'
+  const hallNote = (() => {
+    const hs = b.hallway_side
+    if (hs === 'none') {
+      return b.y_rooms < 3
+        ? '进深 < 3 间：柱网没有金柱圈，做不了廊'
+        : '不做廊步架：金柱与檐柱通高'
+    }
+    if (hs === 'east_west') {
+      if (b.x_rooms < 3 || b.y_rooms < 3) {
+        return '当前柱网不足（面阔、进深都要 ≥3 间才有金柱列），这一档不生效'
+      }
+    } else if (b.y_rooms < 3) {
+      return '当前进深 < 3 间，这一档不生效（没有金柱圈）'
+    }
+    switch (hs) {
+      case 'front':
+        return '前廊（南）：y=1 那排金柱升到金桁'
+      case 'back':
+        return `后廊（北）：y=${b.y_rooms - 1} 那排金柱升到金桁`
+      case 'front_back':
+        return '前后廊：南、北各一间，两排金柱升到金桁'
+      case 'east_west':
+        return '两山廊（左右）：x=1 与 x=末 两列金柱升到金桁'
+      default:
+        return b.x_rooms >= 3
+          ? '周围廊：四面各一间，内圈金柱全部升到金桁'
+          : '周围廊（面阔 < 3 间，实际只有前后廊）'
+    }
+  })()
   return (
     <section className="sec">
       <div className="sec-head">
@@ -224,31 +263,6 @@ export function ParamPanel({
         {GROUPS.map((grp) => (
           <div className="param-group" key={grp.title}>
             <div className="param-group-title">{grp.title}</div>
-            {grp.selects?.map((e) => {
-              const cur = valueOf(e.key)
-              const isNum = typeof cur === 'number'
-              return (
-                <div className="row" key={String(e.key)}>
-                  <span className="k">{e.label}</span>
-                  <select
-                    value={String(cur)}
-                    disabled={locked(String(e.key))}
-                    onChange={(ev) =>
-                      onChange({
-                        [e.key]: isNum ? Number(ev.target.value) : ev.target.value,
-                      } as Partial<BData>)
-                    }
-                  >
-                    {e.options.map((o) => (
-                      <option key={String(o.v)} value={String(o.v)}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
-                  {e.note && <span className="note">{e.note}</span>}
-                </div>
-              )
-            })}
             {grp.nums?.map((p) => {
               const raw = b[p.key] as number
               const shown = p.scale ? raw * p.scale : raw
@@ -269,6 +283,35 @@ export function ParamPanel({
                     {p.unit ? <span className="unit"> {p.unit}</span> : null}
                   </b>
                   {p.note && <span className="note">{p.note}</span>}
+                </div>
+              )
+            })}
+            {grp.selects?.map((e) => {
+              const cur = valueOf(e.key)
+              const isNum = typeof cur === 'number'
+              return (
+                <div className="row" key={String(e.key)}>
+                  <span className="k">{e.label}</span>
+                  <select
+                    value={String(cur)}
+                    disabled={locked(String(e.key))}
+                    onChange={(ev) =>
+                      onChange({
+                        [e.key]: isNum ? Number(ev.target.value) : ev.target.value,
+                      } as Partial<BData>)
+                    }
+                  >
+                    {e.options.map((o) => (
+                      <option
+                        key={String(o.v)}
+                        value={String(o.v)}
+                        disabled={o.disabled ?? (e.key === 'hallway_side' && hallOptionOff(String(o.v)))}
+                      >
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  {e.note && <span className="note">{e.note}</span>}
                 </div>
               )
             })}

@@ -33,6 +33,23 @@ export const STEP_SIDE_OPTIONS: StepSide[] = [
 ]
 export const STEP_SPAN_OPTIONS: StepSpan[] = ['center', 'each']
 
+/**
+ * 廊的分布（本层扩展）。
+ *
+ * `'all'` = 源码语义（内圈金柱全升，与 golden 四个廊步样本一致）；
+ * 其余档位只升对应面的金柱（前后档看 y=1 / y=y_rooms−1，两山档看 x=1 / x=x_rooms−1）。
+ */
+export type HallwaySide = 'none' | 'front' | 'back' | 'front_back' | 'east_west' | 'all'
+
+export const HALLWAY_SIDE_OPTIONS: HallwaySide[] = [
+  'none',
+  'front',
+  'back',
+  'front_back',
+  'east_west',
+  'all',
+]
+
 /** 屋顶类型（ui 枚举 roof_style） */
 export const ROOF_STYLE = {
   WUDIAN: 1, // 庑殿
@@ -130,6 +147,19 @@ export interface BData {
   tuishan: number
   /** 收山（米） */
   shoushan: number
+  /**
+   * 廊步架分布（本层扩展）。
+   *
+   * 源码只有 `use_hallway` 一个布尔（data.py:680「做廊步架」），柱高上**不区分哪一面**：
+   * golden 实测「五间歇山前后廊」与「七间歇山周围廊」的内圈柱高完全相同
+   * （只有 x,y 都内圈的柱升到金桁，外圈不动）。所以「前后廊 / 周围廊」在 ACA 里
+   * 是靠柱网与廊间构件（穿插枋/抱头梁/装修）体现的，不是参数。
+   *
+   * 这里按用户要求做成逐面枚举；`'all'` 走源码原逻辑（与 golden 一致），
+   * 其余档位是本层扩展，只升该面的金柱，见 docs/34。
+   */
+  hallway_side: HallwaySide
+  /** 派生量：`hallway_side !== 'none'`（檩位/步架只关心「有没有廊」） */
   use_hallway: boolean
   use_flyrafter: boolean
   use_wangban: boolean
@@ -226,6 +256,7 @@ export const DEFAULT_BDATA: BData = {
   tuishan: 0.9,
   shoushan: 1.336,
   use_hallway: false,
+  hallway_side: 'none',
   use_flyrafter: true,
   use_wangban: true,
   use_smallfang: true,
@@ -311,5 +342,17 @@ export function normalizeBData(raw: Record<string, unknown>): BData {
   if (typeof out.step_list !== 'string') {
     out.step_list = out.step_side === 'none' ? '' : (DEFAULT_BDATA.step_list as string)
   }
+  /**
+   * 廊步架：老预设/老导出只有 `use_hallway` 布尔 → 当作「周围廊」（源码不分面）；
+   * 新预设以 `hallway_side` 为准，并回写派生布尔，保证檩位/步架那边口径一致。
+   * 注意：不能只判「hallway_side 是否合法」——它默认就是合法的 'none'，
+   * 会把老样本里的 use_hallway=true 悄悄吃掉。
+   */
+  if (!('hallway_side' in raw)) {
+    out.hallway_side = out.use_hallway ? 'all' : 'none'
+  } else if (!HALLWAY_SIDE_OPTIONS.includes(out.hallway_side as HallwaySide)) {
+    out.hallway_side = 'none'
+  }
+  out.use_hallway = out.hallway_side !== 'none'
   return out as unknown as BData
 }
