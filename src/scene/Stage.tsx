@@ -8,11 +8,10 @@
  *
  * 檩位 / 椽件仍按中心线显示，便于观察反推结果；台明与柱网已是实体几何。
  */
-import { useMemo } from 'react'
+import { memo, useEffect, useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { useEffect } from 'react'
 import { Box3, Quaternion, Vector3 } from 'three'
 import {
   DEFAULT_BDATA,
@@ -22,6 +21,7 @@ import {
   getCornerRafterData,
   getRafterData,
   getTaimingData,
+  SPEC_DEPS,
   type TaimingItem,
   type BuildingInstance,
   roofOrigin,
@@ -30,6 +30,40 @@ import {
 
 /** Blender Z-up → three Y-up */
 const up = (x: number, y: number, z: number): [number, number, number] => [x, z, y]
+
+/**
+ * 细粒度派生缓存：只在 `deps` 字段值变化时重算。
+ *
+ * 默认的 `useMemo(..., [b])` 会因任何字段（哪怕只是柱高）变化而重算全部构件，
+ * 而 `deps` 来自 `SPEC_DEPS`（Proxy 探测 50 个 golden 样本实测），
+ * 例如改柱高时 getRafterData 的 25 个依赖字段无一变化 → 整条椽件链跳过。
+ *
+ * 注意：闭包捕获的 `b` 可能是上一次渲染的对象；当依赖字段未变时，
+ * 其余字段本就不影响该函数结果，返回缓存值是安全的。
+ */
+function useFieldMemo<T>(
+  b: BData,
+  fn: (b: BData) => T,
+  deps: readonly (keyof BData)[],
+  extra?: readonly unknown[],
+): T {
+  // deps 长度由常量表固定，React 只比较元素值
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => fn(b), [...deps.map((k) => b[k]), ...(extra ?? [])])
+}
+
+/**
+ * 构件组件的 memo 比较器：只有该函数依赖的字段之一变化时才重渲染。
+ * 例：改柱高时，PurlinSkeleton / RafterSkeleton / TaimingPlatform 的依赖字段
+ * 全部未变 → 直接跳过渲染，连 useFieldMemo 都不必执行。
+ */
+function bEqual(a: BData, b: BData, deps: readonly (keyof BData)[]): boolean {
+  return deps.every((k) => Object.is(a[k], b[k]))
+}
+/** 合并某个组件涉及的全部 spec 依赖（去重） */
+function mergeDeps(...groups: (readonly (keyof BData)[] | undefined)[]): readonly (keyof BData)[] {
+  return [...new Set(groups.flatMap((g) => g ?? []))]
+}
 
 /**
  * Blender Rz(rz)·Ry(ry)·Rx(rx) → three Euler。
@@ -61,8 +95,9 @@ function BuildingInstanceView({ inst }: { inst: BuildingInstance }) {
   )
 }
 
-function PurlinSkeleton({ b }: { b: BData }) {
-  const pts = useMemo(() => getPurlinPos(b), [b])
+const PurlinSkeleton = memo(
+  function PurlinSkeleton({ b }: { b: BData }) {
+    const pts = useFieldMemo(b, getPurlinPos, SPEC_DEPS.getPurlinPos)
 
   /**
    * pts 的结构是 (x=山面位置, y=半跨, z=标高)：
@@ -120,22 +155,25 @@ function PurlinSkeleton({ b }: { b: BData }) {
       />
     </group>
   )
-}
+  },
+  (prev, next) => bEqual(prev.b, next.b, SPEC_DEPS.getPurlinPos),
+)
 
 /** 台明实体（diff:platform 40/40）：5 类盒体 + mirror_axis 展开 */
-function TaimingPlatform({
-  b,
-  netX,
-  netY,
-}: {
+const TaimingPlatform = memo(
+  function TaimingPlatform({
+    b,
+    netX,
+    netY,
+  }: {
   b: BData
   netX?: number[]
   netY?: number[]
 }) {
-  const g = useMemo(() => getFloorGrid(b), [b])
+  const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
   const nx = netX ?? g.netX
   const ny = netY ?? g.netY
-  const items = useMemo(() => getTaimingData(b, nx, ny), [b, nx, ny])
+  const items = useFieldMemo(b, (bb) => getTaimingData(bb, nx, ny), SPEC_DEPS.getTaimingData, [nx, ny])
 
   const boxes = useMemo(() => {
     const out: { key: string; loc: [number, number, number]; dim: [number, number, number]; color: string; opacity: number }[] = []
@@ -199,22 +237,28 @@ function TaimingPlatform({
       ))}
     </group>
   )
-}
+  },
+  (prev, next) =>
+    bEqual(prev.b, next.b, SPEC_DEPS.getTaimingData) &&
+    prev.netX === next.netX &&
+    prev.netY === next.netY,
+)
 
-function PillarGrid({
-  b,
-  netX,
-  netY,
-}: {
+const PillarGrid = memo(
+  function PillarGrid({
+    b,
+    netX,
+    netY,
+  }: {
   b: BData
   netX?: number[]
   netY?: number[]
 }) {
-  const g = useMemo(() => getFloorGrid(b), [b])
+  const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
   const xs = netX ?? g.netX
   const ys = netY ?? g.netY
   // 真实柱件（diff:pillar 59/59）：柱身 / 柱顶石 / 垂花柱 / 预留柱
-  const pillars = useMemo(() => getPillarData(b, xs, ys), [b, xs, ys])
+  const pillars = useFieldMemo(b, (bb) => getPillarData(bb, xs, ys), SPEC_DEPS.getPillarData, [xs, ys])
   // 柱顶石是父柱的子对象：location 为相对父柱的局部坐标，需叠加父柱世界位置
   const pillarBase = useMemo(() => {
     const m = new Map<string, [number, number, number]>()
@@ -291,10 +335,15 @@ function PillarGrid({
       ))}
     </group>
   )
-}
+  },
+  (prev, next) =>
+    bEqual(prev.b, next.b, SPEC_DEPS.getPillarData) &&
+    prev.netX === next.netX &&
+    prev.netY === next.netY,
+)
 
 function CameraRig({ view }: { view: { camera: [number, number, number]; target: [number, number, number] } }) {
-  const { camera, gl, controls } = useThree()
+  const { camera, gl, controls, scene } = useThree()
   useEffect(() => {
     // 组合样例切换后重新取景；OrbitControls 也要同步目标点
     camera.position.set(...view.camera)
@@ -304,9 +353,9 @@ function CameraRig({ view }: { view: { camera: [number, number, number]; target:
       c.target.set(...view.target)
       c.update?.()
     }
-    // 供截图脚本操作
-    ;(window as unknown as { __aca: unknown }).__aca = { camera, gl, scene: null }
-  }, [camera, gl, controls, view])
+    // 供截图脚本 / 增量更新验证读取场景对象
+    ;(window as unknown as { __aca: unknown }).__aca = { camera, gl, scene }
+  }, [camera, gl, controls, scene, view])
   return null
 }
 
@@ -380,12 +429,22 @@ function diagSpec(it: { diagonal_rotation?: number; diagonal_location?: Triple3 
   return { c: it.diagonal_location, phi: it.diagonal_rotation }
 }
 
-function RafterSkeleton({ b }: { b: BData }) {
+// 椽件组件涉及檩位 + 檐椽 + 翼角三段依赖的并集
+const RAFT_DEPS = mergeDeps(SPEC_DEPS.getPurlinPos, SPEC_DEPS.getRafterData, SPEC_DEPS.getCornerRafterData)
+
+const RafterSkeleton = memo(
+  function RafterSkeleton({ b }: { b: BData }) {
+    // 分三段缓存：改柱高/台明等无关字段时，檩位与椽件数据全部复用，不重算
+  const pts = useFieldMemo(b, getPurlinPos, SPEC_DEPS.getPurlinPos)
+  const base = useFieldMemo(b, (bb) => getRafterData(bb, pts), SPEC_DEPS.getRafterData, [pts])
+  // 翼角椽在 pyd 里由 `dataRafterCorner.getCornerRafterData` 单独返回，不在 getRafterData 里
+  const items = useFieldMemo(
+    b,
+    (bb) => [...base, ...getCornerRafterData(bb, pts, base)],
+    SPEC_DEPS.getCornerRafterData,
+    [pts, base],
+  )
   const segs = useMemo(() => {
-    const pts = getPurlinPos(b)
-    const base = getRafterData(b, pts)
-    // 翼角椽在 pyd 里由 `dataRafterCorner.getCornerRafterData` 单独返回，不在 getRafterData 里
-    const items = [...base, ...getCornerRafterData(b, pts, base)]
     const out: { pts: Triple3[]; color: string; w: number }[] = []
 
     for (const it of items) {
@@ -528,7 +587,7 @@ function RafterSkeleton({ b }: { b: BData }) {
       }
     }
     return out
-  }, [b])
+  }, [items])
 
   return (
     <group>
@@ -537,23 +596,27 @@ function RafterSkeleton({ b }: { b: BData }) {
       ))}
     </group>
   )
-}
+  },
+  (prev, next) => bEqual(prev.b, next.b, RAFT_DEPS),
+)
 
 export function Stage({ b, instances }: { b: BData; instances?: BuildingInstance[] }) {
+  // 单栋实例：b 本身要传下去（构件按字段各自缓存），但 netX/netY 只在柱网字段变化时重算
+  const grid = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
   const solo = useMemo<BuildingInstance[]>(
     () => [
       {
         id: 'main',
         name: 'main',
         b,
-        netX: getFloorGrid(b).netX,
-        netY: getFloorGrid(b).netY,
+        netX: grid.netX,
+        netY: grid.netY,
         location: [0, 0, 0],
         rotation: [0, 0, 0],
         comboType: b.combo_type,
       },
     ],
-    [b],
+    [b, grid, b.combo_type],
   )
   const list = instances?.length ? instances : solo
 

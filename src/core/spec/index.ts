@@ -20,6 +20,7 @@
 
 export * from './bdata'
 export * from './combo'
+export * from './deps'
 export * from './dougong'
 export * from './floor'
 export * from './platform'
