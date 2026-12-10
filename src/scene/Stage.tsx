@@ -8,9 +8,9 @@
  *
  * 檩位 / 椽件仍按中心线显示，便于观察反推结果；台明与柱网已是实体几何。
  */
-import { memo, useEffect, useMemo } from 'react'
+import { memo, Suspense, useEffect, useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Grid, Line, OrbitControls } from '@react-three/drei'
+import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { Box3, Quaternion, Vector3 } from 'three'
 import {
@@ -252,6 +252,101 @@ const TaimingPlatform = memo(
     prev.netY === next.netY,
 )
 
+/** 柱础资产（acaAssets.blend → PlainColumnBase，1.037×1.037×0.3）；pyd 里是「柱础」，不是柱顶石 */
+const PILLARBASE_URL = '/models/pillarbase.glb'
+useGLTF.preload(PILLARBASE_URL)
+/**
+ * 资产空间里的柱径（`aData.pillar_source.dimensions.x` = 0.6179）。
+ * buildFloor.py:434-436 的缩放规则：`scale = pd / pillar_source.dimensions.x`，
+ * 即柱础按「真实柱径 / 资产柱径」等比缩放，不用柱顶石的 2PD 尺寸。
+ */
+const ASSET_PILLAR_D = 0.6179
+
+interface BaseItem {
+  /** 柱脚（台明面上的柱底）位置 */
+  x: number
+  y: number
+  pillarZ: number
+  /** 柱顶石中心（柱脚 − 0.13） */
+  stoneZ: number
+  /** 柱顶石 dimensions（2PD 见方、高 0.3） */
+  dim: [number, number, number]
+  /** 柱径，决定柱础等比缩放 */
+  pd: number
+}
+
+/**
+ * 柱顶石（立方体，数据输出）+ 柱础（资产，带鼓镜）。
+ * 柱顶石按 `getPillarData` 的 dimensions 画，柱础按源码规则挂在柱脚下并等比缩放。
+ */
+function PillarBases({ items }: { items: BaseItem[] }) {
+  const { scene } = useGLTF(PILLARBASE_URL)
+  const tpl = useMemo(() => {
+    const obj = scene.clone(true)
+    const box = new Box3().setFromObject(obj)
+    const c = box.getCenter(new Vector3())
+    // 导出保留了源文件世界位置（x≈−13），平移到「底面中心 = 原点」
+    obj.position.set(-c.x, -box.min.y, -c.z)
+    obj.traverse((o) => {
+      const m = o as unknown as { isMesh?: boolean; castShadow?: boolean; receiveShadow?: boolean }
+      if (m.isMesh) {
+        m.castShadow = true
+        m.receiveShadow = true
+      }
+    })
+    return obj
+  }, [scene])
+
+  return (
+    <group>
+      {items.map((it, i) => (
+        <group key={`zb${i}`}>
+          {/* 柱顶石：等方石，大部分埋在台明里，顶面露出 0.02 */}
+          <mesh position={up(it.x, it.y, it.stoneZ)} receiveShadow>
+            <boxGeometry args={[it.dim[0], it.dim[2], it.dim[1]]} />
+            <meshStandardMaterial color="#b8b2a4" roughness={0.95} />
+          </mesh>
+          {/* 柱础（带鼓镜）：底面贴柱脚，等比缩放 pd / 资产柱径 */}
+          <group
+            position={up(it.x, it.y, it.pillarZ)}
+            scale={[it.pd / ASSET_PILLAR_D, it.pd / ASSET_PILLAR_D, it.pd / ASSET_PILLAR_D]}
+          >
+            <primitive object={tpl.clone(true)} />
+          </group>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** 资产加载前的程序化占位（同一位置，避免闪烁空档） */
+function ProceduralBases({ items }: { items: BaseItem[] }) {
+  return (
+    <group>
+      {items.map((it, i) => {
+        const drumR = it.pd * 0.6
+        const drumH = it.pd * 0.25
+        return (
+          <group key={`pb${i}`}>
+            <mesh position={up(it.x, it.y, it.stoneZ)} receiveShadow>
+              <boxGeometry args={[it.dim[0], it.dim[2], it.dim[1]]} />
+              <meshStandardMaterial color="#b8b2a4" roughness={0.95} />
+            </mesh>
+            <mesh
+              position={up(it.x, it.y, it.pillarZ + drumH / 2)}
+              castShadow
+              receiveShadow
+            >
+              <cylinderGeometry args={[drumR, drumR, drumH, 24]} />
+              <meshStandardMaterial color="#a29a88" roughness={0.9} />
+            </mesh>
+          </group>
+        )
+      })}
+    </group>
+  )
+}
+
 const PillarGrid = memo(
   function PillarGrid({
     b,
@@ -267,7 +362,7 @@ const PillarGrid = memo(
   const ys = netY ?? g.netY
   // 真实柱件（diff:pillar 59/59）：柱身 / 柱顶石 / 垂花柱 / 预留柱
   const pillars = useFieldMemo(b, (bb) => getPillarData(bb, xs, ys), SPEC_DEPS.getPillarData, [xs, ys])
-  // 柱顶石是父柱的子对象：location 为相对父柱的局部坐标，需叠加父柱世界位置
+  // 柱顶石是父柱的子对象：location 为相对父柱的局部坐标，需叠加父柱底位置
   const pillarBase = useMemo(() => {
     const m = new Map<string, [number, number, number]>()
     for (const it of pillars) {
@@ -275,40 +370,36 @@ const PillarGrid = memo(
     }
     return m
   }, [pillars])
+  /** 柱顶石位置（父柱底 + 局部偏移）+ 柱础缩放所需的柱径 */
+  const bases = useMemo<BaseItem[]>(() => {
+    const out: BaseItem[] = []
+    for (const it of pillars) {
+      if (it.type !== 'zhuding') continue
+      const p = it.parentPillarID ? pillarBase.get(it.parentPillarID) : undefined
+      const pz = p?.[2] ?? 0
+      out.push({
+        x: (p?.[0] ?? 0) + it.location[0],
+        y: (p?.[1] ?? 0) + it.location[1],
+        pillarZ: pz,
+        stoneZ: pz + it.location[2],
+        dim: it.dimensions,
+        pd: b.pillar_diameter,
+      })
+    }
+    return out
+  }, [pillars, pillarBase, b.pillar_diameter])
   return (
     <group>
+      {bases.length > 0 && (
+        <Suspense fallback={<ProceduralBases items={bases} />}>
+          <PillarBases items={bases} />
+        </Suspense>
+      )}
       {pillars.map((it, i) => {
         const L = it.location
         const D = it.dimensions
-        // 柱顶石：叠加父柱底位置 + 局部偏移（L.z ≈ −0.13）
-        if (it.type === 'zhuding') {
-          const parent = it.parentPillarID ? pillarBase.get(it.parentPillarID) : undefined
-          const bx = (parent?.[0] ?? 0) + L[0]
-          const by = (parent?.[1] ?? 0) + L[1]
-          const bz = (parent?.[2] ?? 0) + L[2]
-          /**
-           * 柱顶石 + 鼓镜（古镜）。
-           * 数据只给了方形柱顶石（2PD 见方、高 0.3，顶面比柱脚高 0.02），
-           * 大部分石身埋在台明里；清式柱顶石顶面还要凸起一圈鼓镜托住柱脚，
-           * pyd 侧由 GN 资产补齐，这里按《清式营造则例》的比例补几何：
-           * 径 ≈ 1.2 PD、高 ≈ PD/4。
-           */
-          const drumR = b.pillar_diameter * 0.6
-          const drumH = b.pillar_diameter * 0.25
-          const stoneTop = bz + D[2] / 2
-          return (
-            <group key={`zd${i}`}>
-              <mesh position={up(bx, by, bz)} receiveShadow>
-                <boxGeometry args={[D[0], D[2], D[1]]} />
-                <meshStandardMaterial color="#b8b2a4" roughness={0.95} />
-              </mesh>
-              <mesh position={up(bx, by, stoneTop + drumH / 2)} castShadow receiveShadow>
-                <cylinderGeometry args={[drumR, drumR, drumH, 24]} />
-                <meshStandardMaterial color="#a29a88" roughness={0.9} />
-              </mesh>
-            </group>
-          )
-        }
+        // 柱顶石统一由 PillarBases 渲染（资产版）
+        if (it.type === 'zhuding') return null
         if (it.type === 'pillar_reserve') {
           return (
             <mesh key={`rs${i}`} position={up(L[0], L[1], L[2])}>
