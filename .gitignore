@@ -16,3 +16,23 @@ bin-release/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
+
+# ---- Node / Vite 项目（可重建）----
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ---- 系统 / 编辑器临时文件 ----
+.DS_Store
+Thumbs.db
+*.log
+
+# ---- 可重建的中间产物 ----
+# Q48 完整精度探针原始输出（数据表已固化进 src/core/spec/q48-widths.ts）
+docs/data/q48-full/
+# 调试/验证截图（需要时跑 scripts/shot.mjs 重新生成）
+docs/render-*.png
+
+# ---- 保密 / 本地凭证 ----
+.env
+.env.local

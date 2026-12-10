@@ -1,0 +1,7397 @@
+{
+ "template": "回廊",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 22.38,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.028,
+  "pillar_diameter": 0.16,
+  "combo_type": "combo_loggia",
+  "pillar_height": 2.2,
+  "platform_height": 0.4,
+  "platform_extend": 0.4,
+  "x_rooms": 1,
+  "x_1": 2.5,
+  "x_2": 2.5,
+  "x_3": 5.28,
+  "x_4": 5.28,
+  "y_rooms": 1,
+  "y_1": 1.8,
+  "y_2": 3.52,
+  "y_3": 1.76,
+  "template_name": "回廊",
+  "combo_floor_height": 0.0,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": true,
+  "is_showBeam": true,
+  "is_showRafter": true,
+  "is_showTiles": true,
+  "is_showBalcony": true,
+  "use_terrace": false,
+  "pillar_net": "0/0,0/1,1/0,1/1,",
+  "use_smallfang": false,
+  "pillar_insert": 0.0,
+  "railing_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB回廊\", name=\"\", address=0x0000025FF1B0A708>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB回廊\", name=\"\", address=0x0000025FF1B0A798>>"
+  ],
+  "wall_list": [],
+  "paint_style": 0,
+  "use_balcony_railing": false,
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "dg_style": 0,
+  "dg_extend": 0.0,
+  "dg_height": 0.1456,
+  "dk_scale": 1.0,
+  "dg_gap": 0.352,
+  "dg_withbeam": true,
+  "roof_style": 6,
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 2,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "luding_rafterspan": 3.0,
+  "juzhe": 0,
+  "roof_height": 3.0,
+  "tile_scale": 1.0,
+  "tile_color": 0,
+  "tile_alt_color": 0,
+  "tile_width": 0.135582,
+  "tile_length": 0.174998,
+  "paoshou_count": 1,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "loggia_sign": null,
+  "dg_scale": [
+   0.35,
+   0.35,
+   0.35
+  ],
+  "tile_width_real": 0.148064
+ },
+ "buildings": {
+  "回廊": {
+   "aca_id": "01796792120174357500111407162466064",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.028,
+    "pillar_diameter": 0.16,
+    "combo_type": "combo_loggia",
+    "pillar_height": 2.2,
+    "platform_height": 0.4,
+    "platform_extend": 0.4,
+    "x_rooms": 1,
+    "x_1": 2.5,
+    "x_2": 2.5,
+    "x_3": 5.28,
+    "x_4": 5.28,
+    "y_rooms": 1,
+    "y_1": 1.8,
+    "y_2": 3.52,
+    "y_3": 1.76,
+    "template_name": "回廊",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,1/0,1/1,",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB回廊\", name=\"\", address=0x0000025FF1B0A708>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB回廊\", name=\"\", address=0x0000025FF1B0A798>>"
+    ],
+    "wall_list": [],
+    "paint_style": 0,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": false,
+    "dg_style": 0,
+    "dg_extend": 0.0,
+    "dg_height": 0.1456,
+    "dk_scale": 1.0,
+    "dg_gap": 0.352,
+    "dg_withbeam": true,
+    "roof_style": 6,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 2,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 2.0,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "tile_width": 0.135582,
+    "tile_length": 0.174998,
+    "paoshou_count": 1,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "loggia_sign": null,
+    "dg_scale": [
+     0.35,
+     0.35,
+     0.35
+    ],
+    "tile_width_real": 0.148064
+   }
+  }
+ },
+ "calls": {
+  "dataBuilding.getFloorData": {
+   "count": 35,
+   "records": [
+    {
+     "seq": 26048,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12012"
+    },
+    {
+     "seq": 26051,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12013"
+    },
+    {
+     "seq": 26054,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12014"
+    },
+    {
+     "seq": 26057,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12015"
+    },
+    {
+     "seq": 26062,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12017"
+    },
+    {
+     "seq": 26067,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12018"
+    },
+    {
+     "seq": 26068,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12019"
+    },
+    {
+     "seq": 26073,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12020"
+    },
+    {
+     "seq": 26074,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12021"
+    },
+    {
+     "seq": 26079,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12022"
+    },
+    {
+     "seq": 26080,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12023"
+    },
+    {
+     "seq": 26085,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12024"
+    },
+    {
+     "seq": 26086,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12025"
+    },
+    {
+     "seq": 26087,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12026"
+    },
+    {
+     "seq": 26089,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildTaiming:45#回廊",
+      "buildPlatform:800#回廊",
+      "wrapper:23",
+      "buildFloor:778#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12028"
+    },
+    {
+     "seq": 26092,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12031"
+    },
+    {
+     "seq": 26094,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12032"
+    },
+    {
+     "seq": 26099,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12033"
+    },
+    {
+     "seq": 26100,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12034"
+    },
+    {
+     "seq": 26105,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12035"
+    },
+    {
+     "seq": 26106,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12036"
+    },
+    {
+     "seq": 26111,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12037"
+    },
+    {
+     "seq": 26112,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12038"
+    },
+    {
+     "seq": 26117,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12039"
+    },
+    {
+     "seq": 26118,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12040"
+    },
+    {
+     "seq": 26131,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildDougong:423#回廊",
+      "buildRoof:58#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12044"
+    },
+    {
+     "seq": 26132,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildDougong:423#回廊",
+      "buildRoof:58#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12045"
+    },
+    {
+     "seq": 26133,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildDougong:423#回廊",
+      "buildRoof:58#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12046"
+    },
+    {
+     "seq": 26134,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildDougong:423#回廊",
+      "buildRoof:58#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12047"
+    },
+    {
+     "seq": 26136,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildBeamFrame:458#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12049"
+    },
+    {
+     "seq": 26139,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:458#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12051"
+    },
+    {
+     "seq": 26141,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildBeamFrame:473#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12053"
+    },
+    {
+     "seq": 26144,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:473#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12055"
+    },
+    {
+     "seq": 26146,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildRafterFrame:2048#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12057"
+    },
+    {
+     "seq": 26164,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:51#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -1.25,
+       1.25
+      ],
+      [
+       -0.9,
+       0.9
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12068"
+    }
+   ]
+  },
+  "dataPurlin.getLiftRatio": {
+   "count": 28,
+   "records": [
+    {
+     "seq": 26049,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26052,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26055,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26058,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26063,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26065,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26069,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26071,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26075,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26077,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26081,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26083,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26095,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26097,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26101,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26103,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26107,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26109,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26113,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26115,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26119,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26121,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26123,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26125,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26137,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:458#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26142,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:473#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26147,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2048#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26165,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:51#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    }
+   ]
+  },
+  "dataPillar.getPillarHeight": {
+   "count": 24,
+   "records": [
+    {
+     "seq": 26050,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26053,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26056,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26059,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26064,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26066,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26070,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26072,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26076,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26078,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26082,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26084,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26096,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26098,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26102,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26104,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26108,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26110,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26114,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26116,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26120,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26122,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26124,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26126,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 2.2,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataPillar.getPillarData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26060,
+     "dur_ms": 0.24,
+     "stack": [
+      "buildPillars:481#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "pillar",
+       "location": [
+        -1.25,
+        -0.9,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.16,
+        0.16,
+        2.2
+       ],
+       "pillarID": "0/0",
+       "pillarHeight": 2.2
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.320032,
+        0.320032,
+        0.3
+       ],
+       "parentPillarID": "0/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        1.25,
+        -0.9,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.16,
+        0.16,
+        2.2
+       ],
+       "pillarID": "1/0",
+       "pillarHeight": 2.2
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.320032,
+        0.320032,
+        0.3
+       ],
+       "parentPillarID": "1/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -1.25,
+        0.9,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.16,
+        0.16,
+        2.2
+       ],
+       "pillarID": "0/1",
+       "pillarHeight": 2.2
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.320032,
+        0.320032,
+        0.3
+       ],
+       "parentPillarID": "0/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        1.25,
+        0.9,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.16,
+        0.16,
+        2.2
+       ],
+       "pillarID": "1/1",
+       "pillarHeight": 2.2
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.320032,
+        0.320032,
+        0.3
+       ],
+       "parentPillarID": "1/1"
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 8,
+     "ret_ref": "o12016"
+    }
+   ]
+  },
+  "dataFang.getFangNet": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26061,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": "0/0#1/0,0/0#0/1,0/1#1/1,1/0#1/1,",
+     "ret_type": "str",
+     "ret_len": 32
+    },
+    {
+     "seq": 26093,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": "0/0#1/0,0/0#0/1,0/1#1/1,1/0#1/1,",
+     "ret_type": "str",
+     "ret_len": 32
+    }
+   ]
+  },
+  "dataFang.getFangData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26088,
+     "dur_ms": 0.52,
+     "stack": [
+      "buildPillars:504#回廊",
+      "buildFloor:773#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        -0.9,
+        2.115
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        2.5,
+        0.1344,
+        0.168
+       ],
+       "fangID": "0/0#1/0",
+       "pillarHeight": 2.2,
+       "fangLength": 2.5
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -1.25,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "0/0#1/0",
+       "bwqX": -1.25,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        1.25,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "0/0#1/0",
+       "bwqX": 1.25,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        -1.25,
+        0.0,
+        2.115
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        1.8,
+        0.1344,
+        0.168
+       ],
+       "fangID": "0/0#0/1",
+       "pillarHeight": 2.2,
+       "fangLength": 1.8
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -0.9,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "0/0#0/1",
+       "bwqX": -0.9,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        0.9,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "0/0#0/1",
+       "bwqX": 0.9,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        0.9,
+        2.115
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        2.5,
+        0.1344,
+        0.168
+       ],
+       "fangID": "0/1#1/1",
+       "pillarHeight": 2.2,
+       "fangLength": 2.5
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -1.25,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "0/1#1/1",
+       "bwqX": -1.25,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        1.25,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "0/1#1/1",
+       "bwqX": 1.25,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        1.25,
+        0.0,
+        2.115
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        1.8,
+        0.1344,
+        0.168
+       ],
+       "fangID": "1/0#1/1",
+       "pillarHeight": 2.2,
+       "fangLength": 1.8
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -0.9,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "1/0#1/1",
+       "bwqX": -0.9,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        0.9,
+        0,
+        0.084
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.168,
+        0.084,
+        0.1344
+       ],
+       "fangID": "1/0#1/1",
+       "bwqX": 0.9,
+       "rotZ": 0.0
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 12,
+     "ret_ref": "o12027"
+    }
+   ]
+  },
+  "dataPlatform.getTaimingData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26090,
+     "dur_ms": 0.1,
+     "stack": [
+      "__buildTaiming:45#回廊",
+      "buildPlatform:800#回廊",
+      "wrapper:23",
+      "buildFloor:778#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "earth",
+       "location": [
+        0,
+        0,
+        0.145
+       ],
+       "dimensions": [
+        2.96,
+        2.26,
+        0.17
+       ]
+      },
+      {
+       "type": "floor",
+       "location": [
+        0,
+        0,
+        0.32
+       ],
+       "dimensions": [
+        2.82,
+        2.12,
+        0.16
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        -1.215,
+        1.18,
+        0.32
+       ],
+       "dimensions": [
+        0.87,
+        0.24,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        0.0,
+        1.18,
+        0.32
+       ],
+       "dimensions": [
+        1.56,
+        0.24,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        1.215,
+        1.18,
+        0.32
+       ],
+       "dimensions": [
+        0.87,
+        0.24,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        1.53,
+        0.0,
+        0.32
+       ],
+       "dimensions": [
+        0.24,
+        2.12,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "corner",
+       "location": [
+        1.53,
+        1.18,
+        0.145
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        0.19
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        0,
+        1.22,
+        0.145
+       ],
+       "dimensions": [
+        2.82,
+        0.16,
+        0.19
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        1.57,
+        0,
+        0.145
+       ],
+       "dimensions": [
+        0.16,
+        2.12,
+        0.19
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 9,
+     "ret_ref": "o12029"
+    }
+   ]
+  },
+  "dataPlatform.getPlatformExpandData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26091,
+     "dur_ms": 0.03,
+     "stack": [
+      "__addPlatformExpand:485#回廊",
+      "buildPlatform:806#回廊",
+      "wrapper:23",
+      "buildFloor:778#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "tuchen",
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       3.3,
+       2.6,
+       0.35
+      ],
+      [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     ],
+     "ret": {
+      "type": "tuchen",
+      "location": [
+       0.0,
+       0.0,
+       0.025
+      ],
+      "dimensions": [
+       3.4,
+       2.7,
+       0.05
+      ],
+      "rotation": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o12030"
+    }
+   ]
+  },
+  "dataWall.getWallData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26127,
+     "dur_ms": 0.2,
+     "stack": [
+      "buildWallLayout:69#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "wallID": "bench#0/0#1/0",
+       "wallType": "bench",
+       "length": 2.5,
+       "height": 2.032,
+       "depth": 1,
+       "position": [
+        0.0,
+        -0.9,
+        1.016
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        0,
+        0
+       ],
+       "pTo": [
+        1,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "RailingData",
+        "attrs": {
+         "id": "bench#0/0#1/0",
+         "gap": 0.0
+        }
+       }
+      },
+      {
+       "wallID": "bench#0/1#1/1",
+       "wallType": "bench",
+       "length": 2.5,
+       "height": 2.032,
+       "depth": 1,
+       "position": [
+        0.0,
+        0.9,
+        1.016
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        3.141593
+       ],
+       "pFrom": [
+        0,
+        1
+       ],
+       "pTo": [
+        1,
+        1
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "RailingData",
+        "attrs": {
+         "id": "bench#0/1#1/1",
+         "gap": 0.0
+        }
+       }
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12041"
+    }
+   ]
+  },
+  "dataDoor.getDoorData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26128,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:94#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "wallID": "bench#0/0#1/0",
+        "wallType": "bench",
+        "length": 2.5,
+        "height": 2.032,
+        "depth": 1,
+        "position": [
+         0.0,
+         -0.9,
+         1.016
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         0,
+         0
+        ],
+        "pTo": [
+         1,
+         0
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "RailingData",
+         "attrs": {
+          "id": "bench#0/0#1/0",
+          "gap": 0.0
+         }
+        }
+       },
+       {
+        "wallID": "bench#0/1#1/1",
+        "wallType": "bench",
+        "length": 2.5,
+        "height": 2.032,
+        "depth": 1,
+        "position": [
+         0.0,
+         0.9,
+         1.016
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         3.141593
+        ],
+        "pFrom": [
+         0,
+         1
+        ],
+        "pTo": [
+         1,
+         1
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "RailingData",
+         "attrs": {
+          "id": "bench#0/1#1/1",
+          "gap": 0.0
+         }
+        }
+       }
+      ]
+     ],
+     "ret": [],
+     "ret_type": "list",
+     "ret_len": 0,
+     "ret_ref": "o12042"
+    }
+   ]
+  },
+  "dataBalcony.getBalconyData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26129,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildWallLayout:97#回廊",
+      "buildFloor:783#回廊",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "wallID": "bench#0/0#1/0",
+        "wallType": "bench",
+        "length": 2.5,
+        "height": 2.032,
+        "depth": 1,
+        "position": [
+         0.0,
+         -0.9,
+         1.016
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         0,
+         0
+        ],
+        "pTo": [
+         1,
+         0
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "RailingData",
+         "attrs": {
+          "id": "bench#0/0#1/0",
+          "gap": 0.0
+         }
+        }
+       },
+       {
+        "wallID": "bench#0/1#1/1",
+        "wallType": "bench",
+        "length": 2.5,
+        "height": 2.032,
+        "depth": 1,
+        "position": [
+         0.0,
+         0.9,
+         1.016
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         3.141593
+        ],
+        "pFrom": [
+         0,
+         1
+        ],
+        "pTo": [
+         1,
+         1
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "RailingData",
+         "attrs": {
+          "id": "bench#0/1#1/1",
+          "gap": 0.0
+         }
+        }
+       }
+      ]
+     ],
+     "ret": [
+      {
+       "wallID": "bench#0/0#1/0",
+       "wallType": "bench",
+       "length": 2.5,
+       "height": 2.032,
+       "railingLen": 2.34,
+       "gap": 0.0,
+       "useGap": false,
+       "parts": [
+        {
+         "type": "bench_face",
+         "dim": [
+          2.58,
+          0.192,
+          0.06
+         ],
+         "loc": [
+          0,
+          0,
+          0.55
+         ],
+         "cutX": null
+        },
+        {
+         "type": "bench_border",
+         "dim": [
+          2.3,
+          0.32
+         ],
+         "bevel": 0.04,
+         "loc": [
+          0,
+          0,
+          0.34
+         ],
+         "material": "Paint",
+         "isMeizi": false
+        },
+        {
+         "type": "bench_shanxin",
+         "loc": [
+          0,
+          0,
+          0.34
+         ],
+         "parts": [
+          {
+           "type": "zibian",
+           "dim": [
+            2.24,
+            0.26
+           ],
+           "bevel": 0.02
+          },
+          {
+           "type": "linxin",
+           "dim": [
+            2.22,
+            0.005,
+            0.24
+           ],
+           "mat": "LinXinWan"
+          }
+         ]
+        },
+        {
+         "type": "bench_border",
+         "dim": [
+          2.3,
+          0.26
+         ],
+         "bevel": 0.04,
+         "loc": [
+          0,
+          0,
+          1.882
+         ],
+         "material": "Paint",
+         "isMeizi": true
+        },
+        {
+         "type": "bench_shanxin",
+         "loc": [
+          0,
+          0,
+          1.882
+         ],
+         "isMeizi": true,
+         "parts": [
+          {
+           "type": "zibian",
+           "dim": [
+            2.24,
+            0.2
+           ],
+           "bevel": 0.02
+          },
+          {
+           "type": "linxin",
+           "dim": [
+            2.22,
+            0.005,
+            0.18
+           ],
+           "mat": "LinXinWan"
+          }
+         ]
+        }
+       ],
+       "setting": {
+        "gap": 0.0
+       }
+      },
+      {
+       "wallID": "bench#0/1#1/1",
+       "wallType": "bench",
+       "length": 2.5,
+       "height": 2.032,
+       "railingLen": 2.34,
+       "gap": 0.0,
+       "useGap": false,
+       "parts": [
+        {
+         "type": "bench_face",
+         "dim": [
+          2.58,
+          0.192,
+          0.06
+         ],
+         "loc": [
+          0,
+          0,
+          0.55
+         ],
+         "cutX": null
+        },
+        {
+         "type": "bench_border",
+         "dim": [
+          2.3,
+          0.32
+         ],
+         "bevel": 0.04,
+         "loc": [
+          0,
+          0,
+          0.34
+         ],
+         "material": "Paint",
+         "isMeizi": false
+        },
+        {
+         "type": "bench_shanxin",
+         "loc": [
+          0,
+          0,
+          0.34
+         ],
+         "parts": [
+          {
+           "type": "zibian",
+           "dim": [
+            2.24,
+            0.26
+           ],
+           "bevel": 0.02
+          },
+          {
+           "type": "linxin",
+           "dim": [
+            2.22,
+            0.005,
+            0.24
+           ],
+           "mat": "LinXinWan"
+          }
+         ]
+        },
+        {
+         "type": "bench_border",
+         "dim": [
+          2.3,
+          0.26
+         ],
+         "bevel": 0.04,
+         "loc": [
+          0,
+          0,
+          1.882
+         ],
+         "material": "Paint",
+         "isMeizi": true
+        },
+        {
+         "type": "bench_shanxin",
+         "loc": [
+          0,
+          0,
+          1.882
+         ],
+         "isMeizi": true,
+         "parts": [
+          {
+           "type": "zibian",
+           "dim": [
+            2.24,
+            0.2
+           ],
+           "bevel": 0.02
+          },
+          {
+           "type": "linxin",
+           "dim": [
+            2.22,
+            0.005,
+            0.18
+           ],
+           "mat": "LinXinWan"
+          }
+         ]
+        }
+       ],
+       "setting": {
+        "gap": 0.0
+       }
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12043"
+    }
+   ]
+  },
+  "dataPurlin.clampShoushan": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26130,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildRoof:43#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    },
+    {
+     "seq": 26163,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildTile:44#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    }
+   ]
+  },
+  "dataDougong.getDougongData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26135,
+     "dur_ms": 0.15,
+     "stack": [
+      "buildDougong:423#回廊",
+      "buildRoof:58#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "pillar": [
+        {
+         "name": "一斗三升.挑檐枋",
+         "location": [
+          0.0,
+          -0.001,
+          0.256
+         ]
+        },
+        {
+         "name": "一斗三升.栱垫板",
+         "location": [
+          0.0,
+          0.0,
+          0.128
+         ]
+        }
+       ],
+       "balcony": [
+        {
+         "name": "一斗三升.挑檐枋.平坐",
+         "location": [
+          0.0,
+          -0.001,
+          0.256
+         ]
+        },
+        {
+         "name": "一斗三升.栱垫板.平坐",
+         "location": [
+          0.0,
+          0.0,
+          0.128
+         ]
+        }
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "type": "pillar",
+       "location": [
+        -1.25,
+        -0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "S",
+       "tailExtend": 0.9,
+       "isCornerPillar": true
+      },
+      {
+       "type": "pillar",
+       "location": [
+        1.25,
+        -0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "S",
+       "tailExtend": 0.9,
+       "isCornerPillar": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -0.892857,
+        0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -0.535714,
+        0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -0.178571,
+        0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        0.178571,
+        0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        0.535714,
+        0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        0.892857,
+        0.9,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "一斗三升.挑檐枋",
+       "side": "S",
+       "location": [
+        0,
+        -0.90035,
+        0.0896
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 3.284
+      },
+      {
+       "type": "fang",
+       "fangType": "room",
+       "sourceName": "一斗三升.栱垫板",
+       "side": "S",
+       "location": [
+        0.0,
+        -0.9,
+        0.0448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 2.5
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 10,
+     "ret_ref": "o12048"
+    }
+   ]
+  },
+  "dataPurlin.getPurlinPos": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 26138,
+     "dur_ms": 0.1,
+     "stack": [
+      "buildBeamFrame:458#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       1.642,
+       0.9,
+       0.056
+      ],
+      [
+       1.642,
+       0.168,
+       0.422
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12050"
+    },
+    {
+     "seq": 26143,
+     "dur_ms": 0.09,
+     "stack": [
+      "buildBeamFrame:473#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       1.642,
+       0.9,
+       0.056
+      ],
+      [
+       1.642,
+       0.168,
+       0.422
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12054"
+    },
+    {
+     "seq": 26148,
+     "dur_ms": 0.1,
+     "stack": [
+      "__buildRafterFrame:2048#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       1.642,
+       0.9,
+       0.056
+      ],
+      [
+       1.642,
+       0.168,
+       0.422
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12058"
+    },
+    {
+     "seq": 26166,
+     "dur_ms": 0.09,
+     "stack": [
+      "buildTile:51#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       1.642,
+       0.9,
+       0.056
+      ],
+      [
+       1.642,
+       0.168,
+       0.422
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12069"
+    }
+   ]
+  },
+  "dataPurlin.getPurlinData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26140,
+     "dur_ms": 0.19,
+     "stack": [
+      "buildBeamFrame:458#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      0.862999
+     ],
+     "ret": [
+      {
+       "type": "zhengxinheng",
+       "location": [
+        0.0,
+        0.9,
+        0.056
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        3.284,
+        0.112,
+        0.112
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "jiheng",
+       "location": [
+        0,
+        0.168,
+        0.422
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.304,
+        0.112,
+        0.112
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "jidianban",
+       "location": [
+        0,
+        0.168,
+        0.31
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.304,
+        0.042,
+        0.112
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jifang",
+       "location": [
+        0,
+        0.168,
+        0.2036
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.304,
+        0.084,
+        0.1008
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o12052"
+    }
+   ]
+  },
+  "dataBeam.getBeamData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26145,
+     "dur_ms": 0.17,
+     "stack": [
+      "buildBeamFrame:473#回廊",
+      "buildRoof:70#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "shuzhu",
+       "location": [
+        -1.25,
+        0.168,
+        0.155
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.1456,
+        0.1456,
+        0.198
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        -1.25,
+        0,
+        0.422
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.1848,
+        0.56,
+        0.2352
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        1.25,
+        0.168,
+        0.155
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.1456,
+        0.1456,
+        0.198
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        1.25,
+        0,
+        0.422
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.1848,
+        0.56,
+        0.2352
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o12056"
+    }
+   ]
+  },
+  "dataRafter.getRafterPos": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26149,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2056#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12058"
+      }
+     ],
+     "ret": [
+      [
+       1.642,
+       0.9,
+       0.056
+      ],
+      [
+       1.642,
+       0.168,
+       0.422
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12059"
+    },
+    {
+     "seq": 26167,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:55#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12069"
+      }
+     ],
+     "ret": [
+      [
+       1.642,
+       0.9,
+       0.056
+      ],
+      [
+       1.642,
+       0.168,
+       0.422
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12070"
+    }
+   ]
+  },
+  "dataRafter._getCornerBeamRafter": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26150,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      2
+     ],
+     "ret": 0,
+     "ret_type": "int"
+    },
+    {
+     "seq": 26168,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      2
+     ],
+     "ret": 0,
+     "ret_type": "int"
+    }
+   ]
+  },
+  "dataRafter._getRafterTileWidth": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26151,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12059"
+      },
+      0,
+      "X",
+      0
+     ],
+     "ret": 1.621,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26169,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      0,
+      "X",
+      0
+     ],
+     "ret": 1.621,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataRafter._getRafterGap": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26152,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      1.621
+     ],
+     "ret": 0.085316,
+     "ret_type": "float"
+    },
+    {
+     "seq": 26170,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      1.621
+     ],
+     "ret": 0.085316,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataRafter._extendYanRafter": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26153,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ]
+     ],
+     "ret": [
+      0.042658,
+      1.292,
+      -0.063
+     ],
+     "ret_type": "Vector",
+     "ret_len": 3
+    },
+    {
+     "seq": 26171,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ]
+     ],
+     "ret": [
+      0.042658,
+      1.292,
+      -0.063
+     ],
+     "ret_type": "Vector",
+     "ret_len": 3
+    }
+   ]
+  },
+  "dataRafter._cylinderTransform": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26154,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ]
+     ],
+     "ret": [
+      [
+       0.042658,
+       0.73,
+       0.218
+      ],
+      [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      1.25667
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o12060"
+    },
+    {
+     "seq": 26172,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ]
+     ],
+     "ret": [
+      [
+       0.042658,
+       0.73,
+       0.218
+      ],
+      [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      1.25667
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o12071"
+    }
+   ]
+  },
+  "dataRafter._getRafterLayerData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26155,
+     "dur_ms": 0.09,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12059"
+      },
+      [
+       [
+        0.0,
+        0.9,
+        0.133
+       ],
+       [
+        0.0,
+        0.168,
+        0.499
+       ]
+      ],
+      0,
+      "X",
+      0,
+      0.028
+     ],
+     "ret": {
+      "rafterData": {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      "yanRafterStart": [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      "yanRafterEnd": [
+       0.042658,
+       1.292,
+       -0.063
+      ],
+      "location": [
+       0.042658,
+       0.73,
+       0.218
+      ],
+      "rotation": [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      "length": 1.25667,
+      "rafterCount": 19,
+      "rafter_gap": 0.085316
+     },
+     "ret_type": "dict",
+     "ret_len": 8,
+     "ret_ref": "o12061"
+    },
+    {
+     "seq": 26173,
+     "dur_ms": 0.09,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      [
+       [
+        0.0,
+        0.9,
+        0.133
+       ],
+       [
+        0.0,
+        0.168,
+        0.499
+       ]
+      ],
+      0,
+      "X",
+      0,
+      0.028
+     ],
+     "ret": {
+      "rafterData": {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      "yanRafterStart": [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      "yanRafterEnd": [
+       0.042658,
+       1.292,
+       -0.063
+      ],
+      "location": [
+       0.042658,
+       0.73,
+       0.218
+      ],
+      "rotation": [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      "length": 1.25667,
+      "rafterCount": 19,
+      "rafter_gap": 0.085316
+     },
+     "ret_type": "dict",
+     "ret_len": 8,
+     "ret_ref": "o12072"
+    }
+   ]
+  },
+  "dataRafter._getLKMData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26156,
+     "dur_ms": 0.02,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12059"
+      },
+      [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "lkm",
+      "location": [
+       0.821,
+       1.286365,
+       -0.008529
+      ],
+      "rotation": [
+       -0.463648,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       1.642,
+       0.042,
+       0.0504
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_lkm_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o12062"
+    },
+    {
+     "seq": 26174,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      [
+       0.042658,
+       0.168,
+       0.499
+      ],
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "lkm",
+      "location": [
+       0.821,
+       1.286365,
+       -0.008529
+      ],
+      "rotation": [
+       -0.463648,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       1.642,
+       0.042,
+       0.0504
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_lkm_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o12073"
+    }
+   ]
+  },
+  "dataRafter._getFlyrafterData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26157,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "rafter_fly",
+      "location": [
+       0.042658,
+       0.817652,
+       0.213305
+      ],
+      "rotation": [
+       -0.0,
+       0.386907,
+       1.570797
+      ],
+      "dimensions": [
+       0.749313,
+       0.042,
+       0.042
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": {
+       "count": 19,
+       "offset": [
+        0,
+        -0.085316,
+        0
+       ]
+      },
+      "bisect": null,
+      "aca_type": "flyrafter_fb",
+      "layer": 0,
+      "vectors": [
+       [
+        0.546224,
+        -0.0,
+        -0.042
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.546224,
+        -0.0,
+        0.0
+       ],
+       [
+        0.749313,
+        -0.0,
+        0.0
+       ],
+       [
+        0.749313,
+        -0.0,
+        -0.042
+       ]
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 11,
+     "ret_ref": "o12063"
+    },
+    {
+     "seq": 26175,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      [
+       0.042658,
+       1.292,
+       -0.063
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "rafter_fly",
+      "location": [
+       0.042658,
+       0.817652,
+       0.213305
+      ],
+      "rotation": [
+       -0.0,
+       0.386907,
+       1.570797
+      ],
+      "dimensions": [
+       0.749313,
+       0.042,
+       0.042
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": {
+       "count": 19,
+       "offset": [
+        0,
+        -0.085316,
+        0
+       ]
+      },
+      "bisect": null,
+      "aca_type": "flyrafter_fb",
+      "layer": 0,
+      "vectors": [
+       [
+        0.546224,
+        -0.0,
+        -0.042
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.546224,
+        -0.0,
+        0.0
+       ],
+       [
+        0.749313,
+        -0.0,
+        0.0
+       ],
+       [
+        0.749313,
+        -0.0,
+        -0.042
+       ]
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 11,
+     "ret_ref": "o12074"
+    }
+   ]
+  },
+  "dataRafter._getDLYData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26158,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12059"
+      },
+      {
+       "__ref__": "o12063"
+      },
+      "X"
+     ],
+     "ret": {
+      "type": "dly",
+      "location": [
+       0.821,
+       1.500197,
+       -0.019441
+      ],
+      "rotation": [
+       -0.386907,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       1.642,
+       0.042,
+       0.084
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_dly_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o12064"
+    },
+    {
+     "seq": 26176,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      {
+       "__ref__": "o12074"
+      },
+      "X"
+     ],
+     "ret": {
+      "type": "dly",
+      "location": [
+       0.821,
+       1.500197,
+       -0.019441
+      ],
+      "rotation": [
+       -0.386907,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       1.642,
+       0.042,
+       0.084
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_dly_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o12075"
+    }
+   ]
+  },
+  "dataRafter._getRafterLuoguoData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26159,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        0.0,
+        0.9,
+        0.133
+       ],
+       [
+        0.0,
+        0.168,
+        0.499
+       ]
+      ],
+      "X",
+      19,
+      0.085316
+     ],
+     "ret": {
+      "type": "rafter_curve",
+      "location": [
+       0.042658,
+       0.0,
+       0.0
+      ],
+      "rotation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       0,
+       0,
+       0
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": {
+       "count": 19,
+       "offset": [
+        0.085316,
+        0,
+        0
+       ]
+      },
+      "bisect": null,
+      "curve_points": [
+       [
+        0.0,
+        0.168,
+        0.499
+       ],
+       [
+        0.0,
+        0.084,
+        0.541
+       ],
+       [
+        0.0,
+        -0.01,
+        0.541
+       ]
+      ],
+      "bevel_depth": 0.021,
+      "bevel_resolution": 5
+     },
+     "ret_type": "dict",
+     "ret_len": 11,
+     "ret_ref": "o12065"
+    },
+    {
+     "seq": 26177,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        0.0,
+        0.9,
+        0.133
+       ],
+       [
+        0.0,
+        0.168,
+        0.499
+       ]
+      ],
+      "X",
+      19,
+      0.085316
+     ],
+     "ret": {
+      "type": "rafter_curve",
+      "location": [
+       0.042658,
+       0.0,
+       0.0
+      ],
+      "rotation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       0,
+       0,
+       0
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": {
+       "count": 19,
+       "offset": [
+        0.085316,
+        0,
+        0
+       ]
+      },
+      "bisect": null,
+      "curve_points": [
+       [
+        0.0,
+        0.168,
+        0.499
+       ],
+       [
+        0.0,
+        0.084,
+        0.541
+       ],
+       [
+        0.0,
+        -0.01,
+        0.541
+       ]
+      ],
+      "bevel_depth": 0.021,
+      "bevel_resolution": 5
+     },
+     "ret_type": "dict",
+     "ret_len": 11,
+     "ret_ref": "o12076"
+    }
+   ]
+  },
+  "dataRafter._getRafterMainData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26160,
+     "dur_ms": 0.32,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12059"
+      },
+      "X"
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        0.821,
+        1.286365,
+        -0.008529
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.0504
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.042658,
+        0.817652,
+        0.213305
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570797
+       ],
+       "dimensions": [
+        0.749313,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.546224,
+         -0.0,
+         -0.042
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.546224,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         -0.042
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        0.821,
+        1.500197,
+        -0.019441
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.084
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_curve",
+       "location": [
+        0.042658,
+        0.0,
+        0.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        0,
+        0,
+        0
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0.085316,
+         0,
+         0
+        ]
+       },
+       "bisect": null,
+       "curve_points": [
+        [
+         0.0,
+         0.168,
+         0.499
+        ],
+        [
+         0.0,
+         0.084,
+         0.541
+        ],
+        [
+         0.0,
+         -0.01,
+         0.541
+        ]
+       ],
+       "bevel_depth": 0.021,
+       "bevel_resolution": 5
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o12066"
+    },
+    {
+     "seq": 26178,
+     "dur_ms": 0.32,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      "X"
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        0.821,
+        1.286365,
+        -0.008529
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.0504
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.042658,
+        0.817652,
+        0.213305
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570797
+       ],
+       "dimensions": [
+        0.749313,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.546224,
+         -0.0,
+         -0.042
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.546224,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         -0.042
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        0.821,
+        1.500197,
+        -0.019441
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.084
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_curve",
+       "location": [
+        0.042658,
+        0.0,
+        0.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        0,
+        0,
+        0
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0.085316,
+         0,
+         0
+        ]
+       },
+       "bisect": null,
+       "curve_points": [
+        [
+         0.0,
+         0.168,
+         0.499
+        ],
+        [
+         0.0,
+         0.084,
+         0.541
+        ],
+        [
+         0.0,
+         -0.01,
+         0.541
+        ]
+       ],
+       "bevel_depth": 0.021,
+       "bevel_resolution": 5
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o12077"
+    }
+   ]
+  },
+  "dataRafter._markSkipRaftersData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26161,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.042658,
+         0.73,
+         0.218
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         1.25667,
+         0.042,
+         0.042
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 19,
+         "offset": [
+          0,
+          -0.085316,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.021,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.042658,
+         1.292,
+         -0.063
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         0.821,
+         1.286365,
+         -0.008529
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         1.642,
+         0.042,
+         0.0504
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.042658,
+         0.817652,
+         0.213305
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570797
+        ],
+        "dimensions": [
+         0.749313,
+         0.042,
+         0.042
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 19,
+         "offset": [
+          0,
+          -0.085316,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          0.546224,
+          -0.0,
+          -0.042
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.546224,
+          -0.0,
+          0.0
+         ],
+         [
+          0.749313,
+          -0.0,
+          0.0
+         ],
+         [
+          0.749313,
+          -0.0,
+          -0.042
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         0.821,
+         1.500197,
+         -0.019441
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         1.642,
+         0.042,
+         0.084
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_curve",
+        "location": [
+         0.042658,
+         0.0,
+         0.0
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         0,
+         0,
+         0
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 19,
+         "offset": [
+          0.085316,
+          0,
+          0
+         ]
+        },
+        "bisect": null,
+        "curve_points": [
+         [
+          0.0,
+          0.168,
+          0.499
+         ],
+         [
+          0.0,
+          0.084,
+          0.541
+         ],
+         [
+          0.0,
+          -0.01,
+          0.541
+         ]
+        ],
+        "bevel_depth": 0.021,
+        "bevel_resolution": 5
+       }
+      ]
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    },
+    {
+     "seq": 26179,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.042658,
+         0.73,
+         0.218
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         1.25667,
+         0.042,
+         0.042
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 19,
+         "offset": [
+          0,
+          -0.085316,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.021,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.042658,
+         1.292,
+         -0.063
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         0.821,
+         1.286365,
+         -0.008529
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         1.642,
+         0.042,
+         0.0504
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.042658,
+         0.817652,
+         0.213305
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570797
+        ],
+        "dimensions": [
+         0.749313,
+         0.042,
+         0.042
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 19,
+         "offset": [
+          0,
+          -0.085316,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          0.546224,
+          -0.0,
+          -0.042
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.546224,
+          -0.0,
+          0.0
+         ],
+         [
+          0.749313,
+          -0.0,
+          0.0
+         ],
+         [
+          0.749313,
+          -0.0,
+          -0.042
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         0.821,
+         1.500197,
+         -0.019441
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         1.642,
+         0.042,
+         0.084
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_curve",
+        "location": [
+         0.042658,
+         0.0,
+         0.0
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         0,
+         0,
+         0
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 19,
+         "offset": [
+          0.085316,
+          0,
+          0
+         ]
+        },
+        "bisect": null,
+        "curve_points": [
+         [
+          0.0,
+          0.168,
+          0.499
+         ],
+         [
+          0.0,
+          0.084,
+          0.541
+         ],
+         [
+          0.0,
+          -0.01,
+          0.541
+         ]
+        ],
+        "bevel_depth": 0.021,
+        "bevel_resolution": 5
+       }
+      ]
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    }
+   ]
+  },
+  "dataRafter.getRafterData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 26162,
+     "dur_ms": 1.13,
+     "stack": [
+      "__buildRafterFrame:2064#回廊",
+      "buildRoof:75#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12059"
+      },
+      {
+       "__ref__": "o12058"
+      }
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        0.821,
+        1.286365,
+        -0.008529
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.0504
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.042658,
+        0.817652,
+        0.213305
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570797
+       ],
+       "dimensions": [
+        0.749313,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.546224,
+         -0.0,
+         -0.042
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.546224,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         -0.042
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        0.821,
+        1.500197,
+        -0.019441
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.084
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_curve",
+       "location": [
+        0.042658,
+        0.0,
+        0.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        0,
+        0,
+        0
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0.085316,
+         0,
+         0
+        ]
+       },
+       "bisect": null,
+       "curve_points": [
+        [
+         0.0,
+         0.168,
+         0.499
+        ],
+        [
+         0.0,
+         0.084,
+         0.541
+        ],
+        [
+         0.0,
+         -0.01,
+         0.541
+        ]
+       ],
+       "bevel_depth": 0.021,
+       "bevel_resolution": 5
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o12067"
+    },
+    {
+     "seq": 26180,
+     "dur_ms": 0.48,
+     "stack": [
+      "buildTile:59#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      {
+       "__ref__": "o12069"
+      }
+     ],
+     "kwargs": {
+      "isNormal": true
+     },
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.042658,
+        0.73,
+        0.218
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.25667,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.021,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.042658,
+        1.292,
+        -0.063
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        0.821,
+        1.286365,
+        -0.008529
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.0504
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.042658,
+        0.817652,
+        0.213305
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570797
+       ],
+       "dimensions": [
+        0.749313,
+        0.042,
+        0.042
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0,
+         -0.085316,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.546224,
+         -0.0,
+         -0.042
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.546224,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         0.0
+        ],
+        [
+         0.749313,
+         -0.0,
+         -0.042
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        0.821,
+        1.500197,
+        -0.019441
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        1.642,
+        0.042,
+        0.084
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_curve",
+       "location": [
+        0.042658,
+        0.0,
+        0.0
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        0,
+        0,
+        0
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 19,
+        "offset": [
+         0.085316,
+         0,
+         0
+        ]
+       },
+       "bisect": null,
+       "curve_points": [
+        [
+         0.0,
+         0.168,
+         0.499
+        ],
+        [
+         0.0,
+         0.084,
+         0.541
+        ],
+        [
+         0.0,
+         -0.01,
+         0.541
+        ]
+       ],
+       "bevel_depth": 0.021,
+       "bevel_resolution": 5
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o12078"
+    }
+   ]
+  },
+  "dataTile.getGridData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26181,
+     "dur_ms": 0.07,
+     "stack": [
+      "buildTile:70#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12078"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      {
+       "tile_length": 0.174998,
+       "tile_height": 0.061769,
+       "tile_scale": 0.35,
+       "ridge_top_length": 0.175,
+       "ridge_top_height": 0.427,
+       "ridge_front_length": 0.175,
+       "ridge_front_height": 0.211375,
+       "ridge_back_length": 0.175,
+       "ridge_end_length": 0.275503,
+       "ridge_end_height": 0.222444,
+       "chiwen_length": 0.745027,
+       "eave_tile_width": 0.081681,
+       "eave_tile_length": 0.185997,
+       "drip_tile_width": 0.135582,
+       "circular_tile_height": 0.061769,
+       "paoshou_lengths": [
+        0.184771,
+        0.107444,
+        0.108141,
+        0.108063,
+        0.095813,
+        0.096158,
+        0.08904,
+        0.108953,
+        0.10513,
+        0.097237,
+        0.264027
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "direction": "X",
+       "eave_curve": {
+        "type": "tile_eave_yingshan",
+        "curve_points": [
+         [
+          0.0,
+          1.61066,
+          0.047603
+         ],
+         [
+          0.0,
+          1.61066,
+          0.047603
+         ],
+         [
+          0.851366,
+          1.61066,
+          0.047603
+         ],
+         [
+          1.702732,
+          1.61066,
+          0.047603
+         ]
+        ]
+       },
+       "tile_curve": {
+        "type": "tile_curve",
+        "curve_points": [
+         [
+          0.0,
+          1.61066,
+          0.047603
+         ],
+         [
+          0.0,
+          1.009017,
+          0.274034
+         ],
+         [
+          0.0,
+          0.389017,
+          0.640034
+         ],
+         [
+          0.0,
+          0.194509,
+          0.752034
+         ],
+         [
+          0.0,
+          0.0,
+          0.752034
+         ]
+        ]
+       },
+       "side_curve": {
+        "type": "tile_side",
+        "curve_points": [
+         [
+          1.702732,
+          1.61066,
+          0.047603
+         ],
+         [
+          1.702732,
+          1.009017,
+          0.274034
+         ],
+         [
+          1.702732,
+          0.389017,
+          0.640034
+         ],
+         [
+          1.702732,
+          0.194509,
+          0.752034
+         ],
+         [
+          1.702732,
+          0.0,
+          0.752034
+         ]
+        ],
+        "origin_point": [
+         0.0,
+         1.61066,
+         0.047603
+        ]
+       },
+       "tile_cols": 12,
+       "tile_rows": 10,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        false,
+        false
+       ],
+       "flip_normal": false,
+       "tile_dir_index": 0,
+       "is_bool_inside": false,
+       "aca_type": "tile_grid",
+       "is_simple": false,
+       "is_corner": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 1,
+     "ret_ref": "o12079"
+    }
+   ]
+  },
+  "dataRidge._getTopRidgeLength": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26182,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:117#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      }
+     ],
+     "ret": 1.567968,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataRidge.getRidgeData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 26183,
+     "dur_ms": 0.12,
+     "stack": [
+      "buildTile:117#回廊",
+      "buildRoof:80#回廊",
+      "wrapper:23",
+      "buildFloor:786#回廊"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12070"
+      },
+      {
+       "__ref__": "o12069"
+      },
+      {
+       "__ref__": "o12078"
+      },
+      {
+       "tile_length": 0.174998,
+       "tile_height": 0.061769,
+       "tile_scale": 0.35,
+       "ridge_top_length": 0.175,
+       "ridge_top_height": 0.427,
+       "ridge_front_length": 0.175,
+       "ridge_front_height": 0.211375,
+       "ridge_back_length": 0.175,
+       "ridge_end_length": 0.275503,
+       "ridge_end_height": 0.222444,
+       "chiwen_length": 0.745027,
+       "eave_tile_width": 0.081681,
+       "eave_tile_length": 0.185997,
+       "drip_tile_width": 0.135582,
+       "circular_tile_height": 0.061769,
+       "paoshou_lengths": [
+        0.184771,
+        0.107444,
+        0.108141,
+        0.108063,
+        0.095813,
+        0.096158,
+        0.08904,
+        0.108953,
+        0.10513,
+        0.097237,
+        0.264027
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "type": "ridge_front",
+       "curve_points": [
+        [
+         1.724491,
+         1.587353,
+         -0.0096
+        ],
+        [
+         1.567968,
+         1.43083,
+         0.068661
+        ],
+        [
+         1.567968,
+         1.43083,
+         0.068661
+        ],
+        [
+         1.567968,
+         0.981393,
+         0.218786
+        ],
+        [
+         1.567968,
+         0.361393,
+         0.584786
+        ],
+        [
+         1.567968,
+         0.180696,
+         0.696786
+        ],
+        [
+         1.567968,
+         0.0,
+         0.696786
+        ]
+       ],
+       "curve_tilt": 0.279253,
+       "is_skip": false,
+       "has_ridge_after": true,
+       "has_ridge_before": true,
+       "ridge_before_offset": 0.275503,
+       "has_ridge_end": true,
+       "ridge_end_length": 0.275503,
+       "has_chuishou": true,
+       "chuishou_offset_x": 0,
+       "paoshou_count": 1,
+       "paoshou_length": 0.450503,
+       "ridge_after_offset_x": 0.625503,
+       "chuishou_extra_offset_x": 0.450503,
+       "ridge_back_length": 0.175,
+       "ridge_front_length": 0.175,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "ridge_side_tile",
+       "curve_points": [
+        [
+         1.567968,
+         1.587353,
+         -0.0096
+        ],
+        [
+         1.567968,
+         0.981393,
+         0.218786
+        ],
+        [
+         1.567968,
+         0.361393,
+         0.584786
+        ],
+        [
+         1.567968,
+         0.180696,
+         0.696786
+        ],
+        [
+         1.567968,
+         0.0,
+         0.696786
+        ]
+       ],
+       "ridge_x": 1.567968,
+       "array_length": 1.749412,
+       "array_count": 12,
+       "array_span": 0.145784,
+       "corner_beam_rafter": 0,
+       "cut_point": null,
+       "eave_tile_offset": [
+        -0.173784,
+        0.0,
+        0.0
+       ],
+       "drip_tile_offset": [
+        -0.100892,
+        0.0,
+        0.0
+       ],
+       "ridge_front_length": 0.175,
+       "ridge_height": 0.211375,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        true,
+        false
+       ],
+       "mirror_axis_center": [
+        true,
+        false,
+        false
+       ],
+       "flip": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 2,
+     "ret_ref": "o12080"
+    }
+   ]
+  }
+ }
+}

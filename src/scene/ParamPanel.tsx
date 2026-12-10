@@ -1,0 +1,218 @@
+/**
+ * 参数面板（参数化阶段）
+ * ---------------------------------------------------------------------------
+ * 把 BData 里最能改变建筑形态的字段做成声明式控件。
+ * 改动通过 `onChange(patch)` 写回 BData，上层用 useMemo 自动重算
+ * 柱网 / 檩位 / 椽件 / 台明 / 柱，重建整栋建筑。
+ *
+ * 分「重建级」和「局部级」两组：
+ *   · 重建级（间数、斗口、柱高…）：改了整栋重算；
+ *   · 局部级（颜色、瓦作…）：只影响外观，暂不暴露。
+ */
+import type { BData } from '../core/spec'
+
+type NumKey = {
+  [K in keyof BData]: BData[K] extends number ? K : never
+}[keyof BData]
+
+interface NumParam {
+  key: NumKey
+  label: string
+  min: number
+  max: number
+  step: number
+  /** 显示单位 / 换算（如 mm、间） */
+  unit?: string
+  scale?: number
+  note?: string
+}
+
+interface BoolParam {
+  key: { [K in keyof BData]: BData[K] extends boolean ? K : never }[keyof BData]
+  label: string
+  note?: string
+}
+
+interface Group {
+  title: string
+  nums?: NumParam[]
+  bools?: BoolParam[]
+  /** 屋顶形式等枚举单独放 */
+  enum?: { key: 'roof_style'; label: string; options: { v: number; label: string }[] }[]
+}
+
+const GROUPS: Group[] = [
+  {
+    title: '模数与尺度',
+    nums: [
+      { key: 'DK', label: '斗口', min: 0.04, max: 0.12, step: 0.001, unit: 'mm', scale: 1000 },
+      { key: 'pillar_height', label: '柱高', min: 2, max: 7, step: 0.05, unit: 'm' },
+      { key: 'pillar_diameter', label: '柱径', min: 0.2, max: 0.7, step: 0.01, unit: 'm' },
+      { key: 'platform_height', label: '台明高', min: 0, max: 1.5, step: 0.05, unit: 'm' },
+      { key: 'platform_extend', label: '台明出', min: 0.2, max: 2, step: 0.05, unit: 'm' },
+      { key: 'pillar_insert', label: '柱插入', min: -2, max: 0, step: 0.05, unit: 'm', note: '楼阁插柱（负值）' },
+    ],
+  },
+  {
+    title: '柱网（面阔 / 进深）',
+    nums: [
+      { key: 'x_rooms', label: '面阔间数', min: 1, max: 9, step: 2, unit: '间', note: '奇数档 1/3/5/7/9' },
+      { key: 'x_1', label: '明间', min: 1.2, max: 6, step: 0.05, unit: 'm' },
+      { key: 'x_2', label: '次间', min: 1, max: 5, step: 0.05, unit: 'm' },
+      { key: 'x_3', label: '梢间', min: 1, max: 5, step: 0.05, unit: 'm' },
+      { key: 'x_4', label: '尽间', min: 1, max: 5, step: 0.05, unit: 'm' },
+      { key: 'y_rooms', label: '进深间数', min: 1, max: 9, step: 1, unit: '间' },
+      { key: 'y_1', label: '进深明间', min: 1, max: 5, step: 0.05, unit: 'm' },
+      { key: 'y_2', label: '进深次间', min: 0.8, max: 4, step: 0.05, unit: 'm' },
+      { key: 'y_3', label: '进深梢间', min: 0.8, max: 4, step: 0.05, unit: 'm' },
+    ],
+  },
+  {
+    title: '屋顶与举架',
+    enum: [
+      {
+        key: 'roof_style',
+        label: '屋顶形式',
+        options: [
+          { v: 1, label: '庑殿' },
+          { v: 2, label: '歇山' },
+          { v: 3, label: '悬山' },
+          { v: 4, label: '硬山' },
+          { v: 5, label: '重檐腰檐' },
+          { v: 6, label: '卷棚' },
+          { v: 7, label: '硬山卷棚' },
+          { v: 8, label: '卷棚勾连搭' },
+        ],
+      },
+    ],
+    nums: [
+      { key: 'roof_height', label: '举高', min: 0.5, max: 8, step: 0.1, unit: 'm' },
+      { key: 'juzhe', label: '举架法', min: 0, max: 3, step: 1, note: '0=清式 1/2/3=宋式等' },
+      { key: 'juzhe_var', label: '举架递变', min: 0, max: 0.3, step: 0.01 },
+      { key: 'chong', label: '出冲', min: 0, max: 8, step: 0.1, unit: 'DK' },
+      { key: 'qiqiao', label: '起翘椽数', min: 0, max: 8, step: 1, unit: '根' },
+      { key: 'tuishan', label: '推山', min: 0.5, max: 1.5, step: 0.05 },
+      { key: 'shoushan', label: '收山', min: 0, max: 3, step: 0.05, unit: 'm' },
+      { key: 'rafter_count', label: '架数基数', min: 2, max: 14, step: 2, note: '实际架数 = 值÷2' },
+      { key: 'luding_rafterspan', label: '腰檐步架总长', min: 1, max: 12, step: 0.1, unit: 'm', note: '仅重檐腰檐' },
+      { key: 'liangtou', label: '梁头', min: 0, max: 1, step: 0.05, note: '仔角梁伸出' },
+    ],
+    bools: [
+      { key: 'use_flyrafter', label: '飞椽', note: '关掉只剩檐椽' },
+      { key: 'use_double_eave', label: '重檐' },
+      { key: 'use_hallway', label: '廊步', note: '周围廊/金柱举架' },
+      { key: 'use_pie', label: '撇椽', note: '翼角椽排布' },
+    ],
+  },
+  {
+    title: '斗栱',
+    bools: [
+      { key: 'use_dg', label: '用斗栱' },
+      { key: 'use_pingbanfang', label: '平板枋', note: '柱高 +2DK' },
+      { key: 'dg_withbeam', label: '斗栱带梁', note: '金桁垫板' },
+    ],
+    nums: [
+      { key: 'dg_style', label: '斗栱做法', min: 0, max: 6, step: 1 },
+      { key: 'dg_gap', label: '攒当', min: 0.2, max: 1.5, step: 0.02, unit: 'm' },
+    ],
+  },
+]
+
+/** 组合模式下不可编辑的字段：柱网是拼接实测结果，改了会破坏子建筑拼接 */
+const COMBO_LOCKED = new Set<string>([
+  'x_rooms', 'x_1', 'x_2', 'x_3', 'x_4',
+  'y_rooms', 'y_1', 'y_2', 'y_3',
+  // 组合楼阁的楼层插入是拼装层级的一部分，改了会破坏上下层关系
+  'pillar_insert',
+])
+
+export function ParamPanel({
+  b,
+  onChange,
+  onReset,
+  comboMode,
+}: {
+  b: BData
+  onChange: (patch: Partial<BData>) => void
+  onReset: () => void
+  /** 组合模式：柱网类字段锁定，其余标量参数仍可联动到所有子实例 */
+  comboMode?: boolean
+}) {
+  /** 某字段当前是否禁用 */
+  const locked = (key: string) => !!(comboMode && COMBO_LOCKED.has(key))
+  return (
+    <section className="sec">
+      <div className="sec-head">
+        参数编辑
+        <button className="param-reset" onClick={onReset} title="恢复默认参数">
+          重置
+        </button>
+      </div>
+      <div className="sec-body">
+        {comboMode && (
+          <div className="hint">
+            组合模式：斗口/柱高/举架/屋顶形式等会同步到所有子建筑；
+            柱网（面阔/进深）与楼阁插柱为拼接实测值，已锁定。
+          </div>
+        )}
+        {GROUPS.map((grp) => (
+          <div className="param-group" key={grp.title}>
+            <div className="param-group-title">{grp.title}</div>
+            {grp.enum?.map((e) => (
+              <div className="row" key={e.key}>
+                <span className="k">{e.label}</span>
+                <select
+                  value={b[e.key]}
+                  disabled={locked(e.key)}
+                  onChange={(ev) => onChange({ [e.key]: Number(ev.target.value) } as Partial<BData>)}
+                >
+                  {e.options.map((o) => (
+                    <option key={o.v} value={o.v}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ))}
+            {grp.nums?.map((p) => {
+              const raw = b[p.key] as number
+              const shown = p.scale ? raw * p.scale : raw
+              return (
+                <div className="row" key={p.key}>
+                  <span className="k">{p.label}</span>
+                  <input
+                    type="range"
+                    min={p.min}
+                    max={p.max}
+                    step={p.step}
+                    value={raw}
+                    disabled={locked(p.key)}
+                    onChange={(ev) => onChange({ [p.key]: Number(ev.target.value) } as Partial<BData>)}
+                  />
+                  <b className="v">
+                    {shown.toFixed(p.step < 0.01 ? 3 : p.scale ? 0 : 2)}
+                    {p.unit ? <span className="unit"> {p.unit}</span> : null}
+                  </b>
+                  {p.note && <span className="note">{p.note}</span>}
+                </div>
+              )
+            })}
+            {grp.bools?.map((p) => (
+              <label className="row toggle" key={p.key}>
+                <span className="k">{p.label}</span>
+                <input
+                  type="checkbox"
+                  checked={b[p.key] as boolean}
+                  disabled={locked(p.key)}
+                  onChange={(ev) => onChange({ [p.key]: ev.target.checked } as Partial<BData>)}
+                />
+                <span className="sw" />
+                {p.note && <span className="note">{p.note}</span>}
+              </label>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}

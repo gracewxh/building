@@ -1,0 +1,100 @@
+{
+ "template": "廊罩式垂花门",
+ "bdata": {
+  "DK": 0.032,
+  "roof_style": 6,
+  "dg_style": 0,
+  "dg_scale": [
+   0.4,
+   0.4,
+   0.4
+  ],
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "tile_scale": 1.0,
+  "x_rooms": 1,
+  "y_rooms": 3,
+  "rafter_count": 4,
+  "use_hallway": false,
+  "roof_qiao_point": null
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "廊罩式垂花门",
+   "seq": 26045,
+   "call_site": "buildTile:70#廊罩式垂花门",
+   "rafter_seq": 26044,
+   "rafter_site": "buildTile:59#廊罩式垂花门",
+   "rafter_ref": "o12009",
+   "rafter_instance": "廊罩式垂花门",
+   "pair_ok": true,
+   "rpos_ref": "o11999",
+   "tile_scale": 0.4,
+   "aca_id": "01796792093365517400052135507581344",
+   "DK": 0.032,
+   "dg_style": 0,
+   "use_dg": true,
+   "use_pingbanfang": false,
+   "roof_style": 6,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": null,
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 22,
+     "step": -0.098818,
+     "loc": [
+      0.049409,
+      1.547,
+      0.2285
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      2.198,
+      0.048,
+      0.0576
+     ],
+     "loc": [
+      1.099,
+      2.14156,
+      -0.009748
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 14,
+     "tile_rows": 14,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 2.198,
+     "dly_loc": [
+      1.099,
+      2.38594,
+      -0.022219
+     ],
+     "tw": 0.154951,
+     "W_lo": 2.091839,
+     "W_hi": 2.24679,
+     "W_mid": 2.169314,
+     "H": 2.198,
+     "c_lo": -0.106161,
+     "c_hi": 0.04879,
+     "c_mid": -0.028686
+    }
+   ]
+  }
+ ]
+}

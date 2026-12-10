@@ -1,0 +1,423 @@
+/**
+ * 应用外壳
+ * ---------------------------------------------------------------------------
+ * 旧的自研几何实现（`build/*`、`core/roof.ts` 等）已于 2026-12-09 整体移除，
+ * 归档在 `_archive/legacy-v1-2026-12-09/`。
+ *
+ * 当前已接入 `core/spec` 严格复刻层的台明实体、柱网柱实体，
+ * 檩位 / 椽件仍以中心线显示，用来肉眼确认「反推公式」的剖面形状。
+ */
+import { useMemo, useState } from 'react'
+import { Stage } from './scene/Stage'
+import { ParamPanel } from './scene/ParamPanel'
+import { PresetPanel } from './scene/PresetPanel'
+import {
+  COMBO_PRESETS,
+  DEFAULT_BDATA,
+  normalizeBData,
+  getCornerRafterData,
+  getFloorGrid,
+  getPurlinPos,
+  getPillarData,
+  getRafterData,
+  getTaimingData,
+  resolveDougong,
+  purlinStepCount,
+  type BData,
+} from './core/spec'
+
+const ROOF_NAME: Record<number, string> = {
+  1: '庑殿',
+  2: '歇山',
+  3: '悬山',
+  4: '硬山',
+  5: '重檐腰檐',
+  6: '卷棚',
+  7: '硬山卷棚',
+  8: '卷棚勾连搭',
+}
+
+/** 可切换的四种屋面：悬山无撒头，歇山一步撒头，庑殿多架推山，卷棚无正脊 */
+const STYLE_TABS: { v: number; label: string; note: string }[] = [
+  { v: 3, label: '悬山', note: '两山为山墙，无撒头椽' },
+  { v: 2, label: '歇山', note: '收山一步，山面仅檐步一架' },
+  { v: 1, label: '庑殿', note: '推山，山面按架续椽' },
+  { v: 6, label: '卷棚', note: '脊部两檩平行，无正脊' },
+]
+
+export default function App() {
+  /** 可编辑参数：单体模式下这就是唯一的 BData 来源 */
+  const [params, setParams] = useState<BData>({ ...DEFAULT_BDATA, roof_style: 3 })
+  const [presetId, setPresetId] = useState('single')
+  /** 记录用户是否动过参数（组合模式据此决定是否覆盖实测实例） */
+  const [dirty, setDirty] = useState(false)
+  const preset = useMemo(() => COMBO_PRESETS.find((p) => p.id === presetId), [presetId])
+  /**
+   * 切换样例 = 换一份编辑基线。用显式函数而非 useEffect：
+   * 这样「载入预设」时 setPresetId 与 setParams 一起提交，不会被 effect 二次覆盖。
+   */
+  const selectPreset = (id: string) => {
+    const target = COMBO_PRESETS.find((p) => p.id === id)
+    setPresetId(id)
+    setParams(target ? { ...target.instances[0].b } : { ...DEFAULT_BDATA, roof_style: 3 })
+    setDirty(false)
+  }
+  /** 载入预设：恢复样例与完整参数（导入文件可能缺字段，先归一） */
+  const loadPreset = (raw: BData, id: string) => {
+    const target = COMBO_PRESETS.find((p) => p.id === id)
+    setPresetId(COMBO_PRESETS.some((p) => p.id === id) ? id : 'single')
+    setParams(normalizeBData({ ...(target?.instances[0].b ?? DEFAULT_BDATA), ...raw }))
+    setDirty(true)
+  }
+  const b = params
+  /** 更新单个参数并让整栋建筑重算（柱网/檩位/椽件都由 useMemo 派生） */
+  const patchParams = (patch: Partial<BData>) => {
+    setDirty(true)
+    setParams((prev) => ({ ...prev, ...patch }))
+  }
+
+  /**
+   * 组合模式参数联动：把参数增量应用到每个子实例的 BData。
+   * 扩展柱网 netX/netY 是 golden 实测的拼接结果，不重算；
+   * 只改标量参数（斗口/柱高/举架/屋顶形式/斗栱/出檐…），
+   * 各子实例的檩位、椽件、台明、柱由 Stage 内部按新 BData 派生。
+   * 柱网类字段（x_rooms/x_1…/y_3/pillar_net）在组合界面禁用编辑，
+   * 因为改它们会破坏子建筑之间的拼接关系。
+   */
+  const COMBO_SAFE_KEYS = [
+    'DK', 'pillar_height', 'pillar_diameter', 'platform_height', 'platform_extend',
+    'roof_height', 'juzhe', 'juzhe_var', 'chong', 'qiqiao', 'tuishan', 'shoushan',
+    'roof_style', 'use_flyrafter', 'use_double_eave', 'use_dg', 'dg_style', 'dg_gap',
+    // 第二批活参数（插柱 pillar_insert 属拼装层级，故不在此列）
+    'rafter_count', 'luding_rafterspan', 'liangtou',
+    'use_hallway', 'use_pie', 'use_pingbanfang', 'dg_withbeam',
+  ] as const
+  /** 组合实例 = 预设实例结构 + 当前安全参数覆盖（仅在用户动过参数后） */
+  const comboInstances = useMemo(() => {
+    if (!preset || !dirty) return preset?.instances
+    const patch = Object.fromEntries(COMBO_SAFE_KEYS.map((k) => [k, params[k]])) as Partial<BData>
+    return preset.instances.map((inst) => ({
+      ...inst,
+      b: { ...inst.b, ...patch },
+    }))
+  }, [preset, params, dirty])
+
+  const resetParams = () => {
+    setParams(preset ? { ...preset.instances[0].b } : { ...DEFAULT_BDATA, roof_style: 3 })
+    setDirty(false)
+  }
+  const pts = useMemo(() => getPurlinPos(b), [b])
+  const g = useMemo(() => getFloorGrid(b), [b])
+  const dg = useMemo(() => resolveDougong(b), [b])
+  const n = useMemo(() => purlinStepCount(b), [b])
+  const raf = useMemo(() => getRafterData(b, pts), [b, pts])
+  // 翼角椽在 pyd 里属于 `getCornerRafterData`，与 `getRafterData` 分开返回
+  const cnr = useMemo(() => getCornerRafterData(b, pts, raf), [b, pts, raf])
+  /** `getCornerRafterData` 的返回里还有 1 件 `corner_rafter_curve`（翼角定位线，非实体），计数要剔掉 */
+  const cnrCnt = useMemo(() => cnr.filter((x) => x.type === 'corner_rafter').length, [cnr])
+  const cfrCnt = useMemo(() => cnr.filter((x) => x.type === 'corner_flyrafter').length, [cnr])
+  const pick = (t: string, side: 'FB' | 'LR') =>
+    raf.filter((r) => r.type === t && (r.side ?? 'FB') === side)
+  const count = (t: string, side: 'FB' | 'LR' = 'FB') => pick(t, side)[0]?.array?.count ?? 0
+  /** 某类件的**件数**（不是阵列份数） */
+  const cntOf = (t: string) => raf.filter((r) => r.type === t).length
+  /** 柱网柱件（diff:pillar 59/59） */
+  const pillars = useMemo(() => getPillarData(b, g.netX, g.netY), [b, g])
+  const cntPillar = (t: string) => pillars.filter((x) => x.type === t).length
+  /** 台明件（diff:platform 40/40；含 mirror 前的原始数据） */
+  const taiming = useMemo(() => getTaimingData(b, g.netX, g.netY), [b, g])
+  /** 前后檐椽当（全屋统一，取檐椽行的阵列步长） */
+  const gap = Math.abs(pick('rafter_yan', 'FB')[0]?.array?.offset[1] ?? 0)
+  /** 两山椽当（另一套，由山面宽度单独分配） */
+  const gapLr = Math.abs(pick('rafter_yan', 'LR')[0]?.array?.offset[1] ?? 0)
+  const hasLr = pick('rafter_yan', 'LR').length > 0
+
+  return (
+    <div className="app">
+      <header className="top">
+        <div className="brand">
+          <div className="mark">ACA</div>
+          <div>
+            <strong>筑韵古建 · Web 程序化生成器</strong>
+            <div className="hint">
+              {preset
+                ? `${preset.label} · ${preset.instances.length} 个子建筑（首实例：${ROOF_NAME[b.roof_style] ?? '未知'}）`
+                : `${ROOF_NAME[b.roof_style] ?? '未知'} · 斗口 ${Math.round(b.DK * 1000)} mm · ${b.x_rooms} 开间 · ${n} 架`}
+            </div>
+          </div>
+        </div>
+        <div className="toolbar">
+          <select
+            aria-label="建筑样例"
+            value={presetId}
+            onChange={(e) => selectPreset(e.target.value)}
+            style={{ width: 'auto', gridColumn: 'auto' }}
+          >
+            <option value="single">单体建筑</option>
+            {COMBO_PRESETS.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+          <div className="tabs">
+            {STYLE_TABS.map((t) => (
+              <button
+                key={t.v}
+                className={b.roof_style === t.v ? 'tab on' : 'tab'}
+                onClick={() => patchParams({ roof_style: t.v })}
+                title={t.note}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <span className="loading">
+            {preset ? '组合 · 参数同步到所有子建筑（柱网锁定）' : '参数化 · 改参数即重建整栋建筑'}
+          </span>
+        </div>
+      </header>
+
+      <div className="stage">
+        <Stage b={b} instances={comboInstances} />
+        <div className="legend">
+          <span>
+            <b>—</b> 檐椽
+          </span>
+          <span>
+            <b>—</b> 花架 / 脑椽
+          </span>
+          <span>
+            <b>—</b> 飞椽
+          </span>
+          <span>
+            <b>—</b> 里口木 / 大连檐
+          </span>
+          <span>
+            <b>—</b> 山花 / 罗锅椽
+          </span>
+          <span>
+            <b>—</b> 角梁 / 由戗
+          </span>
+          <span>
+            <b>—</b> 檩条
+          </span>
+          <span>
+            <b>●</b> 柱位
+          </span>
+        </div>
+      </div>
+
+      <aside className="side">
+        <div className="scroll">
+          <ParamPanel
+            b={b}
+            onChange={patchParams}
+            onReset={resetParams}
+            comboMode={!!preset}
+          />
+          <PresetPanel params={params} presetId={presetId} onLoad={loadPreset} />
+          <section className="sec">
+            <div className="sec-head">数据层自检</div>
+            <div className="sec-body">
+              <div className="row">
+                <span className="k">斗栱做法</span>
+                <span />
+                <b className="v">{dg.height.toFixed(3)} m</b>
+                <span className="note">
+                  dg_style={b.dg_style}，出挑 {dg.extend.toFixed(3)} m
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">正心桁标高</span>
+                <span />
+                <b className="v">{pts[pts.length - 1].z.toFixed(4)}</b>
+              </div>
+              <div className="row">
+                <span className="k">通面阔</span>
+                <span />
+                <b className="v">{g.xTotal.toFixed(3)}</b>
+              </div>
+              <div className="row">
+                <span className="k">通进深</span>
+                <span />
+                <b className="v">{g.yTotal.toFixed(3)}</b>
+              </div>
+              <div className="row">
+                <span className="k">檩位点数</span>
+                <span />
+                <b className="v">{pts.length}</b>
+                <span className="note">
+                  挑檐桁 {dg.hasTiaoyanheng ? '有' : '无'}，{n} 架
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">台明实体件</span>
+                <span />
+                <b className="v">{taiming.length}</b>
+                <span className="note">5 类盒体 · diff:platform 40/40</span>
+              </div>
+              <div className="row">
+                <span className="k">柱网柱 / 柱顶石</span>
+                <span />
+                <b className="v">
+                  {cntPillar('pillar') || '—'} / {cntPillar('zhuding') || '—'}
+                </b>
+                <span className="note">
+                  柱高两档 · diff:pillar 59/59
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">前檐 檐椽 / 飞椽</span>
+                <span />
+                <b className="v">
+                  {count('rafter_yan')} + {count('rafter_fly')}
+                </b>
+                <span className="note">半边份数，椽当 {gap.toFixed(4)} m</span>
+              </div>
+              <div className="row">
+                <span className="k">前檐 花架 / 脑椽</span>
+                <span />
+                <b className="v">
+                  {pick('rafter_hua', 'FB').map((r) => r.array?.count).join(' / ') || '—'} /{' '}
+                  {count('rafter_ji') || '—'}
+                </b>
+              </div>
+              <div className="row">
+                <span className="k">两山 檐椽 / 飞椽</span>
+                <span />
+                <b className="v">{hasLr ? `${count('rafter_yan', 'LR')} + ${count('rafter_fly', 'LR')}` : '—'}</b>
+                <span className="note">
+                  {hasLr ? `山面宽 ${(count('rafter_yan', 'LR') * gapLr).toFixed(3)} m，椽当 ${gapLr.toFixed(4)}` : '本例无撒头'}
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">两山 花架 / 脑椽</span>
+                <span />
+                <b className="v">
+                  {hasLr
+                    ? `${pick('rafter_hua', 'LR').map((r) => r.array?.count).join(' / ') || '0'} / ${
+                        count('rafter_ji', 'LR') || '0'
+                      }`
+                    : '—'}
+                </b>
+                <span className="note">{hasLr ? '按架续椽至山花板' : ''}</span>
+              </div>
+              <div className="row">
+                <span className="k">山花 / 由戗</span>
+                <span />
+                <b className="v">
+                  {cntOf('rafter_tympanum') ? `${cntOf('rafter_tympanum')} 根·排` : '—'} /{' '}
+                  {cntOf('youqiang') || '—'}
+                </b>
+                <span className="note">
+                  {cntOf('rafter_tympanum') ? '歇山族才有山花板' : '非歇山，无山花'}
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">老角梁 / 仔角梁</span>
+                <span />
+                <b className="v">
+                  {cntOf('jiaoliang') || '—'} / {cntOf('jiaoliang_child') || '—'}
+                </b>
+                <span className="note">
+                  {cntOf('jiaoliang') ? '翼角四角，全字段精确' : '无翼角'}
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">翼角椽</span>
+                <span />
+                <b className="v">{cnrCnt ? `${cnrCnt} 根` : '—'}</b>
+                <span className="note">
+                  {cnrCnt ? '单角 39/41，全字段' : '无翼角'}
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">翼角飞椽</span>
+                <span />
+                <b className="v">{cfrCnt || '—'}</b>
+                <span className="note">
+                  {cfrCnt ? '21 字段，随翼角椽' : '无翼角'}
+                </span>
+              </div>
+              <div className="row">
+                <span className="k">罗锅椽</span>
+                <span />
+                <b className="v">{cntOf('rafter_curve') ? `${raf.find((r) => r.type === 'rafter_curve')?.array?.count} 根` : '—'}</b>
+                <span className="note">{cntOf('rafter_curve') ? '卷棚脊部，3 点折线' : '非卷棚'}</span>
+              </div>
+              <div className="row">
+                <span className="k">椽件总数</span>
+                <span />
+                <b className="v">{raf.length + cnrCnt + cfrCnt}</b>
+                <span className="note">含全部 12 类构件</span>
+              </div>
+            </div>
+          </section>
+
+          <section className="sec">
+            <div className="sec-head">檩位剖面（Blender 反推）</div>
+            <div className="sec-body">
+              <div style={{ display: 'grid', gap: 2, fontSize: 11.5 }}>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '56px 1fr 1fr 1fr',
+                    color: '#948a78',
+                    borderBottom: '1px solid #e0d6c2',
+                    paddingBottom: 3,
+                  }}
+                >
+                  <span>部位</span>
+                  <span style={{ textAlign: 'right' }}>x</span>
+                  <span style={{ textAlign: 'right' }}>y</span>
+                  <span style={{ textAlign: 'right' }}>z</span>
+                </div>
+                {pts.map((p, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: '56px 1fr 1fr 1fr',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: i < 2 ? 'var(--red)' : 'var(--ink-2)',
+                    }}
+                  >
+                    <span>{i === 0 ? '挑檐' : i === 1 ? '正心' : `第${i - 1}架`}</span>
+                    <span style={{ textAlign: 'right' }}>{p.x.toFixed(4)}</span>
+                    <span style={{ textAlign: 'right' }}>{p.y.toFixed(4)}</span>
+                    <span style={{ textAlign: 'right' }}>{p.z.toFixed(4)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <div className="warns">
+            <p>
+              验收口径：<code>npm run diff:rafter</code> <strong>50/50 · 100%</strong>，
+              <strong>全字段</strong>逐位误差 ≤1e-5（不再有「只比 xy」的例外）。
+              前后檐 6 类全绿（檐椽/飞椽/花架/脑椽/里口木/大连檐），
+              山花 <strong>22/22</strong>、由戗 <strong>11/11</strong>、罗锅椽 <strong>7/7</strong>、
+              老角梁 / 仔角梁 <strong>各 41/41（含 z / rot.y / 长度 / 翘点）</strong>。
+              山面檐椽份数（Q48）已用 pyd 原始 double 表闭合，见 docs/24。
+            </p>
+            <p>
+              本轮：<strong>两条翼角定位线已全部落地</strong> ——
+              <code>npm run diff:corner</code> 中翼角线、翼角飞椽线各
+              <strong>41/41</strong>，合计 82 件、26 个字段全中。
+              翼角飞椽线的起点 = 正身大连檐下皮 − 翻转后的偏移，
+              终点出冲用 <code>chong·1.5DK</code>（<strong>不钳制</strong>，
+              与角梁那条口径不同，见 docs/16-T5飞椽定位线.md）。
+              翼角椽 <strong>41/41</strong>、翼角飞椽本体（439 件 ×21 字段）均 <strong>41/41</strong>。
+              本轮新增：<strong>仔角梁（jiaoliang_child）41/41</strong> —— 位置 =
+              老角梁头 + R·(−L−DK/cos ry, 0, 4DK)，翘点 z = 檐椽头 + 1.5DK(1+起翘椽数)，
+              pyd 角梁高 4DK（源码 const 的 4.5 被 golden 否定），详见 docs/20。
+              校验：<code>npm run diff:corner</code>、<code>npm run diff:rafter</code>。
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  )
+}

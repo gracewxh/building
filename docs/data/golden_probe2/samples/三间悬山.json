@@ -1,0 +1,1119 @@
+{
+ "template": "三间悬山",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 6.48,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.064,
+  "pillar_diameter": 0.384,
+  "combo_type": "combo_main",
+  "pillar_height": 3.944,
+  "platform_height": 0.8,
+  "platform_extend": 0.864,
+  "x_rooms": 3,
+  "x_1": 4.928,
+  "x_2": 4.224,
+  "x_3": 5.28,
+  "x_4": 1.76,
+  "y_rooms": 3,
+  "y_1": 3.52,
+  "y_2": 2.816,
+  "y_3": 1.76,
+  "template_name": "三间悬山",
+  "combo_floor_height": 0.0,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": true,
+  "is_showBeam": true,
+  "is_showRafter": true,
+  "is_showTiles": true,
+  "is_showBalcony": true,
+  "use_terrace": false,
+  "step_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216E38DF608>>"
+  ],
+  "pillar_net": "0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,",
+  "use_smallfang": true,
+  "wall_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216EFD18B88>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216EFD18C18>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216EFD18CA8>>"
+  ],
+  "geshan_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216E38DF388>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216E38DF418>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB三间悬山\", name=\"\", address=0x00000216E38DF4A8>>"
+  ],
+  "paint_style": 0,
+  "use_dg": true,
+  "use_pingbanfang": true,
+  "dg_style": 2,
+  "dg_extend": 0.384,
+  "dg_height": 0.5888,
+  "dk_scale": 1.0,
+  "dg_gap": 0.704,
+  "roof_style": 3,
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 6,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 1.336,
+  "luding_rafterspan": 3.0,
+  "juzhe": 0,
+  "roof_height": 3.0,
+  "tile_scale": 1.0,
+  "tile_color": 0,
+  "tile_alt_color": 0,
+  "tile_width": 0.309902,
+  "tile_length": 0.399995,
+  "paoshou_count": 7,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "pillar_insert": 0.0,
+  "use_balcony_railing": false,
+  "dg_withbeam": true,
+  "loggia_sign": null,
+  "juzhe_var": 0.1,
+  "dg_scale": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "tile_width_real": 0.32863
+ },
+ "calls": {
+  "dataPurlin.getPurlinPos": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 10,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildBeamFrame:458#三间悬山",
+      "buildRoof:70#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.96,
+       0.128
+      ],
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o10"
+    },
+    {
+     "seq": 11,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildBeamFrame:473#三间悬山",
+      "buildRoof:70#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.96,
+       0.128
+      ],
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o11"
+    },
+    {
+     "seq": 12,
+     "dur_ms": 0.05,
+     "stack": [
+      "__buildRafterFrame:2048#三间悬山",
+      "buildRoof:75#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.96,
+       0.128
+      ],
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o12"
+    },
+    {
+     "seq": 15,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildTile:51#三间悬山",
+      "buildRoof:80#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.96,
+       0.128
+      ],
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o15"
+    }
+   ]
+  },
+  "dataRafter.getRafterPos": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 13,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2056#三间悬山",
+      "buildRoof:75#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o12"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o13"
+    },
+    {
+     "seq": 16,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:55#三间悬山",
+      "buildRoof:80#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o15"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o16"
+    }
+   ]
+  },
+  "dataRafter.getRafterData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 14,
+     "dur_ms": 0.11,
+     "stack": [
+      "__buildRafterFrame:2064#三间悬山",
+      "buildRoof:75#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o13"
+      },
+      {
+       "__ref__": "o12"
+      }
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.096615,
+        4.453334,
+        0.557333
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        3.136458,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.096615,
+        5.856,
+        -0.144
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        3.792,
+        5.843121,
+        -0.019496
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.1152
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.096615,
+        4.771777,
+        0.487554
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.712715,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         1.248513,
+         -0.0,
+         -0.096
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.248513,
+         -0.0,
+         0.0
+        ],
+        [
+         1.712715,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.712714,
+         -0.0,
+         -0.096
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        3.792,
+        6.331879,
+        -0.044437
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.192
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_hua",
+       "location": [
+        0.096615,
+        2.288,
+        1.792534
+       ],
+       "rotation": [
+        0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        1.861907,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 1
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.096615,
+        0.762667,
+        2.936533
+       ],
+       "rotation": [
+        -0.0,
+        0.674741,
+        1.570796
+       ],
+       "dimensions": [
+        1.95338,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 2
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o14"
+    },
+    {
+     "seq": 17,
+     "dur_ms": 0.11,
+     "stack": [
+      "buildTile:59#三间悬山",
+      "buildRoof:80#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o16"
+      },
+      {
+       "__ref__": "o15"
+      }
+     ],
+     "kwargs": {
+      "isNormal": true
+     },
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.096615,
+        4.453334,
+        0.557333
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        3.136458,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.096615,
+        5.856,
+        -0.144
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        3.792,
+        5.843121,
+        -0.019496
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.1152
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.096615,
+        4.771777,
+        0.487554
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.712715,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         1.248513,
+         -0.0,
+         -0.096
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.248513,
+         -0.0,
+         0.0
+        ],
+        [
+         1.712715,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.712714,
+         -0.0,
+         -0.096
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        3.792,
+        6.331879,
+        -0.044437
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.192
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_hua",
+       "location": [
+        0.096615,
+        2.288,
+        1.792534
+       ],
+       "rotation": [
+        0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        1.861907,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 1
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.096615,
+        0.762667,
+        2.936533
+       ],
+       "rotation": [
+        -0.0,
+        0.674741,
+        1.570796
+       ],
+       "dimensions": [
+        1.95338,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 2
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o17"
+    }
+   ]
+  },
+  "dataTile.getGridData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 18,
+     "dur_ms": 0.09,
+     "stack": [
+      "buildTile:70#三间悬山",
+      "buildRoof:80#三间悬山",
+      "wrapper:23",
+      "buildFloor:786#三间悬山"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o17"
+      },
+      {
+       "__ref__": "o16"
+      },
+      {
+       "tile_length": 0.399995,
+       "tile_height": 0.141187,
+       "tile_scale": 0.8,
+       "ridge_top_length": 0.4,
+       "ridge_top_height": 0.976,
+       "ridge_front_length": 0.4,
+       "ridge_front_height": 0.483144,
+       "ridge_back_length": 0.4,
+       "ridge_end_length": 0.629721,
+       "ridge_end_height": 0.508443,
+       "chiwen_length": 1.702918,
+       "eave_tile_width": 0.186699,
+       "eave_tile_length": 0.425137,
+       "drip_tile_width": 0.309902,
+       "circular_tile_height": 0.141187,
+       "paoshou_lengths": [
+        0.422334,
+        0.245585,
+        0.247181,
+        0.247002,
+        0.219001,
+        0.219789,
+        0.20352,
+        0.249036,
+        0.240297,
+        0.222257,
+        0.603491
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "direction": "X",
+       "eave_curve": {
+        "type": "tile_eave_yingshan",
+        "curve_points": [
+         [
+          0.0,
+          6.584366,
+          0.108808
+         ],
+         [
+          0.0,
+          6.584366,
+          0.108808
+         ],
+         [
+          3.861408,
+          6.584366,
+          0.108808
+         ],
+         [
+          7.722815,
+          6.584366,
+          0.108808
+         ]
+        ]
+       },
+       "tile_curve": {
+        "type": "tile_curve",
+        "curve_points": [
+         [
+          0.0,
+          6.584366,
+          0.108808
+         ],
+         [
+          0.0,
+          4.825182,
+          0.818364
+         ],
+         [
+          0.0,
+          3.370193,
+          1.539132
+         ],
+         [
+          0.0,
+          1.873406,
+          2.58549
+         ],
+         [
+          0.0,
+          0.0,
+          4.084215
+         ]
+        ]
+       },
+       "side_curve": {
+        "type": "tile_side",
+        "curve_points": [
+         [
+          7.722815,
+          6.584366,
+          0.108808
+         ],
+         [
+          7.722815,
+          4.825182,
+          0.818364
+         ],
+         [
+          7.722815,
+          3.370193,
+          1.539132
+         ],
+         [
+          7.722815,
+          1.873406,
+          2.58549
+         ],
+         [
+          7.722815,
+          0.0,
+          4.084215
+         ]
+        ],
+        "origin_point": [
+         0.0,
+         6.584366,
+         0.108808
+        ]
+       },
+       "tile_cols": 24,
+       "tile_rows": 19,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        false,
+        false
+       ],
+       "flip_normal": false,
+       "tile_dir_index": 0,
+       "is_bool_inside": false,
+       "aca_type": "tile_grid",
+       "is_simple": false,
+       "is_corner": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 1,
+     "ret_ref": "o18"
+    }
+   ]
+  }
+ }
+}

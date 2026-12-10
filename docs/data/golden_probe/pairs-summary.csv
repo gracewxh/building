@@ -1,0 +1,5 @@
+﻿template,instance,grid_index,seq,rafter_seq,direction,tile_cols,tile_rows,is_corner,is_simple,tw,H_dly,c_lo,c_hi,c_mid,DK,roof_style,dg_style,use_dg,use_pingbanfang,chong,qiqiao,paired
+七间重檐歇山,七间重檐歇山.下檐,1,9,8,X,47,7,False,False,0.387377,14.52,3.493031,3.880408,3.686719,0.08,2,4,True,True,3.0,4.0,True
+七间重檐歇山,七间重檐歇山.下檐,1,9,8,Y,25,7,False,False,0.387377,6.16,3.330737,3.718114,3.524425,0.08,2,4,True,True,3.0,4.0,True
+七间重檐歇山,七间重檐歇山.上檐,2,18,17,X,45,21,False,False,0.387377,12.98,4.258277,4.645654,4.451965,0.08,2,4,True,True,3.0,4.0,True
+七间重檐歇山,七间重檐歇山.上檐,2,18,17,Y,23,12,False,False,0.387377,4.62,4.095983,4.483359,4.289671,0.08,2,4,True,True,3.0,4.0,True

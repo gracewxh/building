@@ -1,0 +1,5346 @@
+{
+ "base": "三间庑殿带月台",
+ "DK": 0.07999999821186066,
+ "rows": [
+  {
+   "i": 1,
+   "set": {
+    "chong": "0",
+    "qiqiao": "0"
+   },
+   "dur_ms": 0.8,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.676623,
+       7.766329,
+       -0.050567
+      ],
+      "plan": 10.688519,
+      "dist3": 10.688652
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.676623,
+       7.766329,
+       -0.050567
+      ],
+      "end": [
+       10.676623,
+       0.0,
+       4.811935
+      ],
+      "plan": 7.766329,
+      "dist3": 9.162957
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 19,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.846329,
+       7.596622,
+       -0.050567
+      ],
+      "plan": 7.613332,
+      "dist3": 7.613519
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.846329,
+       7.596622,
+       -0.050567
+      ],
+      "end": [
+       3.590401,
+       7.596622,
+       4.898916
+      ],
+      "plan": 7.255928,
+      "dist3": 8.783272
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.7663,
+      "side_dist3": 9.163,
+      "eave_plan": 10.6885,
+      "eave_dist3": 10.6887
+     },
+     "delta": {
+      "side_plan": 7,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 19,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.2559,
+      "side_dist3": 8.7833,
+      "eave_plan": 7.6133,
+      "eave_dist3": 7.6135
+     },
+     "delta": {
+      "side_plan": 1,
+      "side_dist3": -3,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "set": {
+    "chong": "0",
+    "qiqiao": "1"
+   },
+   "dur_ms": 0.8,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.538688,
+       7.628393,
+       0.06062
+      ],
+      "plan": 10.558228,
+      "dist3": 10.559511
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.538688,
+       7.628393,
+       0.06062
+      ],
+      "end": [
+       10.538688,
+       0.0,
+       4.931935
+      ],
+      "plan": 7.628393,
+      "dist3": 9.051082
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 19,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.708393,
+       7.458686,
+       0.06062
+      ],
+      "plan": 7.486271,
+      "dist3": 7.48808
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.708393,
+       7.458686,
+       0.06062
+      ],
+      "end": [
+       3.590401,
+       7.458686,
+       5.018916
+      ],
+      "plan": 7.117992,
+      "dist3": 8.674705
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6284,
+      "side_dist3": 9.0511,
+      "eave_plan": 10.5582,
+      "eave_dist3": 10.5595
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 19,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.118,
+      "side_dist3": 8.6747,
+      "eave_plan": 7.4863,
+      "eave_dist3": 7.4881
+     },
+     "delta": {
+      "side_plan": 1,
+      "side_dist3": -3,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "set": {
+    "chong": "0",
+    "qiqiao": "2"
+   },
+   "dur_ms": 0.8,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.557773,
+       7.647477,
+       0.178647
+      ],
+      "plan": 10.576137,
+      "dist3": 10.579913
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.557773,
+       7.647477,
+       0.178647
+      ],
+      "end": [
+       10.557773,
+       0.0,
+       5.051935
+      ],
+      "plan": 7.647477,
+      "dist3": 9.068233
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 19,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.727477,
+       7.477771,
+       0.178647
+      ],
+      "plan": 7.503677,
+      "dist3": 7.508998
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.727477,
+       7.477771,
+       0.178647
+      ],
+      "end": [
+       3.590401,
+       7.477771,
+       5.138916
+      ],
+      "plan": 7.137076,
+      "dist3": 8.691497
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6475,
+      "side_dist3": 9.0682,
+      "eave_plan": 10.5761,
+      "eave_dist3": 10.5799
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 19,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1371,
+      "side_dist3": 8.6915,
+      "eave_plan": 7.5037,
+      "eave_dist3": 7.509
+     },
+     "delta": {
+      "side_plan": 1,
+      "side_dist3": -3,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "set": {
+    "chong": "0",
+    "qiqiao": "3"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.572436,
+       7.662141,
+       0.303494
+      ],
+      "plan": 10.589923,
+      "dist3": 10.597759
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.572436,
+       7.662141,
+       0.303494
+      ],
+      "end": [
+       10.572436,
+       0.0,
+       5.171935
+      ],
+      "plan": 7.662141,
+      "dist3": 9.078002
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 19,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.742141,
+       7.492435,
+       0.303494
+      ],
+      "plan": 7.517089,
+      "dist3": 7.528125
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.742141,
+       7.492435,
+       0.303494
+      ],
+      "end": [
+       3.590401,
+       7.492435,
+       5.258916
+      ],
+      "plan": 7.15174,
+      "dist3": 8.700781
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6621,
+      "side_dist3": 9.078,
+      "eave_plan": 10.5899,
+      "eave_dist3": 10.5978
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 19,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1517,
+      "side_dist3": 8.7008,
+      "eave_plan": 7.5171,
+      "eave_dist3": 7.5281
+     },
+     "delta": {
+      "side_plan": 1,
+      "side_dist3": -3,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "set": {
+    "chong": "0",
+    "qiqiao": "4"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.583242,
+       7.672947,
+       0.434065
+      ],
+      "plan": 10.600096,
+      "dist3": 10.613743
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.583242,
+       7.672947,
+       0.434065
+      ],
+      "end": [
+       10.583242,
+       0.0,
+       5.291935
+      ],
+      "plan": 7.672947,
+      "dist3": 9.081465
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 19,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.752947,
+       7.503241,
+       0.434065
+      ],
+      "plan": 7.526994,
+      "dist3": 7.546201
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.752947,
+       7.503241,
+       0.434065
+      ],
+      "end": [
+       3.590401,
+       7.503241,
+       5.378916
+      ],
+      "plan": 7.162546,
+      "dist3": 8.703655
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6729,
+      "side_dist3": 9.0815,
+      "eave_plan": 10.6001,
+      "eave_dist3": 10.6137
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 19,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1625,
+      "side_dist3": 8.7037,
+      "eave_plan": 7.527,
+      "eave_dist3": 7.5462
+     },
+     "delta": {
+      "side_plan": 1,
+      "side_dist3": -3,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "set": {
+    "chong": "0",
+    "qiqiao": "5"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.591263,
+       7.680967,
+       0.569203
+      ],
+      "plan": 10.607655,
+      "dist3": 10.628995
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.591263,
+       7.680967,
+       0.569203
+      ],
+      "end": [
+       10.591263,
+       0.0,
+       5.411935
+      ],
+      "plan": 7.680967,
+      "dist3": 9.08016
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 19,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.760967,
+       7.511261,
+       0.569203
+      ],
+      "plan": 7.534357,
+      "dist3": 7.564372
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.760967,
+       7.511261,
+       0.569203
+      ],
+      "end": [
+       3.590401,
+       7.511261,
+       5.498916
+      ],
+      "plan": 7.170566,
+      "dist3": 8.701672
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.681,
+      "side_dist3": 9.0802,
+      "eave_plan": 10.6077,
+      "eave_dist3": 10.629
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 19,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1706,
+      "side_dist3": 8.7017,
+      "eave_plan": 7.5344,
+      "eave_dist3": 7.5644
+     },
+     "delta": {
+      "side_plan": 1,
+      "side_dist3": -3,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "set": {
+    "chong": "1",
+    "qiqiao": "0"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.636286,
+       7.725991,
+       -0.049789
+      ],
+      "plan": 10.650212,
+      "dist3": 10.65035
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.636286,
+       7.725991,
+       -0.049789
+      ],
+      "end": [
+       10.636286,
+       0.12,
+       4.811935
+      ],
+      "plan": 7.605991,
+      "dist3": 9.027041
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.805991,
+       7.556285,
+       -0.049789
+      ],
+      "plan": 7.575875,
+      "dist3": 7.576069
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.805991,
+       7.556285,
+       -0.049789
+      ],
+      "end": [
+       3.710401,
+       7.556285,
+       4.898916
+      ],
+      "plan": 7.09559,
+      "dist3": 8.650843
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.606,
+      "side_dist3": 9.027,
+      "eave_plan": 10.6502,
+      "eave_dist3": 10.6503
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.0956,
+      "side_dist3": 8.6508,
+      "eave_plan": 7.5759,
+      "eave_dist3": 7.5761
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "set": {
+    "chong": "1",
+    "qiqiao": "1"
+   },
+   "dur_ms": 0.8,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.659266,
+       7.748971,
+       0.063651
+      ],
+      "plan": 10.672014,
+      "dist3": 10.673331
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.659266,
+       7.748971,
+       0.063651
+      ],
+      "end": [
+       10.659266,
+       0.12,
+       4.931935
+      ],
+      "plan": 7.628971,
+      "dist3": 9.049938
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.82897,
+       7.579264,
+       0.063651
+      ],
+      "plan": 7.597183,
+      "dist3": 7.599033
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.82897,
+       7.579264,
+       0.063651
+      ],
+      "end": [
+       3.710401,
+       7.579264,
+       5.018916
+      ],
+      "plan": 7.118569,
+      "dist3": 8.673447
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.629,
+      "side_dist3": 9.0499,
+      "eave_plan": 10.672,
+      "eave_dist3": 10.6733
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1186,
+      "side_dist3": 8.6734,
+      "eave_plan": 7.5972,
+      "eave_dist3": 7.599
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "set": {
+    "chong": "1",
+    "qiqiao": "2"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.679394,
+       7.769099,
+       0.184767
+      ],
+      "plan": 10.691156,
+      "dist3": 10.695055
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.679394,
+       7.769099,
+       0.184767
+      ],
+      "end": [
+       10.679394,
+       0.12,
+       5.051935
+      ],
+      "plan": 7.649099,
+      "dist3": 9.066313
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.849099,
+       7.599393,
+       0.184767
+      ],
+      "plan": 7.615913,
+      "dist3": 7.621385
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.849099,
+       7.599393,
+       0.184767
+      ],
+      "end": [
+       3.710401,
+       7.599393,
+       5.138916
+      ],
+      "plan": 7.138698,
+      "dist3": 8.689339
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6491,
+      "side_dist3": 9.0663,
+      "eave_plan": 10.6912,
+      "eave_dist3": 10.6951
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1387,
+      "side_dist3": 8.6893,
+      "eave_plan": 7.6159,
+      "eave_dist3": 7.6214
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "set": {
+    "chong": "1",
+    "qiqiao": "3"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.695004,
+       7.784709,
+       0.313275
+      ],
+      "plan": 10.70603,
+      "dist3": 10.714158
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.695004,
+       7.784709,
+       0.313275
+      ],
+      "end": [
+       10.695004,
+       0.12,
+       5.171935
+      ],
+      "plan": 7.664709,
+      "dist3": 9.07493
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.86471,
+       7.615004,
+       0.313275
+      ],
+      "plan": 7.63048,
+      "dist3": 7.641881
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.86471,
+       7.615004,
+       0.313275
+      ],
+      "end": [
+       3.710401,
+       7.615004,
+       5.258916
+      ],
+      "plan": 7.154309,
+      "dist3": 8.697328
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6647,
+      "side_dist3": 9.0749,
+      "eave_plan": 10.706,
+      "eave_dist3": 10.7142
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1543,
+      "side_dist3": 8.6973,
+      "eave_plan": 7.6305,
+      "eave_dist3": 7.6419
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "set": {
+    "chong": "1",
+    "qiqiao": "4"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.706545,
+       7.79625,
+       0.447829
+      ],
+      "plan": 10.717041,
+      "dist3": 10.731239
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.706545,
+       7.79625,
+       0.447829
+      ],
+      "end": [
+       10.706545,
+       0.12,
+       5.291935
+      ],
+      "plan": 7.67625,
+      "dist3": 9.076903
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.87625,
+       7.626544,
+       0.44783
+      ],
+      "plan": 7.641273,
+      "dist3": 7.661172
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.87625,
+       7.626544,
+       0.44783
+      ],
+      "end": [
+       3.710401,
+       7.626544,
+       5.378916
+      ],
+      "plan": 7.165849,
+      "dist3": 8.698564
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6762,
+      "side_dist3": 9.0769,
+      "eave_plan": 10.717,
+      "eave_dist3": 10.7312
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1658,
+      "side_dist3": 8.6986,
+      "eave_plan": 7.6413,
+      "eave_dist3": 7.6612
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "set": {
+    "chong": "1",
+    "qiqiao": "5"
+   },
+   "dur_ms": 0.9,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.715083,
+       7.804788,
+       0.587113
+      ],
+      "plan": 10.725197,
+      "dist3": 10.747441
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.715083,
+       7.804788,
+       0.587113
+      ],
+      "end": [
+       10.715083,
+       0.12,
+       5.411935
+      ],
+      "plan": 7.684788,
+      "dist3": 9.073856
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.884789,
+       7.635082,
+       0.587114
+      ],
+      "plan": 7.64927,
+      "dist3": 7.680427
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.884789,
+       7.635082,
+       0.587114
+      ],
+      "end": [
+       3.710401,
+       7.635082,
+       5.498916
+      ],
+      "plan": 7.174388,
+      "dist3": 8.69469
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 27,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6848,
+      "side_dist3": 9.0739,
+      "eave_plan": 10.7252,
+      "eave_dist3": 10.7474
+     },
+     "delta": {
+      "side_plan": 8,
+      "side_dist3": 4,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1744,
+      "side_dist3": 8.6947,
+      "eave_plan": 7.6493,
+      "eave_dist3": 7.6804
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "set": {
+    "chong": "2",
+    "qiqiao": "0"
+   },
+   "dur_ms": 0.6,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.757219,
+       7.846924,
+       -0.048911
+      ],
+      "plan": 10.765554,
+      "dist3": 10.765695
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.757219,
+       7.846924,
+       -0.048911
+      ],
+      "end": [
+       10.757219,
+       0.24,
+       4.811935
+      ],
+      "plan": 7.606924,
+      "dist3": 9.027354
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.926924,
+       7.677218,
+       -0.048911
+      ],
+      "plan": 7.688892,
+      "dist3": 7.689089
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.926924,
+       7.677218,
+       -0.048911
+      ],
+      "end": [
+       3.830401,
+       7.677218,
+       4.898916
+      ],
+      "plan": 7.096523,
+      "dist3": 8.651106
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6069,
+      "side_dist3": 9.0274,
+      "eave_plan": 10.7656,
+      "eave_dist3": 10.7657
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.0965,
+      "side_dist3": 8.6511,
+      "eave_plan": 7.6889,
+      "eave_dist3": 7.6891
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "set": {
+    "chong": "2",
+    "qiqiao": "1"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.781417,
+       7.871122,
+       0.066881
+      ],
+      "plan": 10.78881,
+      "dist3": 10.790163
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.781417,
+       7.871122,
+       0.066881
+      ],
+      "end": [
+       10.781417,
+       0.24,
+       4.931935
+      ],
+      "plan": 7.631122,
+      "dist3": 9.050015
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.951121,
+       7.701415,
+       0.066881
+      ],
+      "plan": 7.711761,
+      "dist3": 7.713654
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.951121,
+       7.701415,
+       0.066881
+      ],
+      "end": [
+       3.830401,
+       7.701415,
+       5.018916
+      ],
+      "plan": 7.12072,
+      "dist3": 8.673368
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6311,
+      "side_dist3": 9.05,
+      "eave_plan": 10.7888,
+      "eave_dist3": 10.7902
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1207,
+      "side_dist3": 8.6734,
+      "eave_plan": 7.7118,
+      "eave_dist3": 7.7137
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "set": {
+    "chong": "2",
+    "qiqiao": "2"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.802898,
+       7.892603,
+       0.191043
+      ],
+      "plan": 10.809505,
+      "dist3": 10.81353
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.802898,
+       7.892603,
+       0.191043
+      ],
+      "end": [
+       10.802898,
+       0.24,
+       5.051935
+      ],
+      "plan": 7.652603,
+      "dist3": 9.065903
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.972603,
+       7.722897,
+       0.191043
+      ],
+      "plan": 7.732135,
+      "dist3": 7.737761
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.972603,
+       7.722897,
+       0.191043
+      ],
+      "end": [
+       3.830401,
+       7.722897,
+       5.138916
+      ],
+      "plan": 7.142202,
+      "dist3": 8.688641
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6526,
+      "side_dist3": 9.0659,
+      "eave_plan": 10.8095,
+      "eave_dist3": 10.8135
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1422,
+      "side_dist3": 8.6886,
+      "eave_plan": 7.7321,
+      "eave_dist3": 7.7378
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "set": {
+    "chong": "2",
+    "qiqiao": "3"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.819738,
+       7.909443,
+       0.323049
+      ],
+      "plan": 10.82576,
+      "dist3": 10.834179
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.819738,
+       7.909443,
+       0.323049
+      ],
+      "end": [
+       10.819738,
+       0.24,
+       5.171935
+      ],
+      "plan": 7.669443,
+      "dist3": 9.073701
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       10.989444,
+       7.739738,
+       0.323049
+      ],
+      "plan": 7.748153,
+      "dist3": 7.759912
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.989444,
+       7.739738,
+       0.323049
+      ],
+      "end": [
+       3.830401,
+       7.739738,
+       5.258916
+      ],
+      "plan": 7.159043,
+      "dist3": 8.69567
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6694,
+      "side_dist3": 9.0737,
+      "eave_plan": 10.8258,
+      "eave_dist3": 10.8342
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 1,
+      "eave_dist3": 1
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.159,
+      "side_dist3": 8.6957,
+      "eave_plan": 7.7482,
+      "eave_dist3": 7.7599
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "set": {
+    "chong": "2",
+    "qiqiao": "4"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.832227,
+       7.921931,
+       0.46134
+      ],
+      "plan": 10.837832,
+      "dist3": 10.852567
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.832227,
+       7.921931,
+       0.46134
+      ],
+      "end": [
+       10.832227,
+       0.24,
+       5.291935
+      ],
+      "plan": 7.681931,
+      "dist3": 9.074509
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.001931,
+       7.752225,
+       0.46134
+      ],
+      "plan": 7.760056,
+      "dist3": 7.780621
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.001931,
+       7.752225,
+       0.46134
+      ],
+      "end": [
+       3.830401,
+       7.752225,
+       5.378916
+      ],
+      "plan": 7.17153,
+      "dist3": 8.695597
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6819,
+      "side_dist3": 9.0745,
+      "eave_plan": 10.8378,
+      "eave_dist3": 10.8526
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 1,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1715,
+      "side_dist3": 8.6956,
+      "eave_plan": 7.7601,
+      "eave_dist3": 7.7806
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "set": {
+    "chong": "2",
+    "qiqiao": "5"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.841417,
+       7.931122,
+       0.604455
+      ],
+      "plan": 10.846727,
+      "dist3": 10.869838
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.841417,
+       7.931122,
+       0.604455
+      ],
+      "end": [
+       10.841417,
+       0.24,
+       5.411935
+      ],
+      "plan": 7.691122,
+      "dist3": 9.070017
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.011122,
+       7.761415,
+       0.604455
+      ],
+      "plan": 7.76883,
+      "dist3": 7.801064
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.011122,
+       7.761415,
+       0.604455
+      ],
+      "end": [
+       3.830401,
+       7.761415,
+       5.498916
+      ],
+      "plan": 7.180721,
+      "dist3": 8.690138
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6911,
+      "side_dist3": 9.07,
+      "eave_plan": 10.8467,
+      "eave_dist3": 10.8698
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1807,
+      "side_dist3": 8.6901,
+      "eave_plan": 7.7688,
+      "eave_dist3": 7.8011
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "set": {
+    "chong": "3",
+    "qiqiao": "0"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.879642,
+       7.969346,
+       -0.047963
+      ],
+      "plan": 10.883808,
+      "dist3": 10.883952
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.879642,
+       7.969346,
+       -0.047963
+      ],
+      "end": [
+       10.879642,
+       0.36,
+       4.811935
+      ],
+      "plan": 7.609346,
+      "dist3": 9.028884
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.049346,
+       7.79964,
+       -0.047963
+      ],
+      "plan": 7.80545,
+      "dist3": 7.805651
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.049346,
+       7.79964,
+       -0.047963
+      ],
+      "end": [
+       3.950401,
+       7.79964,
+       4.898916
+      ],
+      "plan": 7.098945,
+      "dist3": 8.652551
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6093,
+      "side_dist3": 9.0289,
+      "eave_plan": 10.8838,
+      "eave_dist3": 10.884
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.0989,
+      "side_dist3": 8.6526,
+      "eave_plan": 7.8055,
+      "eave_dist3": 7.8057
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "set": {
+    "chong": "3",
+    "qiqiao": "1"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.905341,
+       7.995046,
+       0.070191
+      ],
+      "plan": 10.908818,
+      "dist3": 10.910209
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.905341,
+       7.995046,
+       0.070191
+      ],
+      "end": [
+       10.905341,
+       0.36,
+       4.931935
+      ],
+      "plan": 7.635046,
+      "dist3": 9.051546
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.075046,
+       7.825339,
+       0.070191
+      ],
+      "plan": 7.830184,
+      "dist3": 7.832121
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.075046,
+       7.825339,
+       0.070191
+      ],
+      "end": [
+       3.950401,
+       7.825339,
+       5.018916
+      ],
+      "plan": 7.124645,
+      "dist3": 8.674702
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.635,
+      "side_dist3": 9.0515,
+      "eave_plan": 10.9088,
+      "eave_dist3": 10.9102
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1246,
+      "side_dist3": 8.6747,
+      "eave_plan": 7.8302,
+      "eave_dist3": 7.8321
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "set": {
+    "chong": "3",
+    "qiqiao": "2"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.928453,
+       8.018159,
+       0.197247
+      ],
+      "plan": 10.931365,
+      "dist3": 10.935515
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.928453,
+       8.018159,
+       0.197247
+      ],
+      "end": [
+       10.928453,
+       0.36,
+       5.051935
+      ],
+      "plan": 7.658159,
+      "dist3": 9.06727
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.098158,
+       7.848452,
+       0.197247
+      ],
+      "plan": 7.852506,
+      "dist3": 7.858282
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.098158,
+       7.848452,
+       0.197247
+      ],
+      "end": [
+       3.950401,
+       7.848452,
+       5.138916
+      ],
+      "plan": 7.147757,
+      "dist3": 8.689679
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6582,
+      "side_dist3": 9.0673,
+      "eave_plan": 10.9314,
+      "eave_dist3": 10.9355
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1478,
+      "side_dist3": 8.6897,
+      "eave_plan": 7.8525,
+      "eave_dist3": 7.8583
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "set": {
+    "chong": "3",
+    "qiqiao": "3"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.946787,
+       8.036492,
+       0.332477
+      ],
+      "plan": 10.949287,
+      "dist3": 10.957983
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.946787,
+       8.036492,
+       0.332477
+      ],
+      "end": [
+       10.946787,
+       0.36,
+       5.171935
+      ],
+      "plan": 7.676492,
+      "dist3": 9.074629
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.116491,
+       7.866786,
+       0.332477
+      ],
+      "plan": 7.870264,
+      "dist3": 7.882357
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.116491,
+       7.866786,
+       0.332477
+      ],
+      "end": [
+       3.950401,
+       7.866786,
+       5.258916
+      ],
+      "plan": 7.16609,
+      "dist3": 8.696129
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6765,
+      "side_dist3": 9.0746,
+      "eave_plan": 10.9493,
+      "eave_dist3": 10.958
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1661,
+      "side_dist3": 8.6961,
+      "eave_plan": 7.8703,
+      "eave_dist3": 7.8824
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "set": {
+    "chong": "3",
+    "qiqiao": "4"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.96044,
+       8.050144,
+       0.474155
+      ],
+      "plan": 10.962654,
+      "dist3": 10.977888
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.96044,
+       8.050144,
+       0.474155
+      ],
+      "end": [
+       10.96044,
+       0.36,
+       5.291935
+      ],
+      "plan": 7.690144,
+      "dist3": 9.074653
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.130144,
+       7.880438,
+       0.474155
+      ],
+      "plan": 7.883517,
+      "dist3": 7.904688
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.130144,
+       7.880438,
+       0.474155
+      ],
+      "end": [
+       3.950401,
+       7.880438,
+       5.378916
+      ],
+      "plan": 7.179743,
+      "dist3": 8.695137
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6901,
+      "side_dist3": 9.0747,
+      "eave_plan": 10.9627,
+      "eave_dist3": 10.9779
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1797,
+      "side_dist3": 8.6951,
+      "eave_plan": 7.8835,
+      "eave_dist3": 7.9047
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "set": {
+    "chong": "3",
+    "qiqiao": "5"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       10.970437,
+       8.060143,
+       0.620697
+      ],
+      "plan": 10.972453,
+      "dist3": 10.996358
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       10.970437,
+       8.060143,
+       0.620697
+      ],
+      "end": [
+       10.970437,
+       0.36,
+       5.411935
+      ],
+      "plan": 7.700143,
+      "dist3": 9.069077
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.140142,
+       7.890436,
+       0.620697
+      ],
+      "plan": 7.893239,
+      "dist3": 7.926436
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.140142,
+       7.890436,
+       0.620697
+      ],
+      "end": [
+       3.950401,
+       7.890436,
+       5.498916
+      ],
+      "plan": 7.189742,
+      "dist3": 8.688464
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.7001,
+      "side_dist3": 9.0691,
+      "eave_plan": 10.9725,
+      "eave_dist3": 10.9964
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1897,
+      "side_dist3": 8.6885,
+      "eave_plan": 7.8932,
+      "eave_dist3": 7.9264
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "set": {
+    "chong": "4",
+    "qiqiao": "0"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       11.003736,
+       8.093442,
+       -0.046976
+      ],
+      "plan": 11.00516,
+      "dist3": 11.005308
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.003736,
+       8.093442,
+       -0.046976
+      ],
+      "end": [
+       11.003736,
+       0.48,
+       4.811935
+      ],
+      "plan": 7.613442,
+      "dist3": 9.031806
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.173442,
+       7.923735,
+       -0.046976
+      ],
+      "plan": 7.925712,
+      "dist3": 7.925917
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.173442,
+       7.923735,
+       -0.046976
+      ],
+      "end": [
+       4.070401,
+       7.923735,
+       4.898916
+      ],
+      "plan": 7.103041,
+      "dist3": 8.655348
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6134,
+      "side_dist3": 9.0318,
+      "eave_plan": 11.0052,
+      "eave_dist3": 11.0053
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.103,
+      "side_dist3": 8.6553,
+      "eave_plan": 7.9257,
+      "eave_dist3": 7.9259
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "set": {
+    "chong": "4",
+    "qiqiao": "1"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       11.031189,
+       8.120893,
+       0.073484
+      ],
+      "plan": 11.032203,
+      "dist3": 11.03363
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.031189,
+       8.120893,
+       0.073484
+      ],
+      "end": [
+       11.031189,
+       0.48,
+       4.931935
+      ],
+      "plan": 7.640893,
+      "dist3": 9.054711
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.200893,
+       7.951188,
+       0.073484
+      ],
+      "plan": 7.952594,
+      "dist3": 7.954574
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.200893,
+       7.951188,
+       0.073484
+      ],
+      "end": [
+       4.070401,
+       7.951188,
+       5.018916
+      ],
+      "plan": 7.130493,
+      "dist3": 8.677628
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6409,
+      "side_dist3": 9.0547,
+      "eave_plan": 11.0322,
+      "eave_dist3": 11.0336
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1305,
+      "side_dist3": 8.6776,
+      "eave_plan": 7.9526,
+      "eave_dist3": 7.9546
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "set": {
+    "chong": "4",
+    "qiqiao": "2"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       11.056172,
+       8.145878,
+       0.203221
+      ],
+      "plan": 11.056874,
+      "dist3": 11.061141
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.056172,
+       8.145878,
+       0.203221
+      ],
+      "end": [
+       11.056172,
+       0.48,
+       5.051935
+      ],
+      "plan": 7.665878,
+      "dist3": 9.070596
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.225878,
+       7.976171,
+       0.203221
+      ],
+      "plan": 7.977144,
+      "dist3": 7.983057
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.225878,
+       7.976171,
+       0.203221
+      ],
+      "end": [
+       4.070401,
+       7.976171,
+       5.138916
+      ],
+      "plan": 7.155477,
+      "dist3": 8.692637
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.6659,
+      "side_dist3": 9.0706,
+      "eave_plan": 11.0569,
+      "eave_dist3": 11.0611
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1555,
+      "side_dist3": 8.6926,
+      "eave_plan": 7.9771,
+      "eave_dist3": 7.9831
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "set": {
+    "chong": "4",
+    "qiqiao": "3"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       11.076247,
+       8.165953,
+       0.341354
+      ],
+      "plan": 11.07674,
+      "dist3": 11.085689
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.076247,
+       8.165953,
+       0.341354
+      ],
+      "end": [
+       11.076247,
+       0.48,
+       5.171935
+      ],
+      "plan": 7.685953,
+      "dist3": 9.077906
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.245952,
+       7.996246,
+       0.341354
+      ],
+      "plan": 7.996929,
+      "dist3": 8.00932
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.245952,
+       7.996246,
+       0.341354
+      ],
+      "end": [
+       4.070401,
+       7.996246,
+       5.258916
+      ],
+      "plan": 7.175551,
+      "dist3": 8.698905
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.686,
+      "side_dist3": 9.0779,
+      "eave_plan": 11.0767,
+      "eave_dist3": 11.0857
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1756,
+      "side_dist3": 8.6989,
+      "eave_plan": 7.9969,
+      "eave_dist3": 8.0093
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "set": {
+    "chong": "4",
+    "qiqiao": "4"
+   },
+   "dur_ms": 0.5,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       11.091295,
+       8.181,
+       0.48604
+      ],
+      "plan": 11.091656,
+      "dist3": 11.107338
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.091295,
+       8.181,
+       0.48604
+      ],
+      "end": [
+       11.091295,
+       0.48,
+       5.291935
+      ],
+      "plan": 7.701,
+      "dist3": 9.077556
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.261,
+       8.011293,
+       0.48604
+      ],
+      "plan": 8.011793,
+      "dist3": 8.03349
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.261,
+       8.011293,
+       0.48604
+      ],
+      "end": [
+       4.070401,
+       8.011293,
+       5.378916
+      ],
+      "plan": 7.190599,
+      "dist3": 8.697411
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.701,
+      "side_dist3": 9.0776,
+      "eave_plan": 11.0917,
+      "eave_dist3": 11.1073
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.1906,
+      "side_dist3": 8.6974,
+      "eave_plan": 8.0118,
+      "eave_dist3": 8.0335
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "set": {
+    "chong": "4",
+    "qiqiao": "5"
+   },
+   "dur_ms": 0.4,
+   "tile_width": 0.387377,
+   "rafter_n": 17,
+   "rafter_kinds": {
+    "rafter_yan": 2,
+    "lkm": 2,
+    "rafter_fly": 2,
+    "dly": 2,
+    "rafter_hua": 4,
+    "rafter_ji": 2,
+    "jiaoliang": 1,
+    "jiaoliang_child": 1,
+    "youqiang": 1
+   },
+   "raftw": {
+    "doc": "\n    计算椽架平铺宽度\n\n    参数:\n        bData: 建筑数据对象\n        rafter_pos: 椽架位置列表\n        n: 当前椽架层级索引\n        direction: 方向，'X'为前后檐，'Y'为两山\n        cornerBeamRafter: 角梁椽数量\n\n    返回:\n        椽架平铺宽度\n    ",
+    "vals": {
+     "X/0/0": 6.6,
+     "X/1/0": 6.6,
+     "X/2/0": 6.6,
+     "X/3/0": 6.6,
+     "X/4/0": 6.6,
+     "X/5/0": 6.6,
+     "Y/0/0": 3.52,
+     "Y/1/0": 3.52,
+     "Y/2/0": 3.52,
+     "Y/3/0": 3.52,
+     "Y/4/0": 3.52,
+     "Y/5/0": 3.52
+    }
+   },
+   "grids": [
+    {
+     "direction": "X",
+     "tile_cols": 28,
+     "tile_rows": 19,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       11.102289,
+       8.191995,
+       0.635596
+      ],
+      "plan": 11.102566,
+      "dist3": 11.127173
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.102289,
+       8.191995,
+       0.635596
+      ],
+      "end": [
+       11.102289,
+       0.48,
+       5.411935
+      ],
+      "plan": 7.711995,
+      "dist3": 9.071288
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       0.0,
+       8.270458,
+       -0.10399
+      ],
+      "end": [
+       0.0,
+       0.0,
+       4.811935
+      ],
+      "plan": 8.270458,
+      "dist3": 9.621164
+     }
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 20,
+     "tile_rows": 18,
+     "is_corner": false,
+     "eave_curve": {
+      "n": 3,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       11.271995,
+       8.022288,
+       0.635596
+      ],
+      "plan": 8.022672,
+      "dist3": 8.05669
+     },
+     "side_curve": {
+      "n": 5,
+      "start": [
+       11.271995,
+       8.022288,
+       0.635596
+      ],
+      "end": [
+       4.070401,
+       8.022288,
+       5.498916
+      ],
+      "plan": 7.201594,
+      "dist3": 8.689927
+     },
+     "tile_curve": {
+      "n": 5,
+      "start": [
+       11.350458,
+       0.0,
+       -0.10399
+      ],
+      "end": [
+       3.590401,
+       0.0,
+       4.898916
+      ],
+      "plan": 7.760057,
+      "dist3": 9.23296
+     }
+    }
+   ],
+   "delta_reps": [
+    {
+     "dir": "X",
+     "cols": 28,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.712,
+      "side_dist3": 9.0713,
+      "eave_plan": 11.1026,
+      "eave_dist3": 11.1272
+     },
+     "delta": {
+      "side_plan": 9,
+      "side_dist3": 5,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    },
+    {
+     "dir": "Y",
+     "cols": 20,
+     "tw": 0.387377,
+     "spans": {
+      "side_plan": 7.2016,
+      "side_dist3": 8.6899,
+      "eave_plan": 8.0227,
+      "eave_dist3": 8.0567
+     },
+     "delta": {
+      "side_plan": 2,
+      "side_dist3": -2,
+      "eave_plan": 0,
+      "eave_dist3": 0
+     }
+    }
+   ]
+  }
+ ]
+}

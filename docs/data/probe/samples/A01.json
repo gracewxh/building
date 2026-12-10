@@ -1,0 +1,4454 @@
+{
+ "id": "A01",
+ "building": "空柱网",
+ "params": {
+  "name": "",
+  "aca_id": "01796780737833100600223796052901188",
+  "splice_id": "",
+  "aca_obj": true,
+  "aca_type": "building",
+  "template_name": "空柱网",
+  "combo_type": "combo_main",
+  "combo_parent": "",
+  "combo_children": [],
+  "combo_location": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_rotation": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_floor_height": 0.0,
+  "DK": 0.08,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": false,
+  "is_showBeam": false,
+  "is_showRafter": false,
+  "is_showTiles": false,
+  "is_showBoard": true,
+  "is_showBalcony": true,
+  "platform_height": 1.0,
+  "platform_extend": 1.08,
+  "use_terrace": false,
+  "step_list": [],
+  "x_total": 16.720001,
+  "y_total": 10.559999,
+  "x_rooms": 3,
+  "x_1": 6.16,
+  "x_2": 5.28,
+  "x_3": 5.28,
+  "x_4": 1.76,
+  "y_rooms": 3,
+  "y_1": 3.52,
+  "y_2": 3.52,
+  "y_3": 1.76,
+  "pillar_net": "0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,",
+  "hidden_ids": "",
+  "pillar_height": 4.93,
+  "pillar_diameter": 0.45,
+  "use_smallfang": true,
+  "pillar_insert": 0.0,
+  "railing_list": [],
+  "maindoor_list": [],
+  "wall_list": [],
+  "window_list": [],
+  "geshan_list": [],
+  "paint_style": "0",
+  "use_balcony_railing": false,
+  "use_dg": false,
+  "use_pingbanfang": true,
+  "dg_style": "0",
+  "dg_extend": 0.0,
+  "dg_height": 0.416,
+  "dg_scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "dk_scale": 1.0,
+  "dg_gap": 0.88,
+  "dg_withbeam": true,
+  "roof_style": "3",
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 6,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "luding_rafterspan": 3.0,
+  "juzhe": "0",
+  "roof_height": 3.0,
+  "roof_qiao_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tile_scale": 1.0,
+  "tile_color": "0",
+  "tile_alt_color": "0",
+  "tile_width": 0.387,
+  "tile_width_real": 0.0,
+  "tile_length": 0.5,
+  "tile_random": 0.4,
+  "paoshou_count": 7,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "loggia_sign": "",
+  "open_dir": "",
+  "juzhe_var": 0.1,
+  "postProcess": []
+ },
+ "object_count": 96,
+ "layers": {
+  "pillars": {
+   "count": 16,
+   "positions": [
+    [
+     8.36,
+     5.28
+    ],
+    [
+     8.36,
+     1.76
+    ],
+    [
+     8.36,
+     -1.76
+    ],
+    [
+     8.36,
+     -5.28
+    ],
+    [
+     3.08,
+     5.28
+    ],
+    [
+     3.08,
+     1.76
+    ],
+    [
+     3.08,
+     -1.76
+    ],
+    [
+     3.08,
+     -5.28
+    ],
+    [
+     -3.08,
+     5.28
+    ],
+    [
+     -3.08,
+     1.76
+    ],
+    [
+     -3.08,
+     -1.76
+    ],
+    [
+     -3.08,
+     -5.28
+    ],
+    [
+     -8.36,
+     5.28
+    ],
+    [
+     -8.36,
+     1.76
+    ],
+    [
+     -8.36,
+     -1.76
+    ],
+    [
+     -8.36,
+     -5.28
+    ]
+   ],
+   "names": [
+    "柱子.3/3",
+    "柱子.3/2",
+    "柱子.3/1",
+    "柱子.3/0",
+    "柱子.2/3",
+    "柱子.2/2",
+    "柱子.2/1",
+    "柱子.2/0",
+    "柱子.1/3",
+    "柱子.1/2",
+    "柱子.1/1",
+    "柱子.1/0",
+    "柱子.0/3",
+    "柱子.0/2",
+    "柱子.0/1",
+    "柱子.0/0"
+   ],
+   "size_x_avg": 0.45,
+   "size_y_avg": 0.45,
+   "size_z_avg": 4.93
+  },
+  "dougong": {
+   "count": 0,
+   "by_name": {},
+   "items": [],
+   "pingbanfang": [],
+   "unique_x": [],
+   "unique_y": []
+  },
+  "platform": {
+   "objects": [
+    "1-台基层",
+    "台明"
+   ],
+   "bbox": [
+    -9.49,
+    -6.41,
+    0.0,
+    9.49,
+    6.41,
+    1.0
+   ],
+   "height": 1.0,
+   "extend_est": 1.13
+  },
+  "beam": {
+   "objects": [],
+   "bbox": null
+  },
+  "rafter": {
+   "objects": [],
+   "bbox": null
+  },
+  "board": {
+   "objects": [],
+   "bbox": null
+  },
+  "tiles": {
+   "objects": [],
+   "bbox": null
+  }
+ },
+ "objects": [
+  {
+   "name": "3-装修层",
+   "type": "EMPTY",
+   "aca_type": "wall_root",
+   "layer": "wall",
+   "loc": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "雀替.3/2#3/3",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    8.36,
+    3.52,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    0.17251,
+    3.07,
+    0.48009
+   ],
+   "bbox_min": [
+    8.27375,
+    1.985,
+    4.48991
+   ],
+   "bbox_max": [
+    8.44626,
+    5.055,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.3/1#3/2",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    8.36,
+    0.0,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    0.17251,
+    3.07,
+    0.48009
+   ],
+   "bbox_min": [
+    8.27375,
+    -1.535,
+    4.48991
+   ],
+   "bbox_max": [
+    8.44626,
+    1.535,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.3/0#3/1",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    8.36,
+    -3.52,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    0.17251,
+    3.07,
+    0.48009
+   ],
+   "bbox_min": [
+    8.27375,
+    -5.055,
+    4.48991
+   ],
+   "bbox_max": [
+    8.44626,
+    -1.985,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.2/3#3/3",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    5.72,
+    5.28,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    4.83,
+    0.1725,
+    0.48009
+   ],
+   "bbox_min": [
+    3.305,
+    5.19375,
+    4.48991
+   ],
+   "bbox_max": [
+    8.135,
+    5.36625,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.2/0#3/0",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    5.72,
+    -5.28,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    4.83,
+    0.1725,
+    0.48009
+   ],
+   "bbox_min": [
+    3.305,
+    -5.36625,
+    4.48991
+   ],
+   "bbox_max": [
+    8.135,
+    -5.19375,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.1/3#2/3",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    0.0,
+    5.28,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    5.71,
+    0.1725,
+    0.48009
+   ],
+   "bbox_min": [
+    -2.855,
+    5.19375,
+    4.48991
+   ],
+   "bbox_max": [
+    2.855,
+    5.36625,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.1/0#2/0",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    0.0,
+    -5.28,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    5.71,
+    0.1725,
+    0.48009
+   ],
+   "bbox_min": [
+    -2.855,
+    -5.36625,
+    4.48991
+   ],
+   "bbox_max": [
+    2.855,
+    -5.19375,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.0/3#1/3",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    -5.72,
+    5.28,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    4.83,
+    0.1725,
+    0.48009
+   ],
+   "bbox_min": [
+    -8.135,
+    5.19375,
+    4.48991
+   ],
+   "bbox_max": [
+    -3.305,
+    5.36625,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.0/2#0/3",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    -8.36,
+    3.52,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    0.17251,
+    3.07,
+    0.48009
+   ],
+   "bbox_min": [
+    -8.44626,
+    1.985,
+    4.48991
+   ],
+   "bbox_max": [
+    -8.27375,
+    5.055,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.0/1#0/2",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    -8.36,
+    0.0,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    0.17251,
+    3.07,
+    0.48009
+   ],
+   "bbox_min": [
+    -8.44626,
+    -1.535,
+    4.48991
+   ],
+   "bbox_max": [
+    -8.27375,
+    1.535,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.0/0#1/0",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    -5.72,
+    -5.28,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    4.83,
+    0.1725,
+    0.48009
+   ],
+   "bbox_min": [
+    -8.135,
+    -5.36625,
+    4.48991
+   ],
+   "bbox_max": [
+    -3.305,
+    -5.19375,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "雀替.0/0#0/1",
+   "type": "MESH",
+   "aca_type": "queti",
+   "layer": "wall",
+   "loc": [
+    -8.36,
+    -3.52,
+    4.97
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 738,
+   "polys": 692,
+   "bbox_size": [
+    0.17251,
+    3.07,
+    0.48009
+   ],
+   "bbox_min": [
+    -8.44626,
+    -5.055,
+    4.48991
+   ],
+   "bbox_max": [
+    -8.27375,
+    -1.985,
+    4.97
+   ],
+   "mats": [
+    "彩画.雀替.长",
+    "Paint.Blue.Dark",
+    "Paint.Blue.Light",
+    "Paint.Green.Dark",
+    "Paint.Green.Light",
+    "Paint.Gold",
+    "Paint.Black",
+    "Paint.Red"
+   ]
+  },
+  {
+   "name": "2-柱网层",
+   "type": "EMPTY",
+   "aca_type": "floor",
+   "layer": "floor",
+   "loc": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "额枋.3/2#3/3",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    3.52,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    0.384,
+    3.52,
+    0.96
+   ],
+   "bbox_min": [
+    8.168,
+    1.76,
+    4.969
+   ],
+   "bbox_max": [
+    8.552,
+    5.28,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.007",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    5.265,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.24,
+    0.48,
+    0.384
+   ],
+   "bbox_min": [
+    8.24,
+    5.265,
+    5.545
+   ],
+   "bbox_max": [
+    8.48,
+    5.745,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.3/1#3/2",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    0.0,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    0.384,
+    3.52,
+    0.96
+   ],
+   "bbox_min": [
+    8.168,
+    -1.76,
+    4.969
+   ],
+   "bbox_max": [
+    8.552,
+    1.76,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.3/0#3/1",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -3.52,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    0.384,
+    3.52,
+    0.96
+   ],
+   "bbox_min": [
+    8.168,
+    -5.28,
+    4.969
+   ],
+   "bbox_max": [
+    8.552,
+    -1.76,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.006",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -5.265,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.24,
+    0.48,
+    0.384
+   ],
+   "bbox_min": [
+    8.24,
+    -5.745,
+    5.545
+   ],
+   "bbox_max": [
+    8.48,
+    -5.265,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.2/3#3/3",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    5.72,
+    5.28,
+    5.689
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    3.08,
+    5.088,
+    4.969
+   ],
+   "bbox_max": [
+    8.36,
+    5.472,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.005",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.345,
+    5.28,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.48,
+    0.24,
+    0.384
+   ],
+   "bbox_min": [
+    8.345,
+    5.16,
+    5.545
+   ],
+   "bbox_max": [
+    8.825,
+    5.4,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.2/2#3/2",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    5.72,
+    1.76,
+    5.689
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    3.08,
+    1.568,
+    4.969
+   ],
+   "bbox_max": [
+    8.36,
+    1.952,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.2/1#3/1",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    5.72,
+    -1.76,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    3.08,
+    -1.952,
+    4.969
+   ],
+   "bbox_max": [
+    8.36,
+    -1.568,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.2/0#3/0",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    5.72,
+    -5.28,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    3.08,
+    -5.472,
+    4.969
+   ],
+   "bbox_max": [
+    8.36,
+    -5.088,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.004",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.345,
+    -5.28,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.48,
+    0.24,
+    0.384
+   ],
+   "bbox_min": [
+    8.345,
+    -5.4,
+    5.545
+   ],
+   "bbox_max": [
+    8.825,
+    -5.16,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.1/3#2/3",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    0.0,
+    5.28,
+    5.689
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    6.16,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -3.08,
+    5.088,
+    4.969
+   ],
+   "bbox_max": [
+    3.08,
+    5.472,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.1/2#2/2",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    0.0,
+    1.76,
+    5.689
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    6.16,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -3.08,
+    1.568,
+    4.969
+   ],
+   "bbox_max": [
+    3.08,
+    1.952,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.1/1#2/1",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    0.0,
+    -1.76,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    6.16,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -3.08,
+    -1.952,
+    4.969
+   ],
+   "bbox_max": [
+    3.08,
+    -1.568,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.1/0#2/0",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    0.0,
+    -5.28,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    6.16,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -3.08,
+    -5.472,
+    4.969
+   ],
+   "bbox_max": [
+    3.08,
+    -5.088,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.0/3#1/3",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -5.72,
+    5.28,
+    5.689
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -8.36,
+    5.088,
+    4.969
+   ],
+   "bbox_max": [
+    -3.08,
+    5.472,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.003",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.345,
+    5.28,
+    5.929
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.48,
+    0.24,
+    0.384
+   ],
+   "bbox_min": [
+    -8.825,
+    5.16,
+    5.545
+   ],
+   "bbox_max": [
+    -8.345,
+    5.4,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.0/2#1/2",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -5.72,
+    1.76,
+    5.689
+   ],
+   "rot": [
+    -0.0,
+    0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -8.36,
+    1.568,
+    4.969
+   ],
+   "bbox_max": [
+    -3.08,
+    1.952,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.0/2#0/3",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    3.52,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    0.384,
+    3.52,
+    0.96
+   ],
+   "bbox_min": [
+    -8.552,
+    1.76,
+    4.969
+   ],
+   "bbox_max": [
+    -8.168,
+    5.28,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.002",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    5.265,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.24,
+    0.48,
+    0.384
+   ],
+   "bbox_min": [
+    -8.48,
+    5.265,
+    5.545
+   ],
+   "bbox_max": [
+    -8.24,
+    5.745,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.0/1#1/1",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -5.72,
+    -1.76,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -8.36,
+    -1.952,
+    4.969
+   ],
+   "bbox_max": [
+    -3.08,
+    -1.568,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.0/1#0/2",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    0.0,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    0.384,
+    3.52,
+    0.96
+   ],
+   "bbox_min": [
+    -8.552,
+    -1.76,
+    4.969
+   ],
+   "bbox_max": [
+    -8.168,
+    1.76,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "额枋.0/0#1/0",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -5.72,
+    -5.28,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    5.28,
+    0.384,
+    0.96
+   ],
+   "bbox_min": [
+    -8.36,
+    -5.472,
+    4.969
+   ],
+   "bbox_max": [
+    -3.08,
+    -5.088,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.345,
+    -5.28,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.48,
+    0.24,
+    0.384
+   ],
+   "bbox_min": [
+    -8.825,
+    -5.4,
+    5.545
+   ],
+   "bbox_max": [
+    -8.345,
+    -5.16,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "额枋.0/0#0/1",
+   "type": "MESH",
+   "aca_type": "fang",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -3.52,
+    5.689
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 244,
+   "polys": 240,
+   "bbox_size": [
+    0.384,
+    3.52,
+    0.96
+   ],
+   "bbox_min": [
+    -8.552,
+    -5.28,
+    4.969
+   ],
+   "bbox_max": [
+    -8.168,
+    -1.76,
+    5.929
+   ],
+   "mats": [
+    "Plate.Grass",
+    "Plate.Head",
+    "Paint.Fang.XL",
+    "Paint.Fang.L",
+    "Paint.Fang.M",
+    "Paint.Fang.S",
+    "Paint.Fang.Alt.XL",
+    "Paint.Fang.Alt..L",
+    "Paint.Fang.Alt..M",
+    "Paint.Fang.Alt..S"
+   ]
+  },
+  {
+   "name": "霸王拳.001",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -5.265,
+    5.929
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 550,
+   "polys": 469,
+   "bbox_size": [
+    0.24,
+    0.48,
+    0.384
+   ],
+   "bbox_min": [
+    -8.48,
+    -5.745,
+    5.545
+   ],
+   "bbox_max": [
+    -8.24,
+    -5.265,
+    5.929
+   ],
+   "mats": [
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "金枋.2/1#2/2",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    0.0,
+    5.786
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.23,
+    3.52,
+    0.278
+   ],
+   "bbox_min": [
+    2.965,
+    -1.76,
+    5.647
+   ],
+   "bbox_max": [
+    3.195,
+    1.76,
+    5.925
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Brown"
+   ]
+  },
+  {
+   "name": "金枋.1/1#1/2",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    0.0,
+    5.786
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.23,
+    3.52,
+    0.278
+   ],
+   "bbox_min": [
+    -3.195,
+    -1.76,
+    5.647
+   ],
+   "bbox_max": [
+    -2.965,
+    1.76,
+    5.925
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Brown"
+   ]
+  },
+  {
+   "name": "穿插枋.2/3#2/2",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    3.52,
+    5.45
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.76,
+    1.0,
+    1.0
+   ],
+   "verts": 112,
+   "polys": 110,
+   "bbox_size": [
+    0.256,
+    4.17,
+    0.32
+   ],
+   "bbox_min": [
+    2.952,
+    1.435,
+    5.29
+   ],
+   "bbox_max": [
+    3.208,
+    5.605,
+    5.61
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "穿插枋.2/0#2/1",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -3.52,
+    5.45
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.76,
+    1.0,
+    1.0
+   ],
+   "verts": 112,
+   "polys": 110,
+   "bbox_size": [
+    0.256,
+    4.17,
+    0.32
+   ],
+   "bbox_min": [
+    2.952,
+    -5.605,
+    5.29
+   ],
+   "bbox_max": [
+    3.208,
+    -1.435,
+    5.61
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "穿插枋.1/3#1/2",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    3.52,
+    5.45
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    90.0
+   ],
+   "scale": [
+    1.76,
+    1.0,
+    1.0
+   ],
+   "verts": 112,
+   "polys": 110,
+   "bbox_size": [
+    0.256,
+    4.17,
+    0.32
+   ],
+   "bbox_min": [
+    -3.208,
+    1.435,
+    5.29
+   ],
+   "bbox_max": [
+    -2.952,
+    5.605,
+    5.61
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "穿插枋.1/0#1/1",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -3.52,
+    5.45
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    -90.0
+   ],
+   "scale": [
+    1.76,
+    1.0,
+    1.0
+   ],
+   "verts": 112,
+   "polys": 110,
+   "bbox_size": [
+    0.256,
+    4.17,
+    0.32
+   ],
+   "bbox_min": [
+    -3.208,
+    -5.605,
+    5.29
+   ],
+   "bbox_max": [
+    -2.952,
+    -1.435,
+    5.61
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Green.Dark",
+    "Paint.Gold",
+    "Paint.Green.Light",
+    "Paint.Black"
+   ]
+  },
+  {
+   "name": "柱子.3/3",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    8.135,
+    5.055,
+    1.0
+   ],
+   "bbox_max": [
+    8.585,
+    5.505,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.016",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    7.90996,
+    4.82995,
+    0.72
+   ],
+   "bbox_max": [
+    8.81005,
+    5.73004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.015",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    7.9823,
+    4.9023,
+    0.99995
+   ],
+   "bbox_max": [
+    8.7377,
+    5.6577,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.3/2",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    8.135,
+    1.535,
+    1.0
+   ],
+   "bbox_max": [
+    8.585,
+    1.985,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.012",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    7.90996,
+    1.30996,
+    0.72
+   ],
+   "bbox_max": [
+    8.81005,
+    2.21004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.011",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    7.9823,
+    1.3823,
+    0.99995
+   ],
+   "bbox_max": [
+    8.7377,
+    2.1377,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.3/1",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    8.135,
+    -1.985,
+    1.0
+   ],
+   "bbox_max": [
+    8.585,
+    -1.535,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.008",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    7.90996,
+    -2.21004,
+    0.72
+   ],
+   "bbox_max": [
+    8.81005,
+    -1.30996,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.007",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    7.9823,
+    -2.1377,
+    0.99995
+   ],
+   "bbox_max": [
+    8.7377,
+    -1.3823,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.3/0",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    8.135,
+    -5.505,
+    1.0
+   ],
+   "bbox_max": [
+    8.585,
+    -5.055,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.004",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    7.90996,
+    -5.73004,
+    0.72
+   ],
+   "bbox_max": [
+    8.81005,
+    -4.82995,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.003",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    8.36,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    7.9823,
+    -5.6577,
+    0.99995
+   ],
+   "bbox_max": [
+    8.7377,
+    -4.9023,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.2/3",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    2.855,
+    5.055,
+    1.0
+   ],
+   "bbox_max": [
+    3.305,
+    5.505,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.015",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    2.62995,
+    4.82995,
+    0.72
+   ],
+   "bbox_max": [
+    3.53005,
+    5.73004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.014",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    2.7023,
+    4.9023,
+    0.99995
+   ],
+   "bbox_max": [
+    3.4577,
+    5.6577,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.2/2",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    2.855,
+    1.535,
+    1.0
+   ],
+   "bbox_max": [
+    3.305,
+    1.985,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.011",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    2.62995,
+    1.30996,
+    0.72
+   ],
+   "bbox_max": [
+    3.53005,
+    2.21004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.010",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    2.7023,
+    1.3823,
+    0.99995
+   ],
+   "bbox_max": [
+    3.4577,
+    2.1377,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.2/1",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    2.855,
+    -1.985,
+    1.0
+   ],
+   "bbox_max": [
+    3.305,
+    -1.535,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.007",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    2.62995,
+    -2.21004,
+    0.72
+   ],
+   "bbox_max": [
+    3.53005,
+    -1.30996,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.006",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    2.7023,
+    -2.1377,
+    0.99995
+   ],
+   "bbox_max": [
+    3.4577,
+    -1.3823,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.2/0",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    2.855,
+    -5.505,
+    1.0
+   ],
+   "bbox_max": [
+    3.305,
+    -5.055,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.003",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    2.62995,
+    -5.73004,
+    0.72
+   ],
+   "bbox_max": [
+    3.53005,
+    -4.82995,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.002",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    3.08,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    2.7023,
+    -5.6577,
+    0.99995
+   ],
+   "bbox_max": [
+    3.4577,
+    -4.9023,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.1/3",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -3.305,
+    5.055,
+    1.0
+   ],
+   "bbox_max": [
+    -2.855,
+    5.505,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.014",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -3.53005,
+    4.82995,
+    0.72
+   ],
+   "bbox_max": [
+    -2.62995,
+    5.73004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.013",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -3.4577,
+    4.9023,
+    0.99995
+   ],
+   "bbox_max": [
+    -2.7023,
+    5.6577,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.1/2",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -3.305,
+    1.535,
+    1.0
+   ],
+   "bbox_max": [
+    -2.855,
+    1.985,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.010",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -3.53005,
+    1.30996,
+    0.72
+   ],
+   "bbox_max": [
+    -2.62995,
+    2.21004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.009",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -3.4577,
+    1.3823,
+    0.99995
+   ],
+   "bbox_max": [
+    -2.7023,
+    2.1377,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.1/1",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -3.305,
+    -1.985,
+    1.0
+   ],
+   "bbox_max": [
+    -2.855,
+    -1.535,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.006",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -3.53005,
+    -2.21004,
+    0.72
+   ],
+   "bbox_max": [
+    -2.62995,
+    -1.30996,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.005",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -3.4577,
+    -2.1377,
+    0.99995
+   ],
+   "bbox_max": [
+    -2.7023,
+    -1.3823,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.1/0",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -3.305,
+    -5.505,
+    1.0
+   ],
+   "bbox_max": [
+    -2.855,
+    -5.055,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.002",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -3.53005,
+    -5.73004,
+    0.72
+   ],
+   "bbox_max": [
+    -2.62995,
+    -4.82995,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.001",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -3.08,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -3.4577,
+    -5.6577,
+    0.99995
+   ],
+   "bbox_max": [
+    -2.7023,
+    -4.9023,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.0/3",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -8.585,
+    5.055,
+    1.0
+   ],
+   "bbox_max": [
+    -8.135,
+    5.505,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.013",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -8.81005,
+    4.82995,
+    0.72
+   ],
+   "bbox_max": [
+    -7.90996,
+    5.73004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.012",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -8.7377,
+    4.9023,
+    0.99995
+   ],
+   "bbox_max": [
+    -7.9823,
+    5.6577,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.0/2",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -8.585,
+    1.535,
+    1.0
+   ],
+   "bbox_max": [
+    -8.135,
+    1.985,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.009",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -8.81005,
+    1.30996,
+    0.72
+   ],
+   "bbox_max": [
+    -7.90996,
+    2.21004,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.008",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -8.7377,
+    1.3823,
+    0.99995
+   ],
+   "bbox_max": [
+    -7.9823,
+    2.1377,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.0/1",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -8.585,
+    -1.985,
+    1.0
+   ],
+   "bbox_max": [
+    -8.135,
+    -1.535,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.005",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -1.76,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -8.81005,
+    -2.21004,
+    0.72
+   ],
+   "bbox_max": [
+    -7.90996,
+    -1.30996,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase.004",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -1.76,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -8.7377,
+    -2.1377,
+    0.99995
+   ],
+   "bbox_max": [
+    -7.9823,
+    -1.3823,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "柱子.0/0",
+   "type": "MESH",
+   "aca_type": "pillar",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.45,
+    0.45,
+    4.93
+   ],
+   "bbox_min": [
+    -8.585,
+    -5.505,
+    1.0
+   ],
+   "bbox_max": [
+    -8.135,
+    -5.055,
+    5.93
+   ],
+   "mats": [
+    "Paint.Red",
+    "Paint.Pillar.Head"
+   ]
+  },
+  {
+   "name": "柱顶石.001",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -5.28,
+    0.87
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 24,
+   "polys": 26,
+   "bbox_size": [
+    0.90009,
+    0.90009,
+    0.3
+   ],
+   "bbox_min": [
+    -8.81005,
+    -5.73004,
+    0.72
+   ],
+   "bbox_max": [
+    -7.90996,
+    -4.82995,
+    1.02
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "PlainColumnBase",
+   "type": "MESH",
+   "aca_type": "",
+   "layer": "floor",
+   "loc": [
+    -8.36,
+    -5.28,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    0.72828,
+    0.72828,
+    0.72828
+   ],
+   "verts": 96,
+   "polys": 82,
+   "bbox_size": [
+    0.7554,
+    0.7554,
+    0.21848
+   ],
+   "bbox_min": [
+    -8.7377,
+    -5.6577,
+    0.99995
+   ],
+   "bbox_max": [
+    -7.9823,
+    -4.9023,
+    1.21843
+   ],
+   "mats": [
+    "Stone"
+   ]
+  },
+  {
+   "name": "1-台基层",
+   "type": "EMPTY",
+   "aca_type": "base_root",
+   "layer": "platform",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "台明",
+   "type": "MESH",
+   "aca_type": "platform",
+   "layer": "platform",
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "verts": 632,
+   "polys": 682,
+   "bbox_size": [
+    18.98,
+    12.82,
+    1.0
+   ],
+   "bbox_min": [
+    -9.49,
+    -6.41,
+    0.0
+   ],
+   "bbox_max": [
+    9.49,
+    6.41,
+    1.0
+   ],
+   "mats": [
+    "Rock",
+    "SquareBrick",
+    "BrickHorizontal"
+   ]
+  }
+ ],
+ "bbox": [
+  -9.49,
+  -6.41,
+  0.0,
+  9.49,
+  6.41,
+  5.93
+ ],
+ "derived": {
+  "x_total": 16.720001,
+  "y_total": 10.559999,
+  "dg_total": 0,
+  "qiao_point": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "platform_h": 1.0
+ },
+ "status": "OK",
+ "requested": {}
+}

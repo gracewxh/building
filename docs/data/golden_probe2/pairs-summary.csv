@@ -1,0 +1,4 @@
+﻿template,instance,grid_index,seq,rafter_seq,direction,tile_cols,tile_rows,is_corner,is_simple,tw,H_dly,c_lo,c_hi,c_mid,DK,roof_style,dg_style,use_dg,use_pingbanfang,chong,qiqiao,paired
+三间庑殿带月台,三间庑殿,1,9,8,X,28,18,False,False,0.387377,6.6,4.052868,4.440245,4.246556,0.08,1,2,True,True,3.0,4.0,True
+三间庑殿带月台,三间庑殿,1,9,8,Y,20,17,False,False,0.387377,3.52,4.033852,4.421228,4.22754,0.08,1,2,True,True,3.0,4.0,True
+三间悬山,三间悬山,1,18,17,X,24,19,False,False,0.309902,7.584,-0.301303,0.008599,-0.146352,0.064,3,2,True,True,3.0,4.0,True

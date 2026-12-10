@@ -1,0 +1,1399 @@
+{
+ "template": "楼阁示例-D",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 113.03,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.068,
+  "pillar_diameter": 0.408,
+  "combo_type": "combo_main",
+  "pillar_height": 3.876,
+  "platform_height": 0.78,
+  "platform_extend": 1.14,
+  "x_rooms": 7,
+  "x_1": 5.236,
+  "x_2": 4.488,
+  "x_3": 4.488,
+  "x_4": 1.496,
+  "y_rooms": 5,
+  "y_1": 4.488,
+  "y_2": 2.992,
+  "y_3": 1.496,
+  "template_name": "楼阁示例D",
+  "combo_floor_height": 0.0,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": true,
+  "is_showBeam": true,
+  "is_showRafter": true,
+  "is_showTiles": true,
+  "is_showBalcony": true,
+  "use_terrace": false,
+  "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,3/5,4/0,4/1,4/2,4/3,4/4,4/5,5/0,5/1,5/2,5/3,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+  "use_smallfang": false,
+  "pillar_insert": 0.0,
+  "maindoor_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F4231D5088>>"
+  ],
+  "wall_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341608>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341698>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341728>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F4233417B8>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341848>>"
+  ],
+  "paint_style": 1,
+  "use_balcony_railing": false,
+  "use_dg": true,
+  "use_pingbanfang": true,
+  "dg_style": 5,
+  "dg_extend": 0.57375,
+  "dg_height": 1.26225,
+  "dk_scale": 1.5,
+  "dg_gap": 2.0,
+  "dg_withbeam": false,
+  "roof_style": 5,
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 2,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 0.544,
+  "luding_rafterspan": 0.204,
+  "juzhe": 0,
+  "roof_height": 3.0,
+  "tile_scale": 1.0,
+  "tile_color": 1,
+  "tile_alt_color": 1,
+  "tile_width": 0.329271,
+  "tile_length": 0.424994,
+  "paoshou_count": 6,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "loggia_sign": null,
+  "juzhe_var": 0.1,
+  "dg_scale": [
+   1.275,
+   1.275,
+   1.275
+  ],
+  "roof_qiao_point": [
+   15.419297,
+   9.061297,
+   0.357
+  ],
+  "tile_width_real": 0.333745,
+  "hidden_ids": "fang#1/1#1/2,fang#1/1#2/1,fang#1/2#1/3,fang#1/3#1/4,fang#1/4#2/4,fang#2/1#3/1,fang#2/4#3/4,fang#3/1#4/1,fang#3/4#4/4,fang#4/1#5/1,fang#4/4#5/4,fang#5/1#6/1,fang#5/4#6/4,fang#6/1#6/2,fang#6/2#6/3,fang#6/3#6/4,pillar#1/1,pillar#1/2,pillar#1/3,pillar#1/4,pillar#2/1,pillar#2/2,pillar#2/3,pillar#2/4,pillar#3/1,pillar#3/2,pillar#3/3,pillar#3/4,pillar#4/1,pillar#4/2,pillar#4/3,pillar#4/4,pillar#5/1,pillar#5/2,pillar#5/3,pillar#5/4,pillar#6/1,pillar#6/2,pillar#6/3,pillar#6/4"
+ },
+ "buildings": {
+  "楼阁示例D": {
+   "aca_id": "f7f4d0cf-985f-11f0-b8ef-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_main",
+    "pillar_height": 3.876,
+    "platform_height": 0.78,
+    "platform_extend": 1.14,
+    "x_rooms": 7,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 1.496,
+    "y_rooms": 5,
+    "y_1": 4.488,
+    "y_2": 2.992,
+    "y_3": 1.496,
+    "template_name": "楼阁示例D",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,3/5,4/0,4/1,4/2,4/3,4/4,4/5,5/0,5/1,5/2,5/3,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "maindoor_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F4231D5088>>"
+    ],
+    "wall_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341608>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341698>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341728>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F4233417B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D\", name=\"\", address=0x000002F423341848>>"
+    ],
+    "paint_style": 1,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 5,
+    "dg_extend": 0.57375,
+    "dg_height": 1.26225,
+    "dk_scale": 1.5,
+    "dg_gap": 2.0,
+    "dg_withbeam": false,
+    "roof_style": 5,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 2,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 0.204,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 1,
+    "tile_alt_color": 1,
+    "tile_width": 0.329271,
+    "tile_length": 0.424994,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "loggia_sign": null,
+    "juzhe_var": 0.1,
+    "dg_scale": [
+     1.275,
+     1.275,
+     1.275
+    ],
+    "roof_qiao_point": [
+     15.419297,
+     9.061297,
+     0.357
+    ],
+    "tile_width_real": 0.333745,
+    "hidden_ids": "fang#1/1#1/2,fang#1/1#2/1,fang#1/2#1/3,fang#1/3#1/4,fang#1/4#2/4,fang#2/1#3/1,fang#2/4#3/4,fang#3/1#4/1,fang#3/4#4/4,fang#4/1#5/1,fang#4/4#5/4,fang#5/1#6/1,fang#5/4#6/4,fang#6/1#6/2,fang#6/2#6/3,fang#6/3#6/4,pillar#1/1,pillar#1/2,pillar#1/3,pillar#1/4,pillar#2/1,pillar#2/2,pillar#2/3,pillar#2/4,pillar#3/1,pillar#3/2,pillar#3/3,pillar#3/4,pillar#4/1,pillar#4/2,pillar#4/3,pillar#4/4,pillar#5/1,pillar#5/2,pillar#5/3,pillar#5/4,pillar#6/1,pillar#6/2,pillar#6/3,pillar#6/4"
+   }
+  },
+  "楼阁示例D.平坐": {
+   "aca_id": "8afdcb30-9864-11f0-a364-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_pingzuo",
+    "pillar_height": 1.971,
+    "platform_height": 0.0,
+    "platform_extend": 0.204,
+    "x_rooms": 7,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 0.476,
+    "y_rooms": 5,
+    "y_1": 4.488,
+    "y_2": 2.992,
+    "y_3": 0.476,
+    "template_name": "楼阁示例D.平坐",
+    "combo_parent": "b2928d3d-9861-11f0-9fb0-a841f4d3e2cf",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": false,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,3/5,4/0,4/1,4/2,4/3,4/4,4/5,5/0,5/1,5/2,5/3,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+    "use_smallfang": false,
+    "pillar_insert": -1.393,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB50C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5158>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB51E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5278>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5308>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5398>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5428>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB54B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5548>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB55D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5668>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB56F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5788>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5818>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB58A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5938>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB59C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5A58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5AE8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5B78>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5C08>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5C98>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5D28>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41AFB5DB8>>"
+    ],
+    "maindoor_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F421714908>>"
+    ],
+    "wall_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EB08>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EB98>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EC28>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0ECB8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0ED48>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EDD8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EE68>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EEF8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0EF88>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F018>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F0A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F138>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F1C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F258>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F2E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F378>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F408>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F498>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F528>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F5B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F648>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F6D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F768>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F7F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F888>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F918>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F41BE0F9A8>>"
+    ],
+    "geshan_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F421714688>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F421714718>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F4217147A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.平坐\", name=\"\", address=0x000002F421714838>>"
+    ],
+    "paint_style": 1,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 5,
+    "dg_extend": 0.57375,
+    "dg_height": 1.319625,
+    "dk_scale": 1.5,
+    "dg_gap": 2.0,
+    "dg_withbeam": false,
+    "roof_style": 9,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 4,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 0.816,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 1,
+    "tile_alt_color": 1,
+    "tile_width": 0.329,
+    "tile_length": 0.425,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "loggia_sign": null,
+    "juzhe_var": 0.1,
+    "dg_scale": [
+     1.275,
+     1.275,
+     1.275
+    ],
+    "hidden_ids": "fang#1/1#2/1,fang#1/4#2/4,fang#2/1#3/1,fang#2/4#3/4,fang#3/1#4/1,fang#3/4#4/4,fang#4/1#5/1,fang#4/4#5/4,fang#5/1#6/1,fang#5/4#6/4,pillar#1/1,pillar#1/2,pillar#1/3,pillar#1/4,pillar#2/1,pillar#2/2,pillar#2/3,pillar#2/4,pillar#3/1,pillar#3/2,pillar#3/3,pillar#3/4,pillar#4/1,pillar#4/2,pillar#4/3,pillar#4/4,pillar#5/1,pillar#5/2,pillar#5/3,pillar#5/4,pillar#6/1,pillar#6/2,pillar#6/3,pillar#6/4"
+   }
+  },
+  "楼阁示例D.重楼": {
+   "aca_id": "b2928d3d-9861-11f0-9fb0-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_multi_floor",
+    "pillar_height": 3.74,
+    "platform_height": 0.136,
+    "platform_extend": 0.204,
+    "x_rooms": 7,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 1.292,
+    "y_rooms": 5,
+    "y_1": 4.488,
+    "y_2": 2.992,
+    "y_3": 1.292,
+    "template_name": "楼阁示例D.重楼",
+    "combo_parent": "f7f4d0cf-985f-11f0-b8ef-a841f4d3e2cf",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,3/5,4/0,4/1,4/2,4/3,4/4,4/5,5/0,5/1,5/2,5/3,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+    "use_smallfang": false,
+    "pillar_insert": -1.393,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58108>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58198>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58228>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C582B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58348>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C583D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58468>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C584F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58588>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58618>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C586A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58738>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C587C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58858>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C588E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58978>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58A08>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58A98>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58B28>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58BB8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58C48>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58CD8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58D68>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F421C58DF8>>"
+    ],
+    "wall_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F42C8D2B08>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F42C8D2B98>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F42C8D2C28>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F42C8D2CB8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F42C8D2D48>>"
+    ],
+    "geshan_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F41892BD88>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F41892BE18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼\", name=\"\", address=0x000002F41892BEA8>>"
+    ],
+    "paint_style": 1,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 5,
+    "dg_extend": 0.57375,
+    "dg_height": 1.26225,
+    "dk_scale": 1.5,
+    "dg_gap": 2.0,
+    "dg_withbeam": false,
+    "roof_style": 5,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 2,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 0.816,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 1,
+    "tile_alt_color": 1,
+    "tile_width": 0.329271,
+    "tile_length": 0.424994,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "loggia_sign": null,
+    "juzhe_var": 0.1,
+    "dg_scale": [
+     1.275,
+     1.275,
+     1.275
+    ],
+    "roof_qiao_point": [
+     15.220053,
+     8.862053,
+     0.357
+    ],
+    "tile_width_real": 0.336093,
+    "hidden_ids": "fang#1/1#1/2,fang#1/1#2/1,fang#1/2#1/3,fang#1/3#1/4,fang#1/4#2/4,fang#2/1#3/1,fang#2/4#3/4,fang#3/1#4/1,fang#3/4#4/4,fang#4/1#5/1,fang#4/4#5/4,fang#5/1#6/1,fang#5/4#6/4,fang#6/1#6/2,fang#6/2#6/3,fang#6/3#6/4"
+   }
+  },
+  "楼阁示例D.重楼.001": {
+   "aca_id": "8afe677f-9864-11f0-a898-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_multi_floor",
+    "pillar_height": 3.74,
+    "platform_height": 0.0,
+    "platform_extend": 0.204,
+    "x_rooms": 7,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 1.492,
+    "y_rooms": 5,
+    "y_1": 4.488,
+    "y_2": 2.992,
+    "y_3": 1.492,
+    "template_name": "楼阁示例D.重楼.001",
+    "combo_parent": "8afdcb30-9864-11f0-a364-a841f4d3e2cf",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": false,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,3/5,4/0,4/1,4/2,4/3,4/4,4/5,5/0,5/1,5/2,5/3,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A088>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A118>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A1A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A238>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A2C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A358>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A3E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A478>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A508>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A598>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A628>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A6B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A748>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A7D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A868>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A8F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260A988>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260AA18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260AAA8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260AB38>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260ABC8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260AC58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260ACE8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F43260AD78>>"
+    ],
+    "wall_list": [],
+    "geshan_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD608>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD698>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD728>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD7B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD848>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD8D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD968>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BD9F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDA88>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDB18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDBA8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDC38>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDCC8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDD58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDDE8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重楼.001\", name=\"\", address=0x000002F4326BDE78>>"
+    ],
+    "paint_style": 1,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 5,
+    "dg_extend": 0.57375,
+    "dg_height": 1.26225,
+    "dk_scale": 1.5,
+    "dg_gap": 2.0,
+    "dg_withbeam": false,
+    "roof_style": 5,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 2,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 0.748,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 1,
+    "tile_alt_color": 1,
+    "tile_width": 0.329271,
+    "tile_length": 0.424994,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "loggia_sign": null,
+    "juzhe_var": 0.1,
+    "dg_scale": [
+     1.275,
+     1.275,
+     1.275
+    ],
+    "roof_qiao_point": [
+     15.419748,
+     9.061749,
+     0.357
+    ],
+    "tile_width_real": 0.333211,
+    "hidden_ids": "fang#1/1#1/2,fang#1/1#2/1,fang#1/2#1/3,fang#1/3#1/4,fang#1/4#2/4,fang#2/1#3/1,fang#2/4#3/4,fang#3/1#4/1,fang#3/4#4/4,fang#4/1#5/1,fang#4/4#5/4,fang#5/1#6/1,fang#5/4#6/4,fang#6/1#6/2,fang#6/2#6/3,fang#6/3#6/4,pillar#1/1,pillar#1/2,pillar#1/3,pillar#1/4,pillar#2/1,pillar#2/2,pillar#2/3,pillar#2/4,pillar#3/1,pillar#3/2,pillar#3/3,pillar#3/4,pillar#4/1,pillar#4/2,pillar#4/3,pillar#4/4,pillar#5/1,pillar#5/2,pillar#5/3,pillar#5/4,pillar#6/1,pillar#6/2,pillar#6/3,pillar#6/4"
+   }
+  },
+  "楼阁示例D.重檐": {
+   "aca_id": "17c1f2c2-9865-11f0-991e-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_double_eave",
+    "pillar_height": 1.937,
+    "platform_height": 0.0,
+    "platform_extend": 0.204,
+    "x_rooms": 7,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 0.744,
+    "y_rooms": 5,
+    "y_1": 4.488,
+    "y_2": 2.992,
+    "y_3": 0.744,
+    "template_name": "楼阁示例D.重檐",
+    "combo_parent": "8afe677f-9864-11f0-a898-a841f4d3e2cf",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": false,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/2,2/3,2/4,2/5,3/0,3/1,3/2,3/3,3/4,3/5,4/0,4/1,4/2,4/3,4/4,4/5,5/0,5/1,5/2,5/3,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6088>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6118>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C61A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6238>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C62C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6358>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C63E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6478>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6508>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6598>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6628>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C66B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6748>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C67D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6868>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C68F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6988>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6A18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6AA8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6B38>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6BC8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6C58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6CE8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4409C6D78>>"
+    ],
+    "maindoor_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4311E3388>>"
+    ],
+    "wall_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D608>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D698>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D728>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D7B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D848>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D8D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D968>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545D9F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DA88>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DB18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DBA8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DC38>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DCC8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DD58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DDE8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DE78>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DF08>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545DF98>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E028>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E0B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E148>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E1D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E268>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E2F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E388>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E418>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F43545E4A8>>"
+    ],
+    "geshan_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4311E3888>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4311E3918>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4311E39A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例D.重檐\", name=\"\", address=0x000002F4311E3A38>>"
+    ],
+    "paint_style": 1,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 5,
+    "dg_extend": 0.57375,
+    "dg_height": 1.26225,
+    "dk_scale": 1.5,
+    "dg_gap": 2.0,
+    "dg_withbeam": false,
+    "roof_style": 2,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 8,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 0.748,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 1,
+    "tile_alt_color": 1,
+    "tile_width": 0.329271,
+    "tile_length": 0.424994,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "loggia_sign": null,
+    "juzhe_var": 0.1,
+    "dg_scale": [
+     1.275,
+     1.275,
+     1.275
+    ],
+    "roof_qiao_point": [
+     14.67398,
+     8.315979,
+     0.357
+    ],
+    "tile_width_real": 0.338556,
+    "hidden_ids": "pillar#1/1,pillar#1/2,pillar#1/3,pillar#1/4,pillar#2/1,pillar#2/2,pillar#2/3,pillar#2/4,pillar#3/1,pillar#3/2,pillar#3/3,pillar#3/4,pillar#4/1,pillar#4/2,pillar#4/3,pillar#4/4,pillar#5/1,pillar#5/2,pillar#5/3,pillar#5/4,pillar#6/1,pillar#6/2,pillar#6/3,pillar#6/4"
+   }
+  }
+ },
+ "calls": {
+  "dataPurlin.getPurlinPos": {
+   "count": 16,
+   "records": [
+    {
+     "seq": 1,
+     "dur_ms": 0.07,
+     "stack": [
+      "buildBeamFrame:458#楼阁示例D",
+      "buildRoof:70#楼阁示例D",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "f7f4d0cf-985f-11f0-b8ef-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.66375,
+       7.30575,
+       0.136
+      ],
+      [
+       13.09,
+       6.732,
+       0.422875
+      ],
+      [
+       12.886,
+       6.528,
+       0.524875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o1"
+    },
+    {
+     "seq": 2,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildBeamFrame:473#楼阁示例D",
+      "buildRoof:70#楼阁示例D",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "f7f4d0cf-985f-11f0-b8ef-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.66375,
+       7.30575,
+       0.136
+      ],
+      [
+       13.09,
+       6.732,
+       0.422875
+      ],
+      [
+       12.886,
+       6.528,
+       0.524875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 3,
+     "dur_ms": 0.05,
+     "stack": [
+      "__buildRafterFrame:2048#楼阁示例D",
+      "buildRoof:75#楼阁示例D",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "f7f4d0cf-985f-11f0-b8ef-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.66375,
+       7.30575,
+       0.136
+      ],
+      [
+       13.09,
+       6.732,
+       0.422875
+      ],
+      [
+       12.886,
+       6.528,
+       0.524875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o3"
+    },
+    {
+     "seq": 4,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildTile:51#楼阁示例D",
+      "buildRoof:80#楼阁示例D",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "f7f4d0cf-985f-11f0-b8ef-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.66375,
+       7.30575,
+       0.136
+      ],
+      [
+       13.09,
+       6.732,
+       0.422875
+      ],
+      [
+       12.886,
+       6.528,
+       0.524875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o4"
+    },
+    {
+     "seq": 5,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildBeamFrame:458#楼阁示例D.重楼",
+      "buildRoof:70#楼阁示例D.重楼",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "b2928d3d-9861-11f0-9fb0-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.459749,
+       7.10175,
+       0.136
+      ],
+      [
+       12.886,
+       6.528,
+       0.422875
+      ],
+      [
+       12.07,
+       5.712,
+       0.830875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o5"
+    },
+    {
+     "seq": 6,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildBeamFrame:473#楼阁示例D.重楼",
+      "buildRoof:70#楼阁示例D.重楼",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "b2928d3d-9861-11f0-9fb0-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.459749,
+       7.10175,
+       0.136
+      ],
+      [
+       12.886,
+       6.528,
+       0.422875
+      ],
+      [
+       12.07,
+       5.712,
+       0.830875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o6"
+    },
+    {
+     "seq": 7,
+     "dur_ms": 0.05,
+     "stack": [
+      "__buildRafterFrame:2048#楼阁示例D.重楼",
+      "buildRoof:75#楼阁示例D.重楼",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "b2928d3d-9861-11f0-9fb0-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.459749,
+       7.10175,
+       0.136
+      ],
+      [
+       12.886,
+       6.528,
+       0.422875
+      ],
+      [
+       12.07,
+       5.712,
+       0.830875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o7"
+    },
+    {
+     "seq": 8,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildTile:51#楼阁示例D.重楼",
+      "buildRoof:80#楼阁示例D.重楼",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "b2928d3d-9861-11f0-9fb0-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.459749,
+       7.10175,
+       0.136
+      ],
+      [
+       12.886,
+       6.528,
+       0.422875
+      ],
+      [
+       12.07,
+       5.712,
+       0.830875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o8"
+    },
+    {
+     "seq": 9,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildBeamFrame:458#楼阁示例D.重楼.001",
+      "buildRoof:70#楼阁示例D.重楼.001",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼.001"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "8afe677f-9864-11f0-a898-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.65975,
+       7.30175,
+       0.136
+      ],
+      [
+       13.085999,
+       6.728,
+       0.422875
+      ],
+      [
+       12.337999,
+       5.98,
+       0.796875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o9"
+    },
+    {
+     "seq": 10,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildBeamFrame:473#楼阁示例D.重楼.001",
+      "buildRoof:70#楼阁示例D.重楼.001",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼.001"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "8afe677f-9864-11f0-a898-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.65975,
+       7.30175,
+       0.136
+      ],
+      [
+       13.085999,
+       6.728,
+       0.422875
+      ],
+      [
+       12.337999,
+       5.98,
+       0.796875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o10"
+    },
+    {
+     "seq": 11,
+     "dur_ms": 0.05,
+     "stack": [
+      "__buildRafterFrame:2048#楼阁示例D.重楼.001",
+      "buildRoof:75#楼阁示例D.重楼.001",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼.001"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "8afe677f-9864-11f0-a898-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.65975,
+       7.30175,
+       0.136
+      ],
+      [
+       13.085999,
+       6.728,
+       0.422875
+      ],
+      [
+       12.337999,
+       5.98,
+       0.796875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11"
+    },
+    {
+     "seq": 12,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildTile:51#楼阁示例D.重楼.001",
+      "buildRoof:80#楼阁示例D.重楼.001",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重楼.001"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "8afe677f-9864-11f0-a898-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       13.65975,
+       7.30175,
+       0.136
+      ],
+      [
+       13.085999,
+       6.728,
+       0.422875
+      ],
+      [
+       12.337999,
+       5.98,
+       0.796875
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o12"
+    },
+    {
+     "seq": 13,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildBeamFrame:458#楼阁示例D.重檐",
+      "buildRoof:70#楼阁示例D.重檐",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重檐"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "17c1f2c2-9865-11f0-991e-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       12.911751,
+       6.55375,
+       0.136
+      ],
+      [
+       12.338,
+       5.98,
+       0.422875
+      ],
+      [
+       10.843,
+       4.485,
+       1.170375
+      ],
+      [
+       9.348001,
+       2.99,
+       2.216875
+      ],
+      [
+       10.299,
+       1.495,
+       3.412875
+      ],
+      [
+       10.299,
+       0.0,
+       4.758375
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o13"
+    },
+    {
+     "seq": 14,
+     "dur_ms": 0.07,
+     "stack": [
+      "buildBeamFrame:473#楼阁示例D.重檐",
+      "buildRoof:70#楼阁示例D.重檐",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重檐"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "17c1f2c2-9865-11f0-991e-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       12.911751,
+       6.55375,
+       0.136
+      ],
+      [
+       12.338,
+       5.98,
+       0.422875
+      ],
+      [
+       10.843,
+       4.485,
+       1.170375
+      ],
+      [
+       9.348001,
+       2.99,
+       2.216875
+      ],
+      [
+       10.299,
+       1.495,
+       3.412875
+      ],
+      [
+       10.299,
+       0.0,
+       4.758375
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o14"
+    },
+    {
+     "seq": 15,
+     "dur_ms": 0.06,
+     "stack": [
+      "__buildRafterFrame:2048#楼阁示例D.重檐",
+      "buildRoof:75#楼阁示例D.重檐",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重檐"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "17c1f2c2-9865-11f0-991e-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       12.911751,
+       6.55375,
+       0.136
+      ],
+      [
+       12.338,
+       5.98,
+       0.422875
+      ],
+      [
+       10.843,
+       4.485,
+       1.170375
+      ],
+      [
+       9.348001,
+       2.99,
+       2.216875
+      ],
+      [
+       10.299,
+       1.495,
+       3.412875
+      ],
+      [
+       10.299,
+       0.0,
+       4.758375
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o15"
+    },
+    {
+     "seq": 16,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildTile:51#楼阁示例D.重檐",
+      "buildRoof:80#楼阁示例D.重檐",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例D.重檐"
+     ],
+     "bdata": {},
+     "args": [
+      {
+       "__acaData__": "17c1f2c2-9865-11f0-991e-a841f4d3e2cf"
+      }
+     ],
+     "ret": [
+      [
+       12.911751,
+       6.55375,
+       0.136
+      ],
+      [
+       12.338,
+       5.98,
+       0.422875
+      ],
+      [
+       10.843,
+       4.485,
+       1.170375
+      ],
+      [
+       9.348001,
+       2.99,
+       2.216875
+      ],
+      [
+       10.299,
+       1.495,
+       3.412875
+      ],
+      [
+       10.299,
+       0.0,
+       4.758375
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o16"
+    }
+   ]
+  }
+ }
+}

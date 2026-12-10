@@ -1,0 +1,20 @@
+{
+ "total": 2,
+ "elapsed_s": 15.0,
+ "items": [
+  {
+   "template": "三间庑殿带月台",
+   "ok": true,
+   "functions": 4,
+   "calls": 9,
+   "elapsed_s": 8.53
+  },
+  {
+   "template": "三间悬山",
+   "ok": true,
+   "functions": 4,
+   "calls": 9,
+   "elapsed_s": 6.48
+  }
+ ]
+}

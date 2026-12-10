@@ -1,0 +1,7679 @@
+{
+ "template": "三间悬山",
+ "summary": [
+  {
+   "fn": "dataBeam.getBeamData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 32
+  },
+  {
+   "fn": "dataDoor.getDoorData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 3
+  },
+  {
+   "fn": "dataDougong.getDougongData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 32
+  },
+  {
+   "fn": "dataFang.getFangData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 68
+  },
+  {
+   "fn": "dataPillar.getPillarData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 32
+  },
+  {
+   "fn": "dataPlatform.getTaimingData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 13
+  },
+  {
+   "fn": "dataPurlin.getLiftRatio",
+   "count": 80,
+   "ret_type": "list",
+   "ret_len": 4
+  },
+  {
+   "fn": "dataPurlin.getPurlinData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 16
+  },
+  {
+   "fn": "dataPurlin.getPurlinPos",
+   "count": 4,
+   "ret_type": "list",
+   "ret_len": 5
+  },
+  {
+   "fn": "dataRafter.getRafterData",
+   "count": 2,
+   "ret_type": "list",
+   "ret_len": 6
+  },
+  {
+   "fn": "dataRafter.getRafterPos",
+   "count": 2,
+   "ret_type": "list",
+   "ret_len": 4
+  },
+  {
+   "fn": "dataRidge.getRidgeData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 3
+  },
+  {
+   "fn": "dataTile.getGridData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 1
+  },
+  {
+   "fn": "dataWall.getWallData",
+   "count": 1,
+   "ret_type": "list",
+   "ret_len": 6
+  }
+ ],
+ "log": {
+  "dataPurlin.getLiftRatio": {
+   "count": 80,
+   "records": [
+    {
+     "dur_ms": 0.01,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4
+    },
+    {
+     "dur_ms": 0.0,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4
+    }
+   ]
+  },
+  "dataPillar.getPillarData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.23,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "pillar",
+       "location": [
+        -6.688,
+        -4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "0/0",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "0/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -2.464,
+        -4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "1/0",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "1/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        2.464,
+        -4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "2/0",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "2/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        6.688,
+        -4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "3/0",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "3/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -6.688,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "0/1",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "0/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -2.464,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "1/1",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "1/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        2.464,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "2/1",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "2/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        6.688,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "3/1",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "3/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -6.688,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "0/2",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "0/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -2.464,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "1/2",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "1/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        2.464,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "2/2",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "2/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        6.688,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        4.4048
+       ],
+       "pillarID": "3/2",
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "3/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -6.688,
+        4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "0/3",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "0/3"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -2.464,
+        4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "1/3",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "1/3"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        2.464,
+        4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "2/3",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "2/3"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        6.688,
+        4.576,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.384,
+        0.384,
+        3.944
+       ],
+       "pillarID": "3/3",
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.768077,
+        0.768077,
+        0.3
+       ],
+       "parentPillarID": "3/3"
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 32
+    }
+   ]
+  },
+  "dataFang.getFangData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.73,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "efang",
+       "location": [
+        -4.576,
+        -4.576,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/0#1/0",
+       "pillarHeight": 3.944,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -2.112,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "0/0#1/0",
+       "bwqX": -2.112,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        -6.688,
+        -3.168,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/0#0/1",
+       "pillarHeight": 3.944,
+       "fangLength": 2.816
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/0#0/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/0#0/1"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        1.408,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "0/0#0/1",
+       "bwqX": 1.408,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        -4.576,
+        -1.76,
+        4.2118
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/1#1/1",
+       "pillarHeight": 4.4048,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/1#1/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/1#1/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -6.688,
+        0.0,
+        4.2118
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/1#0/2",
+       "pillarHeight": 4.4048,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/1#0/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/1#0/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -4.576,
+        1.76,
+        4.2118
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/2#1/2",
+       "pillarHeight": 4.4048,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/2#1/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/2#1/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -6.688,
+        3.168,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/2#0/3",
+       "pillarHeight": 3.944,
+       "fangLength": 2.816
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/2#0/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/2#0/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -1.408,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "0/2#0/3",
+       "bwqX": -1.408,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        -4.576,
+        4.576,
+        3.751
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "0/3#1/3",
+       "pillarHeight": 3.944,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "0/3#1/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "0/3#1/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        2.112,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "0/3#1/3",
+       "bwqX": 2.112,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        -4.576,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        4.928,
+        0.3072,
+        0.384
+       ],
+       "fangID": "1/0#2/0",
+       "pillarHeight": 3.944,
+       "fangLength": 4.928
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.064,
+        0.128
+       ],
+       "fangID": "1/0#2/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.2048,
+        0.256
+       ],
+       "fangID": "1/0#2/0"
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        -1.76,
+        4.2118
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        4.928,
+        0.3072,
+        0.384
+       ],
+       "fangID": "1/1#2/1",
+       "pillarHeight": 4.4048,
+       "fangLength": 4.928
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.064,
+        0.128
+       ],
+       "fangID": "1/1#2/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.2048,
+        0.256
+       ],
+       "fangID": "1/1#2/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        1.76,
+        4.2118
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        4.928,
+        0.3072,
+        0.384
+       ],
+       "fangID": "1/2#2/2",
+       "pillarHeight": 4.4048,
+       "fangLength": 4.928
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.064,
+        0.128
+       ],
+       "fangID": "1/2#2/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.2048,
+        0.256
+       ],
+       "fangID": "1/2#2/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        4.576,
+        3.751
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        4.928,
+        0.3072,
+        0.384
+       ],
+       "fangID": "1/3#2/3",
+       "pillarHeight": 3.944,
+       "fangLength": 4.928
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.064,
+        0.128
+       ],
+       "fangID": "1/3#2/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.928,
+        0.2048,
+        0.256
+       ],
+       "fangID": "1/3#2/3"
+      },
+      {
+       "type": "efang",
+       "location": [
+        4.576,
+        -4.576,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "2/0#3/0",
+       "pillarHeight": 3.944,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "2/0#3/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "2/0#3/0"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        2.112,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "2/0#3/0",
+       "bwqX": 2.112,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        4.576,
+        -1.76,
+        4.2118
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "2/1#3/1",
+       "pillarHeight": 4.4048,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "2/1#3/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "2/1#3/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        4.576,
+        1.76,
+        4.2118
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "2/2#3/2",
+       "pillarHeight": 4.4048,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "2/2#3/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "2/2#3/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        4.576,
+        4.576,
+        3.751
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        4.224,
+        0.3072,
+        0.384
+       ],
+       "fangID": "2/3#3/3",
+       "pillarHeight": 3.944,
+       "fangLength": 4.224
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.064,
+        0.128
+       ],
+       "fangID": "2/3#3/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        4.224,
+        0.2048,
+        0.256
+       ],
+       "fangID": "2/3#3/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -2.112,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "2/3#3/3",
+       "bwqX": -2.112,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        6.688,
+        -3.168,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.3072,
+        0.384
+       ],
+       "fangID": "3/0#3/1",
+       "pillarHeight": 3.944,
+       "fangLength": 2.816
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.064,
+        0.128
+       ],
+       "fangID": "3/0#3/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "3/0#3/1"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -1.408,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "3/0#3/1",
+       "bwqX": -1.408,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        6.688,
+        0.0,
+        4.2118
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.3072,
+        0.384
+       ],
+       "fangID": "3/1#3/2",
+       "pillarHeight": 4.4048,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.064,
+        0.128
+       ],
+       "fangID": "3/1#3/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.2048,
+        0.256
+       ],
+       "fangID": "3/1#3/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        6.688,
+        3.168,
+        3.751
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.3072,
+        0.384
+       ],
+       "fangID": "3/2#3/3",
+       "pillarHeight": 3.944,
+       "fangLength": 2.816
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.256
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.064,
+        0.128
+       ],
+       "fangID": "3/2#3/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.448
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "3/2#3/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        1.408,
+        0,
+        0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.384,
+        0.192,
+        0.3072
+       ],
+       "fangID": "3/2#3/3",
+       "bwqX": 1.408,
+       "rotZ": 0.0
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        -2.464,
+        -3.168,
+        3.56
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "1/0#1/1",
+       "startPoint": [
+        -2.464,
+        -4.576,
+        3.56
+       ],
+       "endPoint": [
+        -2.464,
+        -1.76,
+        3.56
+       ],
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        -2.464,
+        3.168,
+        3.56
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "1/3#1/2",
+       "startPoint": [
+        -2.464,
+        4.576,
+        3.56
+       ],
+       "endPoint": [
+        -2.464,
+        1.76,
+        3.56
+       ],
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        2.464,
+        -3.168,
+        3.56
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "2/0#2/1",
+       "startPoint": [
+        2.464,
+        -4.576,
+        3.56
+       ],
+       "endPoint": [
+        2.464,
+        -1.76,
+        3.56
+       ],
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        2.464,
+        3.168,
+        3.56
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        2.816,
+        0.2048,
+        0.256
+       ],
+       "fangID": "2/3#2/2",
+       "startPoint": [
+        2.464,
+        4.576,
+        3.56
+       ],
+       "endPoint": [
+        2.464,
+        1.76,
+        3.56
+       ],
+       "pillarHeight": 3.944
+      },
+      {
+       "type": "jinfang",
+       "location": [
+        -2.464,
+        0.0,
+        4.2896
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.182,
+        0.2204
+       ],
+       "fangID": "1/1#1/2",
+       "startPoint": [
+        -2.464,
+        -1.76,
+        4.2896
+       ],
+       "endPoint": [
+        -2.464,
+        1.76,
+        4.2896
+       ],
+       "pillarHeight": 4.4048
+      },
+      {
+       "type": "jinfang",
+       "location": [
+        2.464,
+        0.0,
+        4.2896
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.182,
+        0.2204
+       ],
+       "fangID": "2/1#2/2",
+       "startPoint": [
+        2.464,
+        -1.76,
+        4.2896
+       ],
+       "endPoint": [
+        2.464,
+        1.76,
+        4.2896
+       ],
+       "pillarHeight": 4.4048
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 68
+    }
+   ]
+  },
+  "dataPlatform.getTaimingData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.07,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "earth",
+       "location": [
+        0,
+        0,
+        0.345
+       ],
+       "dimensions": [
+        14.763999,
+        10.54,
+        0.57
+       ]
+      },
+      {
+       "type": "floor",
+       "location": [
+        0,
+        0,
+        0.72
+       ],
+       "dimensions": [
+        14.143999,
+        9.92,
+        0.16
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        -6.7888,
+        5.2,
+        0.72
+       ],
+       "dimensions": [
+        1.5264,
+        0.48,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        -4.2448,
+        5.2,
+        0.72
+       ],
+       "dimensions": [
+        3.5616,
+        0.48,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        0.0,
+        5.2,
+        0.72
+       ],
+       "dimensions": [
+        4.928,
+        0.48,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        4.2448,
+        5.2,
+        0.72
+       ],
+       "dimensions": [
+        3.5616,
+        0.48,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        6.7888,
+        5.2,
+        0.72
+       ],
+       "dimensions": [
+        1.5264,
+        0.48,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        7.312,
+        -3.36,
+        0.72
+       ],
+       "dimensions": [
+        0.48,
+        3.2,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        7.312,
+        0.0,
+        0.72
+       ],
+       "dimensions": [
+        0.48,
+        3.52,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        7.312,
+        3.36,
+        0.72
+       ],
+       "dimensions": [
+        0.48,
+        3.2,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "corner",
+       "location": [
+        7.312,
+        5.2,
+        0.345
+       ],
+       "dimensions": [
+        0.48,
+        0.48,
+        0.59
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        0,
+        5.36,
+        0.345
+       ],
+       "dimensions": [
+        14.143999,
+        0.16,
+        0.59
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        7.472,
+        0,
+        0.345
+       ],
+       "dimensions": [
+        0.16,
+        9.92,
+        0.59
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 13
+    }
+   ]
+  },
+  "dataWall.getWallData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.11,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "wallID": "wall#3/0#3/3",
+       "wallType": "wall",
+       "length": 9.152,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        6.688,
+        0.0,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "pFrom": [
+        3,
+        0
+       ],
+       "pTo": [
+        3,
+        3
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "WallData",
+        "attrs": {
+         "id": "wall#3/0#3/3",
+         "wall_span": 0.0,
+         "wall_bevel": "0"
+        }
+       }
+      },
+      {
+       "wallID": "wall#0/0#0/3",
+       "wallType": "wall",
+       "length": 9.152,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        -6.688,
+        0.0,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "pFrom": [
+        0,
+        0
+       ],
+       "pTo": [
+        0,
+        3
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "WallData",
+        "attrs": {
+         "id": "wall#0/0#0/3",
+         "wall_span": 0.0,
+         "wall_bevel": "0"
+        }
+       }
+      },
+      {
+       "wallID": "wall#0/3#3/3",
+       "wallType": "wall",
+       "length": 13.375999,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        0.0,
+        4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        3.141593
+       ],
+       "pFrom": [
+        0,
+        3
+       ],
+       "pTo": [
+        3,
+        3
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "WallData",
+        "attrs": {
+         "id": "wall#0/3#3/3",
+         "wall_span": 0.0,
+         "wall_bevel": "0"
+        }
+       }
+      },
+      {
+       "wallID": "window#0/0#1/0",
+       "wallType": "window",
+       "length": 4.224,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        -4.576,
+        -4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        0,
+        0
+       ],
+       "pTo": [
+        1,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "GeshanData",
+        "attrs": {
+         "id": "window#0/0#1/0",
+         "wall_span": 0.0,
+         "doorFrame_width_per": 1.0,
+         "doorFrame_height": 2.677,
+         "topwin_height": 0.0,
+         "door_num": 4,
+         "gap_num": 5
+        }
+       }
+      },
+      {
+       "wallID": "window#2/0#3/0",
+       "wallType": "window",
+       "length": 4.224,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        4.576,
+        -4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        2,
+        0
+       ],
+       "pTo": [
+        3,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "GeshanData",
+        "attrs": {
+         "id": "window#2/0#3/0",
+         "wall_span": 0.0,
+         "doorFrame_width_per": 1.0,
+         "doorFrame_height": 2.677,
+         "topwin_height": 0.0,
+         "door_num": 4,
+         "gap_num": 5
+        }
+       }
+      },
+      {
+       "wallID": "geshan#1/0#2/0",
+       "wallType": "geshan",
+       "length": 4.928,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        0.0,
+        -4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        1,
+        0
+       ],
+       "pTo": [
+        2,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "GeshanData",
+        "attrs": {
+         "id": "geshan#1/0#2/0",
+         "wall_span": 0.0,
+         "doorFrame_width_per": 1.0,
+         "doorFrame_height": 2.677,
+         "topwin_height": 0.0,
+         "door_num": 4,
+         "gap_num": 5
+        }
+       }
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 6
+    }
+   ]
+  },
+  "dataDoor.getDoorData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.24,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "wallID": "wall#3/0#3/3",
+        "wallType": "wall",
+        "length": 9.152,
+        "height": 3.176,
+        "depth": 1,
+        "position": [
+         6.688,
+         0.0,
+         1.588
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         1.570796
+        ],
+        "pFrom": [
+         3,
+         0
+        ],
+        "pTo": [
+         3,
+         3
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "WallData",
+         "attrs": {
+          "id": "wall#3/0#3/3",
+          "wall_span": 0.0,
+          "wall_bevel": "0"
+         }
+        }
+       },
+       {
+        "wallID": "wall#0/0#0/3",
+        "wallType": "wall",
+        "length": 9.152,
+        "height": 3.176,
+        "depth": 1,
+        "position": [
+         -6.688,
+         0.0,
+         1.588
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         -1.570796
+        ],
+        "pFrom": [
+         0,
+         0
+        ],
+        "pTo": [
+         0,
+         3
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "WallData",
+         "attrs": {
+          "id": "wall#0/0#0/3",
+          "wall_span": 0.0,
+          "wall_bevel": "0"
+         }
+        }
+       },
+       {
+        "wallID": "wall#0/3#3/3",
+        "wallType": "wall",
+        "length": 13.375999,
+        "height": 3.176,
+        "depth": 1,
+        "position": [
+         0.0,
+         4.576,
+         1.588
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         3.141593
+        ],
+        "pFrom": [
+         0,
+         3
+        ],
+        "pTo": [
+         3,
+         3
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "WallData",
+         "attrs": {
+          "id": "wall#0/3#3/3",
+          "wall_span": 0.0,
+          "wall_bevel": "0"
+         }
+        }
+       },
+       {
+        "wallID": "window#0/0#1/0",
+        "wallType": "window",
+        "length": 4.224,
+        "height": 3.176,
+        "depth": 1,
+        "position": [
+         -4.576,
+         -4.576,
+         1.588
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         0,
+         0
+        ],
+        "pTo": [
+         1,
+         0
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "GeshanData",
+         "attrs": {
+          "id": "window#0/0#1/0",
+          "wall_span": 0.0,
+          "doorFrame_width_per": 1.0,
+          "doorFrame_height": 2.677,
+          "topwin_height": 0.0,
+          "door_num": 4,
+          "gap_num": 5
+         }
+        }
+       },
+       {
+        "wallID": "window#2/0#3/0",
+        "wallType": "window",
+        "length": 4.224,
+        "height": 3.176,
+        "depth": 1,
+        "position": [
+         4.576,
+         -4.576,
+         1.588
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         2,
+         0
+        ],
+        "pTo": [
+         3,
+         0
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "GeshanData",
+         "attrs": {
+          "id": "window#2/0#3/0",
+          "wall_span": 0.0,
+          "doorFrame_width_per": 1.0,
+          "doorFrame_height": 2.677,
+          "topwin_height": 0.0,
+          "door_num": 4,
+          "gap_num": 5
+         }
+        }
+       },
+       {
+        "wallID": "geshan#1/0#2/0",
+        "wallType": "geshan",
+        "length": 4.928,
+        "height": 3.176,
+        "depth": 1,
+        "position": [
+         0.0,
+         -4.576,
+         1.588
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         1,
+         0
+        ],
+        "pTo": [
+         2,
+         0
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "GeshanData",
+         "attrs": {
+          "id": "geshan#1/0#2/0",
+          "wall_span": 0.0,
+          "doorFrame_width_per": 1.0,
+          "doorFrame_height": 2.677,
+          "topwin_height": 0.0,
+          "door_num": 4,
+          "gap_num": 5
+         }
+        }
+       }
+      ]
+     ],
+     "ret": [
+      {
+       "wallID": "window#0/0#1/0",
+       "wallType": "window",
+       "length": 4.224,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        -4.576,
+        -4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        0,
+        0
+       ],
+       "pTo": [
+        1,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "wall_span": 0.0,
+        "doorFrame_width_per": 1.0,
+        "topwin_height": 0.0,
+        "door_num": 4,
+        "gap_num": 5
+       },
+       "doorWidth": 3.456,
+       "doorHeight": 2.6768,
+       "bUseTopwin": false,
+       "bUseTopBoard": false,
+       "topBoardHeight": 0.0,
+       "doorBottom": 1.06072,
+       "windowsillDim": [
+        4.224,
+        1.0,
+        1.06072
+       ],
+       "kankuangParts": [
+        {
+         "type": "frame",
+         "base": true,
+         "loc": [
+          0.0,
+          0.0,
+          3.08
+         ],
+         "dim": [
+          4.224,
+          0.1152,
+          0.192
+         ],
+         "bevel": 0.02
+        },
+        {
+         "type": "frame",
+         "loc": [
+          1.824,
+          0.0,
+          2.02236
+         ],
+         "dim": [
+          0.192,
+          0.1052,
+          1.92328
+         ],
+         "bevel": 0.02,
+         "mirror": true
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          -0.864,
+          0.0576,
+          3.1184
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          -0.864,
+          0.0576,
+          0.92632
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          0.864,
+          0.0576,
+          3.1184
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          0.864,
+          0.0576,
+          0.92632
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        }
+       ],
+       "kanqiangParts": {
+        "parts": [
+         {
+          "type": "fengjian",
+          "loc": [
+           0.0,
+           0.0,
+           0.96472
+          ],
+          "dim": [
+           4.224,
+           0.1152,
+           0.192
+          ]
+         },
+         {
+          "type": "taban",
+          "loc": [
+           0.0,
+           0.0,
+           0.79672
+          ],
+          "dim": [
+           4.224,
+           0.576,
+           0.144
+          ]
+         },
+         {
+          "type": "kanqiang",
+          "loc": [
+           0.0,
+           0.0,
+           0.36236
+          ],
+          "dim": [
+           4.124,
+           0.476,
+           0.72472
+          ],
+          "mat": "WindowWall"
+         }
+        ]
+       },
+       "geshanLayout": {
+        "geshanList": [
+         {
+          "loc_x": -0.8156,
+          "mirror": false
+         },
+         {
+          "loc_x": 0.8156,
+          "mirror": true
+         },
+         {
+          "loc_x": 0.9124,
+          "mirror": false
+         },
+         {
+          "loc_x": -0.9124,
+          "mirror": true
+         }
+        ],
+        "geshanZ": 1.6456
+       },
+       "geshanParts": {
+        "parts": [
+         {
+          "type": "motou",
+          "dim": [
+           0.6904,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           1.29
+          ]
+         },
+         {
+          "type": "shanxin",
+          "dim": [
+           0.6904,
+           0.1152,
+           1.51728
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           0.49296
+          ],
+          "parts": [
+           {
+            "type": "zibian",
+            "dim": [
+             0.652,
+             1.47888
+            ],
+            "bevel": 0.0384
+           },
+           {
+            "type": "linxin",
+            "dim": [
+             0.6136,
+             0.005,
+             1.44048
+            ],
+            "mat": "WindowInner"
+           }
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.6904,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.30408
+          ]
+         },
+         {
+          "type": "taohuan",
+          "dim": [
+           0.7104,
+           0.0384,
+           0.1736
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.41928
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.6904,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.53448
+          ]
+         },
+         {
+          "type": "bianting",
+          "loc": [
+           -0.3836,
+           0.0,
+           0.37776
+          ],
+          "dim": [
+           0.0768,
+           0.1152,
+           1.90128
+          ]
+         },
+         {
+          "type": "bianting",
+          "loc": [
+           0.3836,
+           0.0,
+           0.37776
+          ],
+          "dim": [
+           0.0768,
+           0.1152,
+           1.90128
+          ]
+         },
+         {
+          "type": "menzhou",
+          "loc": [
+           -0.3836,
+           0.096,
+           0.42536
+          ],
+          "dim": [
+           0.0384,
+           0.0384,
+           2.19008
+          ]
+         }
+        ],
+        "locZ": -0.57288
+       }
+      },
+      {
+       "wallID": "window#2/0#3/0",
+       "wallType": "window",
+       "length": 4.224,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        4.576,
+        -4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        2,
+        0
+       ],
+       "pTo": [
+        3,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "wall_span": 0.0,
+        "doorFrame_width_per": 1.0,
+        "topwin_height": 0.0,
+        "door_num": 4,
+        "gap_num": 5
+       },
+       "doorWidth": 3.456,
+       "doorHeight": 2.6768,
+       "bUseTopwin": false,
+       "bUseTopBoard": false,
+       "topBoardHeight": 0.0,
+       "doorBottom": 1.06072,
+       "windowsillDim": [
+        4.224,
+        1.0,
+        1.06072
+       ],
+       "kankuangParts": [
+        {
+         "type": "frame",
+         "base": true,
+         "loc": [
+          0.0,
+          0.0,
+          3.08
+         ],
+         "dim": [
+          4.224,
+          0.1152,
+          0.192
+         ],
+         "bevel": 0.02
+        },
+        {
+         "type": "frame",
+         "loc": [
+          1.824,
+          0.0,
+          2.02236
+         ],
+         "dim": [
+          0.192,
+          0.1052,
+          1.92328
+         ],
+         "bevel": 0.02,
+         "mirror": true
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          -0.864,
+          0.0576,
+          3.1184
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          -0.864,
+          0.0576,
+          0.92632
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          0.864,
+          0.0576,
+          3.1184
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          0.864,
+          0.0576,
+          0.92632
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        }
+       ],
+       "kanqiangParts": {
+        "parts": [
+         {
+          "type": "fengjian",
+          "loc": [
+           0.0,
+           0.0,
+           0.96472
+          ],
+          "dim": [
+           4.224,
+           0.1152,
+           0.192
+          ]
+         },
+         {
+          "type": "taban",
+          "loc": [
+           0.0,
+           0.0,
+           0.79672
+          ],
+          "dim": [
+           4.224,
+           0.576,
+           0.144
+          ]
+         },
+         {
+          "type": "kanqiang",
+          "loc": [
+           0.0,
+           0.0,
+           0.36236
+          ],
+          "dim": [
+           4.124,
+           0.476,
+           0.72472
+          ],
+          "mat": "WindowWall"
+         }
+        ]
+       },
+       "geshanLayout": {
+        "geshanList": [
+         {
+          "loc_x": -0.8156,
+          "mirror": false
+         },
+         {
+          "loc_x": 0.8156,
+          "mirror": true
+         },
+         {
+          "loc_x": 0.9124,
+          "mirror": false
+         },
+         {
+          "loc_x": -0.9124,
+          "mirror": true
+         }
+        ],
+        "geshanZ": 1.6456
+       },
+       "geshanParts": {
+        "parts": [
+         {
+          "type": "motou",
+          "dim": [
+           0.6904,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           1.29
+          ]
+         },
+         {
+          "type": "shanxin",
+          "dim": [
+           0.6904,
+           0.1152,
+           1.51728
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           0.49296
+          ],
+          "parts": [
+           {
+            "type": "zibian",
+            "dim": [
+             0.652,
+             1.47888
+            ],
+            "bevel": 0.0384
+           },
+           {
+            "type": "linxin",
+            "dim": [
+             0.6136,
+             0.005,
+             1.44048
+            ],
+            "mat": "WindowInner"
+           }
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.6904,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.30408
+          ]
+         },
+         {
+          "type": "taohuan",
+          "dim": [
+           0.7104,
+           0.0384,
+           0.1736
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.41928
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.6904,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.53448
+          ]
+         },
+         {
+          "type": "bianting",
+          "loc": [
+           -0.3836,
+           0.0,
+           0.37776
+          ],
+          "dim": [
+           0.0768,
+           0.1152,
+           1.90128
+          ]
+         },
+         {
+          "type": "bianting",
+          "loc": [
+           0.3836,
+           0.0,
+           0.37776
+          ],
+          "dim": [
+           0.0768,
+           0.1152,
+           1.90128
+          ]
+         },
+         {
+          "type": "menzhou",
+          "loc": [
+           -0.3836,
+           0.096,
+           0.42536
+          ],
+          "dim": [
+           0.0384,
+           0.0384,
+           2.19008
+          ]
+         }
+        ],
+        "locZ": -0.57288
+       }
+      },
+      {
+       "wallID": "geshan#1/0#2/0",
+       "wallType": "geshan",
+       "length": 4.928,
+       "height": 3.176,
+       "depth": 1,
+       "position": [
+        0.0,
+        -4.576,
+        1.588
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        1,
+        0
+       ],
+       "pTo": [
+        2,
+        0
+       ],
+       "isLangjian": false,
+       "setting": {
+        "wall_span": 0.0,
+        "doorFrame_width_per": 1.0,
+        "topwin_height": 0.0,
+        "door_num": 4,
+        "gap_num": 5
+       },
+       "doorWidth": 4.16,
+       "doorHeight": 2.6768,
+       "bUseTopwin": false,
+       "bUseTopBoard": false,
+       "topBoardHeight": 0.0,
+       "doorBottom": 0.3072,
+       "windowsillDim": null,
+       "kankuangParts": [
+        {
+         "type": "frame",
+         "loc": [
+          0.0,
+          0.0,
+          0.1536
+         ],
+         "dim": [
+          4.928,
+          0.1152,
+          0.3072
+         ],
+         "bevel": 0.02
+        },
+        {
+         "type": "frame",
+         "base": true,
+         "loc": [
+          0.0,
+          0.0,
+          3.08
+         ],
+         "dim": [
+          4.928,
+          0.1152,
+          0.192
+         ],
+         "bevel": 0.02
+        },
+        {
+         "type": "frame",
+         "loc": [
+          2.176,
+          0.0,
+          1.6456
+         ],
+         "dim": [
+          0.192,
+          0.1052,
+          2.6768
+         ],
+         "bevel": 0.02,
+         "mirror": true
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          -1.04,
+          0.0576,
+          3.1184
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          -1.04,
+          0.0576,
+          0.0576
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          1.04,
+          0.0576,
+          3.1184
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          1.04,
+          0.0576,
+          0.0576
+         ],
+         "dim": [
+          0.43008,
+          0.21504,
+          0.1152
+         ],
+         "bevel": 0.01
+        }
+       ],
+       "geshanLayout": {
+        "geshanList": [
+         {
+          "loc_x": -0.9916,
+          "mirror": false
+         },
+         {
+          "loc_x": 0.9916,
+          "mirror": true
+         },
+         {
+          "loc_x": 1.0884,
+          "mirror": false
+         },
+         {
+          "loc_x": -1.0884,
+          "mirror": true
+         }
+        ],
+        "geshanZ": 1.6456
+       },
+       "geshanParts": {
+        "parts": [
+         {
+          "type": "motou",
+          "dim": [
+           0.8664,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           1.29
+          ]
+         },
+         {
+          "type": "shanxin",
+          "dim": [
+           0.8664,
+           0.1152,
+           1.51728
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           0.49296
+          ],
+          "parts": [
+           {
+            "type": "zibian",
+            "dim": [
+             0.828,
+             1.47888
+            ],
+            "bevel": 0.0384
+           },
+           {
+            "type": "linxin",
+            "dim": [
+             0.7896,
+             0.005,
+             1.44048
+            ],
+            "mat": "WindowInner"
+           }
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.8664,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.30408
+          ]
+         },
+         {
+          "type": "taohuan",
+          "dim": [
+           0.8864,
+           0.0384,
+           0.1736
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.41928
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.8664,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.53448
+          ]
+         },
+         {
+          "type": "qunban",
+          "dim": [
+           0.8864,
+           0.0384,
+           0.46832
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -0.79704
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.8664,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -1.0596
+          ]
+         },
+         {
+          "type": "taohuan",
+          "dim": [
+           0.8864,
+           0.0384,
+           0.1736
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -1.1748
+          ]
+         },
+         {
+          "type": "motou",
+          "dim": [
+           0.8664,
+           0.0768,
+           0.0768
+          ],
+          "loc": [
+           0.0,
+           0.0,
+           -1.29
+          ]
+         },
+         {
+          "type": "bianting",
+          "loc": [
+           -0.4716,
+           0.0,
+           0.0
+          ],
+          "dim": [
+           0.0768,
+           0.1152,
+           2.6568
+          ]
+         },
+         {
+          "type": "bianting",
+          "loc": [
+           0.4716,
+           0.0,
+           0.0
+          ],
+          "dim": [
+           0.0768,
+           0.1152,
+           2.6568
+          ]
+         },
+         {
+          "type": "menzhou",
+          "loc": [
+           -0.4716,
+           0.096,
+           -0.01
+          ],
+          "dim": [
+           0.0384,
+           0.0384,
+           3.0608
+          ]
+         }
+        ],
+        "locZ": -1.3284
+       }
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 3
+    }
+   ]
+  },
+  "dataDougong.getDougongData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.11,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "pillar": [
+        {
+         "name": "单翘单昂.井口枋",
+         "location": [
+          0.0,
+          0.48,
+          0.736
+         ]
+        },
+        {
+         "name": "单翘单昂.外拽枋",
+         "location": [
+          0.0,
+          -0.24,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.挑檐枋",
+         "location": [
+          0.0,
+          -0.48,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.栱垫板",
+         "location": [
+          0.0,
+          0.0,
+          0.208
+         ]
+        },
+        {
+         "name": "单翘单昂.正心枋.上",
+         "location": [
+          0.0,
+          0.0,
+          0.736
+         ]
+        },
+        {
+         "name": "单翘单昂.正心枋.下",
+         "location": [
+          0.0,
+          0.0,
+          0.416
+         ]
+        },
+        {
+         "name": "单翘单昂.正心枋.中",
+         "location": [
+          0.0,
+          0.0,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.里拽枋",
+         "location": [
+          0.0,
+          0.24,
+          0.576
+         ]
+        }
+       ],
+       "balcony": [
+        {
+         "name": "单翘单昂.外拽枋.平坐",
+         "location": [
+          0.0,
+          -0.24,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.挑檐枋.平坐",
+         "location": [
+          0.0,
+          -0.48,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.挑檐枋.平坐.001",
+         "location": [
+          0.0,
+          0.48,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.栱垫板.平坐",
+         "location": [
+          0.0,
+          0.0,
+          0.208
+         ]
+        },
+        {
+         "name": "单翘单昂.正心枋.下.平坐",
+         "location": [
+          0.0,
+          0.0,
+          0.416
+         ]
+        },
+        {
+         "name": "单翘单昂.正心枋.中.平坐",
+         "location": [
+          0.0,
+          0.0,
+          0.576
+         ]
+        },
+        {
+         "name": "单翘单昂.里拽枋.平坐",
+         "location": [
+          0.0,
+          0.24,
+          0.576
+         ]
+        }
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "type": "pillar",
+       "location": [
+        -6.688,
+        -4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "S",
+       "tailExtend": 4.576,
+       "isCornerPillar": true
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -2.464,
+        -4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "S",
+       "tailExtend": 4.576,
+       "isCornerPillar": false
+      },
+      {
+       "type": "pillar",
+       "location": [
+        2.464,
+        -4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "S",
+       "tailExtend": 4.576,
+       "isCornerPillar": false
+      },
+      {
+       "type": "pillar",
+       "location": [
+        6.688,
+        -4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "S",
+       "tailExtend": 4.576,
+       "isCornerPillar": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -5.984,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -5.28,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -4.576,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -3.872,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -3.168,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -1.76,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -1.056,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        -0.352,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        0.352,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        1.056,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        1.76,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        3.168,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        3.872,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        4.576,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        5.28,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": false
+      },
+      {
+       "type": "fillgap",
+       "location": [
+        5.984,
+        4.576,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "N",
+       "altColor": true
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.井口枋",
+       "side": "S",
+       "location": [
+        0,
+        -4.192,
+        0.7168
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.外拽枋",
+       "side": "S",
+       "location": [
+        0,
+        -4.768,
+        0.5888
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.挑檐枋",
+       "side": "S",
+       "location": [
+        0,
+        -4.96,
+        0.5888
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "fang",
+       "fangType": "room",
+       "sourceName": "单翘单昂.栱垫板",
+       "side": "S",
+       "location": [
+        -4.576,
+        -4.576,
+        0.2944
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 4.224
+      },
+      {
+       "type": "fang",
+       "fangType": "room",
+       "sourceName": "单翘单昂.栱垫板",
+       "side": "S",
+       "location": [
+        0.0,
+        -4.576,
+        0.2944
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 4.928
+      },
+      {
+       "type": "fang",
+       "fangType": "room",
+       "sourceName": "单翘单昂.栱垫板",
+       "side": "S",
+       "location": [
+        4.576,
+        -4.576,
+        0.2944
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 4.224
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.正心枋.上",
+       "side": "S",
+       "location": [
+        0,
+        -4.576,
+        0.7168
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.正心枋.下",
+       "side": "S",
+       "location": [
+        0,
+        -4.576,
+        0.4608
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.正心枋.中",
+       "side": "S",
+       "location": [
+        0,
+        -4.576,
+        0.5888
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "fang",
+       "fangType": "building",
+       "sourceName": "单翘单昂.里拽枋",
+       "side": "S",
+       "location": [
+        0,
+        -4.384,
+        0.5888
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 15.168
+      },
+      {
+       "type": "pingbanfang",
+       "side": "S",
+       "location": [
+        0,
+        -4.576,
+        0.064
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "length": 14.143999
+      },
+      {
+       "type": "pingbanfang",
+       "side": "E",
+       "location": [
+        -6.688,
+        0,
+        0.064
+       ],
+       "rotation": [
+        0,
+        0,
+        1.570796
+       ],
+       "mirror": [
+        true,
+        false,
+        false
+       ],
+       "length": 9.92,
+       "needBisect": true
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 32
+    }
+   ]
+  },
+  "dataPurlin.getPurlinPos": {
+   "count": 4,
+   "records": [
+    {
+     "dur_ms": 0.04,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.96,
+       0.128
+      ],
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 5
+    },
+    {
+     "dur_ms": 0.03,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       7.584,
+       4.96,
+       0.128
+      ],
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 5
+    }
+   ]
+  },
+  "dataPurlin.getPurlinData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.19,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      0.862999
+     ],
+     "ret": [
+      {
+       "type": "tiaoyanheng",
+       "location": [
+        -5.024,
+        4.96,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        5.12,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "tiaoyanheng",
+       "location": [
+        0.0,
+        4.96,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        4.928,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "1/0#2/0"
+      },
+      {
+       "type": "tiaoyanheng",
+       "location": [
+        5.024,
+        4.96,
+        0.128
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        5.12,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "2/0#3/0"
+      },
+      {
+       "type": "zhengxinheng",
+       "location": [
+        -5.024,
+        4.576,
+        0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        5.12,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "zhengxinheng",
+       "location": [
+        0.0,
+        4.576,
+        0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        4.928,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "1/0#2/0"
+      },
+      {
+       "type": "zhengxinheng",
+       "location": [
+        5.024,
+        4.576,
+        0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        5.12,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "2/0#3/0"
+      },
+      {
+       "type": "jinheng",
+       "location": [
+        0,
+        3.050667,
+        1.082667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "hengdianban",
+       "location": [
+        0,
+        3.050667,
+        0.826667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.096,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengfang",
+       "location": [
+        0,
+        3.050667,
+        0.583467
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.192,
+        0.2304
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jinheng",
+       "location": [
+        0,
+        1.525333,
+        2.1504
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "hengdianban",
+       "location": [
+        0,
+        1.525333,
+        1.8944
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.096,
+        0.256
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengfang",
+       "location": [
+        0,
+        1.525333,
+        1.6512
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.192,
+        0.2304
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiheng",
+       "location": [
+        0,
+        0.0,
+        3.370667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "fujimu",
+       "location": [
+        0,
+        0,
+        3.594667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.256,
+        0.256
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "jidianban",
+       "location": [
+        0,
+        0.0,
+        3.114667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.096,
+        0.256
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jifang",
+       "location": [
+        0,
+        0.0,
+        2.871467
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        15.187999,
+        0.192,
+        0.2304
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 16
+    }
+   ]
+  },
+  "dataBeam.getBeamData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.23,
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "shuzhu",
+       "location": [
+        -6.688,
+        3.050667,
+        0.509333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.378667
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -6.688,
+        3.050667,
+        0.414667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.189333
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        -6.688,
+        0,
+        1.082667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        6.613334,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -6.688,
+        1.525333,
+        1.501333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.530133
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -6.688,
+        1.525333,
+        1.3688
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.265067
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        -6.688,
+        0,
+        2.1504
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        3.562667,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -6.688,
+        0.0,
+        2.837333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        1.066667
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -6.688,
+        0.0,
+        2.481778
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.355556
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -2.464,
+        3.050667,
+        0.509333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.378667
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -2.464,
+        3.050667,
+        0.414667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.189333
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        -2.464,
+        0,
+        1.082667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        6.613334,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -2.464,
+        1.525333,
+        1.501333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.530133
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -2.464,
+        1.525333,
+        1.3688
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.265067
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        -2.464,
+        0,
+        2.1504
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        3.562667,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -2.464,
+        0.0,
+        2.837333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        1.066667
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -2.464,
+        0.0,
+        2.481778
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.355556
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        2.464,
+        3.050667,
+        0.509333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.378667
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        2.464,
+        3.050667,
+        0.414667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.189333
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        2.464,
+        0,
+        1.082667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        6.613334,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        2.464,
+        1.525333,
+        1.501333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.530133
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        2.464,
+        1.525333,
+        1.3688
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.265067
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        2.464,
+        0,
+        2.1504
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        3.562667,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        2.464,
+        0.0,
+        2.837333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        1.066667
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        2.464,
+        0.0,
+        2.481778
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.355556
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        6.688,
+        3.050667,
+        0.509333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.378667
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        6.688,
+        3.050667,
+        0.414667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.189333
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        6.688,
+        0,
+        1.082667
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        6.613334,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        6.688,
+        1.525333,
+        1.501333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        0.530133
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        6.688,
+        1.525333,
+        1.3688
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.265067
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        6.688,
+        0,
+        2.1504
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.4224,
+        3.562667,
+        0.5376
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        6.688,
+        0.0,
+        2.837333
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3328,
+        0.3328,
+        1.066667
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        6.688,
+        0.0,
+        2.481778
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.128,
+        1.525333,
+        0.355556
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 32
+    }
+   ]
+  },
+  "dataRafter.getRafterPos": {
+   "count": 2,
+   "records": [
+    {
+     "dur_ms": 0.01,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        7.584,
+        4.96,
+        0.128
+       ],
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ]
+     ],
+     "ret": [
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 4
+    },
+    {
+     "dur_ms": 0.0,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        7.584,
+        4.96,
+        0.128
+       ],
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ]
+     ],
+     "ret": [
+      [
+       7.584,
+       4.576,
+       0.32
+      ],
+      [
+       7.584,
+       3.050667,
+       1.082667
+      ],
+      [
+       7.584,
+       1.525333,
+       2.1504
+      ],
+      [
+       7.584,
+       0.0,
+       3.370667
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 4
+    }
+   ]
+  },
+  "dataRafter.getRafterData": {
+   "count": 2,
+   "records": [
+    {
+     "dur_ms": 0.15,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ],
+      [
+       [
+        7.584,
+        4.96,
+        0.128
+       ],
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ]
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.096615,
+        4.453334,
+        0.557333
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        3.136458,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.096615,
+        5.856,
+        -0.144
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        3.792,
+        5.843121,
+        -0.019496
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.1152
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.096615,
+        4.771777,
+        0.487554
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.712715,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         1.248513,
+         -0.0,
+         -0.096
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.248513,
+         -0.0,
+         0.0
+        ],
+        [
+         1.712715,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.712714,
+         -0.0,
+         -0.096
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        3.792,
+        6.331879,
+        -0.044437
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.192
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_hua",
+       "location": [
+        0.096615,
+        2.288,
+        1.792534
+       ],
+       "rotation": [
+        0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        1.861907,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 1
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.096615,
+        0.762667,
+        2.936533
+       ],
+       "rotation": [
+        -0.0,
+        0.674741,
+        1.570796
+       ],
+       "dimensions": [
+        1.95338,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 2
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 6
+    },
+    {
+     "dur_ms": 0.1,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ],
+      [
+       [
+        7.584,
+        4.96,
+        0.128
+       ],
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ]
+     ],
+     "kwargs": {
+      "isNormal": true
+     },
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.096615,
+        4.453334,
+        0.557333
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        3.136458,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.096615,
+        5.856,
+        -0.144
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        3.792,
+        5.843121,
+        -0.019496
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.1152
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.096615,
+        4.771777,
+        0.487554
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.712715,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         1.248513,
+         -0.0,
+         -0.096
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.248513,
+         -0.0,
+         0.0
+        ],
+        [
+         1.712715,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.712714,
+         -0.0,
+         -0.096
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        3.792,
+        6.331879,
+        -0.044437
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        7.584,
+        0.096,
+        0.192
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_hua",
+       "location": [
+        0.096615,
+        2.288,
+        1.792534
+       ],
+       "rotation": [
+        0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        1.861907,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 1
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.096615,
+        0.762667,
+        2.936533
+       ],
+       "rotation": [
+        -0.0,
+        0.674741,
+        1.570796
+       ],
+       "dimensions": [
+        1.95338,
+        0.096,
+        0.096
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 39,
+        "offset": [
+         0,
+         -0.193231,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.048,
+       "layer": 2
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 6
+    }
+   ]
+  },
+  "dataTile.getGridData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.09,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.096615,
+         4.453334,
+         0.557333
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         3.136458,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.048,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.096615,
+         5.856,
+         -0.144
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         3.792,
+         5.843121,
+         -0.019496
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         7.584,
+         0.096,
+         0.1152
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.096615,
+         4.771777,
+         0.487554
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570796
+        ],
+        "dimensions": [
+         1.712715,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          1.248513,
+          -0.0,
+          -0.096
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          1.248513,
+          -0.0,
+          0.0
+         ],
+         [
+          1.712715,
+          -0.0,
+          -0.0
+         ],
+         [
+          1.712714,
+          -0.0,
+          -0.096
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         3.792,
+         6.331879,
+         -0.044437
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         7.584,
+         0.096,
+         0.192
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_hua",
+        "location": [
+         0.096615,
+         2.288,
+         1.792534
+        ],
+        "rotation": [
+         0.0,
+         0.610726,
+         1.570796
+        ],
+        "dimensions": [
+         1.861907,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.048,
+        "layer": 1
+       },
+       {
+        "type": "rafter_ji",
+        "location": [
+         0.096615,
+         0.762667,
+         2.936533
+        ],
+        "rotation": [
+         -0.0,
+         0.674741,
+         1.570796
+        ],
+        "dimensions": [
+         1.95338,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.048,
+        "layer": 2
+       }
+      ],
+      [
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ],
+      {
+       "tile_length": 0.399995,
+       "tile_height": 0.141187,
+       "tile_scale": 0.8,
+       "ridge_top_length": 0.4,
+       "ridge_top_height": 0.976,
+       "ridge_front_length": 0.4,
+       "ridge_front_height": 0.483144,
+       "ridge_back_length": 0.4,
+       "ridge_end_length": 0.629721,
+       "ridge_end_height": 0.508443,
+       "chiwen_length": 1.702918,
+       "eave_tile_width": 0.186699,
+       "eave_tile_length": 0.425137,
+       "drip_tile_width": 0.309902,
+       "circular_tile_height": 0.141187,
+       "paoshou_lengths": [
+        0.422334,
+        0.245585,
+        0.247181,
+        0.247002,
+        0.219001,
+        0.219789,
+        0.20352,
+        0.249036,
+        0.240297,
+        0.222257,
+        0.603491
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "direction": "X",
+       "eave_curve": {
+        "type": "tile_eave_yingshan",
+        "curve_points": [
+         [
+          0.0,
+          6.584366,
+          0.108808
+         ],
+         [
+          0.0,
+          6.584366,
+          0.108808
+         ],
+         [
+          3.861408,
+          6.584366,
+          0.108808
+         ],
+         [
+          7.722815,
+          6.584366,
+          0.108808
+         ]
+        ]
+       },
+       "tile_curve": {
+        "type": "tile_curve",
+        "curve_points": [
+         [
+          0.0,
+          6.584366,
+          0.108808
+         ],
+         [
+          0.0,
+          4.825182,
+          0.818364
+         ],
+         [
+          0.0,
+          3.370193,
+          1.539132
+         ],
+         [
+          0.0,
+          1.873406,
+          2.58549
+         ],
+         [
+          0.0,
+          0.0,
+          4.084215
+         ]
+        ]
+       },
+       "side_curve": {
+        "type": "tile_side",
+        "curve_points": [
+         [
+          7.722815,
+          6.584366,
+          0.108808
+         ],
+         [
+          7.722815,
+          4.825182,
+          0.818364
+         ],
+         [
+          7.722815,
+          3.370193,
+          1.539132
+         ],
+         [
+          7.722815,
+          1.873406,
+          2.58549
+         ],
+         [
+          7.722815,
+          0.0,
+          4.084215
+         ]
+        ],
+        "origin_point": [
+         0.0,
+         6.584366,
+         0.108808
+        ]
+       },
+       "tile_cols": 24,
+       "tile_rows": 19,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        false,
+        false
+       ],
+       "flip_normal": false,
+       "tile_dir_index": 0,
+       "is_bool_inside": false,
+       "aca_type": "tile_grid",
+       "is_simple": false,
+       "is_corner": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 1
+    }
+   ]
+  },
+  "dataRidge.getRidgeData": {
+   "count": 1,
+   "records": [
+    {
+     "dur_ms": 0.34,
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ],
+      [
+       [
+        7.584,
+        4.96,
+        0.128
+       ],
+       [
+        7.584,
+        4.576,
+        0.32
+       ],
+       [
+        7.584,
+        3.050667,
+        1.082667
+       ],
+       [
+        7.584,
+        1.525333,
+        2.1504
+       ],
+       [
+        7.584,
+        0.0,
+        3.370667
+       ]
+      ],
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.096615,
+         4.453334,
+         0.557333
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         3.136458,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.048,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.096615,
+         5.856,
+         -0.144
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         3.792,
+         5.843121,
+         -0.019496
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         7.584,
+         0.096,
+         0.1152
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.096615,
+         4.771777,
+         0.487554
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570796
+        ],
+        "dimensions": [
+         1.712715,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          1.248513,
+          -0.0,
+          -0.096
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          1.248513,
+          -0.0,
+          0.0
+         ],
+         [
+          1.712715,
+          -0.0,
+          -0.0
+         ],
+         [
+          1.712714,
+          -0.0,
+          -0.096
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         3.792,
+         6.331879,
+         -0.044437
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         7.584,
+         0.096,
+         0.192
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_hua",
+        "location": [
+         0.096615,
+         2.288,
+         1.792534
+        ],
+        "rotation": [
+         0.0,
+         0.610726,
+         1.570796
+        ],
+        "dimensions": [
+         1.861907,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.048,
+        "layer": 1
+       },
+       {
+        "type": "rafter_ji",
+        "location": [
+         0.096615,
+         0.762667,
+         2.936533
+        ],
+        "rotation": [
+         -0.0,
+         0.674741,
+         1.570796
+        ],
+        "dimensions": [
+         1.95338,
+         0.096,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 39,
+         "offset": [
+          0,
+          -0.193231,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.048,
+        "layer": 2
+       }
+      ],
+      {
+       "tile_length": 0.399995,
+       "tile_height": 0.141187,
+       "tile_scale": 0.8,
+       "ridge_top_length": 0.4,
+       "ridge_top_height": 0.976,
+       "ridge_front_length": 0.4,
+       "ridge_front_height": 0.483144,
+       "ridge_back_length": 0.4,
+       "ridge_end_length": 0.629721,
+       "ridge_end_height": 0.508443,
+       "chiwen_length": 1.702918,
+       "eave_tile_width": 0.186699,
+       "eave_tile_length": 0.425137,
+       "drip_tile_width": 0.309902,
+       "circular_tile_height": 0.141187,
+       "paoshou_lengths": [
+        0.422334,
+        0.245585,
+        0.247181,
+        0.247002,
+        0.219001,
+        0.219789,
+        0.20352,
+        0.249036,
+        0.240297,
+        0.222257,
+        0.603491
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "type": "ridge_top",
+       "location": [
+        0.0,
+        0.0,
+        3.871407
+       ],
+       "length": 7.419684,
+       "is_baoding": false,
+       "baoding_location": null,
+       "chiwen_location": [
+        -7.419684,
+        0.0,
+        3.871407
+       ],
+       "wudian_chiwen_dl": null,
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        false,
+        false
+       ],
+       "use_chiwen": true,
+       "chiwen_flip": false,
+       "array_offset": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "ridge_front",
+       "curve_points": [
+        [
+         7.777451,
+         6.531093,
+         -0.021943
+        ],
+        [
+         7.419684,
+         6.173326,
+         0.15694
+        ],
+        [
+         7.419684,
+         6.173326,
+         0.15694
+        ],
+        [
+         7.419684,
+         5.146041,
+         0.500082
+        ],
+        [
+         7.419684,
+         4.762041,
+         0.692082
+        ],
+        [
+         7.419684,
+         3.289227,
+         1.423467
+        ],
+        [
+         7.419684,
+         1.785207,
+         2.475242
+        ],
+        [
+         7.419684,
+         -0.8,
+         4.543406
+        ]
+       ],
+       "curve_tilt": 0.279253,
+       "is_skip": false,
+       "has_ridge_after": true,
+       "has_ridge_before": true,
+       "ridge_before_offset": 0.629721,
+       "has_ridge_end": true,
+       "ridge_end_length": 0.629721,
+       "has_chuishou": true,
+       "chuishou_offset_x": 0,
+       "paoshou_count": 7,
+       "paoshou_length": 3.429721,
+       "ridge_after_offset_x": 3.829721,
+       "chuishou_extra_offset_x": 3.429721,
+       "ridge_back_length": 0.4,
+       "ridge_front_length": 0.4,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "ridge_side_tile",
+       "curve_points": [
+        [
+         7.419684,
+         6.531093,
+         -0.021943
+        ],
+        [
+         7.419684,
+         5.146041,
+         0.500082
+        ],
+        [
+         7.419684,
+         4.762041,
+         0.692082
+        ],
+        [
+         7.419684,
+         3.289227,
+         1.423467
+        ],
+        [
+         7.419684,
+         1.785207,
+         2.475242
+        ],
+        [
+         7.419684,
+         0.0,
+         3.903407
+        ]
+       ],
+       "ridge_x": 7.419684,
+       "array_length": 7.649285,
+       "array_count": 24,
+       "array_span": 0.31872,
+       "corner_beam_rafter": 0,
+       "cut_point": null,
+       "eave_tile_offset": [
+        -0.38272,
+        0.0,
+        0.0
+       ],
+       "drip_tile_offset": [
+        -0.22336,
+        0.0,
+        0.0
+       ],
+       "ridge_front_length": 0.4,
+       "ridge_height": 0.483144,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        true,
+        false
+       ],
+       "mirror_axis_center": [
+        true,
+        false,
+        false
+       ],
+       "flip": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 3
+    }
+   ]
+  }
+ }
+}

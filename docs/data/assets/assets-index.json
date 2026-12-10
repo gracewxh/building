@@ -1,0 +1,6796 @@
+{
+ "source_file": "D:\\桌面\\ACA建筑古韵\\acaAssets.blend",
+ "object_count": 215,
+ "assets": {
+  "baoding": {
+   "key": "baoding",
+   "obj": "PagodaTop",
+   "note": "宝顶",
+   "found": [
+    "PagodaTop"
+   ],
+   "bbox_total": {
+    "min": [
+     3.16328,
+     -0.07458,
+     -0.1647
+    ],
+    "max": [
+     4.18051,
+     0.94265,
+     2.17026
+    ],
+    "size": [
+     1.01722,
+     1.01722,
+     2.33496
+    ],
+    "center": [
+     3.67189,
+     0.43404,
+     1.00278
+    ]
+   },
+   "items": [
+    {
+     "name": "PagodaTop",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      3.67189,
+      -0.56596,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      0.50861,
+      0.50861,
+      0.50861
+     ],
+     "dimensions": [
+      1.01722,
+      1.01722,
+      2.33496
+     ],
+     "props": {
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ],
+      "cycles": []
+     },
+     "verts": 689,
+     "polys": 689,
+     "materials": [
+      "Glaze.Yellow",
+      "Glaze.Green",
+      "Glaze.Gray",
+      "Glaze.Blue",
+      "Glaze.Purple"
+     ],
+     "bbox": {
+      "min": [
+       3.16328,
+       -0.07458,
+       -0.1647
+      ],
+      "max": [
+       4.18051,
+       0.94265,
+       2.17026
+      ],
+      "size": [
+       1.01722,
+       1.01722,
+       2.33496
+      ],
+      "center": [
+       3.67189,
+       0.43404,
+       1.00278
+      ]
+     }
+    }
+   ]
+  },
+  "bawangquan": {
+   "key": "bawangquan",
+   "obj": "Paint.Bawangquan",
+   "note": "霸王拳",
+   "found": [
+    "Paint.Bawangquan"
+   ],
+   "bbox_total": {
+    "min": [
+     -17.15064,
+     -0.41164,
+     0.0
+    ],
+    "max": [
+     -16.65064,
+     -0.13164,
+     0.384
+    ],
+    "size": [
+     0.5,
+     0.28,
+     0.384
+    ],
+    "center": [
+     -16.90064,
+     -0.27164,
+     0.192
+    ]
+   },
+   "items": [
+    {
+     "name": "Paint.Bawangquan",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -17.15064,
+      -0.27164,
+      0.384
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.5,
+      0.28,
+      0.384
+     ],
+     "props": {
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 550,
+     "polys": 469,
+     "materials": [
+      "Paint.Green.Dark",
+      "Paint.Gold",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -17.15064,
+       -0.41164,
+       0.0
+      ],
+      "max": [
+       -16.65064,
+       -0.13164,
+       0.384
+      ],
+      "size": [
+       0.5,
+       0.28,
+       0.384
+      ],
+      "center": [
+       -16.90064,
+       -0.27164,
+       0.192
+      ]
+     }
+    }
+   ]
+  },
+  "bofeng": {
+   "key": "bofeng",
+   "obj": "BargeBoard",
+   "note": "博风板",
+   "found": [
+    "BargeBoard"
+   ],
+   "bbox_total": {
+    "min": [
+     -18.96305,
+     3.18303,
+     0.07413
+    ],
+    "max": [
+     4.76528,
+     3.30303,
+     1.2
+    ],
+    "size": [
+     23.72833,
+     0.12,
+     1.12587
+    ],
+    "center": [
+     -7.09888,
+     3.24303,
+     0.63707
+    ]
+   },
+   "items": [
+    {
+     "name": "BargeBoard",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -18.83417,
+      3.18303,
+      1.2
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      23.72833,
+      0.12,
+      1.12587
+     ],
+     "props": {
+      "ant_landscape": [],
+      "ACA_data": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 384,
+     "polys": 194,
+     "materials": [
+      "Paint.Red"
+     ],
+     "bbox": {
+      "min": [
+       -18.96305,
+       3.18303,
+       0.07413
+      ],
+      "max": [
+       4.76528,
+       3.30303,
+       1.2
+      ],
+      "size": [
+       23.72833,
+       0.12,
+       1.12587
+      ],
+      "center": [
+       -7.09888,
+       3.24303,
+       0.63707
+      ]
+     }
+    }
+   ]
+  },
+  "ccfang": {
+   "key": "ccfang",
+   "obj": "Cross-Tie-Beam",
+   "note": "穿插枋",
+   "found": [
+    "Cross-Tie-Beam"
+   ],
+   "bbox_total": {
+    "min": [
+     -17.14962,
+     -1.128,
+     -0.16
+    ],
+    "max": [
+     -15.14962,
+     -0.872,
+     0.16
+    ],
+    "size": [
+     2.0,
+     0.256,
+     0.32
+    ],
+    "center": [
+     -16.14962,
+     -1.0,
+     0.0
+    ]
+   },
+   "items": [
+    {
+     "name": "Cross-Tie-Beam",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -16.14962,
+      -1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      3.0,
+      0.256,
+      0.32
+     ],
+     "props": {
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 8,
+     "polys": 6,
+     "materials": [],
+     "bbox": {
+      "min": [
+       -17.14962,
+       -1.128,
+       -0.16
+      ],
+      "max": [
+       -15.14962,
+       -0.872,
+       0.16
+      ],
+      "size": [
+       2.0,
+       0.256,
+       0.32
+      ],
+      "center": [
+       -16.14962,
+       -1.0,
+       0.0
+      ]
+     }
+    }
+   ]
+  },
+  "chiwen": {
+   "key": "chiwen",
+   "obj": "Chiwen",
+   "note": "正吻",
+   "found": [
+    "Chiwen"
+   ],
+   "bbox_total": {
+    "min": [
+     -1.24564,
+     1.62464,
+     0.41789
+    ],
+    "max": [
+     0.883,
+     2.28618,
+     2.56933
+    ],
+    "size": [
+     2.12865,
+     0.66154,
+     2.15145
+    ],
+    "center": [
+     -0.18132,
+     1.95541,
+     1.49361
+    ]
+   },
+   "items": [
+    {
+     "name": "Chiwen",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -0.67899,
+      0.95541,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      2.12865,
+      0.66154,
+      2.15145
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 25593,
+     "polys": 25588,
+     "materials": [
+      "Chiwen.Yellow",
+      "Chiwen.Green",
+      "Chiwen.Gray",
+      "Chiwen.Blue",
+      "Chiwen.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -1.24564,
+       1.62464,
+       0.41789
+      ],
+      "max": [
+       0.883,
+       2.28618,
+       2.56933
+      ],
+      "size": [
+       2.12865,
+       0.66154,
+       2.15145
+      ],
+      "center": [
+       -0.18132,
+       1.95541,
+       1.49361
+      ]
+     }
+    }
+   ]
+  },
+  "chuishou": {
+   "key": "chuishou",
+   "obj": "VerticalRidgeBeast",
+   "note": "垂兽",
+   "found": [
+    "VerticalRidgeBeast"
+   ],
+   "bbox_total": {
+    "min": [
+     -3.23783,
+     0.35741,
+     -0.0
+    ],
+    "max": [
+     -2.49523,
+     0.78195,
+     1.3981
+    ],
+    "size": [
+     0.74261,
+     0.42454,
+     1.3981
+    ],
+    "center": [
+     -2.86653,
+     0.56968,
+     0.69905
+    ]
+   },
+   "items": [
+    {
+     "name": "VerticalRidgeBeast",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -3.01012,
+      -0.43032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      -3.14159
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.74261,
+      0.42454,
+      1.3981
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 16138,
+     "polys": 16119,
+     "materials": [
+      "Glaze.Yellow",
+      "VerticalRidgeBeast.Yellow",
+      "Glaze.Green",
+      "VerticalRidgeBeast.Green",
+      "Glaze.Gray",
+      "VerticalRidgeBeast.Gray",
+      "Glaze.Blue",
+      "VerticalRidgeBeast.Blue",
+      "Glaze.Purple",
+      "VerticalRidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -3.23783,
+       0.35741,
+       -0.0
+      ],
+      "max": [
+       -2.49523,
+       0.78195,
+       1.3981
+      ],
+      "size": [
+       0.74261,
+       0.42454,
+       1.3981
+      ],
+      "center": [
+       -2.86653,
+       0.56968,
+       0.69905
+      ]
+     }
+    }
+   ]
+  },
+  "circularTile": {
+   "key": "circularTile",
+   "obj": "Circular-Tile",
+   "note": "筒瓦",
+   "found": [
+    "Circular-Tile"
+   ],
+   "bbox_total": {
+    "min": [
+     2.5518,
+     0.30099,
+     0.07094
+    ],
+    "max": [
+     2.7878,
+     0.80098,
+     0.24742
+    ],
+    "size": [
+     0.236,
+     0.49999,
+     0.17648
+    ],
+    "center": [
+     2.6698,
+     0.55099,
+     0.15918
+    ]
+   },
+   "items": [
+    {
+     "name": "Circular-Tile",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      2.6698,
+      -0.69894,
+      0.05
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.236,
+      0.49999,
+      0.17648
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 40,
+     "polys": 30,
+     "materials": [
+      "Glaze.Yellow",
+      "Glaze.Green",
+      "Glaze.Gray",
+      "Glaze.Blue",
+      "Glaze.Purple"
+     ],
+     "bbox": {
+      "min": [
+       2.5518,
+       0.30099,
+       0.07094
+      ],
+      "max": [
+       2.7878,
+       0.80098,
+       0.24742
+      ],
+      "size": [
+       0.236,
+       0.49999,
+       0.17648
+      ],
+      "center": [
+       2.6698,
+       0.55099,
+       0.15918
+      ]
+     }
+    }
+   ]
+  },
+  "cornerbeam": {
+   "key": "cornerbeam",
+   "obj": "CornerRafter",
+   "note": "角梁(子角梁)",
+   "found": [
+    "CornerRafter"
+   ],
+   "bbox_total": {
+    "min": [
+     -17.96706,
+     0.53103,
+     -0.0
+    ],
+    "max": [
+     -12.33206,
+     0.77143,
+     0.36
+    ],
+    "size": [
+     5.635,
+     0.24041,
+     0.36
+    ],
+    "center": [
+     -15.14956,
+     0.65123,
+     0.18
+    ]
+   },
+   "items": [
+    {
+     "name": "CornerRafter",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -17.96745,
+      0.65123,
+      0.18
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      5.635,
+      0.24041,
+      0.36
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 434,
+     "polys": 405,
+     "materials": [
+      "Paint.Green.Dark",
+      "Paint.Gold",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -17.96706,
+       0.53103,
+       -0.0
+      ],
+      "max": [
+       -12.33206,
+       0.77143,
+       0.36
+      ],
+      "size": [
+       5.635,
+       0.24041,
+       0.36
+      ],
+      "center": [
+       -15.14956,
+       0.65123,
+       0.18
+      ]
+     }
+    }
+   ]
+  },
+  "cur_body": {
+   "key": "cur_body",
+   "obj": "正身瓦垄线",
+   "note": "正身坡线",
+   "found": [
+    "正身瓦垄线"
+   ],
+   "bbox_total": null,
+   "items": [
+    {
+     "name": "正身瓦垄线",
+     "type": "CURVE",
+     "parent": "backgroud",
+     "location": [
+      0.5,
+      1.0,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.0,
+      7.47792,
+      4.60988
+     ],
+     "props": {
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "bbox": null
+    }
+   ]
+  },
+  "cur_eave": {
+   "key": "cur_eave",
+   "obj": "檐口瓦垄线",
+   "note": "檐口线",
+   "found": [
+    "檐口瓦垄线"
+   ],
+   "bbox_total": null,
+   "items": [
+    {
+     "name": "檐口瓦垄线",
+     "type": "CURVE",
+     "parent": "backgroud",
+     "location": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      10.76515,
+      0.36851,
+      0.48
+     ],
+     "props": {
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "bbox": null
+    }
+   ]
+  },
+  "cur_side": {
+   "key": "cur_side",
+   "obj": "翼角瓦垄线",
+   "note": "侧边瓦垄线",
+   "found": [
+    "翼角瓦垄线"
+   ],
+   "bbox_total": null,
+   "items": [
+    {
+     "name": "翼角瓦垄线",
+     "type": "CURVE",
+     "parent": null,
+     "location": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.0,
+      7.84643,
+      4.60988
+     ],
+     "props": {
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "bbox": null
+    }
+   ]
+  },
+  "dg_balcony_fillgap_单翘单昂": {
+   "key": "dg_balcony_fillgap_单翘单昂",
+   "obj": "单翘单昂.平身科.平坐",
+   "note": "平坐平身科",
+   "found": [
+    "单翘单昂.平身科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -20.888,
+     8.28341,
+     0.0
+    ],
+    "max": [
+     -20.112,
+     9.71659,
+     0.608
+    ],
+    "size": [
+     0.776,
+     1.43317,
+     0.608
+    ],
+    "center": [
+     -20.5,
+     9.0,
+     0.304
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘单昂.平身科.平坐",
+     "type": "MESH",
+     "parent": "平面.单翘单昂",
+     "location": [
+      0.5,
+      1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      1.43317,
+      0.608
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 5466,
+     "polys": 5222,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -20.888,
+       8.28341,
+       0.0
+      ],
+      "max": [
+       -20.112,
+       9.71659,
+       0.608
+      ],
+      "size": [
+       0.776,
+       1.43317,
+       0.608
+      ],
+      "center": [
+       -20.5,
+       9.0,
+       0.304
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_fillgap_单翘重昂": {
+   "key": "dg_balcony_fillgap_单翘重昂",
+   "obj": "单翘重昂.平身科.平坐",
+   "note": "平坐平身科",
+   "found": [
+    "单翘重昂.平身科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -6.884,
+     8.24341,
+     0.0
+    ],
+    "max": [
+     -6.116,
+     10.14869,
+     0.928
+    ],
+    "size": [
+     0.768,
+     1.90527,
+     0.928
+    ],
+    "center": [
+     -6.5,
+     9.19605,
+     0.464
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘重昂.平身科.平坐",
+     "type": "MESH",
+     "parent": "平面.002",
+     "location": [
+      0.5,
+      1.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      1.90527,
+      0.928
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 9019,
+     "polys": 8600,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -6.884,
+       8.24341,
+       0.0
+      ],
+      "max": [
+       -6.116,
+       10.14869,
+       0.928
+      ],
+      "size": [
+       0.768,
+       1.90527,
+       0.928
+      ],
+      "center": [
+       -6.5,
+       9.19605,
+       0.464
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_fillgap_宋-四铺作": {
+   "key": "dg_balcony_fillgap_宋-四铺作",
+   "obj": "四铺作插昂.补间.平坐",
+   "note": "平坐平身科(宋式对象名)",
+   "found": [
+    "四铺作插昂.补间.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -23.58805,
+     14.66479,
+     0.0
+    ],
+    "max": [
+     -22.02805,
+     16.31479,
+     0.99
+    ],
+    "size": [
+     1.56,
+     1.65,
+     0.99
+    ],
+    "center": [
+     -22.80805,
+     15.48979,
+     0.495
+    ]
+   },
+   "items": [
+    {
+     "name": "四铺作插昂.补间.平坐",
+     "type": "MESH",
+     "parent": "平面.四铺作",
+     "location": [
+      3.0,
+      1.05,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.56,
+      1.65,
+      0.99
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "dgHeight": 0.9900000095367432,
+      "dgExtend": 0.44999998807907104,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 620,
+     "polys": 462,
+     "materials": [
+      "Wood"
+     ],
+     "bbox": {
+      "min": [
+       -23.58805,
+       14.66479,
+       0.0
+      ],
+      "max": [
+       -22.02805,
+       16.31479,
+       0.99
+      ],
+      "size": [
+       1.56,
+       1.65,
+       0.99
+      ],
+      "center": [
+       -22.80805,
+       15.48979,
+       0.495
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_fillgap_斗口单昂": {
+   "key": "dg_balcony_fillgap_斗口单昂",
+   "obj": "斗口单昂.平身科.平坐",
+   "note": "平坐平身科",
+   "found": [
+    "斗口单昂.平身科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -26.884,
+     8.3226,
+     0.0
+    ],
+    "max": [
+     -26.116,
+     9.25827,
+     0.448
+    ],
+    "size": [
+     0.768,
+     0.93567,
+     0.448
+    ],
+    "center": [
+     -26.5,
+     8.79044,
+     0.224
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口单昂.平身科.平坐",
+     "type": "MESH",
+     "parent": "平面.斗口单昂",
+     "location": [
+      -26.5,
+      8.7,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      0.93567,
+      0.448
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 2821,
+     "polys": 2704,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -26.884,
+       8.3226,
+       0.0
+      ],
+      "max": [
+       -26.116,
+       9.25827,
+       0.448
+      ],
+      "size": [
+       0.768,
+       0.93567,
+       0.448
+      ],
+      "center": [
+       -26.5,
+       8.79044,
+       0.224
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_fillgap_斗口重昂": {
+   "key": "dg_balcony_fillgap_斗口重昂",
+   "obj": "斗口重昂.平身科.平坐",
+   "note": "平坐平身科",
+   "found": [
+    "斗口重昂.平身科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -13.888,
+     8.28341,
+     0.0
+    ],
+    "max": [
+     -13.112,
+     9.71659,
+     0.608
+    ],
+    "size": [
+     0.776,
+     1.43317,
+     0.608
+    ],
+    "center": [
+     -13.5,
+     9.0,
+     0.304
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口重昂.平身科.平坐",
+     "type": "MESH",
+     "parent": "平面.斗口重昂",
+     "location": [
+      0.5,
+      1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      1.43317,
+      0.608
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 5466,
+     "polys": 5222,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -13.888,
+       8.28341,
+       0.0
+      ],
+      "max": [
+       -13.112,
+       9.71659,
+       0.608
+      ],
+      "size": [
+       0.776,
+       1.43317,
+       0.608
+      ],
+      "center": [
+       -13.5,
+       9.0,
+       0.304
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_pillar_一斗三升": {
+   "key": "dg_balcony_pillar_一斗三升",
+   "obj": "一斗三升.平坐",
+   "note": "平坐斗栱(角/柱)",
+   "found": [
+    "一斗三升.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -34.5,
+     8.28,
+     0.0
+    ],
+    "max": [
+     -33.5,
+     10.2,
+     0.496
+    ],
+    "size": [
+     1.0,
+     1.92,
+     0.496
+    ],
+    "center": [
+     -34.0,
+     9.24,
+     0.248
+    ]
+   },
+   "items": [
+    {
+     "name": "一斗三升.平坐",
+     "type": "MESH",
+     "parent": "平面.一斗三升",
+     "location": [
+      -34.0,
+      8.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.528,
+      1.92,
+      0.496
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.0,
+      "dgHeight": 0.4959999918937683,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 1201,
+     "polys": 1138,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -34.264,
+       8.28,
+       0.0
+      ],
+      "max": [
+       -33.736,
+       10.2,
+       0.496
+      ],
+      "size": [
+       0.528,
+       1.92,
+       0.496
+      ],
+      "center": [
+       -34.0,
+       9.24,
+       0.248
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_pillar_单翘单昂": {
+   "key": "dg_balcony_pillar_单翘单昂",
+   "obj": "单翘单昂.平坐",
+   "note": "平坐斗栱(角/柱)",
+   "found": [
+    "单翘单昂.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -23.0,
+     8.36,
+     0.0
+    ],
+    "max": [
+     -22.0,
+     10.6,
+     0.817
+    ],
+    "size": [
+     1.0,
+     2.24,
+     0.817
+    ],
+    "center": [
+     -22.5,
+     9.48,
+     0.4085
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘单昂.平坐",
+     "type": "MESH",
+     "parent": "平面.单翘单昂",
+     "location": [
+      -1.5,
+      1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      2.24,
+      0.817
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.47999998927116394,
+      "dgHeight": 0.8159999847412109,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 5220,
+     "polys": 4990,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black",
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -22.888,
+       8.36,
+       0.0
+      ],
+      "max": [
+       -22.112,
+       10.6,
+       0.817
+      ],
+      "size": [
+       0.776,
+       2.24,
+       0.817
+      ],
+      "center": [
+       -22.5,
+       9.48,
+       0.4085
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_pillar_单翘重昂": {
+   "key": "dg_balcony_pillar_单翘重昂",
+   "obj": "单翘重昂.平坐",
+   "note": "平坐斗栱(角/柱)",
+   "found": [
+    "单翘重昂.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -9.3,
+     8.32,
+     0.0
+    ],
+    "max": [
+     -8.3,
+     10.8,
+     0.977
+    ],
+    "size": [
+     1.0,
+     2.48,
+     0.977
+    ],
+    "center": [
+     -8.8,
+     9.56,
+     0.4885
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘重昂.平坐",
+     "type": "MESH",
+     "parent": "平面.002",
+     "location": [
+      -1.8,
+      1.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      2.48,
+      0.977
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.7200000286102295,
+      "dgHeight": 0.9760000109672546,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 8262,
+     "polys": 7918,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black",
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -9.184,
+       8.32,
+       0.0
+      ],
+      "max": [
+       -8.416,
+       10.8,
+       0.977
+      ],
+      "size": [
+       0.768,
+       2.48,
+       0.977
+      ],
+      "center": [
+       -8.8,
+       9.56,
+       0.4885
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_pillar_宋-四铺作": {
+   "key": "dg_balcony_pillar_宋-四铺作",
+   "obj": "四铺作插昂.平坐",
+   "note": "平坐斗栱(角/柱)(宋式对象名)",
+   "found": [
+    "四铺作插昂.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -27.05805,
+     14.66479,
+     0.0
+    ],
+    "max": [
+     -24.55805,
+     17.08979,
+     1.035
+    ],
+    "size": [
+     2.5,
+     2.425,
+     1.035
+    ],
+    "center": [
+     -25.80805,
+     15.87729,
+     0.5175
+    ]
+   },
+   "items": [
+    {
+     "name": "四铺作插昂.平坐",
+     "type": "MESH",
+     "parent": "平面.四铺作",
+     "location": [
+      0.0,
+      1.05,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.425,
+      2.425,
+      1.025
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "dgExtend": 0.44999998807907104,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true,
+      "dgHeight": 1.034999966621399
+     },
+     "verts": 572,
+     "polys": 430,
+     "materials": [
+      "Wood"
+     ],
+     "bbox": {
+      "min": [
+       -26.51305,
+       14.66479,
+       0.0
+      ],
+      "max": [
+       -25.08805,
+       17.08979,
+       1.025
+      ],
+      "size": [
+       1.425,
+       2.425,
+       1.025
+      ],
+      "center": [
+       -25.80055,
+       15.87729,
+       0.5125
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_pillar_斗口单昂": {
+   "key": "dg_balcony_pillar_斗口单昂",
+   "obj": "斗口单昂.平坐",
+   "note": "平坐斗栱(角/柱)",
+   "found": [
+    "斗口单昂.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -29.0,
+     8.24,
+     0.0
+    ],
+    "max": [
+     -28.0,
+     10.4,
+     0.656
+    ],
+    "size": [
+     1.0,
+     2.16,
+     0.656
+    ],
+    "center": [
+     -28.5,
+     9.32,
+     0.328
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口单昂.平坐",
+     "type": "MESH",
+     "parent": "平面.斗口单昂",
+     "location": [
+      -28.5,
+      8.7,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      2.16,
+      0.656
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.23999999463558197,
+      "dgHeight": 0.656000018119812,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 3144,
+     "polys": 2993,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -28.884,
+       8.24,
+       0.0
+      ],
+      "max": [
+       -28.116,
+       10.4,
+       0.656
+      ],
+      "size": [
+       0.768,
+       2.16,
+       0.656
+      ],
+      "center": [
+       -28.5,
+       9.32,
+       0.328
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_pillar_斗口重昂": {
+   "key": "dg_balcony_pillar_斗口重昂",
+   "obj": "斗口重昂.平坐",
+   "note": "平坐斗栱(角/柱)",
+   "found": [
+    "斗口重昂.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -16.5,
+     8.36,
+     0.0
+    ],
+    "max": [
+     -15.5,
+     10.6,
+     0.817
+    ],
+    "size": [
+     1.0,
+     2.24,
+     0.817
+    ],
+    "center": [
+     -16.0,
+     9.48,
+     0.4085
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口重昂.平坐",
+     "type": "MESH",
+     "parent": "平面.斗口重昂",
+     "location": [
+      -2.0,
+      1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      2.24,
+      0.817
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.47999998927116394,
+      "dgHeight": 0.8159999847412109,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 5220,
+     "polys": 4990,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black",
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -16.388,
+       8.36,
+       0.0
+      ],
+      "max": [
+       -15.612,
+       10.6,
+       0.817
+      ],
+      "size": [
+       0.776,
+       2.24,
+       0.817
+      ],
+      "center": [
+       -16.0,
+       9.48,
+       0.4085
+      ]
+     }
+    }
+   ]
+  },
+  "dg_corner_一斗三升": {
+   "key": "dg_corner_一斗三升",
+   "obj": "一斗三升.角科",
+   "note": "角科",
+   "found": [
+    "一斗三升.角科"
+   ],
+   "bbox_total": {
+    "min": [
+     -31.35201,
+     5.84879,
+     0.0
+    ],
+    "max": [
+     -30.54879,
+     6.652,
+     0.50614
+    ],
+    "size": [
+     0.80322,
+     0.80321,
+     0.50614
+    ],
+    "center": [
+     -30.9504,
+     6.2504,
+     0.25307
+    ]
+   },
+   "items": [
+    {
+     "name": "一斗三升.角科",
+     "type": "MESH",
+     "parent": "平面.一斗三升",
+     "location": [
+      -31.0,
+      6.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.80322,
+      0.80321,
+      0.50614
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 1818,
+     "polys": 1727,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -31.35201,
+       5.84879,
+       0.0
+      ],
+      "max": [
+       -30.54879,
+       6.652,
+       0.50614
+      ],
+      "size": [
+       0.80322,
+       0.80321,
+       0.50614
+      ],
+      "center": [
+       -30.9504,
+       6.2504,
+       0.25307
+      ]
+     }
+    }
+   ]
+  },
+  "dg_corner_单翘单昂": {
+   "key": "dg_corner_单翘单昂",
+   "obj": "单翘单昂.角科",
+   "note": "角科",
+   "found": [
+    "单翘单昂.角科"
+   ],
+   "bbox_total": {
+    "min": [
+     -19.968,
+     5.53241,
+     0.0
+    ],
+    "max": [
+     -18.23241,
+     7.268,
+     0.89156
+    ],
+    "size": [
+     1.73559,
+     1.73559,
+     0.89156
+    ],
+    "center": [
+     -19.1002,
+     6.4002,
+     0.44578
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘单昂.角科",
+     "type": "MESH",
+     "parent": "平面.单翘单昂",
+     "location": [
+      1.8,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.73559,
+      1.73559,
+      0.89156
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 9113,
+     "polys": 8574,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -19.968,
+       5.53241,
+       0.0
+      ],
+      "max": [
+       -18.23241,
+       7.268,
+       0.89156
+      ],
+      "size": [
+       1.73559,
+       1.73559,
+       0.89156
+      ],
+      "center": [
+       -19.1002,
+       6.4002,
+       0.44578
+      ]
+     }
+    }
+   ]
+  },
+  "dg_corner_单翘重昂": {
+   "key": "dg_corner_单翘重昂",
+   "obj": "单翘重昂.角科",
+   "note": "角科",
+   "found": [
+    "单翘重昂.角科"
+   ],
+   "bbox_total": {
+    "min": [
+     -6.38848,
+     5.29816,
+     0.0
+    ],
+    "max": [
+     -4.09816,
+     7.58848,
+     1.39165
+    ],
+    "size": [
+     2.29032,
+     2.29032,
+     1.39165
+    ],
+    "center": [
+     -5.24332,
+     6.44332,
+     0.69583
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘重昂.角科",
+     "type": "MESH",
+     "parent": "平面.002",
+     "location": [
+      1.7,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      2.29032,
+      2.29032,
+      1.39165
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 13379,
+     "polys": 12714,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -6.38848,
+       5.29816,
+       0.0
+      ],
+      "max": [
+       -4.09816,
+       7.58848,
+       1.39165
+      ],
+      "size": [
+       2.29032,
+       2.29032,
+       1.39165
+      ],
+      "center": [
+       -5.24332,
+       6.44332,
+       0.69583
+      ]
+     }
+    }
+   ]
+  },
+  "dg_corner_宋-四铺作": {
+   "key": "dg_corner_宋-四铺作",
+   "obj": "四铺作插昂.转角",
+   "note": "角科(宋式对象名)",
+   "found": [
+    "四铺作插昂.转角"
+   ],
+   "bbox_total": {
+    "min": [
+     -29.75305,
+     11.58322,
+     0.0
+    ],
+    "max": [
+     -27.65147,
+     13.68479,
+     0.9901
+    ],
+    "size": [
+     2.10157,
+     2.10157,
+     0.9901
+    ],
+    "center": [
+     -28.70226,
+     12.63401,
+     0.49505
+    ]
+   },
+   "items": [
+    {
+     "name": "四铺作插昂.转角",
+     "type": "MESH",
+     "parent": "平面.四铺作",
+     "location": [
+      -3.0,
+      -1.7,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      2.10157,
+      2.10157,
+      0.9901
+     ],
+     "props": {
+      "forestation_settings": [],
+      "chinarch_level": 4,
+      "chinarch_obj": 1,
+      "chinarch_name": "栌斗",
+      "chinarch_desc": "栌斗，放置在铺作底层",
+      "chinarch_scale": 3,
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 1200,
+     "polys": 875,
+     "materials": [
+      "Wood"
+     ],
+     "bbox": {
+      "min": [
+       -29.75305,
+       11.58322,
+       0.0
+      ],
+      "max": [
+       -27.65147,
+       13.68479,
+       0.9901
+      ],
+      "size": [
+       2.10157,
+       2.10157,
+       0.9901
+      ],
+      "center": [
+       -28.70226,
+       12.63401,
+       0.49505
+      ]
+     }
+    }
+   ]
+  },
+  "dg_corner_斗口单昂": {
+   "key": "dg_corner_斗口单昂",
+   "obj": "斗口单昂.角科",
+   "note": "角科",
+   "found": [
+    "斗口单昂.角科"
+   ],
+   "bbox_total": {
+    "min": [
+     -26.0473,
+     5.57756,
+     0.0
+    ],
+    "max": [
+     -24.77756,
+     6.8473,
+     0.77956
+    ],
+    "size": [
+     1.26974,
+     1.26974,
+     0.77956
+    ],
+    "center": [
+     -25.41243,
+     6.21243,
+     0.38978
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口单昂.角科",
+     "type": "MESH",
+     "parent": "平面.斗口单昂",
+     "location": [
+      -25.5,
+      6.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.26974,
+      1.26974,
+      0.77956
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 4819,
+     "polys": 4552,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Green.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -26.0473,
+       5.57756,
+       0.0
+      ],
+      "max": [
+       -24.77756,
+       6.8473,
+       0.77956
+      ],
+      "size": [
+       1.26974,
+       1.26974,
+       0.77956
+      ],
+      "center": [
+       -25.41243,
+       6.21243,
+       0.38978
+      ]
+     }
+    }
+   ]
+  },
+  "dg_corner_斗口重昂": {
+   "key": "dg_corner_斗口重昂",
+   "obj": "斗口重昂.角科",
+   "note": "角科",
+   "found": [
+    "斗口重昂.角科"
+   ],
+   "bbox_total": {
+    "min": [
+     -12.768,
+     5.53241,
+     0.0
+    ],
+    "max": [
+     -11.03241,
+     7.268,
+     0.89156
+    ],
+    "size": [
+     1.73559,
+     1.73559,
+     0.89156
+    ],
+    "center": [
+     -11.9002,
+     6.4002,
+     0.44578
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口重昂.角科",
+     "type": "MESH",
+     "parent": "平面.斗口重昂",
+     "location": [
+      2.0,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.73559,
+      1.73559,
+      0.89156
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 9585,
+     "polys": 9028,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -12.768,
+       5.53241,
+       0.0
+      ],
+      "max": [
+       -11.03241,
+       7.268,
+       0.89156
+      ],
+      "size": [
+       1.73559,
+       1.73559,
+       0.89156
+      ],
+      "center": [
+       -11.9002,
+       6.4002,
+       0.44578
+      ]
+     }
+    }
+   ]
+  },
+  "dg_fillgap_一斗三升": {
+   "key": "dg_fillgap_一斗三升",
+   "obj": "一斗三升.平身科",
+   "note": "平身科",
+   "found": [
+    "一斗三升.平身科"
+   ],
+   "bbox_total": {
+    "min": [
+     -32.264,
+     6.16989,
+     0.0
+    ],
+    "max": [
+     -31.736,
+     6.43011,
+     0.288
+    ],
+    "size": [
+     0.528,
+     0.26023,
+     0.288
+    ],
+    "center": [
+     -32.0,
+     6.3,
+     0.144
+    ]
+   },
+   "items": [
+    {
+     "name": "一斗三升.平身科",
+     "type": "MESH",
+     "parent": "平面.一斗三升",
+     "location": [
+      -32.0,
+      6.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.528,
+      0.26023,
+      0.288
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 708,
+     "polys": 678,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -32.264,
+       6.16989,
+       0.0
+      ],
+      "max": [
+       -31.736,
+       6.43011,
+       0.288
+      ],
+      "size": [
+       0.528,
+       0.26023,
+       0.288
+      ],
+      "center": [
+       -32.0,
+       6.3,
+       0.144
+      ]
+     }
+    }
+   ]
+  },
+  "dg_fillgap_单翘单昂": {
+   "key": "dg_fillgap_单翘单昂",
+   "obj": "单翘单昂.平身科",
+   "note": "平身科",
+   "found": [
+    "单翘单昂.平身科"
+   ],
+   "bbox_total": {
+    "min": [
+     -20.888,
+     5.77636,
+     0.0
+    ],
+    "max": [
+     -20.112,
+     7.20869,
+     1.04268
+    ],
+    "size": [
+     0.776,
+     1.43233,
+     1.04268
+    ],
+    "center": [
+     -20.5,
+     6.49252,
+     0.52134
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘单昂.平身科",
+     "type": "MESH",
+     "parent": "平面.单翘单昂",
+     "location": [
+      0.5,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      1.43233,
+      1.04268
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 6241,
+     "polys": 5910,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -20.888,
+       5.77636,
+       0.0
+      ],
+      "max": [
+       -20.112,
+       7.20869,
+       1.04268
+      ],
+      "size": [
+       0.776,
+       1.43233,
+       1.04268
+      ],
+      "center": [
+       -20.5,
+       6.49252,
+       0.52134
+      ]
+     }
+    }
+   ]
+  },
+  "dg_fillgap_单翘重昂": {
+   "key": "dg_fillgap_单翘重昂",
+   "obj": "单翘重昂.平身科",
+   "note": "平身科",
+   "found": [
+    "单翘重昂.平身科"
+   ],
+   "bbox_total": {
+    "min": [
+     -6.884,
+     5.53636,
+     0.0
+    ],
+    "max": [
+     -6.116,
+     7.44869,
+     1.39165
+    ],
+    "size": [
+     0.768,
+     1.91233,
+     1.39165
+    ],
+    "center": [
+     -6.5,
+     6.49252,
+     0.69583
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘重昂.平身科",
+     "type": "MESH",
+     "parent": "平面.002",
+     "location": [
+      0.5,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      1.91233,
+      1.39165
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 9377,
+     "polys": 8922,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -6.884,
+       5.53636,
+       0.0
+      ],
+      "max": [
+       -6.116,
+       7.44869,
+       1.39165
+      ],
+      "size": [
+       0.768,
+       1.91233,
+       1.39165
+      ],
+      "center": [
+       -6.5,
+       6.49252,
+       0.69583
+      ]
+     }
+    }
+   ]
+  },
+  "dg_fillgap_宋-四铺作": {
+   "key": "dg_fillgap_宋-四铺作",
+   "obj": "四铺作插昂.补间",
+   "note": "平身科(宋式对象名)",
+   "found": [
+    "四铺作插昂.补间"
+   ],
+   "bbox_total": {
+    "min": [
+     -23.58805,
+     11.91327,
+     0.0
+    ],
+    "max": [
+     -22.02805,
+     13.56479,
+     0.99
+    ],
+    "size": [
+     1.56,
+     1.65152,
+     0.99
+    ],
+    "center": [
+     -22.80805,
+     12.73903,
+     0.495
+    ]
+   },
+   "items": [
+    {
+     "name": "四铺作插昂.补间",
+     "type": "MESH",
+     "parent": "平面.四铺作",
+     "location": [
+      3.0,
+      -1.7,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.56,
+      1.65153,
+      0.99
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "dgHeight": 0.9900000095367432,
+      "dgExtend": 0.44999998807907104,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 671,
+     "polys": 499,
+     "materials": [
+      "Wood"
+     ],
+     "bbox": {
+      "min": [
+       -23.58805,
+       11.91327,
+       0.0
+      ],
+      "max": [
+       -22.02805,
+       13.56479,
+       0.99
+      ],
+      "size": [
+       1.56,
+       1.65152,
+       0.99
+      ],
+      "center": [
+       -22.80805,
+       12.73903,
+       0.495
+      ]
+     }
+    }
+   ]
+  },
+  "dg_fillgap_斗口单昂": {
+   "key": "dg_fillgap_斗口单昂",
+   "obj": "斗口单昂.平身科",
+   "note": "平身科",
+   "found": [
+    "斗口单昂.平身科"
+   ],
+   "bbox_total": {
+    "min": [
+     -26.884,
+     5.81536,
+     0.0
+    ],
+    "max": [
+     -26.116,
+     6.75827,
+     0.448
+    ],
+    "size": [
+     0.768,
+     0.94291,
+     0.448
+    ],
+    "center": [
+     -26.5,
+     6.28682,
+     0.224
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口单昂.平身科",
+     "type": "MESH",
+     "parent": "平面.斗口单昂",
+     "location": [
+      -26.5,
+      6.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      0.94291,
+      0.448
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 2979,
+     "polys": 2856,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -26.884,
+       5.81536,
+       0.0
+      ],
+      "max": [
+       -26.116,
+       6.75827,
+       0.448
+      ],
+      "size": [
+       0.768,
+       0.94291,
+       0.448
+      ],
+      "center": [
+       -26.5,
+       6.28682,
+       0.224
+      ]
+     }
+    }
+   ]
+  },
+  "dg_fillgap_斗口重昂": {
+   "key": "dg_fillgap_斗口重昂",
+   "obj": "斗口重昂.平身科",
+   "note": "平身科",
+   "found": [
+    "斗口重昂.平身科"
+   ],
+   "bbox_total": {
+    "min": [
+     -13.888,
+     5.77636,
+     0.0
+    ],
+    "max": [
+     -13.112,
+     7.20869,
+     1.04268
+    ],
+    "size": [
+     0.776,
+     1.43233,
+     1.04268
+    ],
+    "center": [
+     -13.5,
+     6.49252,
+     0.52134
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口重昂.平身科",
+     "type": "MESH",
+     "parent": "平面.斗口重昂",
+     "location": [
+      0.5,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      1.43233,
+      1.04268
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 6399,
+     "polys": 6062,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -13.888,
+       5.77636,
+       0.0
+      ],
+      "max": [
+       -13.112,
+       7.20869,
+       1.04268
+      ],
+      "size": [
+       0.776,
+       1.43233,
+       1.04268
+      ],
+      "center": [
+       -13.5,
+       6.49252,
+       0.52134
+      ]
+     }
+    }
+   ]
+  },
+  "dg_pillar_一斗三升": {
+   "key": "dg_pillar_一斗三升",
+   "obj": "一斗三升.柱头科",
+   "note": "柱头科",
+   "found": [
+    "一斗三升.柱头科"
+   ],
+   "bbox_total": {
+    "min": [
+     -34.5,
+     5.9,
+     0.0
+    ],
+    "max": [
+     -33.5,
+     7.9,
+     0.576
+    ],
+    "size": [
+     1.0,
+     2.0,
+     0.576
+    ],
+    "center": [
+     -34.0,
+     6.9,
+     0.288
+    ]
+   },
+   "items": [
+    {
+     "name": "一斗三升.柱头科",
+     "type": "MESH",
+     "parent": "平面.一斗三升",
+     "location": [
+      -34.0,
+      6.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.528,
+      2.0,
+      0.576
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.0,
+      "dgHeight": 0.41600000858306885,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 1216,
+     "polys": 1156,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -34.264,
+       5.9,
+       0.0
+      ],
+      "max": [
+       -33.736,
+       7.9,
+       0.576
+      ],
+      "size": [
+       0.528,
+       2.0,
+       0.576
+      ],
+      "center": [
+       -34.0,
+       6.9,
+       0.288
+      ]
+     }
+    }
+   ]
+  },
+  "dg_pillar_单翘单昂": {
+   "key": "dg_pillar_单翘单昂",
+   "obj": "单翘单昂.柱头科",
+   "note": "柱头科",
+   "found": [
+    "单翘单昂.柱头科"
+   ],
+   "bbox_total": {
+    "min": [
+     -23.0,
+     5.53577,
+     0.0
+    ],
+    "max": [
+     -22.0,
+     8.1,
+     1.136
+    ],
+    "size": [
+     1.0,
+     2.56423,
+     1.136
+    ],
+    "center": [
+     -22.5,
+     6.81789,
+     0.568
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘单昂.柱头科",
+     "type": "MESH",
+     "parent": "平面.单翘单昂",
+     "location": [
+      -1.5,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      2.56423,
+      1.136
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.47999998927116394,
+      "dgHeight": 0.7360000014305115,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 5477,
+     "polys": 5198,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -22.888,
+       5.53577,
+       0.0
+      ],
+      "max": [
+       -22.112,
+       8.1,
+       1.136
+      ],
+      "size": [
+       0.776,
+       2.56423,
+       1.136
+      ],
+      "center": [
+       -22.5,
+       6.81789,
+       0.568
+      ]
+     }
+    }
+   ]
+  },
+  "dg_pillar_单翘重昂": {
+   "key": "dg_pillar_单翘重昂",
+   "obj": "单翘重昂.柱头科",
+   "note": "柱头科",
+   "found": [
+    "单翘重昂.柱头科"
+   ],
+   "bbox_total": {
+    "min": [
+     -9.3,
+     5.33577,
+     0.0
+    ],
+    "max": [
+     -8.3,
+     8.1,
+     1.422
+    ],
+    "size": [
+     1.0,
+     2.76423,
+     1.422
+    ],
+    "center": [
+     -8.8,
+     6.71789,
+     0.711
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘重昂.柱头科",
+     "type": "MESH",
+     "parent": "平面.002",
+     "location": [
+      -1.8,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      2.76423,
+      1.422
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.7200000286102295,
+      "dgHeight": 0.8960000276565552,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 9027,
+     "polys": 8644,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -9.184,
+       5.33577,
+       0.0
+      ],
+      "max": [
+       -8.416,
+       8.1,
+       1.422
+      ],
+      "size": [
+       0.768,
+       2.76423,
+       1.422
+      ],
+      "center": [
+       -8.8,
+       6.71789,
+       0.711
+      ]
+     }
+    }
+   ]
+  },
+  "dg_pillar_宋-四铺作": {
+   "key": "dg_pillar_宋-四铺作",
+   "obj": "四铺作插昂.柱头",
+   "note": "柱头科(宋式对象名)",
+   "found": [
+    "四铺作插昂.柱头"
+   ],
+   "bbox_total": {
+    "min": [
+     -27.05805,
+     11.91327,
+     0.0
+    ],
+    "max": [
+     -24.55805,
+     14.33979,
+     1.3597
+    ],
+    "size": [
+     2.5,
+     2.42653,
+     1.3597
+    ],
+    "center": [
+     -25.80805,
+     13.12653,
+     0.67985
+    ]
+   },
+   "items": [
+    {
+     "name": "四铺作插昂.柱头",
+     "type": "MESH",
+     "parent": "平面.四铺作",
+     "location": [
+      0.0,
+      -1.7,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.56,
+      2.42653,
+      1.245
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "dgHeight": 0.9900000095367432,
+      "dgExtend": 0.44999998807907104,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": false
+     },
+     "verts": 689,
+     "polys": 515,
+     "materials": [
+      "Wood"
+     ],
+     "bbox": {
+      "min": [
+       -26.58805,
+       11.91327,
+       0.0
+      ],
+      "max": [
+       -25.02805,
+       14.33979,
+       1.245
+      ],
+      "size": [
+       1.56,
+       2.42653,
+       1.245
+      ],
+      "center": [
+       -25.80805,
+       13.12653,
+       0.6225
+      ]
+     }
+    }
+   ]
+  },
+  "dg_pillar_斗口单昂": {
+   "key": "dg_pillar_斗口单昂",
+   "obj": "斗口单昂.柱头科",
+   "note": "柱头科",
+   "found": [
+    "斗口单昂.柱头科"
+   ],
+   "bbox_total": {
+    "min": [
+     -29.0,
+     5.66,
+     0.0
+    ],
+    "max": [
+     -28.0,
+     7.9,
+     0.856
+    ],
+    "size": [
+     1.0,
+     2.24,
+     0.856
+    ],
+    "center": [
+     -28.5,
+     6.78,
+     0.428
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口单昂.柱头科",
+     "type": "MESH",
+     "parent": "平面.斗口单昂",
+     "location": [
+      -28.5,
+      6.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.768,
+      2.24,
+      0.856
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.23999999463558197,
+      "dgHeight": 0.5759999752044678,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 3356,
+     "polys": 3201,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -28.884,
+       5.66,
+       0.0
+      ],
+      "max": [
+       -28.116,
+       7.9,
+       0.856
+      ],
+      "size": [
+       0.768,
+       2.24,
+       0.856
+      ],
+      "center": [
+       -28.5,
+       6.78,
+       0.428
+      ]
+     }
+    }
+   ]
+  },
+  "dg_pillar_斗口重昂": {
+   "key": "dg_pillar_斗口重昂",
+   "obj": "斗口重昂.柱头科",
+   "note": "柱头科",
+   "found": [
+    "斗口重昂.柱头科"
+   ],
+   "bbox_total": {
+    "min": [
+     -16.5,
+     5.53577,
+     0.0
+    ],
+    "max": [
+     -15.5,
+     8.1,
+     1.136
+    ],
+    "size": [
+     1.0,
+     2.56423,
+     1.136
+    ],
+    "center": [
+     -16.0,
+     6.81789,
+     0.568
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口重昂.柱头科",
+     "type": "MESH",
+     "parent": "平面.斗口重昂",
+     "location": [
+      -2.0,
+      -1.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.776,
+      2.56423,
+      1.136
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "dgExtend": 0.47999998927116394,
+      "dgHeight": 0.7360000014305115,
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": [],
+      "dgWithBeam": true
+     },
+     "verts": 5621,
+     "polys": 5338,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -16.388,
+       5.53577,
+       0.0
+      ],
+      "max": [
+       -15.612,
+       8.1,
+       1.136
+      ],
+      "size": [
+       0.776,
+       2.56423,
+       1.136
+      ],
+      "center": [
+       -16.0,
+       6.81789,
+       0.568
+      ]
+     }
+    }
+   ]
+  },
+  "door_ding": {
+   "key": "door_ding",
+   "obj": "DoorNail",
+   "note": "门钉",
+   "found": [
+    "DoorNail"
+   ],
+   "bbox_total": {
+    "min": [
+     -9.82735,
+     -4.04269,
+     0.16493
+    ],
+    "max": [
+     -9.73227,
+     -3.96934,
+     0.26002
+    ],
+    "size": [
+     0.09508,
+     0.07336,
+     0.09508
+    ],
+    "center": [
+     -9.77981,
+     -4.00601,
+     0.21248
+    ]
+   },
+   "items": [
+    {
+     "name": "DoorNail",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -9.77981,
+      -3.97031,
+      0.21248
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.09508,
+      0.07336,
+      0.09508
+     ],
+     "props": {
+      "cycles": [],
+      "ACA_data": []
+     },
+     "verts": 120,
+     "polys": 106,
+     "materials": [
+      "Paint.Gold"
+     ],
+     "bbox": {
+      "min": [
+       -9.82735,
+       -4.04269,
+       0.16493
+      ],
+      "max": [
+       -9.73227,
+       -3.96934,
+       0.26002
+      ],
+      "size": [
+       0.09508,
+       0.07336,
+       0.09508
+      ],
+      "center": [
+       -9.77981,
+       -4.00601,
+       0.21248
+      ]
+     }
+    }
+   ]
+  },
+  "door_pushou": {
+   "key": "door_pushou",
+   "obj": "DoorKnocker",
+   "note": "铺首",
+   "found": [
+    "DoorKnocker"
+   ],
+   "bbox_total": {
+    "min": [
+     -10.06188,
+     -4.00972,
+     -0.02122
+    ],
+    "max": [
+     -9.86202,
+     -3.93287,
+     0.27878
+    ],
+    "size": [
+     0.19986,
+     0.07685,
+     0.3
+    ],
+    "center": [
+     -9.96195,
+     -3.97129,
+     0.12878
+    ]
+   },
+   "items": [
+    {
+     "name": "DoorKnocker",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -9.96195,
+      -3.93755,
+      0.13054
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.19986,
+      0.07685,
+      0.3
+     ],
+     "props": {
+      "cycles": [],
+      "ACA_data": []
+     },
+     "verts": 662,
+     "polys": 660,
+     "materials": [
+      "Paint.Gold"
+     ],
+     "bbox": {
+      "min": [
+       -10.06188,
+       -4.00972,
+       -0.02122
+      ],
+      "max": [
+       -9.86202,
+       -3.93287,
+       0.27878
+      ],
+      "size": [
+       0.19986,
+       0.07685,
+       0.3
+      ],
+      "center": [
+       -9.96195,
+       -3.97129,
+       0.12878
+      ]
+     }
+    }
+   ]
+  },
+  "door_zan": {
+   "key": "door_zan",
+   "obj": "DoorPin",
+   "note": "门簪",
+   "found": [
+    "DoorPin"
+   ],
+   "bbox_total": {
+    "min": [
+     -9.67745,
+     -4.17748,
+     0.0662
+    ],
+    "max": [
+     -9.43836,
+     -3.57839,
+     0.27326
+    ],
+    "size": [
+     0.23909,
+     0.59909,
+     0.20705
+    ],
+    "center": [
+     -9.55791,
+     -3.87793,
+     0.16973
+    ]
+   },
+   "items": [
+    {
+     "name": "DoorPin",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -9.55791,
+      -3.94312,
+      0.16973
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.23909,
+      0.59909,
+      0.20705
+     ],
+     "props": {
+      "cycles": [],
+      "ACA_data": []
+     },
+     "verts": 42,
+     "polys": 38,
+     "materials": [
+      "Paint.Red",
+      "Paint.Gold"
+     ],
+     "bbox": {
+      "min": [
+       -9.67745,
+       -4.17748,
+       0.0662
+      ],
+      "max": [
+       -9.43836,
+       -3.57839,
+       0.27326
+      ],
+      "size": [
+       0.23909,
+       0.59909,
+       0.20705
+      ],
+      "center": [
+       -9.55791,
+       -3.87793,
+       0.16973
+      ]
+     }
+    }
+   ]
+  },
+  "dripTile": {
+   "key": "dripTile",
+   "obj": "Drip-Tile",
+   "note": "滴水",
+   "found": [
+    "Drip-Tile"
+   ],
+   "bbox_total": {
+    "min": [
+     2.27611,
+     -0.26057,
+     -0.0962
+    ],
+    "max": [
+     2.66349,
+     0.33518,
+     0.1436
+    ],
+    "size": [
+     0.38738,
+     0.59575,
+     0.23979
+    ],
+    "center": [
+     2.4698,
+     0.03731,
+     0.0237
+    ]
+   },
+   "items": [
+    {
+     "name": "Drip-Tile",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      2.4698,
+      -0.69894,
+      0.05
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.38738,
+      0.59575,
+      0.23979
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 130,
+     "polys": 121,
+     "materials": [
+      "Glaze.Yellow",
+      "EndTile.Yellow",
+      "Glaze.Green",
+      "EndTile.Green",
+      "Glaze.Gray",
+      "EndTile.Gray",
+      "Glaze.Blue",
+      "EndTile.Blue",
+      "Glaze.Purple",
+      "EndTile.Purple"
+     ],
+     "bbox": {
+      "min": [
+       2.27611,
+       -0.26057,
+       -0.0962
+      ],
+      "max": [
+       2.66349,
+       0.33518,
+       0.1436
+      ],
+      "size": [
+       0.38738,
+       0.59575,
+       0.23979
+      ],
+      "center": [
+       2.4698,
+       0.03731,
+       0.0237
+      ]
+     }
+    }
+   ]
+  },
+  "eaveTile": {
+   "key": "eaveTile",
+   "obj": "Eave-Tile",
+   "note": "勾头/瓦当",
+   "found": [
+    "Eave-Tile"
+   ],
+   "bbox_total": {
+    "min": [
+     2.55311,
+     -0.23062,
+     0.00494
+    ],
+    "max": [
+     2.78648,
+     0.30081,
+     0.24891
+    ],
+    "size": [
+     0.23337,
+     0.53142,
+     0.24398
+    ],
+    "center": [
+     2.6698,
+     0.0351,
+     0.12693
+    ]
+   },
+   "items": [
+    {
+     "name": "Eave-Tile",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      2.6698,
+      -0.69894,
+      0.05
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.23337,
+      0.53142,
+      0.24398
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 110,
+     "polys": 95,
+     "materials": [
+      "Glaze.Yellow",
+      "EndTile.Yellow",
+      "Glaze.Green",
+      "EndTile.Green",
+      "Glaze.Gray",
+      "EndTile.Gray",
+      "Glaze.Blue",
+      "EndTile.Blue",
+      "Glaze.Purple",
+      "EndTile.Purple"
+     ],
+     "bbox": {
+      "min": [
+       2.55311,
+       -0.23062,
+       0.00494
+      ],
+      "max": [
+       2.78648,
+       0.30081,
+       0.24891
+      ],
+      "size": [
+       0.23337,
+       0.53142,
+       0.24398
+      ],
+      "center": [
+       2.6698,
+       0.0351,
+       0.12693
+      ]
+     }
+    }
+   ]
+  },
+  "flatTile": {
+   "key": "flatTile",
+   "obj": "Flat-Tile",
+   "note": "板瓦",
+   "found": [
+    "Flat-Tile"
+   ],
+   "bbox_total": {
+    "min": [
+     2.29132,
+     0.19842,
+     0.02128
+    ],
+    "max": [
+     2.64828,
+     0.80519,
+     0.16967
+    ],
+    "size": [
+     0.35696,
+     0.60677,
+     0.1484
+    ],
+    "center": [
+     2.4698,
+     0.5018,
+     0.09548
+    ]
+   },
+   "items": [
+    {
+     "name": "Flat-Tile",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      2.4698,
+      -0.69894,
+      0.05
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.35696,
+      0.60677,
+      0.1484
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 22,
+     "polys": 15,
+     "materials": [
+      "Glaze.Yellow",
+      "Glaze.Green",
+      "Glaze.Gray",
+      "Glaze.Blue",
+      "Glaze.Purple"
+     ],
+     "bbox": {
+      "min": [
+       2.29132,
+       0.19842,
+       0.02128
+      ],
+      "max": [
+       2.64828,
+       0.80519,
+       0.16967
+      ],
+      "size": [
+       0.35696,
+       0.60677,
+       0.1484
+      ],
+      "center": [
+       2.4698,
+       0.5018,
+       0.09548
+      ]
+     }
+    }
+   ]
+  },
+  "hejiaowen": {
+   "key": "hejiaowen",
+   "obj": "CornerChiwen",
+   "note": "合角吻",
+   "found": [
+    "CornerChiwen"
+   ],
+   "bbox_total": {
+    "min": [
+     -1.95471,
+     0.35783,
+     0.42946
+    ],
+    "max": [
+     -1.19538,
+     0.79217,
+     1.26259
+    ],
+    "size": [
+     0.75933,
+     0.43434,
+     0.83312
+    ],
+    "center": [
+     -1.57504,
+     0.575,
+     0.84602
+    ]
+   },
+   "items": [
+    {
+     "name": "CornerChiwen",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -1.94164,
+      0.575,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.75933,
+      0.43434,
+      0.83312
+     ],
+     "props": {
+      "cycles": [],
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 19292,
+     "polys": 19288,
+     "materials": [
+      "Chiwen.Yellow",
+      "Chiwen.Green",
+      "Chiwen.Gray",
+      "Chiwen.Blue",
+      "Chiwen.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -1.95471,
+       0.35783,
+       0.42946
+      ],
+      "max": [
+       -1.19538,
+       0.79217,
+       1.26259
+      ],
+      "size": [
+       0.75933,
+       0.43434,
+       0.83312
+      ],
+      "center": [
+       -1.57504,
+       0.575,
+       0.84602
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_0": {
+   "key": "paoshou_0",
+   "obj": "0-Immortal",
+   "note": "仙人",
+   "found": [
+    "0-Immortal"
+   ],
+   "bbox_total": {
+    "min": [
+     -4.00083,
+     -0.8607,
+     -0.02377
+    ],
+    "max": [
+     -3.47291,
+     -0.59994,
+     0.53398
+    ],
+    "size": [
+     0.52792,
+     0.26076,
+     0.55774
+    ],
+    "center": [
+     -3.73687,
+     -0.73032,
+     0.2551
+    ]
+   },
+   "items": [
+    {
+     "name": "0-Immortal",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -3.77288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.52792,
+      0.26076,
+      0.55774
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 22,
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 838,
+     "polys": 946,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -4.00083,
+       -0.8607,
+       -0.02377
+      ],
+      "max": [
+       -3.47291,
+       -0.59994,
+       0.53398
+      ],
+      "size": [
+       0.52792,
+       0.26076,
+       0.55774
+      ],
+      "center": [
+       -3.73687,
+       -0.73032,
+       0.2551
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_1": {
+   "key": "paoshou_1",
+   "obj": "1-Dragon",
+   "note": "龙",
+   "found": [
+    "1-Dragon"
+   ],
+   "bbox_total": {
+    "min": [
+     -3.37713,
+     -0.81377,
+     -0.02089
+    ],
+    "max": [
+     -3.07014,
+     -0.64687,
+     0.55962
+    ],
+    "size": [
+     0.30698,
+     0.1669,
+     0.58051
+    ],
+    "center": [
+     -3.22364,
+     -0.73032,
+     0.26937
+    ]
+   },
+   "items": [
+    {
+     "name": "1-Dragon",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -3.27288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.30698,
+      0.1669,
+      0.58051
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 26,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 970,
+     "polys": 1892,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -3.37713,
+       -0.81377,
+       -0.02089
+      ],
+      "max": [
+       -3.07014,
+       -0.64687,
+       0.55962
+      ],
+      "size": [
+       0.30698,
+       0.1669,
+       0.58051
+      ],
+      "center": [
+       -3.22364,
+       -0.73032,
+       0.26937
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_10": {
+   "key": "paoshou_10",
+   "obj": "10-Hangshi",
+   "note": "行什",
+   "found": [
+    "10-Hangshi"
+   ],
+   "bbox_total": {
+    "min": [
+     1.03507,
+     -0.88781,
+     -0.0431
+    ],
+    "max": [
+     1.37453,
+     -0.5745,
+     0.55112
+    ],
+    "size": [
+     0.33946,
+     0.31331,
+     0.59423
+    ],
+    "center": [
+     1.2048,
+     -0.73115,
+     0.25401
+    ]
+   },
+   "items": [
+    {
+     "name": "10-Hangshi",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      1.22712,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "dimensions": [
+      0.33946,
+      0.31331,
+      0.59423
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 15,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 1349,
+     "polys": 2650,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       1.03507,
+       -0.88781,
+       -0.0431
+      ],
+      "max": [
+       1.37453,
+       -0.5745,
+       0.55112
+      ],
+      "size": [
+       0.33946,
+       0.31331,
+       0.59423
+      ],
+      "center": [
+       1.2048,
+       -0.73115,
+       0.25401
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_2": {
+   "key": "paoshou_2",
+   "obj": "2-Phoenix",
+   "note": "凤",
+   "found": [
+    "2-Phoenix"
+   ],
+   "bbox_total": {
+    "min": [
+     -2.86523,
+     -0.8192,
+     -0.01573
+    ],
+    "max": [
+     -2.55625,
+     -0.64144,
+     0.53395
+    ],
+    "size": [
+     0.30898,
+     0.17775,
+     0.54968
+    ],
+    "center": [
+     -2.71074,
+     -0.73032,
+     0.25911
+    ]
+   },
+   "items": [
+    {
+     "name": "2-Phoenix",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -2.77288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.30898,
+      0.17775,
+      0.54968
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 17,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 515,
+     "polys": 1026,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -2.86523,
+       -0.8192,
+       -0.01573
+      ],
+      "max": [
+       -2.55625,
+       -0.64144,
+       0.53395
+      ],
+      "size": [
+       0.30898,
+       0.17775,
+       0.54968
+      ],
+      "center": [
+       -2.71074,
+       -0.73032,
+       0.25911
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_3": {
+   "key": "paoshou_3",
+   "obj": "3-Lion",
+   "note": "狮",
+   "found": [
+    "3-Lion"
+   ],
+   "bbox_total": {
+    "min": [
+     -2.38523,
+     -0.81662,
+     -0.02779
+    ],
+    "max": [
+     -2.07648,
+     -0.64398,
+     0.47844
+    ],
+    "size": [
+     0.30875,
+     0.17264,
+     0.50623
+    ],
+    "center": [
+     -2.23085,
+     -0.7303,
+     0.22533
+    ]
+   },
+   "items": [
+    {
+     "name": "3-Lion",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -2.27288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.30875,
+      0.17264,
+      0.50623
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 20,
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 868,
+     "polys": 1685,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -2.38523,
+       -0.81662,
+       -0.02779
+      ],
+      "max": [
+       -2.07648,
+       -0.64398,
+       0.47844
+      ],
+      "size": [
+       0.30875,
+       0.17264,
+       0.50623
+      ],
+      "center": [
+       -2.23085,
+       -0.7303,
+       0.22533
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_4": {
+   "key": "paoshou_4",
+   "obj": "4-SeaHorse",
+   "note": "海马",
+   "found": [
+    "4-SeaHorse"
+   ],
+   "bbox_total": {
+    "min": [
+     -1.87933,
+     -0.80403,
+     -0.01508
+    ],
+    "max": [
+     -1.60558,
+     -0.65661,
+     0.55693
+    ],
+    "size": [
+     0.27375,
+     0.14742,
+     0.57201
+    ],
+    "center": [
+     -1.74245,
+     -0.73032,
+     0.27092
+    ]
+   },
+   "items": [
+    {
+     "name": "4-SeaHorse",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -1.77288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.27375,
+      0.14742,
+      0.57201
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 18,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 537,
+     "polys": 590,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -1.87933,
+       -0.80403,
+       -0.01508
+      ],
+      "max": [
+       -1.60558,
+       -0.65661,
+       0.55693
+      ],
+      "size": [
+       0.27375,
+       0.14742,
+       0.57201
+      ],
+      "center": [
+       -1.74245,
+       -0.73032,
+       0.27092
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_5": {
+   "key": "paoshou_5",
+   "obj": "5-HeavenlyHorse",
+   "note": "天马",
+   "found": [
+    "5-HeavenlyHorse"
+   ],
+   "bbox_total": {
+    "min": [
+     -1.38288,
+     -0.80432,
+     -0.02078
+    ],
+    "max": [
+     -1.10814,
+     -0.65632,
+     0.55591
+    ],
+    "size": [
+     0.27474,
+     0.14799,
+     0.57669
+    ],
+    "center": [
+     -1.24551,
+     -0.73032,
+     0.26757
+    ]
+   },
+   "items": [
+    {
+     "name": "5-HeavenlyHorse",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -1.27288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.27474,
+      0.14799,
+      0.57669
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 23,
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 693,
+     "polys": 756,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -1.38288,
+       -0.80432,
+       -0.02078
+      ],
+      "max": [
+       -1.10814,
+       -0.65632,
+       0.55591
+      ],
+      "size": [
+       0.27474,
+       0.14799,
+       0.57669
+      ],
+      "center": [
+       -1.24551,
+       -0.73032,
+       0.26757
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_6": {
+   "key": "paoshou_6",
+   "obj": "6-xiayu",
+   "note": "狎鱼",
+   "found": [
+    "6-xiayu"
+   ],
+   "bbox_total": {
+    "min": [
+     -0.87784,
+     -0.85637,
+     -0.03408
+    ],
+    "max": [
+     -0.62344,
+     -0.60427,
+     0.55244
+    ],
+    "size": [
+     0.2544,
+     0.25211,
+     0.58653
+    ],
+    "center": [
+     -0.75064,
+     -0.73032,
+     0.25918
+    ]
+   },
+   "items": [
+    {
+     "name": "6-xiayu",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -0.77288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.2544,
+      0.25211,
+      0.58653
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 14,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 817,
+     "polys": 914,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -0.87784,
+       -0.85637,
+       -0.03408
+      ],
+      "max": [
+       -0.62344,
+       -0.60427,
+       0.55244
+      ],
+      "size": [
+       0.2544,
+       0.25211,
+       0.58653
+      ],
+      "center": [
+       -0.75064,
+       -0.73032,
+       0.25918
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_7": {
+   "key": "paoshou_7",
+   "obj": "7-Suanni",
+   "note": "狻猊",
+   "found": [
+    "7-Suanni"
+   ],
+   "bbox_total": {
+    "min": [
+     -0.37757,
+     -0.81709,
+     -0.02247
+    ],
+    "max": [
+     -0.06628,
+     -0.64355,
+     0.4905
+    ],
+    "size": [
+     0.31129,
+     0.17353,
+     0.51297
+    ],
+    "center": [
+     -0.22192,
+     -0.73032,
+     0.23401
+    ]
+   },
+   "items": [
+    {
+     "name": "7-Suanni",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -0.27288,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.31129,
+      0.17353,
+      0.51297
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 16,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 648,
+     "polys": 1292,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -0.37757,
+       -0.81709,
+       -0.02247
+      ],
+      "max": [
+       -0.06628,
+       -0.64355,
+       0.4905
+      ],
+      "size": [
+       0.31129,
+       0.17353,
+       0.51297
+      ],
+      "center": [
+       -0.22192,
+       -0.73032,
+       0.23401
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_8": {
+   "key": "paoshou_8",
+   "obj": "8-Xiezhi",
+   "note": "獬豸",
+   "found": [
+    "8-Xiezhi"
+   ],
+   "bbox_total": {
+    "min": [
+     0.12717,
+     -0.81151,
+     -0.01851
+    ],
+    "max": [
+     0.42754,
+     -0.64921,
+     0.55909
+    ],
+    "size": [
+     0.30037,
+     0.1623,
+     0.5776
+    ],
+    "center": [
+     0.27736,
+     -0.73036,
+     0.27029
+    ]
+   },
+   "items": [
+    {
+     "name": "8-Xiezhi",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      0.22712,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.30037,
+      0.1623,
+      0.5776
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 19,
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 820,
+     "polys": 1636,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       0.12717,
+       -0.81151,
+       -0.01851
+      ],
+      "max": [
+       0.42754,
+       -0.64921,
+       0.55909
+      ],
+      "size": [
+       0.30037,
+       0.1623,
+       0.5776
+      ],
+      "center": [
+       0.27736,
+       -0.73036,
+       0.27029
+      ]
+     }
+    }
+   ]
+  },
+  "paoshou_9": {
+   "key": "paoshou_9",
+   "obj": "9-Douniu",
+   "note": "斗牛",
+   "found": [
+    "9-Douniu"
+   ],
+   "bbox_total": {
+    "min": [
+     0.62505,
+     -0.81155,
+     -0.01626
+    ],
+    "max": [
+     0.90287,
+     -0.6492,
+     0.52862
+    ],
+    "size": [
+     0.27782,
+     0.16235,
+     0.54489
+    ],
+    "center": [
+     0.76396,
+     -0.73038,
+     0.25618
+    ]
+   },
+   "items": [
+    {
+     "name": "9-Douniu",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      0.72712,
+      -1.73032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.27782,
+      0.16235,
+      0.54489
+     ],
+     "props": {
+      "MapChannel:1": "UVMap",
+      "MaxHandle": 21,
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 571,
+     "polys": 1138,
+     "materials": [
+      "RidgeBeast.Yellow",
+      "RidgeBeast.Green",
+      "RidgeBeast.Gray",
+      "RidgeBeast.Blue",
+      "RidgeBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       0.62505,
+       -0.81155,
+       -0.01626
+      ],
+      "max": [
+       0.90287,
+       -0.6492,
+       0.52862
+      ],
+      "size": [
+       0.27782,
+       0.16235,
+       0.54489
+      ],
+      "center": [
+       0.76396,
+       -0.73038,
+       0.25618
+      ]
+     }
+    }
+   ]
+  },
+  "pillar": {
+   "key": "pillar",
+   "obj": "Pillar.Paint",
+   "note": "檐柱",
+   "found": [
+    "Pillar.Paint"
+   ],
+   "bbox_total": {
+    "min": [
+     -13.30895,
+     1.69105,
+     0.0
+    ],
+    "max": [
+     -12.69105,
+     2.30895,
+     5.0
+    ],
+    "size": [
+     0.6179,
+     0.61789,
+     5.0
+    ],
+    "center": [
+     -13.0,
+     2.0,
+     2.5
+    ]
+   },
+   "items": [
+    {
+     "name": "Pillar.Paint",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -13.0,
+      2.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.61789,
+      0.61789,
+      5.0
+     ],
+     "props": {
+      "d5": [
+       "uuid"
+      ],
+      "cycles": [],
+      "ACA_data": []
+     },
+     "verts": 96,
+     "polys": 82,
+     "materials": [
+      "Paint.Red",
+      "Paint.Pillar.Head"
+     ],
+     "bbox": {
+      "min": [
+       -13.30895,
+       1.69105,
+       0.0
+      ],
+      "max": [
+       -12.69105,
+       2.30895,
+       5.0
+      ],
+      "size": [
+       0.6179,
+       0.61789,
+       5.0
+      ],
+      "center": [
+       -13.0,
+       2.0,
+       2.5
+      ]
+     }
+    }
+   ]
+  },
+  "pillar_lift": {
+   "key": "pillar_lift",
+   "obj": "Hanging-Pillar",
+   "note": "垂柱/悬柱",
+   "found": [
+    "Hanging-Pillar"
+   ],
+   "bbox_total": {
+    "min": [
+     -16.87697,
+     1.72187,
+     3.34914
+    ],
+    "max": [
+     -16.27736,
+     2.32147,
+     5.0
+    ],
+    "size": [
+     0.5996,
+     0.5996,
+     1.65086
+    ],
+    "center": [
+     -16.57716,
+     2.02167,
+     4.17457
+    ]
+   },
+   "items": [
+    {
+     "name": "Hanging-Pillar",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -16.57716,
+      2.02167,
+      5.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.5996,
+      0.5996,
+      1.65086
+     ],
+     "props": {
+      "cycles": [],
+      "ACA_data": []
+     },
+     "verts": 240,
+     "polys": 226,
+     "materials": [
+      "Paint.Red",
+      "Paint.Pillar.Head",
+      "Paint.Green.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Dark"
+     ],
+     "bbox": {
+      "min": [
+       -16.87697,
+       1.72187,
+       3.34914
+      ],
+      "max": [
+       -16.27736,
+       2.32147,
+       5.0
+      ],
+      "size": [
+       0.5996,
+       0.5996,
+       1.65086
+      ],
+      "center": [
+       -16.57716,
+       2.02167,
+       4.17457
+      ]
+     }
+    }
+   ]
+  },
+  "pillarbase": {
+   "key": "pillarbase",
+   "obj": "PlainColumnBase",
+   "note": "柱顶石",
+   "found": [
+    "PlainColumnBase"
+   ],
+   "bbox_total": {
+    "min": [
+     -13.51862,
+     1.48138,
+     -7e-05
+    ],
+    "max": [
+     -12.48138,
+     2.51862,
+     0.29993
+    ],
+    "size": [
+     1.03724,
+     1.03724,
+     0.3
+    ],
+    "center": [
+     -13.0,
+     2.0,
+     0.14993
+    ]
+   },
+   "items": [
+    {
+     "name": "PlainColumnBase",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -13.0,
+      2.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.03724,
+      1.03724,
+      0.3
+     ],
+     "props": {
+      "forestation_settings": [],
+      "ant_landscape": [],
+      "chinarch_name": "梭柱",
+      "chinarch_desc": "梭柱，常用于殿阁",
+      "grassblade": [],
+      "cycles": [],
+      "vegetation_animation": [],
+      "chinarch_level": 4,
+      "chinarch_obj": 1,
+      "chinarch_scale": 3,
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 96,
+     "polys": 82,
+     "materials": [
+      "Stone"
+     ],
+     "bbox": {
+      "min": [
+       -13.51862,
+       1.48138,
+       -7e-05
+      ],
+      "max": [
+       -12.48138,
+       2.51862,
+       0.29993
+      ],
+      "size": [
+       1.03724,
+       1.03724,
+       0.3
+      ],
+      "center": [
+       -13.0,
+       2.0,
+       0.14993
+      ]
+     }
+    }
+   ]
+  },
+  "queti": {
+   "key": "queti",
+   "obj": "Queti.auto",
+   "note": "雀替",
+   "found": [
+    "Queti.auto"
+   ],
+   "bbox_total": {
+    "min": [
+     -17.54049,
+     -2.48548,
+     -0.0325
+    ],
+    "max": [
+     -13.54049,
+     -2.03312,
+     0.4475
+    ],
+    "size": [
+     4.0,
+     0.45236,
+     0.48
+    ],
+    "center": [
+     -15.54049,
+     -2.2593,
+     0.2075
+    ]
+   },
+   "items": [
+    {
+     "name": "Queti.auto",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -15.54049,
+      -2.2593,
+      0.4475
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      4.0,
+      0.1725,
+      0.48009
+     ],
+     "props": {
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 8,
+     "polys": 6,
+     "materials": [],
+     "bbox": {
+      "min": [
+       -17.54049,
+       -2.48548,
+       -0.0325
+      ],
+      "max": [
+       -13.54049,
+       -2.03312,
+       0.4475
+      ],
+      "size": [
+       4.0,
+       0.45236,
+       0.48
+      ],
+      "center": [
+       -15.54049,
+       -2.2593,
+       0.2075
+      ]
+     }
+    }
+   ]
+  },
+  "railing_pillar": {
+   "key": "railing_pillar",
+   "obj": "RailingPillar",
+   "note": "望柱",
+   "found": [
+    "RailingPillar"
+   ],
+   "bbox_total": {
+    "min": [
+     -12.40729,
+     -4.09581,
+     0.0
+    ],
+    "max": [
+     -12.26329,
+     -3.95181,
+     1.3
+    ],
+    "size": [
+     0.144,
+     0.144,
+     1.3
+    ],
+    "center": [
+     -12.33529,
+     -4.02381,
+     0.65
+    ]
+   },
+   "items": [
+    {
+     "name": "RailingPillar",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -12.33529,
+      -4.02381,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.144,
+      0.144,
+      1.3
+     ],
+     "props": {
+      "ACA_data": [],
+      "cycles": []
+     },
+     "verts": 132,
+     "polys": 146,
+     "materials": [
+      "Paint.Red"
+     ],
+     "bbox": {
+      "min": [
+       -12.40729,
+       -4.09581,
+       0.0
+      ],
+      "max": [
+       -12.26329,
+       -3.95181,
+       1.3
+      ],
+      "size": [
+       0.144,
+       0.144,
+       1.3
+      ],
+      "center": [
+       -12.33529,
+       -4.02381,
+       0.65
+      ]
+     }
+    }
+   ]
+  },
+  "railing_vase": {
+   "key": "railing_vase",
+   "obj": "RailingVase",
+   "note": "栏板/宝瓶",
+   "found": [
+    "RailingVase"
+   ],
+   "bbox_total": {
+    "min": [
+     -11.63406,
+     -4.07114,
+     0.0
+    ],
+    "max": [
+     -11.27015,
+     -3.99114,
+     0.37438
+    ],
+    "size": [
+     0.36392,
+     0.08,
+     0.37438
+    ],
+    "center": [
+     -11.45211,
+     -4.03114,
+     0.18719
+    ]
+   },
+   "items": [
+    {
+     "name": "RailingVase",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -11.45211,
+      -4.03114,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.36392,
+      0.08,
+      0.37438
+     ],
+     "props": {
+      "ACA_data": [],
+      "cycles": []
+     },
+     "verts": 212,
+     "polys": 170,
+     "materials": [
+      "Paint.Red",
+      "Paint.Green.Dark"
+     ],
+     "bbox": {
+      "min": [
+       -11.63406,
+       -4.07114,
+       0.0
+      ],
+      "max": [
+       -11.27015,
+       -3.99114,
+       0.37438
+      ],
+      "size": [
+       0.36392,
+       0.08,
+       0.37438
+      ],
+      "center": [
+       -11.45211,
+       -4.03114,
+       0.18719
+      ]
+     }
+    }
+   ]
+  },
+  "ridgeBack": {
+   "key": "ridgeBack",
+   "obj": "Ridge-Back",
+   "note": "脊背(后)",
+   "found": [
+    "Ridge-Back"
+   ],
+   "bbox_total": {
+    "min": [
+     -2.51012,
+     0.36271,
+     -0.1
+    ],
+    "max": [
+     -2.01012,
+     0.78729,
+     0.763
+    ],
+    "size": [
+     0.5,
+     0.42457,
+     0.863
+    ],
+    "center": [
+     -2.26012,
+     0.575,
+     0.3315
+    ]
+   },
+   "items": [
+    {
+     "name": "Ridge-Back",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -2.51012,
+      0.575,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.5,
+      0.42457,
+      0.863
+     ],
+     "props": {
+      "ant_landscape": [],
+      "forestation_settings": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 236,
+     "polys": 179,
+     "materials": [
+      "Glaze.Yellow",
+      "Glaze.Green",
+      "Glaze.Gray",
+      "Glaze.Blue",
+      "Glaze.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -2.51012,
+       0.36271,
+       -0.1
+      ],
+      "max": [
+       -2.01012,
+       0.78729,
+       0.763
+      ],
+      "size": [
+       0.5,
+       0.42457,
+       0.863
+      ],
+      "center": [
+       -2.26012,
+       0.575,
+       0.3315
+      ]
+     }
+    }
+   ]
+  },
+  "ridgeEnd": {
+   "key": "ridgeEnd",
+   "obj": "Ridge-End",
+   "note": "脊端",
+   "found": [
+    "Ridge-End"
+   ],
+   "bbox_total": {
+    "min": [
+     -4.30344,
+     0.39357,
+     -0.03273
+    ],
+    "max": [
+     -3.51628,
+     0.74579,
+     0.60282
+    ],
+    "size": [
+     0.78715,
+     0.35222,
+     0.63555
+    ],
+    "center": [
+     -3.90986,
+     0.56968,
+     0.28504
+    ]
+   },
+   "items": [
+    {
+     "name": "Ridge-End",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -4.30396,
+      -0.43032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.78715,
+      0.35222,
+      0.63555
+     ],
+     "props": {
+      "ant_landscape": [],
+      "ACA_data": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 368,
+     "polys": 336,
+     "materials": [
+      "Glaze.Yellow",
+      "EndTile.Yellow",
+      "Glaze.Green",
+      "EndTile.Green",
+      "Glaze.Gray",
+      "EndTile.Gray",
+      "Glaze.Blue",
+      "Glaze.Blue",
+      "Glaze.Purple",
+      "EndTile.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -4.30344,
+       0.39357,
+       -0.03273
+      ],
+      "max": [
+       -3.51628,
+       0.74579,
+       0.60282
+      ],
+      "size": [
+       0.78715,
+       0.35222,
+       0.63555
+      ],
+      "center": [
+       -3.90986,
+       0.56968,
+       0.28504
+      ]
+     }
+    }
+   ]
+  },
+  "ridgeFront": {
+   "key": "ridgeFront",
+   "obj": "Ridge-Front",
+   "note": "脊前(正面)",
+   "found": [
+    "Ridge-Front"
+   ],
+   "bbox_total": {
+    "min": [
+     -3.51012,
+     0.35739,
+     -0.0
+    ],
+    "max": [
+     -3.01012,
+     0.78197,
+     0.60393
+    ],
+    "size": [
+     0.5,
+     0.42457,
+     0.60393
+    ],
+    "center": [
+     -3.26012,
+     0.56968,
+     0.30196
+    ]
+   },
+   "items": [
+    {
+     "name": "Ridge-Front",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      -3.51012,
+      -0.43032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.5,
+      0.42457,
+      0.60393
+     ],
+     "props": {
+      "ant_landscape": [],
+      "forestation_settings": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 172,
+     "polys": 131,
+     "materials": [
+      "Glaze.Yellow",
+      "Glaze.Green",
+      "Glaze.Gray",
+      "Glaze.Blue",
+      "Glaze.Purple"
+     ],
+     "bbox": {
+      "min": [
+       -3.51012,
+       0.35739,
+       -0.0
+      ],
+      "max": [
+       -3.01012,
+       0.78197,
+       0.60393
+      ],
+      "size": [
+       0.5,
+       0.42457,
+       0.60393
+      ],
+      "center": [
+       -3.26012,
+       0.56968,
+       0.30196
+      ]
+     }
+    }
+   ]
+  },
+  "ridgeTop": {
+   "key": "ridgeTop",
+   "obj": "Ridge-Top",
+   "note": "脊筒/脊身",
+   "found": [
+    "Ridge-Top"
+   ],
+   "bbox_total": {
+    "min": [
+     0.48249,
+     0.35739,
+     -0.09993
+    ],
+    "max": [
+     0.98249,
+     0.78197,
+     1.12007
+    ],
+    "size": [
+     0.5,
+     0.42457,
+     1.22
+    ],
+    "center": [
+     0.73249,
+     0.56968,
+     0.51007
+    ]
+   },
+   "items": [
+    {
+     "name": "Ridge-Top",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      0.48249,
+      -0.43032,
+      -0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.5,
+      0.42457,
+      1.22
+     ],
+     "props": {
+      "ant_landscape": [],
+      "forestation_settings": [],
+      "cycles": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 260,
+     "polys": 197,
+     "materials": [
+      "Glaze.Yellow",
+      "Glaze.Green",
+      "Glaze.Gray",
+      "Glaze.Blue",
+      "Glaze.Purple"
+     ],
+     "bbox": {
+      "min": [
+       0.48249,
+       0.35739,
+       -0.09993
+      ],
+      "max": [
+       0.98249,
+       0.78197,
+       1.12007
+      ],
+      "size": [
+       0.5,
+       0.42457,
+       1.22
+      ],
+      "center": [
+       0.73249,
+       0.56968,
+       0.51007
+      ]
+     }
+    }
+   ]
+  },
+  "taoshou": {
+   "key": "taoshou",
+   "obj": "CornerDrainBeast",
+   "note": "套兽",
+   "found": [
+    "CornerDrainBeast"
+   ],
+   "bbox_total": {
+    "min": [
+     1.33271,
+     0.42313,
+     -0.09997
+    ],
+    "max": [
+     1.73008,
+     0.71851,
+     0.29918
+    ],
+    "size": [
+     0.39737,
+     0.29538,
+     0.39915
+    ],
+    "center": [
+     1.5314,
+     0.57082,
+     0.0996
+    ]
+   },
+   "items": [
+    {
+     "name": "CornerDrainBeast",
+     "type": "MESH",
+     "parent": "backgroud",
+     "location": [
+      1.33266,
+      -0.43032,
+      -0.1
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.39737,
+      0.29538,
+      0.39915
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 13896,
+     "polys": 13894,
+     "materials": [
+      "CornerDrainBeast.Yellow",
+      "CornerDrainBeast.Green",
+      "CornerDrainBeast.Gray",
+      "CornerDrainBeast.Blue",
+      "CornerDrainBeast.Purple"
+     ],
+     "bbox": {
+      "min": [
+       1.33271,
+       0.42313,
+       -0.09997
+      ],
+      "max": [
+       1.73008,
+       0.71851,
+       0.29918
+      ],
+      "size": [
+       0.39737,
+       0.29538,
+       0.39915
+      ],
+      "center": [
+       1.5314,
+       0.57082,
+       0.0996
+      ]
+     }
+    }
+   ]
+  },
+  "tilegrid": {
+   "key": "tilegrid",
+   "obj": "TileGrid",
+   "note": "瓦垄网格生成器",
+   "found": [
+    "TileGrid"
+   ],
+   "bbox_total": {
+    "min": [
+     -1.0,
+     -1.0,
+     0.0
+    ],
+    "max": [
+     1.0,
+     1.0,
+     0.0
+    ],
+    "size": [
+     2.0,
+     2.0,
+     0.0
+    ],
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "items": [
+    {
+     "name": "TileGrid",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      10.76515,
+      7.84643,
+      5.08988
+     ],
+     "props": {
+      "flip_fluid": [],
+      "ant_landscape": [],
+      "ACA_data": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 4,
+     "polys": 1,
+     "materials": [],
+     "bbox": {
+      "min": [
+       -1.0,
+       -1.0,
+       0.0
+      ],
+      "max": [
+       1.0,
+       1.0,
+       0.0
+      ],
+      "size": [
+       2.0,
+       2.0,
+       0.0
+      ],
+      "center": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ]
+  },
+  "walleave": {
+   "key": "walleave",
+   "obj": "WallEave",
+   "note": "墙檐",
+   "found": [
+    "WallEave"
+   ],
+   "bbox_total": {
+    "min": [
+     4.4167,
+     -0.71812,
+     0.0
+    ],
+    "max": [
+     4.9167,
+     0.71812,
+     0.36628
+    ],
+    "size": [
+     0.5,
+     1.43624,
+     0.36628
+    ],
+    "center": [
+     4.6667,
+     0.0,
+     0.18314
+    ]
+   },
+   "items": [
+    {
+     "name": "WallEave",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      4.6667,
+      0.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.5,
+      1.43624,
+      0.36628
+     ],
+     "props": {
+      "ACA_data": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ]
+     },
+     "verts": 258,
+     "polys": 208,
+     "materials": [
+      "Glaze.Green",
+      "Glaze.Yellow"
+     ],
+     "bbox": {
+      "min": [
+       4.4167,
+       -0.71812,
+       0.0
+      ],
+      "max": [
+       4.9167,
+       0.71812,
+       0.36628
+      ],
+      "size": [
+       0.5,
+       1.43624,
+       0.36628
+      ],
+      "center": [
+       4.6667,
+       0.0,
+       0.18314
+      ]
+     }
+    }
+   ]
+  },
+  "xuanyu": {
+   "key": "xuanyu",
+   "obj": "PendentFish",
+   "note": "悬鱼",
+   "found": [
+    "PendentFish"
+   ],
+   "bbox_total": {
+    "min": [
+     -8.48547,
+     1.1475,
+     1.1445
+    ],
+    "max": [
+     -7.51453,
+     1.2525,
+     2.72762
+    ],
+    "size": [
+     0.97094,
+     0.105,
+     1.58311
+    ],
+    "center": [
+     -8.0,
+     1.2,
+     1.93606
+    ]
+   },
+   "items": [
+    {
+     "name": "PendentFish",
+     "type": "MESH",
+     "parent": null,
+     "location": [
+      -8.0,
+      1.2,
+      2.72036
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.97094,
+      0.105,
+      1.58311
+     ],
+     "props": {
+      "ant_landscape": [],
+      "forestation_settings": [],
+      "ACA_data": []
+     },
+     "verts": 582,
+     "polys": 293,
+     "materials": [
+      "Paint.Red",
+      "Paint.Brown"
+     ],
+     "bbox": {
+      "min": [
+       -8.48547,
+       1.1475,
+       1.1445
+      ],
+      "max": [
+       -7.51453,
+       1.2525,
+       2.72762
+      ],
+      "size": [
+       0.97094,
+       0.105,
+       1.58311
+      ],
+      "center": [
+       -8.0,
+       1.2,
+       1.93606
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "missing": [
+  {
+   "key": "dg_balcony_fillgap_一斗三升",
+   "obj": "一斗三升.平身科.平坐",
+   "note": "平坐平身科"
+  }
+ ]
+}

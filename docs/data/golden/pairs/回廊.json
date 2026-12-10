@@ -1,0 +1,100 @@
+{
+ "template": "回廊",
+ "bdata": {
+  "DK": 0.028,
+  "roof_style": 6,
+  "dg_style": 0,
+  "dg_scale": [
+   0.35,
+   0.35,
+   0.35
+  ],
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "tile_scale": 1.0,
+  "x_rooms": 1,
+  "y_rooms": 1,
+  "rafter_count": 2,
+  "use_hallway": false,
+  "roof_qiao_point": null
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "回廊",
+   "seq": 26181,
+   "call_site": "buildTile:70#回廊",
+   "rafter_seq": 26180,
+   "rafter_site": "buildTile:59#回廊",
+   "rafter_ref": "o12078",
+   "rafter_instance": "回廊",
+   "pair_ok": true,
+   "rpos_ref": "o12070",
+   "tile_scale": 0.35,
+   "aca_id": "01796792120174357500111407162466064",
+   "DK": 0.028,
+   "dg_style": 0,
+   "use_dg": true,
+   "use_pingbanfang": false,
+   "roof_style": 6,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": null,
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 19,
+     "step": -0.085316,
+     "loc": [
+      0.042658,
+      0.73,
+      0.218
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      1.642,
+      0.042,
+      0.0504
+     ],
+     "loc": [
+      0.821,
+      1.286365,
+      -0.008529
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 12,
+     "tile_rows": 10,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 1.642,
+     "dly_loc": [
+      0.821,
+      1.500197,
+      -0.019441
+     ],
+     "tw": 0.135582,
+     "W_lo": 1.559193,
+     "W_hi": 1.694775,
+     "W_mid": 1.626984,
+     "H": 1.642,
+     "c_lo": -0.082807,
+     "c_hi": 0.052775,
+     "c_mid": -0.015016
+    }
+   ]
+  }
+ ]
+}

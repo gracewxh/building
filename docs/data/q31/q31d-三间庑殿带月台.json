@@ -1,0 +1,844 @@
+{
+ "base": "三间庑殿带月台",
+ "DK": 0.07999999821186066,
+ "by_chong": {
+  "0.0": {
+   "n": 28,
+   "items": [
+    {
+     "type": "corner_rafter_curve",
+     "aca_type": "corner_rafter_curve",
+     "tilt": -0.4636475145816803,
+     "offset": [
+      0.06,
+      0.072,
+      0.0
+     ],
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [
+      [
+       8.36,
+       7.36537,
+       -0.3556
+      ],
+      [
+       8.36,
+       7.36537,
+       -0.3556
+      ],
+      [
+       9.11757,
+       7.36537,
+       -0.3556
+      ],
+      [
+       9.87515,
+       6.88,
+       0.07164
+      ]
+     ],
+     "n_pts": 4
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter_curve",
+     "aca_type": "corner_flyrafter_curve",
+     "tilt": -0.3869069516658783,
+     "offset": [
+      0.06,
+      0.12,
+      0.0
+     ],
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [
+      [
+       8.36,
+       7.96513,
+       -0.42932
+      ],
+      [
+       8.36,
+       7.96513,
+       -0.42932
+      ],
+      [
+       9.39757,
+       7.96513,
+       -0.42932
+      ],
+      [
+       10.43515,
+       7.45029,
+       0.05068
+      ]
+     ],
+     "n_pts": 4
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    }
+   ]
+  },
+  "3.0": {
+   "n": 28,
+   "items": [
+    {
+     "type": "corner_rafter_curve",
+     "aca_type": "corner_rafter_curve",
+     "tilt": -0.4636475145816803,
+     "offset": [
+      0.06,
+      0.072,
+      0.0
+     ],
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [
+      [
+       8.36,
+       7.36537,
+       -0.3556
+      ],
+      [
+       8.36,
+       7.36537,
+       -0.3556
+      ],
+      [
+       9.23757,
+       7.36537,
+       -0.3556
+      ],
+      [
+       10.11515,
+       7.12,
+       -0.06481
+      ]
+     ],
+     "n_pts": 4
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_rafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter_curve",
+     "aca_type": "corner_flyrafter_curve",
+     "tilt": -0.3869069516658783,
+     "offset": [
+      0.06,
+      0.12,
+      0.0
+     ],
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [
+      [
+       8.36,
+       7.96513,
+       -0.42932
+      ],
+      [
+       8.36,
+       7.96513,
+       -0.42932
+      ],
+      [
+       9.57757,
+       7.96513,
+       -0.42932
+      ],
+      [
+       10.79515,
+       7.81029,
+       0.05068
+      ]
+     ],
+     "n_pts": 4
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    },
+    {
+     "type": "corner_flyrafter",
+     "aca_type": "None",
+     "tilt": null,
+     "offset": null,
+     "diag_loc": [
+      8.36,
+      5.28,
+      0.0
+     ],
+     "pts": [],
+     "n_pts": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1710 @@
+{
+ "base": "三间庑殿带月台",
+ "rows": [
+  {
+   "i": 1,
+   "set": {
+    "chong": "0",
+    "qiqiao": "4"
+   },
+   "tile_width": 0.387377,
+   "groups": [
+    {
+     "type": "rafter_yan",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.32,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.3439,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.00472,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.95485,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      4.4,
+      1.06
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 27,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      2.64,
+      2.116
+     ],
+     "rot_y": 0.610726,
+     "dim": [
+      2.14835,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 20,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      0.88,
+      3.436
+     ],
+     "rot_y": 0.674741,
+     "dim": [
+      2.2539,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_yan",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.4,
+      0.12571,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      10.4239,
+      2.64,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.08472,
+      0.12571,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      11.03485,
+      2.64,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      7.48,
+      0.12571,
+      1.06
+     ],
+     "rot_y": 0.463647,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 14,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      5.808,
+      0.12571,
+      2.116
+     ],
+     "rot_y": 0.661043,
+     "dim": [
+      2.00671,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 7,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      4.3032,
+      0.12571,
+      3.436
+     ],
+     "rot_y": 0.779187,
+     "dim": [
+      2.0037,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      7.23346,
+      4.09417,
+      1.2176
+     ],
+     "rot_y": 0.382268,
+     "dim": [
+      6.94002,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "jiaoliang_child",
+     "count": null,
+     "offset": null,
+     "loc": [
+      5.04312,
+      1.78854,
+      2.84107
+     ],
+     "rot_y": 0.29024,
+     "dim": [
+      0.82653,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "youqiang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.3032,
+      0.88,
+      3.536
+     ],
+     "rot_y": 0.556187,
+     "dim": [
+      2.66691,
+      0.24,
+      0.32
+     ]
+    }
+   ],
+   "corner": {
+    "getCornerRafterData": {
+     "type": "list",
+     "len": 28,
+     "sample_keys": [
+      "aca_type",
+      "curve_points",
+      "diagonal_axis",
+      "diagonal_bisect",
+      "diagonal_location",
+      "diagonal_rotation",
+      "mirror_axis",
+      "offset",
+      "tilt",
+      "type"
+     ]
+    }
+   },
+   "grid_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_q31b.py\", line 153, in main\n    gd = M[\"dataTile\"].getGridData(bd2, rd, rpos, td)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nKeyError: 'tile_height'\n"
+  },
+  {
+   "i": 2,
+   "set": {
+    "chong": "1",
+    "qiqiao": "4"
+   },
+   "tile_width": 0.387377,
+   "groups": [
+    {
+     "type": "rafter_yan",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.32,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.3439,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.00472,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.95485,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      4.4,
+      1.06
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 27,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      2.64,
+      2.116
+     ],
+     "rot_y": 0.610726,
+     "dim": [
+      2.14835,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 20,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      0.88,
+      3.436
+     ],
+     "rot_y": 0.674741,
+     "dim": [
+      2.2539,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_yan",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.4,
+      0.12571,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      10.4239,
+      2.64,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.08472,
+      0.12571,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      11.03485,
+      2.64,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      7.48,
+      0.12571,
+      1.06
+     ],
+     "rot_y": 0.463647,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 14,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      5.808,
+      0.12571,
+      2.116
+     ],
+     "rot_y": 0.661043,
+     "dim": [
+      2.00671,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 7,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      4.3032,
+      0.12571,
+      3.436
+     ],
+     "rot_y": 0.779187,
+     "dim": [
+      2.0037,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      7.23346,
+      4.09417,
+      1.2176
+     ],
+     "rot_y": 0.382268,
+     "dim": [
+      6.94002,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "jiaoliang_child",
+     "count": null,
+     "offset": null,
+     "loc": [
+      5.04312,
+      1.78854,
+      2.84107
+     ],
+     "rot_y": 0.241179,
+     "dim": [
+      0.99033,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "youqiang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.3032,
+      0.88,
+      3.536
+     ],
+     "rot_y": 0.556187,
+     "dim": [
+      2.66691,
+      0.24,
+      0.32
+     ]
+    }
+   ],
+   "corner": {
+    "getCornerRafterData": {
+     "type": "list",
+     "len": 28,
+     "sample_keys": [
+      "aca_type",
+      "curve_points",
+      "diagonal_axis",
+      "diagonal_bisect",
+      "diagonal_location",
+      "diagonal_rotation",
+      "mirror_axis",
+      "offset",
+      "tilt",
+      "type"
+     ]
+    }
+   },
+   "grid_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_q31b.py\", line 153, in main\n    gd = M[\"dataTile\"].getGridData(bd2, rd, rpos, td)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nKeyError: 'tile_height'\n"
+  },
+  {
+   "i": 3,
+   "set": {
+    "chong": "2",
+    "qiqiao": "4"
+   },
+   "tile_width": 0.387377,
+   "groups": [
+    {
+     "type": "rafter_yan",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.32,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.3439,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.00472,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.95485,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      4.4,
+      1.06
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 27,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      2.64,
+      2.116
+     ],
+     "rot_y": 0.610726,
+     "dim": [
+      2.14835,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 20,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      0.88,
+      3.436
+     ],
+     "rot_y": 0.674741,
+     "dim": [
+      2.2539,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_yan",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.4,
+      0.12571,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      10.4239,
+      2.64,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.08472,
+      0.12571,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      11.03485,
+      2.64,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      7.48,
+      0.12571,
+      1.06
+     ],
+     "rot_y": 0.463647,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 14,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      5.808,
+      0.12571,
+      2.116
+     ],
+     "rot_y": 0.661043,
+     "dim": [
+      2.00671,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 7,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      4.3032,
+      0.12571,
+      3.436
+     ],
+     "rot_y": 0.779187,
+     "dim": [
+      2.0037,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      7.2919,
+      4.15569,
+      1.18348
+     ],
+     "rot_y": 0.382268,
+     "dim": [
+      7.12293,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "jiaoliang_child",
+     "count": null,
+     "offset": null,
+     "loc": [
+      5.04312,
+      1.78854,
+      2.84107
+     ],
+     "rot_y": 0.173263,
+     "dim": [
+      0.97628,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "youqiang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.3032,
+      0.88,
+      3.536
+     ],
+     "rot_y": 0.556187,
+     "dim": [
+      2.66691,
+      0.24,
+      0.32
+     ]
+    }
+   ],
+   "corner": {
+    "getCornerRafterData": {
+     "type": "list",
+     "len": 28,
+     "sample_keys": [
+      "aca_type",
+      "curve_points",
+      "diagonal_axis",
+      "diagonal_bisect",
+      "diagonal_location",
+      "diagonal_rotation",
+      "mirror_axis",
+      "offset",
+      "tilt",
+      "type"
+     ]
+    }
+   },
+   "grid_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_q31b.py\", line 153, in main\n    gd = M[\"dataTile\"].getGridData(bd2, rd, rpos, td)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nKeyError: 'tile_height'\n"
+  },
+  {
+   "i": 4,
+   "set": {
+    "chong": "3",
+    "qiqiao": "4"
+   },
+   "tile_width": 0.387377,
+   "groups": [
+    {
+     "type": "rafter_yan",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.32,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.3439,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.00472,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.95485,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      4.4,
+      1.06
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 27,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      2.64,
+      2.116
+     ],
+     "rot_y": 0.610726,
+     "dim": [
+      2.14835,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 20,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      0.88,
+      3.436
+     ],
+     "rot_y": 0.674741,
+     "dim": [
+      2.2539,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_yan",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.4,
+      0.12571,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      10.4239,
+      2.64,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.08472,
+      0.12571,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      11.03485,
+      2.64,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      7.48,
+      0.12571,
+      1.06
+     ],
+     "rot_y": 0.463647,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 14,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      5.808,
+      0.12571,
+      2.116
+     ],
+     "rot_y": 0.661043,
+     "dim": [
+      2.00671,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 7,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      4.3032,
+      0.12571,
+      3.436
+     ],
+     "rot_y": 0.779187,
+     "dim": [
+      2.0037,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      7.35035,
+      4.21721,
+      1.14937
+     ],
+     "rot_y": 0.382268,
+     "dim": [
+      7.30583,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "jiaoliang_child",
+     "count": null,
+     "offset": null,
+     "loc": [
+      5.04312,
+      1.78854,
+      2.84107
+     ],
+     "rot_y": 0.103696,
+     "dim": [
+      0.96686,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "youqiang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.3032,
+      0.88,
+      3.536
+     ],
+     "rot_y": 0.556187,
+     "dim": [
+      2.66691,
+      0.24,
+      0.32
+     ]
+    }
+   ],
+   "corner": {
+    "getCornerRafterData": {
+     "type": "list",
+     "len": 28,
+     "sample_keys": [
+      "aca_type",
+      "curve_points",
+      "diagonal_axis",
+      "diagonal_bisect",
+      "diagonal_location",
+      "diagonal_rotation",
+      "mirror_axis",
+      "offset",
+      "tilt",
+      "type"
+     ]
+    }
+   },
+   "grid_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_q31b.py\", line 153, in main\n    gd = M[\"dataTile\"].getGridData(bd2, rd, rpos, td)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nKeyError: 'tile_height'\n"
+  },
+  {
+   "i": 5,
+   "set": {
+    "chong": "4",
+    "qiqiao": "4"
+   },
+   "tile_width": 0.387377,
+   "groups": [
+    {
+     "type": "rafter_yan",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.32,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.3439,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      6.00472,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.18,
+      7.95485,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      8.36,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 34,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      4.4,
+      1.06
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 27,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      2.64,
+      2.116
+     ],
+     "rot_y": 0.610726,
+     "dim": [
+      2.14835,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 20,
+     "offset": [
+      0.0,
+      -0.245882,
+      0.0
+     ],
+     "loc": [
+      0.12294,
+      0.88,
+      3.436
+     ],
+     "rot_y": 0.674741,
+     "dim": [
+      2.2539,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_yan",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.4,
+      0.12571,
+      0.1
+     ],
+     "rot_y": 0.463648,
+     "dim": [
+      2.32551,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "lkm",
+     "count": null,
+     "offset": null,
+     "loc": [
+      10.4239,
+      2.64,
+      -0.26437
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.144
+     ]
+    },
+    {
+     "type": "rafter_fly",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      9.08472,
+      0.12571,
+      0.36944
+     ],
+     "rot_y": 0.386907,
+     "dim": [
+      2.14089,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "dly",
+     "count": null,
+     "offset": null,
+     "loc": [
+      11.03485,
+      2.64,
+      -0.29555
+     ],
+     "rot_y": 0.0,
+     "dim": [
+      5.28,
+      0.12,
+      0.24
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 21,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      7.48,
+      0.12571,
+      1.06
+     ],
+     "rot_y": 0.463647,
+     "dim": [
+      1.96774,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_hua",
+     "count": 14,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      5.808,
+      0.12571,
+      2.116
+     ],
+     "rot_y": 0.661043,
+     "dim": [
+      2.00671,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "rafter_ji",
+     "count": 7,
+     "offset": [
+      0.0,
+      0.251429,
+      0.0
+     ],
+     "loc": [
+      4.3032,
+      0.12571,
+      3.436
+     ],
+     "rot_y": 0.779187,
+     "dim": [
+      2.0037,
+      0.12,
+      0.12
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      7.40879,
+      4.27872,
+      1.11525
+     ],
+     "rot_y": 0.382268,
+     "dim": [
+      7.48874,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "jiaoliang_child",
+     "count": null,
+     "offset": null,
+     "loc": [
+      5.04312,
+      1.78854,
+      2.84107
+     ],
+     "rot_y": 0.033107,
+     "dim": [
+      0.96219,
+      0.24,
+      0.32
+     ]
+    },
+    {
+     "type": "youqiang",
+     "count": null,
+     "offset": null,
+     "loc": [
+      4.3032,
+      0.88,
+      3.536
+     ],
+     "rot_y": 0.556187,
+     "dim": [
+      2.66691,
+      0.24,
+      0.32
+     ]
+    }
+   ],
+   "corner": {
+    "getCornerRafterData": {
+     "type": "list",
+     "len": 28,
+     "sample_keys": [
+      "aca_type",
+      "curve_points",
+      "diagonal_axis",
+      "diagonal_bisect",
+      "diagonal_location",
+      "diagonal_rotation",
+      "mirror_axis",
+      "offset",
+      "tilt",
+      "type"
+     ]
+    }
+   },
+   "grid_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_q31b.py\", line 153, in main\n    gd = M[\"dataTile\"].getGridData(bd2, rd, rpos, td)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nKeyError: 'tile_height'\n"
+  }
+ ]
+}

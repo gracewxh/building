@@ -1,0 +1,624 @@
+/**
+ * 场景外壳（spec 数据 → 真实构件）
+ * ---------------------------------------------------------------------------
+ * 当前已经接入：
+ *   · 台明盒体              ← getTaimingData（40/40，docs/21）
+ *   · 柱网柱 / 柱顶 / 预留柱 ← getPillarData（59/59，docs/22）
+ *   · 檩位剖面 / 椽件骨线    ← getPurlinPos / getRafterData
+ *
+ * 檩位 / 椽件仍按中心线显示，便于观察反推结果；台明与柱网已是实体几何。
+ */
+import { useMemo } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { Grid, Line, OrbitControls } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
+import { useEffect } from 'react'
+import { Box3, Quaternion, Vector3 } from 'three'
+import {
+  DEFAULT_BDATA,
+  getFloorGrid,
+  getPurlinPos,
+  getPillarData,
+  getCornerRafterData,
+  getRafterData,
+  getTaimingData,
+  type TaimingItem,
+  type BuildingInstance,
+  roofOrigin,
+  type BData,
+} from '../core/spec'
+
+/** Blender Z-up → three Y-up */
+const up = (x: number, y: number, z: number): [number, number, number] => [x, z, y]
+
+/**
+ * Blender Rz(rz)·Ry(ry)·Rx(rx) → three Euler。
+ * 坐标换轴 (x,y,z)_b → (x,z,y)_t 后，三轴旋转方向随之翻转：
+ *   Rx_b → Rx_t(-rx), Ry_b → Rz_t(-ry), Rz_b → Ry_t(-rz)。
+ * three 默认欧拉序是 XYZ，因此用四元数按 `Ry(-rz)·Rz(-ry)·Rx(-rx)` 组合。
+ */
+function instanceQuaternion(rotation: [number, number, number]): Quaternion {
+  const [rx, ry, rz] = rotation
+  const q = new Quaternion()
+  q.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), -rz))
+  q.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -ry))
+  q.multiply(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -rx))
+  return q
+}
+
+/** 单个建筑实例：台明 + 柱网 + 屋顶层（檩椽骨线） */
+function BuildingInstanceView({ inst }: { inst: BuildingInstance }) {
+  const q = useMemo(() => instanceQuaternion(inst.rotation), [inst.rotation])
+  return (
+    <group position={up(...inst.location)} quaternion={q}>
+      <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />
+      <PillarGrid b={inst.b} netX={inst.netX} netY={inst.netY} />
+      <group position={[0, roofOrigin(inst.b), 0]}>
+        <PurlinSkeleton b={inst.b} />
+        <RafterSkeleton b={inst.b} />
+      </group>
+    </group>
+  )
+}
+
+function PurlinSkeleton({ b }: { b: BData }) {
+  const pts = useMemo(() => getPurlinPos(b), [b])
+
+  /**
+   * pts 的结构是 (x=山面位置, y=半跨, z=标高)：
+   *   横剖（看举架）→ 取固定 x 的中剖面，点 (x, z, ±y)，前后坡各一条
+   *   檩条（看推山）→ 沿 X 通长，端点 (±x, z, 0)，长度随层收进
+   *
+   * 横剖沿 X 复制成阵列只是为了看清屋面起伏，**不是构件**；
+   * 真正的椽/瓦几何由后续 build 层生成。
+   */
+  const { ribs, purlins, halfW } = useMemo(() => {
+    const w = pts[0]?.x ?? 1
+    const N = 8
+    const ribs: [number, number, number][][] = []
+    for (let i = 0; i <= N; i++) {
+      const x = -w + (2 * w * i) / N
+      ribs.push(pts.map((p) => up(x, p.y, p.z)))
+      ribs.push(pts.map((p) => up(x, -p.y, p.z)))
+    }
+    const purlins = pts.map(
+      (p) => [up(-p.x, 0, p.z), up(p.x, 0, p.z)] as [number, number, number][],
+    )
+    return { ribs, purlins, halfW: w }
+  }, [pts])
+
+  return (
+    <group>
+      {ribs.map((r, i) => (
+        <Line key={i} points={r} color="#c8a35a" lineWidth={1.2} transparent opacity={0.85} />
+      ))}
+      {/* 檩条本体：沿 X 通长，长度随推山/收山变化 */}
+      {purlins.map((seg, i) => (
+        <Line key={i} points={seg} color={i < 2 ? '#8a6a1f' : '#9a3b2c'} lineWidth={3.2} />
+      ))}
+      {/* 檩条端头 */}
+      {purlins.map((seg, i) => (
+        <group key={i}>
+          {[0, 1].map((e) => (
+            <mesh key={e} position={seg[e]}>
+              <sphereGeometry args={[0.075, 12, 10]} />
+              <meshStandardMaterial color="#5c3d13" roughness={0.75} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      <Line
+        points={[
+          up(-halfW, 0, 0),
+          up(halfW, 0, 0),
+        ]}
+        color="#b0a68f"
+        lineWidth={1}
+        dashed
+        dashSize={0.3}
+        gapSize={0.2}
+      />
+    </group>
+  )
+}
+
+/** 台明实体（diff:platform 40/40）：5 类盒体 + mirror_axis 展开 */
+function TaimingPlatform({
+  b,
+  netX,
+  netY,
+}: {
+  b: BData
+  netX?: number[]
+  netY?: number[]
+}) {
+  const g = useMemo(() => getFloorGrid(b), [b])
+  const nx = netX ?? g.netX
+  const ny = netY ?? g.netY
+  const items = useMemo(() => getTaimingData(b, nx, ny), [b, nx, ny])
+
+  const boxes = useMemo(() => {
+    const out: { key: string; loc: [number, number, number]; dim: [number, number, number]; color: string; opacity: number }[] = []
+    const push = (
+      it: TaimingItem,
+      sx: number,
+      sy: number,
+      suffix: string,
+      color: string,
+      opacity = 1,
+    ) => {
+      const L = it.location
+      const D = it.dimensions
+      out.push({
+        key: `${it.type}-${out.length}-${suffix}`,
+        loc: [L[0] * sx, L[1] * sy, L[2]],
+        dim: [D[0], D[2], D[1]], // Blender (x,y,z) → three (x,z,y)
+        color,
+        opacity,
+      })
+    }
+    for (const it of items) {
+      switch (it.type) {
+        case 'earth':
+          push(it, 1, 1, 'earth', '#9b8d73')
+          break
+        case 'floor':
+          push(it, 1, 1, 'floor', '#d7cfc0')
+          break
+        case 'corner':
+          // 源码 buildPlatform.py:189-193：埋头角柱 X/Y 四面镜像
+          for (const sx of [1, -1]) for (const sy of [1, -1]) push(it, sx, sy, 'corner', '#91836b')
+          break
+        case 'around':
+          push(it, 1, 1, 'around', '#b4a98f')
+          if (it.mirror_axis?.[0]) push(it, -1, 1, 'around-x', '#b4a98f')
+          if (it.mirror_axis?.[1]) push(it, 1, -1, 'around-y', '#b4a98f')
+          break
+        case 'side_brick':
+          push(it, 1, 1, 'side', '#c8bfae')
+          if (it.mirror_axis?.[0]) push(it, -1, 1, 'side-x', '#c8bfae')
+          if (it.mirror_axis?.[1]) push(it, 1, -1, 'side-y', '#c8bfae')
+          break
+      }
+    }
+    return out
+  }, [items])
+
+  return (
+    <group>
+      {boxes.map((box) => (
+        <mesh key={box.key} position={up(...box.loc)} receiveShadow castShadow>
+          <boxGeometry args={box.dim} />
+          <meshStandardMaterial
+            color={box.color}
+            roughness={0.96}
+            transparent={box.opacity < 1}
+            opacity={box.opacity}
+          />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function PillarGrid({
+  b,
+  netX,
+  netY,
+}: {
+  b: BData
+  netX?: number[]
+  netY?: number[]
+}) {
+  const g = useMemo(() => getFloorGrid(b), [b])
+  const xs = netX ?? g.netX
+  const ys = netY ?? g.netY
+  // 真实柱件（diff:pillar 59/59）：柱身 / 柱顶石 / 垂花柱 / 预留柱
+  const pillars = useMemo(() => getPillarData(b, xs, ys), [b, xs, ys])
+  // 柱顶石是父柱的子对象：location 为相对父柱的局部坐标，需叠加父柱世界位置
+  const pillarBase = useMemo(() => {
+    const m = new Map<string, [number, number, number]>()
+    for (const it of pillars) {
+      if (it.type === 'pillar' && it.pillarID) m.set(it.pillarID, it.location)
+    }
+    return m
+  }, [pillars])
+  return (
+    <group>
+      {pillars.map((it, i) => {
+        const L = it.location
+        const D = it.dimensions
+        // 柱顶石：叠加父柱底位置 + 局部偏移（L.z ≈ −0.13）
+        if (it.type === 'zhuding') {
+          const parent = it.parentPillarID ? pillarBase.get(it.parentPillarID) : undefined
+          const bx = (parent?.[0] ?? 0) + L[0]
+          const by = (parent?.[1] ?? 0) + L[1]
+          const bz = (parent?.[2] ?? 0) + L[2]
+          return (
+            <mesh key={`zd${i}`} position={up(bx, by, bz)}>
+              <boxGeometry args={[D[0], D[2], D[1]]} />
+              <meshStandardMaterial color="#b8b2a4" roughness={0.95} />
+            </mesh>
+          )
+        }
+        if (it.type === 'pillar_reserve') {
+          return (
+            <mesh key={`rs${i}`} position={up(L[0], L[1], L[2])}>
+              <boxGeometry args={[D[0], D[2], D[1]]} />
+              <meshStandardMaterial color="#7c8b96" roughness={0.9} transparent opacity={0.5} />
+            </mesh>
+          )
+        }
+        if (it.type === 'chuihua') {
+          // dim.z=0：资产由 GN 生成，这里画一段短柱示意（顶部原点在 L.z）
+          return (
+            <mesh key={`ch${i}`} position={up(L[0], L[1], L[2] - b.pillar_height / 2)}>
+              <cylinderGeometry args={[D[0] / 2, D[0] / 2, b.pillar_height, 12]} />
+              <meshStandardMaterial color="#a8321f" roughness={0.8} />
+            </mesh>
+          )
+        }
+        // 普通柱：Blender 柱底在 L.z，高 D[2]，three Y 轴向上
+        return (
+          <mesh key={`p${i}`} position={up(L[0], L[1], L[2] + D[2] / 2)} castShadow>
+            <cylinderGeometry args={[D[0] / 2, D[0] / 2, D[2], 16]} />
+            <meshStandardMaterial color="#8f2f22" roughness={0.85} />
+          </mesh>
+        )
+      })}
+      {/* 柱网轴线 */}
+      {ys.map((y, i) => (
+        <Line
+          key={`h${i}`}
+          points={[
+            [xs[0], 0.01, y],
+            [xs[xs.length - 1], 0.01, y],
+          ]}
+          color="#7c8b96"
+          lineWidth={1}
+        />
+      ))}
+      {xs.map((x, i) => (
+        <Line
+          key={`v${i}`}
+          points={[
+            [x, 0.01, ys[0]],
+            [x, 0.01, ys[ys.length - 1]],
+          ]}
+          color="#7c8b96"
+          lineWidth={1}
+        />
+      ))}
+    </group>
+  )
+}
+
+function CameraRig({ view }: { view: { camera: [number, number, number]; target: [number, number, number] } }) {
+  const { camera, gl, controls } = useThree()
+  useEffect(() => {
+    // 组合样例切换后重新取景；OrbitControls 也要同步目标点
+    camera.position.set(...view.camera)
+    camera.lookAt(...view.target)
+    const c = controls as { target?: Vector3; update?: () => void } | null
+    if (c?.target) {
+      c.target.set(...view.target)
+      c.update?.()
+    }
+    // 供截图脚本操作
+    ;(window as unknown as { __aca: unknown }).__aca = { camera, gl, scene: null }
+  }, [camera, gl, controls, view])
+  return null
+}
+
+/**
+ * 椽件骨架（`core/spec/rafter.ts` 的真实输出）
+ *
+ * 每件按 location / rotation / dimensions 还原成线段，再按 `array` 沿局部 +Y 复制。
+ * 旋转约定：基轴沿局部 X，`rotation = [0, θ, π/2]`，于是
+ *   · 轴向  a = (0, cosθ, −sinθ)           → 世界坐标下沿 Y 下斜
+ *   · 阵列 局部 +Y → 世界 −X（Rz(π/2)）    → 实际沿 +X 铺开，步长 = |offset.y|
+ * `mirror_axis = [true, true, false]` 表示沿 X、Y 各镜像一次（Z 不镜像），
+ * 所以最终是四个象限对称铺满 —— 之前只做了 Y 镜像，X 左半边是空的。
+ */
+const RAFTER_STYLE: Record<string, { color: string; w: number }> = {
+  rafter_yan: { color: '#b8862f', w: 2 },
+  rafter_hua: { color: '#9a3b2c', w: 1.6 },
+  rafter_ji: { color: '#7a2f22', w: 1.6 },
+  rafter_fly: { color: '#2f5d7c', w: 1.4 },
+  lkm: { color: '#6b4a1e', w: 2.4 },
+  dly: { color: '#3f2c12', w: 3 },
+  // T4 第二轮新增：山花 / 由戗 / 老角梁 / 仔角梁 / 罗锅椽
+  rafter_tympanum: { color: '#5b6b74', w: 1.2 },
+  youqiang: { color: '#7a3f6d', w: 3.2 },
+  jiaoliang: { color: '#8c2f1f', w: 4 },
+  jiaoliang_child: { color: '#c05a34', w: 4 },
+  rafter_curve: { color: '#a0522d', w: 2.6 },
+  // T5：翼角椽（沿角梁散开、椽头落在翼角线上）
+  corner_rafter: { color: '#d08a2a', w: 2.2 },
+  // 翼角定位线（非实体件，仅示意四角的翼角曲线）
+  corner_rafter_curve: { color: '#e0703a', w: 1.6 },
+  // 翼角飞椽定位线（比翼角线更靠檐外）
+  corner_flyrafter_curve: { color: '#e8b45a', w: 1.4 },
+  // 翼角飞椽本体（vectors 局部五点折线）
+  corner_flyrafter: { color: '#c98a3a', w: 2.0 },
+}
+
+type Triple3 = [number, number, number]
+
+/**
+ * 翼角件的对角镜像（pyd 的 `diagonal_rotation / diagonal_axis / diagonal_location`）。
+ *
+ * golden 的 `corner_rafter` 每个转角只给 **半边**（13 根，rz 49°~87.5°），
+ * 另一半（rz 0°~45°）不是数据里的实体件，而是 Blender 端按 `diagonal_*`
+ * 做的一次「绕角点、绕 Z 转 −φ → 沿镜轴翻面 → 转回 +φ」镜像生成的。
+ * 验证（diag_probe.py）：φ=45°、C=[14.52,5.72] 时 rz 49~87.5 → 2.5~41，
+ * 恰补上另外 45°。此前渲染层只做 X/Y 轴镜像、漏了这一步，每个角就只剩一半。
+ *
+ * `diagonal_axis=[0,1,0]` 表示翻面轴是 Y：在 XY 平面上把（转后）y 取反。
+ */
+function diagMirrorPoint(p: Triple3, c: Triple3, phi: number): Triple3 {
+  const dx = p[0] - c[0]
+  const dy = p[1] - c[1]
+  const cos = Math.cos(phi)
+  const sin = Math.sin(phi)
+  // 转 −φ
+  const x1 = cos * dx + sin * dy
+  const y1 = -sin * dx + cos * dy
+  // 沿 Y 翻面
+  const y2 = -y1
+  // 转回 +φ
+  const x3 = cos * x1 - sin * y2
+  const y3 = sin * x1 + cos * y2
+  return [x3 + c[0], y3 + c[1], p[2]]
+}
+
+/** 翼角件的对角镜像规格；无 `diagonal_rotation` 时返回 null */
+function diagSpec(it: { diagonal_rotation?: number; diagonal_location?: Triple3 }):
+  | { c: Triple3; phi: number }
+  | null {
+  if (it.diagonal_rotation == null || !it.diagonal_location) return null
+  return { c: it.diagonal_location, phi: it.diagonal_rotation }
+}
+
+function RafterSkeleton({ b }: { b: BData }) {
+  const segs = useMemo(() => {
+    const pts = getPurlinPos(b)
+    const base = getRafterData(b, pts)
+    // 翼角椽在 pyd 里由 `dataRafterCorner.getCornerRafterData` 单独返回，不在 getRafterData 里
+    const items = [...base, ...getCornerRafterData(b, pts, base)]
+    const out: { pts: Triple3[]; color: string; w: number }[] = []
+
+    for (const it of items) {
+      const st = RAFTER_STYLE[it.type] ?? { color: '#8a8171', w: 1.2 }
+
+      /**
+       * 两条翼角定位线先拦下：它们的 `curve_points` 是**绝对坐标**，
+       * 而后面的罗锅椽分支按「x 恒 0、y/z 绝对」解释，走错分支会把四角画错位。
+       * 这类对象不是实体构件（pyd 侧无 loc/rot/dim），仅作翼角曲线的示意。
+       */
+      if (it.type.endsWith('_curve') && it.type.startsWith('corner_') && it.curve_points?.length) {
+        const cmx = it.mirror_axis?.[0] ?? false
+        const cmy = it.mirror_axis?.[1] ?? false
+        const dg = diagSpec(it)
+        // 原始半边 + 对角镜像的另一半（每个转角补齐 90°）
+        const forms: Triple3[][] = [it.curve_points as Triple3[]]
+        if (dg) forms.push((it.curve_points as Triple3[]).map((p) => diagMirrorPoint(p, dg.c, dg.phi)))
+        for (const form of forms) {
+          for (const sx of cmx ? [1, -1] : [1]) {
+            for (const sy of cmy ? [1, -1] : [1]) {
+              out.push({
+                pts: form.map((p) => up(p[0] * sx, p[1] * sy, p[2])),
+                color: st.color,
+                w: st.w,
+              })
+            }
+          }
+        }
+        continue
+      }
+
+      /**
+       * 翼角飞椽本体：vectors 是相对 cfr.location 的局部坐标（5 点折线），
+       * 与 custom 曲线的绝对坐标不同。用 rotation=[0,ry,rz] 变换到世界后再做镜像。
+       */
+      if (it.type === 'corner_flyrafter' && it.vectors?.length) {
+        const ry = it.rotation[1], rz = it.rotation[2]
+        const cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz)
+        // R=Rz·Ry 的三列（rx=0）
+        const Xc: Triple3 = [cz * cy, sz * cy, -sy]
+        const Yc: Triple3 = [-sz, cz, 0]
+        const Zc: Triple3 = [cz * sy, sz * sy, cy]
+        const org = it.location
+        // 先还原世界坐标折线
+        const world: Triple3[] = it.vectors.map((v): Triple3 => [
+          org[0] + Xc[0] * v[0] + Yc[0] * v[1] + Zc[0] * v[2],
+          org[1] + Xc[1] * v[0] + Yc[1] * v[1] + Zc[1] * v[2],
+          org[2] + Xc[2] * v[0] + Yc[2] * v[1] + Zc[2] * v[2],
+        ])
+        const dg = diagSpec(it)
+        const forms: Triple3[][] = [world]
+        if (dg) forms.push(world.map((p) => diagMirrorPoint(p, dg.c, dg.phi)))
+        for (const form of forms) {
+          for (const sx of it.mirror_axis?.[0] ? [1, -1] : [1]) {
+            for (const sy2 of it.mirror_axis?.[1] ? [1, -1] : [1]) {
+              const pts = form.map((p) => up(p[0] * sx, p[1] * sy2, p[2]))
+              out.push({ pts, color: st.color, w: st.w })
+            }
+          }
+        }
+        continue
+      }
+
+      const [rx, ry, rz] = it.rotation
+      const L = it.dimensions[0]
+      const c = it.location
+      const mx = it.mirror_axis?.[0] ?? false
+      const my = it.mirror_axis?.[1] ?? false
+
+      // 局部基：x̂ 沿件长（rotation 作用后），ŷ 沿阵列
+      const ax: Triple3 = [
+        Math.cos(ry) * Math.cos(rz),
+        Math.cos(ry) * Math.sin(rz),
+        -Math.sin(ry),
+      ]
+      const ay: Triple3 = [-Math.sin(rz), Math.cos(rz), 0]
+
+      /**
+       * 阵列方向取决于 offset 落在哪个局部轴上 —— 这一点此前写错了：
+       *   · 前后檐件 `rotation=[0,θ,π/2]`、`offset=[0,−spacing,0]` → 沿**局部 Y** = 世界 −X
+       *   · 两山件   `rotation=[0,θ,0]`、  `offset=[0,+spacing,0]` → 沿**局部 Y** = 世界 +Y
+       *   · 罗锅椽   `offset=[+spacing,0,0]`                    → 沿**局部 X** = 世界 +X
+       * 早先一律按「世界 X」铺，两山的椽就被摊到了前后坡方向。
+       */
+      const off = it.array?.offset ?? [0, 0, 0]
+      const useY = Math.abs(off[1]) >= Math.abs(off[0])
+      const axis: Triple3 = useY ? ay : ax
+      const stepLen = useY ? off[1] : off[0]
+
+      const n = it.array?.count ?? 1
+      // 抽样：满铺几十根会糊成一片，取十来个足够看清椽当
+      const sample = Math.max(1, Math.floor(n / 12))
+
+      for (let k = 0; k < n; k += sample) {
+        const shift: Triple3 = [k * stepLen * axis[0], k * stepLen * axis[1], k * stepLen * axis[2]]
+        for (const sx of mx ? [1, -1] : [1]) {
+          for (const sy of my ? [1, -1] : [1]) {
+            const M = (p: Triple3): Triple3 => [(p[0] + shift[0]) * sx, (p[1] + shift[1]) * sy, p[2] + shift[2]]
+
+            if (it.curve_points?.length) {
+              // 罗锅椽：折线。`curve_points` 的 x 恒 0，y/z 已是绝对坐标
+              const wx = (c[0] + shift[0]) * sx
+              out.push({
+                pts: it.curve_points.map((p) => up(wx, p[1] * sy, p[2] + shift[2])),
+                color: st.color,
+                w: st.w,
+              })
+            } else {
+              // 端点按完整三维轴求：椽（ax[0]=0）只在 y/z 上斜，里口木 / 大连檐
+              // （rotation 只绕 X，ax=(1,0,0)）则沿 X 通长
+              // 先用**未施加 sx/sy** 的原始端点，对角镜像也在原始坐标系里做，
+              // 最后统一施加轴镜像——否则镜像后坐标系手性翻转会让对角副本错位。
+              const half0: Triple3 = [(L / 2) * ax[0], (L / 2) * ax[1], (L / 2) * ax[2]]
+              const raw0: Triple3 = [c[0] + shift[0] - half0[0], c[1] + shift[1] - half0[1], c[2] + shift[2] - half0[2]]
+              const raw1: Triple3 = [c[0] + shift[0] + half0[0], c[1] + shift[1] + half0[1], c[2] + shift[2] + half0[2]]
+              const forms: Triple3[][] = [[raw0, raw1]]
+              // 翼角椽本体：pyd 只给转角半边，对角镜像补出另外 45°
+              if (it.type === 'corner_rafter') {
+                const dg = diagSpec(it)
+                if (dg) {
+                  forms.push([
+                    diagMirrorPoint(raw0, dg.c, dg.phi),
+                    diagMirrorPoint(raw1, dg.c, dg.phi),
+                  ])
+                }
+              }
+              for (const form of forms) {
+                out.push({
+                  pts: [
+                    up(form[0][0] * sx, form[0][1] * sy, form[0][2]),
+                    up(form[1][0] * sx, form[1][1] * sy, form[1][2]),
+                  ],
+                  color: st.color,
+                  w: st.w,
+                })
+              }
+            }
+          }
+        }
+      }
+    }
+    return out
+  }, [b])
+
+  return (
+    <group>
+      {segs.map((s, i) => (
+        <Line key={i} points={s.pts} color={s.color} lineWidth={s.w} />
+      ))}
+    </group>
+  )
+}
+
+export function Stage({ b, instances }: { b: BData; instances?: BuildingInstance[] }) {
+  const solo = useMemo<BuildingInstance[]>(
+    () => [
+      {
+        id: 'main',
+        name: 'main',
+        b,
+        netX: getFloorGrid(b).netX,
+        netY: getFloorGrid(b).netY,
+        location: [0, 0, 0],
+        rotation: [0, 0, 0],
+        comboType: b.combo_type,
+      },
+    ],
+    [b],
+  )
+  const list = instances?.length ? instances : solo
+
+  /** 组合建筑包围盒 → 相机位置 / 观察点，避免抱厦、楼阁跑到画面外 */
+  const view = useMemo(() => {
+    const box = new Box3()
+    for (const inst of list) {
+      const pts = getPurlinPos(inst.b)
+      const hx = Math.max(
+        ...inst.netX.map(Math.abs),
+        ...pts.map((p) => Math.abs(p.x)),
+        inst.b.platform_extend,
+      )
+      const hy = Math.max(
+        ...inst.netY.map(Math.abs),
+        ...pts.map((p) => Math.abs(p.y)),
+        inst.b.platform_extend,
+      )
+      const top = inst.location[2] + roofOrigin(inst.b) + Math.max(...pts.map((p) => p.z))
+      const q = instanceQuaternion(inst.rotation)
+      const pos = new Vector3(...up(...inst.location))
+      for (const sx of [-1, 1]) {
+        for (const sy of [-1, 1]) {
+          for (const z of [-0.2, top + 0.5]) {
+            const v = new Vector3(sx * hx, z, sy * hy).applyQuaternion(q).add(pos)
+            box.expandByPoint(v)
+          }
+        }
+      }
+    }
+    if (box.isEmpty()) {
+      return { camera: [13, 11, 16] as [number, number, number], target: [0, 4.6, 0] as [number, number, number] }
+    }
+    const c = box.getCenter(new Vector3())
+    const s = box.getSize(new Vector3())
+    const d = Math.max(s.x, s.y, s.z, 8) * 1.15
+    return {
+      camera: [c.x + d * 0.85, c.y + d * 0.55, c.z + d] as [number, number, number],
+      target: [c.x, c.y, c.z] as [number, number, number],
+    }
+  }, [list])
+
+  return (
+    <Canvas shadows camera={{ position: view.camera, fov: 34 }} dpr={[1, 2]}>
+      <color attach="background" args={['#cfd8de']} />
+      <hemisphereLight args={['#ffffff', '#8d8375', 1.1]} />
+      <directionalLight position={[9, 14, 7]} intensity={2.1} castShadow />
+      <directionalLight position={[-8, 6, -9]} intensity={0.5} />
+      <CameraRig view={view} />
+      <Grid
+        args={[80, 80]}
+        cellSize={1}
+        cellColor="#b3bfc7"
+        sectionSize={5}
+        sectionColor="#93a2ac"
+        fadeDistance={46}
+        infiniteGrid
+        position={[0, -0.13, 0]}
+      />
+      {list.map((inst) => (
+        <BuildingInstanceView key={inst.id} inst={inst} />
+      ))}
+      <OrbitControls makeDefault target={view.target} maxPolarAngle={Math.PI / 2.05} />
+    </Canvas>
+  )
+}
+
+export const STAGE_BDATA = DEFAULT_BDATA

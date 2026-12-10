@@ -1,0 +1,179 @@
+{
+ "template": "亭子",
+ "bdata": {
+  "DK": 0.05,
+  "roof_style": 1,
+  "dg_style": 0,
+  "dg_scale": [
+   0.625,
+   0.625,
+   0.625
+  ],
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 1.0,
+  "shoushan": 2.0,
+  "tile_scale": 1.0,
+  "x_rooms": 1,
+  "y_rooms": 1,
+  "rafter_count": 6,
+  "use_hallway": false,
+  "roof_qiao_point": [
+   2.940521,
+   2.940521,
+   0.2625
+  ]
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "亭子",
+   "seq": 17769,
+   "call_site": "buildTile:70#亭子",
+   "rafter_seq": 17766,
+   "rafter_site": "buildTile:59#亭子",
+   "rafter_ref": "o8013",
+   "rafter_instance": "亭子",
+   "pair_ok": true,
+   "rpos_ref": "o7990",
+   "tile_scale": 0.625,
+   "aca_id": "01796791266449017600219106387852301",
+   "DK": 0.05,
+   "dg_style": 0,
+   "use_dg": true,
+   "use_pingbanfang": false,
+   "roof_style": 1,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": [
+    2.940521,
+    2.940521,
+    0.2625
+   ],
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 7,
+     "step": -0.157143,
+     "loc": [
+      0.078571,
+      1.725,
+      0.2
+     ]
+    },
+    {
+     "axis": "Y",
+     "count": 7,
+     "step": 0.157143,
+     "loc": [
+      1.725,
+      0.078571,
+      0.2
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      1.1,
+      0.075,
+      0.09
+     ],
+     "loc": [
+      0.55,
+      2.339938,
+      -0.015231
+     ]
+    },
+    {
+     "type": "lkm",
+     "dim": [
+      1.1,
+      0.075,
+      0.09
+     ],
+     "loc": [
+      2.339938,
+      0.55,
+      -0.015231
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "dim": [
+      2.029391,
+      0.15,
+      0.2
+     ],
+     "loc": [
+      1.8,
+      1.8,
+      0.152273
+     ]
+    },
+    {
+     "type": "jiaoliang_child",
+     "dim": [
+      0.601809,
+      0.15,
+      0.2
+     ],
+     "loc": [
+      1.095687,
+      1.095686,
+      0.581372
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 12,
+     "tile_rows": 12,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 1.1,
+     "dly_loc": [
+      0.55,
+      2.721781,
+      -0.034717
+     ],
+     "tw": 0.242111,
+     "W_lo": 2.784276,
+     "W_hi": 3.026387,
+     "W_mid": 2.905332,
+     "H": 1.1,
+     "c_lo": 1.684276,
+     "c_hi": 1.926387,
+     "c_mid": 1.805332
+    },
+    {
+     "direction": "Y",
+     "tile_cols": 12,
+     "tile_rows": 12,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 1.1,
+     "dly_loc": [
+      2.721781,
+      0.55,
+      -0.034717
+     ],
+     "tw": 0.242111,
+     "W_lo": 2.784276,
+     "W_hi": 3.026387,
+     "W_mid": 2.905332,
+     "H": 1.1,
+     "c_lo": 1.684276,
+     "c_hi": 1.926387,
+     "c_mid": 1.805332
+    }
+   ]
+  }
+ ]
+}

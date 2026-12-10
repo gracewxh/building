@@ -1,0 +1,10 @@
+{
+ "template": "院墙.四面环绕",
+ "ok": false,
+ "error": "建筑对象为空",
+ "elapsed_s": 1.23,
+ "bdata": null,
+ "buildings": null,
+ "calls": {},
+ "_traceback": "NoneType: None\n"
+}

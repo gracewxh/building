@@ -1,0 +1,773 @@
+{
+ "base": "三间庑殿带月台",
+ "DK": 0.07999999821186066,
+ "tile_scale": 1.0,
+ "bd_tile_width": 0.38737710444531337,
+ "drip_tile_width": 0.3873771,
+ "variants": {
+  "plain": {
+   "n": 16,
+   "items": [
+    {
+     "type": "lkm",
+     "len": 6.6,
+     "loc": [
+      3.3,
+      6.8639,
+      -0.0244
+     ]
+    },
+    {
+     "type": "dly",
+     "len": 6.6,
+     "loc": [
+      3.3,
+      7.4748,
+      -0.0555
+     ]
+    },
+    {
+     "type": "lkm",
+     "len": 3.52,
+     "loc": [
+      9.9439,
+      1.76,
+      -0.0244
+     ]
+    },
+    {
+     "type": "dly",
+     "len": 3.52,
+     "loc": [
+      10.5548,
+      1.76,
+      -0.0555
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "len": 5.319813,
+     "loc": [
+      8.4,
+      5.32,
+      0.5086
+     ]
+    }
+   ],
+   "grids": [
+    {
+     "direction": "X",
+     "eave_curve": {
+      "type": "tile_eave_ccb",
+      "bezier_points": [
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ]
+      ],
+      "tilts": [
+       -0.386907,
+       -0.386907,
+       -0.386907
+      ],
+      "direction": "X",
+      "curve_points": [
+       [
+        0.0,
+        7.790458,
+        0.136009
+       ],
+       [
+        6.6,
+        7.790458,
+        0.136009
+       ],
+       [
+        10.980021,
+        8.069727,
+        0.708612
+       ]
+      ]
+     },
+     "tile_curve": {
+      "type": "tile_curve",
+      "curve_points": [
+       [
+        0.0,
+        7.790458,
+        0.136009
+       ],
+       [
+        0.0,
+        5.591477,
+        1.022954
+       ],
+       [
+        0.0,
+        3.919407,
+        1.850582
+       ],
+       [
+        0.0,
+        2.19509,
+        3.055863
+       ],
+       [
+        0.0,
+        0.0,
+        4.811935
+       ]
+      ]
+     },
+     "side_curve": {
+      "type": "tile_side",
+      "curve_points": [
+       [
+        10.980021,
+        8.069727,
+        0.708612
+       ],
+       [
+        10.980021,
+        5.951477,
+        1.502954
+       ],
+       [
+        10.980021,
+        4.279407,
+        2.330582
+       ],
+       [
+        10.980021,
+        2.55509,
+        3.535863
+       ],
+       [
+        10.980021,
+        0.36,
+        5.291935
+       ]
+      ],
+      "origin_point": [
+       0.0,
+       7.790458,
+       0.136009
+      ]
+     },
+     "tile_cols": 28,
+     "tile_rows": 18,
+     "mirror_axis": [
+      true,
+      true,
+      false
+     ],
+     "mirror_bisect": [
+      true,
+      false,
+      false
+     ],
+     "flip_normal": false,
+     "tile_dir_index": 0,
+     "is_bool_inside": false,
+     "aca_type": "tile_grid",
+     "is_simple": false,
+     "is_corner": false
+    },
+    {
+     "direction": "Y",
+     "eave_curve": {
+      "type": "tile_eave_ccb",
+      "bezier_points": [
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ]
+      ],
+      "tilts": [
+       -0.386907,
+       -0.386907,
+       -0.386907
+      ],
+      "direction": "Y",
+      "curve_points": [
+       [
+        10.870459,
+        0.0,
+        0.136009
+       ],
+       [
+        10.870459,
+        3.519999,
+        0.136009
+       ],
+       [
+        11.149727,
+        7.900021,
+        0.708612
+       ]
+      ]
+     },
+     "tile_curve": {
+      "type": "tile_curve",
+      "curve_points": [
+       [
+        10.870459,
+        0.0,
+        0.136009
+       ],
+       [
+        8.671477,
+        0.0,
+        1.022954
+       ],
+       [
+        7.0276,
+        0.0,
+        1.829771
+       ],
+       [
+        5.505421,
+        0.0,
+        3.007538
+       ],
+       [
+        3.590401,
+        0.0,
+        4.898916
+       ]
+      ]
+     },
+     "side_curve": {
+      "type": "tile_side",
+      "curve_points": [
+       [
+        11.149727,
+        7.900021,
+        0.708612
+       ],
+       [
+        9.031477,
+        7.900021,
+        1.502954
+       ],
+       [
+        7.3876,
+        7.900021,
+        2.309771
+       ],
+       [
+        5.865421,
+        7.900021,
+        3.487538
+       ],
+       [
+        3.950401,
+        7.900021,
+        5.378916
+       ]
+      ],
+      "origin_point": [
+       10.870459,
+       0.0,
+       0.136009
+      ]
+     },
+     "tile_cols": 20,
+     "tile_rows": 17,
+     "mirror_axis": [
+      true,
+      true,
+      false
+     ],
+     "mirror_bisect": [
+      false,
+      true,
+      false
+     ],
+     "flip_normal": true,
+     "tile_dir_index": 1,
+     "is_bool_inside": true,
+     "aca_type": "tile_grid_lr",
+     "is_simple": false,
+     "is_corner": false
+    }
+   ]
+  },
+  "isNormal": {
+   "n": 16,
+   "items": [
+    {
+     "type": "lkm",
+     "len": 6.6,
+     "loc": [
+      3.3,
+      6.8639,
+      -0.0244
+     ]
+    },
+    {
+     "type": "dly",
+     "len": 6.6,
+     "loc": [
+      3.3,
+      7.4748,
+      -0.0555
+     ]
+    },
+    {
+     "type": "lkm",
+     "len": 3.52,
+     "loc": [
+      9.9439,
+      1.76,
+      -0.0244
+     ]
+    },
+    {
+     "type": "dly",
+     "len": 3.52,
+     "loc": [
+      10.5548,
+      1.76,
+      -0.0555
+     ]
+    },
+    {
+     "type": "jiaoliang",
+     "len": 5.319813,
+     "loc": [
+      8.4,
+      5.32,
+      0.5086
+     ]
+    }
+   ],
+   "grids": [
+    {
+     "direction": "X",
+     "eave_curve": {
+      "type": "tile_eave_ccb",
+      "bezier_points": [
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ]
+      ],
+      "tilts": [
+       -0.386907,
+       -0.386907,
+       -0.386907
+      ],
+      "direction": "X",
+      "curve_points": [
+       [
+        0.0,
+        7.790458,
+        0.136009
+       ],
+       [
+        6.6,
+        7.790458,
+        0.136009
+       ],
+       [
+        10.980021,
+        8.069727,
+        0.708612
+       ]
+      ]
+     },
+     "tile_curve": {
+      "type": "tile_curve",
+      "curve_points": [
+       [
+        0.0,
+        7.790458,
+        0.136009
+       ],
+       [
+        0.0,
+        5.591477,
+        1.022954
+       ],
+       [
+        0.0,
+        3.919407,
+        1.850582
+       ],
+       [
+        0.0,
+        2.19509,
+        3.055863
+       ],
+       [
+        0.0,
+        0.0,
+        4.811935
+       ]
+      ]
+     },
+     "side_curve": {
+      "type": "tile_side",
+      "curve_points": [
+       [
+        10.980021,
+        8.069727,
+        0.708612
+       ],
+       [
+        10.980021,
+        5.951477,
+        1.502954
+       ],
+       [
+        10.980021,
+        4.279407,
+        2.330582
+       ],
+       [
+        10.980021,
+        2.55509,
+        3.535863
+       ],
+       [
+        10.980021,
+        0.36,
+        5.291935
+       ]
+      ],
+      "origin_point": [
+       0.0,
+       7.790458,
+       0.136009
+      ]
+     },
+     "tile_cols": 28,
+     "tile_rows": 18,
+     "mirror_axis": [
+      true,
+      true,
+      false
+     ],
+     "mirror_bisect": [
+      true,
+      false,
+      false
+     ],
+     "flip_normal": false,
+     "tile_dir_index": 0,
+     "is_bool_inside": false,
+     "aca_type": "tile_grid",
+     "is_simple": false,
+     "is_corner": false
+    },
+    {
+     "direction": "Y",
+     "eave_curve": {
+      "type": "tile_eave_ccb",
+      "bezier_points": [
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ],
+       [
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ],
+        [
+         "<float>",
+         "<float>",
+         "<float>"
+        ]
+       ]
+      ],
+      "tilts": [
+       -0.386907,
+       -0.386907,
+       -0.386907
+      ],
+      "direction": "Y",
+      "curve_points": [
+       [
+        10.870459,
+        0.0,
+        0.136009
+       ],
+       [
+        10.870459,
+        3.519999,
+        0.136009
+       ],
+       [
+        11.149727,
+        7.900021,
+        0.708612
+       ]
+      ]
+     },
+     "tile_curve": {
+      "type": "tile_curve",
+      "curve_points": [
+       [
+        10.870459,
+        0.0,
+        0.136009
+       ],
+       [
+        8.671477,
+        0.0,
+        1.022954
+       ],
+       [
+        7.0276,
+        0.0,
+        1.829771
+       ],
+       [
+        5.505421,
+        0.0,
+        3.007538
+       ],
+       [
+        3.590401,
+        0.0,
+        4.898916
+       ]
+      ]
+     },
+     "side_curve": {
+      "type": "tile_side",
+      "curve_points": [
+       [
+        11.149727,
+        7.900021,
+        0.708612
+       ],
+       [
+        9.031477,
+        7.900021,
+        1.502954
+       ],
+       [
+        7.3876,
+        7.900021,
+        2.309771
+       ],
+       [
+        5.865421,
+        7.900021,
+        3.487538
+       ],
+       [
+        3.950401,
+        7.900021,
+        5.378916
+       ]
+      ],
+      "origin_point": [
+       10.870459,
+       0.0,
+       0.136009
+      ]
+     },
+     "tile_cols": 20,
+     "tile_rows": 17,
+     "mirror_axis": [
+      true,
+      true,
+      false
+     ],
+     "mirror_bisect": [
+      false,
+      true,
+      false
+     ],
+     "flip_normal": true,
+     "tile_dir_index": 1,
+     "is_bool_inside": true,
+     "aca_type": "tile_grid_lr",
+     "is_simple": false,
+     "is_corner": false
+    }
+   ]
+  }
+ }
+}

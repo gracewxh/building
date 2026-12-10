@@ -1,0 +1,10030 @@
+{
+ "template": "单排柱垂花门",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 24.47,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.048,
+  "pillar_diameter": 0.24,
+  "combo_type": "combo_main",
+  "pillar_height": 3.0,
+  "platform_height": 0.6,
+  "platform_extend": 0.5,
+  "x_rooms": 1,
+  "x_1": 5.28,
+  "x_2": 5.28,
+  "x_3": 5.28,
+  "x_4": 1.76,
+  "y_rooms": 2,
+  "y_1": 1.2,
+  "y_2": 3.52,
+  "y_3": 1.76,
+  "template_name": "单排柱垂花门",
+  "combo_floor_height": 0.0,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": true,
+  "is_showBeam": true,
+  "is_showRafter": true,
+  "is_showTiles": true,
+  "is_showBalcony": true,
+  "use_terrace": false,
+  "step_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB单排柱垂花门\", name=\"\", address=0x00000260154E5A88>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB单排柱垂花门\", name=\"\", address=0x00000260154E5B18>>"
+  ],
+  "pillar_net": "0/0#lift,0/1,0/2#lift,1/0#lift,1/1,1/2#lift,",
+  "use_smallfang": true,
+  "pillar_insert": 0.0,
+  "maindoor_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB单排柱垂花门\", name=\"\", address=0x00000260154E5D08>>"
+  ],
+  "wall_list": [],
+  "paint_style": 0,
+  "use_balcony_railing": false,
+  "use_dg": false,
+  "use_pingbanfang": false,
+  "dg_style": 0,
+  "dg_extend": 0.0,
+  "dg_height": 0.2496,
+  "dk_scale": 1.0,
+  "dg_gap": 0.88,
+  "dg_withbeam": true,
+  "roof_style": 3,
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 4,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "luding_rafterspan": 3.0,
+  "juzhe": 0,
+  "roof_height": 3.0,
+  "tile_scale": 1.0,
+  "tile_color": 0,
+  "tile_alt_color": 0,
+  "tile_width": 0.232426,
+  "tile_length": 0.299996,
+  "paoshou_count": 5,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "dg_scale": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "tile_width_real": 0.253045
+ },
+ "buildings": {
+  "单排柱垂花门": {
+   "aca_id": "01796792069280900500004334410866604",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.048,
+    "pillar_diameter": 0.24,
+    "combo_type": "combo_main",
+    "pillar_height": 3.0,
+    "platform_height": 0.6,
+    "platform_extend": 0.5,
+    "x_rooms": 1,
+    "x_1": 5.28,
+    "x_2": 5.28,
+    "x_3": 5.28,
+    "x_4": 1.76,
+    "y_rooms": 2,
+    "y_1": 1.2,
+    "y_2": 3.52,
+    "y_3": 1.76,
+    "template_name": "单排柱垂花门",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "step_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB单排柱垂花门\", name=\"\", address=0x00000260154E5A88>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB单排柱垂花门\", name=\"\", address=0x00000260154E5B18>>"
+    ],
+    "pillar_net": "0/0#lift,0/1,0/2#lift,1/0#lift,1/1,1/2#lift,",
+    "use_smallfang": true,
+    "pillar_insert": 0.0,
+    "maindoor_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB单排柱垂花门\", name=\"\", address=0x00000260154E5D08>>"
+    ],
+    "wall_list": [],
+    "paint_style": 0,
+    "use_balcony_railing": false,
+    "use_dg": false,
+    "use_pingbanfang": false,
+    "dg_style": 0,
+    "dg_extend": 0.0,
+    "dg_height": 0.2496,
+    "dk_scale": 1.0,
+    "dg_gap": 0.88,
+    "dg_withbeam": true,
+    "roof_style": 3,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 4,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 2.0,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "tile_width": 0.232426,
+    "tile_length": 0.299996,
+    "paoshou_count": 5,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "dg_scale": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "tile_width_real": 0.253045
+   }
+  }
+ },
+ "calls": {
+  "dataBuilding.getFloorData": {
+   "count": 70,
+   "records": [
+    {
+     "seq": 25569,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11740"
+    },
+    {
+     "seq": 25572,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11741"
+    },
+    {
+     "seq": 25575,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11742"
+    },
+    {
+     "seq": 25578,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11743"
+    },
+    {
+     "seq": 25581,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11744"
+    },
+    {
+     "seq": 25584,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11745"
+    },
+    {
+     "seq": 25589,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11747"
+    },
+    {
+     "seq": 25594,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11748"
+    },
+    {
+     "seq": 25595,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11749"
+    },
+    {
+     "seq": 25596,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11750"
+    },
+    {
+     "seq": 25597,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11751"
+    },
+    {
+     "seq": 25602,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11752"
+    },
+    {
+     "seq": 25603,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11753"
+    },
+    {
+     "seq": 25604,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11754"
+    },
+    {
+     "seq": 25605,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11755"
+    },
+    {
+     "seq": 25610,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11756"
+    },
+    {
+     "seq": 25611,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11757"
+    },
+    {
+     "seq": 25612,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11758"
+    },
+    {
+     "seq": 25613,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11759"
+    },
+    {
+     "seq": 25618,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11760"
+    },
+    {
+     "seq": 25619,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11761"
+    },
+    {
+     "seq": 25620,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11762"
+    },
+    {
+     "seq": 25621,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11763"
+    },
+    {
+     "seq": 25626,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11764"
+    },
+    {
+     "seq": 25627,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11765"
+    },
+    {
+     "seq": 25628,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11766"
+    },
+    {
+     "seq": 25629,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11767"
+    },
+    {
+     "seq": 25634,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11768"
+    },
+    {
+     "seq": 25635,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11769"
+    },
+    {
+     "seq": 25636,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11770"
+    },
+    {
+     "seq": 25637,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11771"
+    },
+    {
+     "seq": 25642,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11772"
+    },
+    {
+     "seq": 25643,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11773"
+    },
+    {
+     "seq": 25644,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11774"
+    },
+    {
+     "seq": 25645,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11775"
+    },
+    {
+     "seq": 25646,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11776"
+    },
+    {
+     "seq": 25648,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildTaiming:45#单排柱垂花门",
+      "buildPlatform:800#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:778#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11778"
+    },
+    {
+     "seq": 25650,
+     "dur_ms": 0.03,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11780"
+    },
+    {
+     "seq": 25651,
+     "dur_ms": 0.01,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11781"
+    },
+    {
+     "seq": 25654,
+     "dur_ms": 0.02,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11784"
+    },
+    {
+     "seq": 25655,
+     "dur_ms": 0.01,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11785"
+    },
+    {
+     "seq": 25658,
+     "dur_ms": 0.02,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11788"
+    },
+    {
+     "seq": 25659,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11789"
+    },
+    {
+     "seq": 25666,
+     "dur_ms": 0.03,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11795"
+    },
+    {
+     "seq": 25667,
+     "dur_ms": 0.01,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11796"
+    },
+    {
+     "seq": 25670,
+     "dur_ms": 0.01,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11799"
+    },
+    {
+     "seq": 25671,
+     "dur_ms": 0.01,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11800"
+    },
+    {
+     "seq": 25674,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11803"
+    },
+    {
+     "seq": 25675,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11804"
+    },
+    {
+     "seq": 25683,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11811"
+    },
+    {
+     "seq": 25685,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11812"
+    },
+    {
+     "seq": 25690,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11813"
+    },
+    {
+     "seq": 25691,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11814"
+    },
+    {
+     "seq": 25696,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11815"
+    },
+    {
+     "seq": 25697,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11816"
+    },
+    {
+     "seq": 25698,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11817"
+    },
+    {
+     "seq": 25703,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11818"
+    },
+    {
+     "seq": 25704,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11819"
+    },
+    {
+     "seq": 25709,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11820"
+    },
+    {
+     "seq": 25710,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11821"
+    },
+    {
+     "seq": 25715,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11822"
+    },
+    {
+     "seq": 25716,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11823"
+    },
+    {
+     "seq": 25721,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11824"
+    },
+    {
+     "seq": 25722,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:69#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11825"
+    },
+    {
+     "seq": 25731,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildBeamFrame:458#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11829"
+    },
+    {
+     "seq": 25734,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:458#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11831"
+    },
+    {
+     "seq": 25736,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildBeamFrame:473#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11833"
+    },
+    {
+     "seq": 25739,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:473#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11835"
+    },
+    {
+     "seq": 25741,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildRafterFrame:2048#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11837"
+    },
+    {
+     "seq": 25762,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:51#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       -2.64,
+       2.64
+      ],
+      [
+       -1.2,
+       0,
+       1.2
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11849"
+    }
+   ]
+  },
+  "dataPurlin.getLiftRatio": {
+   "count": 38,
+   "records": [
+    {
+     "seq": 25570,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25573,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25576,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25579,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25582,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25585,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25590,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25592,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25598,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25600,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25606,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25608,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25614,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25616,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25622,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25624,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25630,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25632,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25638,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25640,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25686,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25688,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25692,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25694,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25699,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25701,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25705,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25707,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25711,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25713,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25717,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25719,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25723,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:69#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25725,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:69#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25732,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:458#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25737,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildBeamFrame:473#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25742,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2048#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 25763,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:51#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    }
+   ]
+  },
+  "dataPillar.getPillarHeight": {
+   "count": 34,
+   "records": [
+    {
+     "seq": 25571,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25574,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25577,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25580,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25583,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25586,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25591,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25593,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25599,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25601,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25607,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25609,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25615,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25617,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25623,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25625,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25631,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25633,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25639,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25641,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25687,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25689,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25693,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25695,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25700,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25702,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25706,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25708,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25712,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/0"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25714,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25718,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25720,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/2"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25724,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildWallLayout:69#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25726,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:69#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "1/1"
+     ],
+     "ret": 3.0,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataPillar.getPillarData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25587,
+     "dur_ms": 0.34,
+     "stack": [
+      "buildPillars:481#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "chuihua",
+       "location": [
+        -2.64,
+        -1.2,
+        3.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        0
+       ],
+       "pillarID": "0/0#lift",
+       "pillarHeight": 3.0
+      },
+      {
+       "type": "chuihua",
+       "location": [
+        2.64,
+        -1.2,
+        3.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        0
+       ],
+       "pillarID": "1/0#lift",
+       "pillarHeight": 3.0
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -2.64,
+        0,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        3.0
+       ],
+       "pillarID": "0/1",
+       "pillarHeight": 3.0
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.480048,
+        0.480048,
+        0.3
+       ],
+       "parentPillarID": "0/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        2.64,
+        0,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        3.0
+       ],
+       "pillarID": "1/1",
+       "pillarHeight": 3.0
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.480048,
+        0.480048,
+        0.3
+       ],
+       "parentPillarID": "1/1"
+      },
+      {
+       "type": "chuihua",
+       "location": [
+        -2.64,
+        1.2,
+        3.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        0
+       ],
+       "pillarID": "0/2#lift",
+       "pillarHeight": 3.0
+      },
+      {
+       "type": "chuihua",
+       "location": [
+        2.64,
+        1.2,
+        3.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.24,
+        0.24,
+        0
+       ],
+       "pillarID": "1/2#lift",
+       "pillarHeight": 3.0
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 8,
+     "ret_ref": "o11746"
+    }
+   ]
+  },
+  "dataFang.getFangNet": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25588,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": "0/0#1/0,0/0#0/1,0/1#1/1,0/1#0/2,0/2#1/2,1/0#1/1,1/1#1/2,",
+     "ret_type": "str",
+     "ret_len": 56
+    },
+    {
+     "seq": 25684,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildWallLayout:64#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": "0/0#1/0,0/0#0/1,0/1#1/1,0/1#0/2,0/2#1/2,1/0#1/1,1/1#1/2,",
+     "ret_type": "str",
+     "ret_len": 56
+    }
+   ]
+  },
+  "dataFang.getFangData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25647,
+     "dur_ms": 0.96,
+     "stack": [
+      "buildPillars:504#单排柱垂花门",
+      "buildFloor:773#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        -1.2,
+        2.855
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        5.28,
+        0.2304,
+        0.288
+       ],
+       "fangID": "0/0#1/0",
+       "pillarHeight": 3.0,
+       "fangLength": 5.28
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        0.048,
+        0.096
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        0.1536,
+        0.192
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -2.64,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "0/0#1/0",
+       "bwqX": -2.64,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        2.64,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "0/0#1/0",
+       "bwqX": 2.64,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        -2.64,
+        -0.6,
+        2.855
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        1.2,
+        0.2304,
+        0.288
+       ],
+       "fangID": "0/0#0/1",
+       "pillarHeight": 3.0,
+       "fangLength": 1.2
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.048,
+        0.096
+       ],
+       "fangID": "0/0#0/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.1536,
+        0.192
+       ],
+       "fangID": "0/0#0/1"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        0.6,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "0/0#0/1",
+       "bwqX": 0.6,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        0.0,
+        2.855
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        5.28,
+        0.2304,
+        0.288
+       ],
+       "fangID": "0/1#1/1",
+       "pillarHeight": 3.0,
+       "fangLength": 5.28
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        0.048,
+        0.096
+       ],
+       "fangID": "0/1#1/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        0.1536,
+        0.192
+       ],
+       "fangID": "0/1#1/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -2.64,
+        0.6,
+        2.855
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        1.2,
+        0.2304,
+        0.288
+       ],
+       "fangID": "0/1#0/2",
+       "pillarHeight": 3.0,
+       "fangLength": 1.2
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.048,
+        0.096
+       ],
+       "fangID": "0/1#0/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.1536,
+        0.192
+       ],
+       "fangID": "0/1#0/2"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -0.6,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "0/1#0/2",
+       "bwqX": -0.6,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        1.2,
+        2.855
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        5.28,
+        0.2304,
+        0.288
+       ],
+       "fangID": "0/2#1/2",
+       "pillarHeight": 3.0,
+       "fangLength": 5.28
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        0.048,
+        0.096
+       ],
+       "fangID": "0/2#1/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        0.1536,
+        0.192
+       ],
+       "fangID": "0/2#1/2"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -2.64,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "0/2#1/2",
+       "bwqX": -2.64,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        2.64,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "0/2#1/2",
+       "bwqX": 2.64,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        2.64,
+        -0.6,
+        2.855
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        1.2,
+        0.2304,
+        0.288
+       ],
+       "fangID": "1/0#1/1",
+       "pillarHeight": 3.0,
+       "fangLength": 1.2
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.048,
+        0.096
+       ],
+       "fangID": "1/0#1/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.1536,
+        0.192
+       ],
+       "fangID": "1/0#1/1"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -0.6,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "1/0#1/1",
+       "bwqX": -0.6,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        2.64,
+        0.6,
+        2.855
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        1.2,
+        0.2304,
+        0.288
+       ],
+       "fangID": "1/1#1/2",
+       "pillarHeight": 3.0,
+       "fangLength": 1.2
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.192
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.048,
+        0.096
+       ],
+       "fangID": "1/1#1/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.336
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        1.2,
+        0.1536,
+        0.192
+       ],
+       "fangID": "1/1#1/2"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        0.6,
+        0,
+        0.144
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.288,
+        0.144,
+        0.2304
+       ],
+       "fangID": "1/1#1/2",
+       "bwqX": 0.6,
+       "rotZ": 0.0
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 29,
+     "ret_ref": "o11777"
+    }
+   ]
+  },
+  "dataPlatform.getTaimingData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25649,
+     "dur_ms": 0.09,
+     "stack": [
+      "__buildTaiming:45#单排柱垂花门",
+      "buildPlatform:800#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:778#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "earth",
+       "location": [
+        0,
+        0,
+        0.245
+       ],
+       "dimensions": [
+        5.94,
+        3.06,
+        0.37
+       ]
+      },
+      {
+       "type": "floor",
+       "location": [
+        0,
+        0,
+        0.52
+       ],
+       "dimensions": [
+        5.76,
+        2.88,
+        0.16
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        -2.273,
+        1.57,
+        0.52
+       ],
+       "dimensions": [
+        1.734,
+        0.26,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        0.0,
+        1.57,
+        0.52
+       ],
+       "dimensions": [
+        2.812,
+        0.26,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        2.273,
+        1.57,
+        0.52
+       ],
+       "dimensions": [
+        1.734,
+        0.26,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        3.01,
+        -0.72,
+        0.52
+       ],
+       "dimensions": [
+        0.26,
+        1.44,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        3.01,
+        0.72,
+        0.52
+       ],
+       "dimensions": [
+        0.26,
+        1.44,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "corner",
+       "location": [
+        3.01,
+        1.57,
+        0.245
+       ],
+       "dimensions": [
+        0.26,
+        0.26,
+        0.39
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        0,
+        1.62,
+        0.245
+       ],
+       "dimensions": [
+        5.76,
+        0.16,
+        0.39
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        3.06,
+        0,
+        0.245
+       ],
+       "dimensions": [
+        0.16,
+        2.88,
+        0.39
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 10,
+     "ret_ref": "o11779"
+    }
+   ]
+  },
+  "dataPlatform.parseStepID": {
+   "count": 10,
+   "records": [
+    {
+     "seq": 25652,
+     "dur_ms": 0.01,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/0#1/0"
+     ],
+     "ret": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11782"
+    },
+    {
+     "seq": 25656,
+     "dur_ms": 0.01,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      "0/0#1/0"
+     ],
+     "ret": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11786"
+    },
+    {
+     "seq": 25660,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/0#1/0"
+     ],
+     "ret": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11790"
+    },
+    {
+     "seq": 25662,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/0#1/0"
+     ],
+     "ret": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11792"
+    },
+    {
+     "seq": 25663,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/0#1/0"
+     ],
+     "ret": [
+      0,
+      0,
+      1,
+      0
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11793"
+    },
+    {
+     "seq": 25668,
+     "dur_ms": 0.01,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/2#1/2"
+     ],
+     "ret": [
+      0,
+      2,
+      1,
+      2
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11797"
+    },
+    {
+     "seq": 25672,
+     "dur_ms": 0.01,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      "0/2#1/2"
+     ],
+     "ret": [
+      0,
+      2,
+      1,
+      2
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11801"
+    },
+    {
+     "seq": 25676,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/2#1/2"
+     ],
+     "ret": [
+      0,
+      2,
+      1,
+      2
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11805"
+    },
+    {
+     "seq": 25678,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/2#1/2"
+     ],
+     "ret": [
+      0,
+      2,
+      1,
+      2
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11807"
+    },
+    {
+     "seq": 25679,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      "0/2#1/2"
+     ],
+     "ret": [
+      0,
+      2,
+      1,
+      2
+     ],
+     "ret_type": "tuple",
+     "ret_len": 4,
+     "ret_ref": "o11808"
+    }
+   ]
+  },
+  "dataPlatform.getStepProxyData": {
+   "count": 6,
+   "records": [
+    {
+     "seq": 25653,
+     "dur_ms": 0.1,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0#1/0"
+     ],
+     "ret": {
+      "location": [
+       0.0,
+       -2.3,
+       0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "dimensions": [
+       5.28,
+       1.2,
+       0.6
+      ],
+      "step_dir": "S"
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11783"
+    },
+    {
+     "seq": 25657,
+     "dur_ms": 0.07,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0#1/0"
+     ],
+     "ret": {
+      "location": [
+       0.0,
+       -2.3,
+       0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "dimensions": [
+       5.28,
+       1.2,
+       0.6
+      ],
+      "step_dir": "S"
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11787"
+    },
+    {
+     "seq": 25661,
+     "dur_ms": 0.07,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/0#1/0"
+     ],
+     "ret": {
+      "location": [
+       0.0,
+       -2.3,
+       0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "dimensions": [
+       5.28,
+       1.2,
+       0.6
+      ],
+      "step_dir": "S"
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11791"
+    },
+    {
+     "seq": 25669,
+     "dur_ms": 0.1,
+     "stack": [
+      "__getStepContext:194#单排柱垂花门",
+      "__buildSteps:240#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2#1/2"
+     ],
+     "ret": {
+      "location": [
+       0.0,
+       2.3,
+       0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       3.141593
+      ],
+      "dimensions": [
+       5.28,
+       1.2,
+       0.6
+      ],
+      "step_dir": "N"
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11798"
+    },
+    {
+     "seq": 25673,
+     "dur_ms": 0.06,
+     "stack": [
+      "__addStepProxy:261#单排柱垂花门",
+      "__drawStep:305#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2#1/2"
+     ],
+     "ret": {
+      "location": [
+       0.0,
+       2.3,
+       0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       3.141593
+      ],
+      "dimensions": [
+       5.28,
+       1.2,
+       0.6
+      ],
+      "step_dir": "N"
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11802"
+    },
+    {
+     "seq": 25677,
+     "dur_ms": 0.06,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "0/2#1/2"
+     ],
+     "ret": {
+      "location": [
+       0.0,
+       2.3,
+       0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       3.141593
+      ],
+      "dimensions": [
+       5.28,
+       1.2,
+       0.6
+      ],
+      "step_dir": "N"
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11806"
+    }
+   ]
+  },
+  "dataPlatform.checkWorldNextStep": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25664,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "stepBounds": [
+        -2.64,
+        2.64,
+        -2.9,
+        -1.7
+       ],
+       "stepWorldRot": 0.0,
+       "otherStepBounds": []
+      }
+     ],
+     "ret": false,
+     "ret_type": "bool"
+    },
+    {
+     "seq": 25680,
+     "dur_ms": 0.01,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "stepBounds": [
+        -2.64,
+        2.64,
+        1.7,
+        2.900001
+       ],
+       "stepWorldRot": 3.141593,
+       "otherStepBounds": []
+      }
+     ],
+     "ret": false,
+     "ret_type": "bool"
+    }
+   ]
+  },
+  "dataPlatform.getStepData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25665,
+     "dur_ms": 0.16,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__obj__": "ACA_data_taduo",
+       "attrs": {}
+      },
+      {
+       "stepBounds": [
+        -2.64,
+        2.64,
+        -2.9,
+        -1.7
+       ],
+       "stepWorldRot": 0.0,
+       "otherStepBounds": []
+      }
+     ],
+     "ret": [
+      [
+       {
+        "type": "xiangyan",
+        "location": [
+         -1.506,
+         0.16,
+         -0.055
+        ],
+        "dimensions": [
+         0.26,
+         0.88,
+         0.39
+        ],
+        "isConnected": false
+       },
+       {
+        "type": "chuidai",
+        "location": [
+         -1.506,
+         0,
+         0.025
+        ],
+        "dimensions": [
+         0.26,
+         1.2,
+         0.55
+        ],
+        "isConnected": false
+       },
+       {
+        "type": "stair",
+        "location": [
+         0,
+         -0.15,
+         -0.20625
+        ],
+        "dimensions": [
+         2.752,
+         0.34,
+         0.1375
+        ],
+        "count": 3,
+        "offset": [
+         0,
+         0.3,
+         0.1375
+        ]
+       },
+       {
+        "type": "step_tuchen",
+        "location": [
+         0,
+         -0.025,
+         -0.275
+        ],
+        "dimensions": [
+         3.372,
+         1.2,
+         0.05
+        ]
+       }
+      ],
+      {
+       "location": [
+        0.0,
+        -2.3,
+        0.3
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.28,
+        1.2,
+        0.6
+       ],
+       "step_dir": "S"
+      },
+      {
+       "isConnected": false,
+       "stoneWidth": 0.26
+      }
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o11794"
+    },
+    {
+     "seq": 25681,
+     "dur_ms": 0.14,
+     "stack": [
+      "__drawStep:312#单排柱垂花门",
+      "__buildSteps:243#单排柱垂花门",
+      "buildPlatform:803#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__obj__": "ACA_data_taduo",
+       "attrs": {}
+      },
+      {
+       "stepBounds": [
+        -2.64,
+        2.64,
+        1.7,
+        2.900001
+       ],
+       "stepWorldRot": 3.141593,
+       "otherStepBounds": []
+      }
+     ],
+     "ret": [
+      [
+       {
+        "type": "xiangyan",
+        "location": [
+         -1.506,
+         0.16,
+         -0.055
+        ],
+        "dimensions": [
+         0.26,
+         0.88,
+         0.39
+        ],
+        "isConnected": false
+       },
+       {
+        "type": "chuidai",
+        "location": [
+         -1.506,
+         0,
+         0.025
+        ],
+        "dimensions": [
+         0.26,
+         1.2,
+         0.55
+        ],
+        "isConnected": false
+       },
+       {
+        "type": "stair",
+        "location": [
+         0,
+         -0.15,
+         -0.20625
+        ],
+        "dimensions": [
+         2.752,
+         0.34,
+         0.1375
+        ],
+        "count": 3,
+        "offset": [
+         0,
+         0.3,
+         0.1375
+        ]
+       },
+       {
+        "type": "step_tuchen",
+        "location": [
+         0,
+         -0.025,
+         -0.275
+        ],
+        "dimensions": [
+         3.372,
+         1.2,
+         0.05
+        ]
+       }
+      ],
+      {
+       "location": [
+        0.0,
+        2.3,
+        0.3
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        5.28,
+        1.2,
+        0.6
+       ],
+       "step_dir": "N"
+      },
+      {
+       "isConnected": false,
+       "stoneWidth": 0.26
+      }
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o11809"
+    }
+   ]
+  },
+  "dataPlatform.getPlatformExpandData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25682,
+     "dur_ms": 0.03,
+     "stack": [
+      "__addPlatformExpand:485#单排柱垂花门",
+      "buildPlatform:806#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:778#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      "tuchen",
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       6.28,
+       3.4,
+       0.55
+      ],
+      [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     ],
+     "ret": {
+      "type": "tuchen",
+      "location": [
+       0.0,
+       0.0,
+       0.025
+      ],
+      "dimensions": [
+       6.38,
+       3.5,
+       0.05
+      ],
+      "rotation": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o11810"
+    }
+   ]
+  },
+  "dataWall.getWallData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25727,
+     "dur_ms": 0.16,
+     "stack": [
+      "buildWallLayout:69#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "wallID": "maindoor#0/1#1/1",
+       "wallType": "maindoor",
+       "length": 5.28,
+       "height": 2.424,
+       "depth": 1,
+       "position": [
+        0.0,
+        0.0,
+        1.212
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        0,
+        1
+       ],
+       "pTo": [
+        1,
+        1
+       ],
+       "isLangjian": false,
+       "setting": {
+        "__obj__": "MaindoorData",
+        "attrs": {
+         "id": "maindoor#0/1#1/1",
+         "wall_span": 0.0,
+         "doorFrame_width_per": 0.6,
+         "doorFrame_height": 2.05,
+         "topwin_height": 0.0,
+         "door_num": 2,
+         "door_ding_num": 5
+        }
+       }
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 1,
+     "ret_ref": "o11826"
+    }
+   ]
+  },
+  "dataDoor.getDoorData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25728,
+     "dur_ms": 0.08,
+     "stack": [
+      "buildWallLayout:94#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "wallID": "maindoor#0/1#1/1",
+        "wallType": "maindoor",
+        "length": 5.28,
+        "height": 2.424,
+        "depth": 1,
+        "position": [
+         0.0,
+         0.0,
+         1.212
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         0,
+         1
+        ],
+        "pTo": [
+         1,
+         1
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "MaindoorData",
+         "attrs": {
+          "id": "maindoor#0/1#1/1",
+          "wall_span": 0.0,
+          "doorFrame_width_per": 0.6,
+          "doorFrame_height": 2.05,
+          "topwin_height": 0.0,
+          "door_num": 2,
+          "door_ding_num": 5
+         }
+        }
+       }
+      ]
+     ],
+     "ret": [
+      {
+       "wallID": "maindoor#0/1#1/1",
+       "wallType": "maindoor",
+       "length": 5.28,
+       "height": 2.424,
+       "depth": 1,
+       "position": [
+        0.0,
+        0.0,
+        1.212
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "pFrom": [
+        0,
+        1
+       ],
+       "pTo": [
+        1,
+        1
+       ],
+       "isLangjian": false,
+       "setting": {
+        "wall_span": 0.0,
+        "doorFrame_width_per": 0.6,
+        "topwin_height": 0.0,
+        "door_num": 2,
+        "door_ding_num": 5
+       },
+       "doorWidth": 2.8512,
+       "doorHeight": 2.0496,
+       "bUseTopwin": false,
+       "bUseTopBoard": false,
+       "topBoardHeight": 0.0,
+       "doorBottom": 0.2304,
+       "windowsillDim": null,
+       "kankuangParts": [
+        {
+         "type": "frame",
+         "loc": [
+          0.0,
+          0.0,
+          0.1152
+         ],
+         "dim": [
+          5.28,
+          0.0864,
+          0.2304
+         ],
+         "bevel": 0.02
+        },
+        {
+         "type": "frame",
+         "base": true,
+         "loc": [
+          0.0,
+          0.0,
+          2.352
+         ],
+         "dim": [
+          5.28,
+          0.0864,
+          0.144
+         ],
+         "bevel": 0.02
+        },
+        {
+         "type": "frame",
+         "loc": [
+          1.4976,
+          0.0,
+          1.2552
+         ],
+         "dim": [
+          0.144,
+          0.0764,
+          2.0496
+         ],
+         "bevel": 0.02,
+         "mirror": true
+        },
+        {
+         "type": "frame",
+         "loc": [
+          2.448,
+          0.0,
+          1.2552
+         ],
+         "dim": [
+          0.144,
+          0.0864,
+          2.0496
+         ],
+         "bevel": 0.02,
+         "mirror": true
+        },
+        {
+         "type": "frame",
+         "loc": [
+          1.9728,
+          0.0,
+          1.2552
+         ],
+         "dim": [
+          0.8464,
+          0.048,
+          2.0896
+         ],
+         "mirror": true
+        },
+        {
+         "type": "frame",
+         "loc": [
+          1.9728,
+          0.0,
+          1.2552
+         ],
+         "dim": [
+          0.8064,
+          0.0864,
+          0.144
+         ],
+         "bevel": 0.02,
+         "mirror": true
+        },
+        {
+         "type": "frame",
+         "loc": [
+          1.47744,
+          0.0,
+          0.0576
+         ],
+         "dim": [
+          0.2304,
+          0.3456,
+          0.1152
+         ],
+         "bevel": 0.01,
+         "mirror": true,
+         "mat": "Rock"
+        },
+        {
+         "type": "hexagon",
+         "half": true,
+         "loc": [
+          0.0,
+          0.0432,
+          2.352
+         ],
+         "dim": [
+          5.28,
+          0.16128,
+          0.0864
+         ],
+         "bevel": 0.01
+        },
+        {
+         "type": "menzan",
+         "loc": [
+          1.1772,
+          -0.0432,
+          2.352
+         ],
+         "span": 0.7848,
+         "height": 0.104
+        }
+       ],
+       "maindoorParts": {
+        "parts": [
+         {
+          "type": "door",
+          "loc": [
+           0.75956,
+           0.07488,
+           1.2552
+          ],
+          "dim": [
+           1.49912,
+           0.06336,
+           2.08992
+          ]
+         },
+         {
+          "type": "zhou",
+          "loc": [
+           1.47744,
+           0.07488,
+           1.2552
+          ],
+          "radius": 0.02168,
+          "depth": 2.2976
+         },
+         {
+          "type": "bian",
+          "loc": [
+           0.06624,
+           0.07488,
+           1.2264
+          ],
+          "dim": [
+           0.09216,
+           0.05336,
+           2.2224
+          ]
+         },
+         {
+          "type": "ding",
+          "loc": [
+           1.28404,
+           0.0432,
+           0.43536
+          ],
+          "dim": 0.078644,
+          "count": 5,
+          "span": 0.28312,
+          "zSpan": 0.40992
+         },
+         {
+          "type": "pushou",
+          "loc": [
+           0.159912,
+           0.0432,
+           1.05024
+          ],
+          "span": 0.331276
+         }
+        ],
+        "fourOffset": null
+       }
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 1,
+     "ret_ref": "o11827"
+    }
+   ]
+  },
+  "dataBalcony.getBalconyData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25729,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:97#单排柱垂花门",
+      "buildFloor:783#单排柱垂花门",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "wallID": "maindoor#0/1#1/1",
+        "wallType": "maindoor",
+        "length": 5.28,
+        "height": 2.424,
+        "depth": 1,
+        "position": [
+         0.0,
+         0.0,
+         1.212
+        ],
+        "rotation": [
+         0.0,
+         -0.0,
+         0.0
+        ],
+        "pFrom": [
+         0,
+         1
+        ],
+        "pTo": [
+         1,
+         1
+        ],
+        "isLangjian": false,
+        "setting": {
+         "__obj__": "MaindoorData",
+         "attrs": {
+          "id": "maindoor#0/1#1/1",
+          "wall_span": 0.0,
+          "doorFrame_width_per": 0.6,
+          "doorFrame_height": 2.05,
+          "topwin_height": 0.0,
+          "door_num": 2,
+          "door_ding_num": 5
+         }
+        }
+       }
+      ]
+     ],
+     "ret": [],
+     "ret_type": "list",
+     "ret_len": 0,
+     "ret_ref": "o11828"
+    }
+   ]
+  },
+  "dataPurlin.clampShoushan": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25730,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildRoof:43#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    },
+    {
+     "seq": 25761,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildTile:44#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    }
+   ]
+  },
+  "dataPurlin.getPurlinPos": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 25733,
+     "dur_ms": 0.1,
+     "stack": [
+      "buildBeamFrame:458#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       3.312,
+       1.2,
+       0.096
+      ],
+      [
+       3.312,
+       0.6,
+       0.396
+      ],
+      [
+       3.312,
+       0.0,
+       0.816
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11830"
+    },
+    {
+     "seq": 25738,
+     "dur_ms": 0.09,
+     "stack": [
+      "buildBeamFrame:473#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       3.312,
+       1.2,
+       0.096
+      ],
+      [
+       3.312,
+       0.6,
+       0.396
+      ],
+      [
+       3.312,
+       0.0,
+       0.816
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11834"
+    },
+    {
+     "seq": 25743,
+     "dur_ms": 0.1,
+     "stack": [
+      "__buildRafterFrame:2048#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       3.312,
+       1.2,
+       0.096
+      ],
+      [
+       3.312,
+       0.6,
+       0.396
+      ],
+      [
+       3.312,
+       0.0,
+       0.816
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11838"
+    },
+    {
+     "seq": 25764,
+     "dur_ms": 0.08,
+     "stack": [
+      "buildTile:51#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      [
+       3.312,
+       1.2,
+       0.096
+      ],
+      [
+       3.312,
+       0.6,
+       0.396
+      ],
+      [
+       3.312,
+       0.0,
+       0.816
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11850"
+    }
+   ]
+  },
+  "dataPurlin.getPurlinData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25735,
+     "dur_ms": 0.22,
+     "stack": [
+      "buildBeamFrame:458#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      0.862999
+     ],
+     "ret": [
+      {
+       "type": "zhengxinheng",
+       "location": [
+        0.0,
+        1.2,
+        0.096
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        6.624,
+        0.192,
+        0.192
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "hengdianban",
+       "location": [
+        0,
+        1.2,
+        -0.1152
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.072,
+        0.2304
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jinheng",
+       "location": [
+        0,
+        0.6,
+        0.396
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.192,
+        0.192
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "hengdianban",
+       "location": [
+        0,
+        0.6,
+        0.204
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.072,
+        0.192
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengfang",
+       "location": [
+        0,
+        0.6,
+        0.0216
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.144,
+        0.1728
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "jiheng",
+       "location": [
+        0,
+        0.0,
+        0.816
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.192,
+        0.192
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "fujimu",
+       "location": [
+        0,
+        0,
+        0.984
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.192,
+        0.192
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "side": "FB"
+      },
+      {
+       "type": "jidianban",
+       "location": [
+        0,
+        0.0,
+        0.624
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.072,
+        0.192
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jifang",
+       "location": [
+        0,
+        0.0,
+        0.4416
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.644,
+        0.144,
+        0.1728
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 9,
+     "ret_ref": "o11832"
+    }
+   ]
+  },
+  "dataBeam.getBeamData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25740,
+     "dur_ms": 0.2,
+     "stack": [
+      "buildBeamFrame:473#单排柱垂花门",
+      "buildRoof:70#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      }
+     ],
+     "ret": [
+      {
+       "type": "hengliang",
+       "location": [
+        -2.64,
+        0,
+        0.096
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3168,
+        2.784,
+        0.4032
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": true,
+       "paintType": "BeamPaint"
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -2.64,
+        0.6,
+        0.1404
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.2496,
+        0.2496,
+        -0.0648
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        -2.64,
+        0,
+        0.396
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3168,
+        1.584,
+        0.4032
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        -2.64,
+        0.0,
+        0.6636
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.2496,
+        0.2496,
+        0.3048
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        -2.64,
+        0.0,
+        0.5874
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.096,
+        0.6,
+        0.1524
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        2.64,
+        0,
+        0.096
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3168,
+        2.784,
+        0.4032
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": true,
+       "paintType": "BeamPaint"
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        2.64,
+        0.6,
+        0.1404
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.2496,
+        0.2496,
+        -0.0648
+       ],
+       "mirror": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "hengliang",
+       "location": [
+        2.64,
+        0,
+        0.396
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.3168,
+        1.584,
+        0.4032
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ],
+       "isFirst": false
+      },
+      {
+       "type": "shuzhu",
+       "location": [
+        2.64,
+        0.0,
+        0.6636
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.2496,
+        0.2496,
+        0.3048
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "jiaobei",
+       "location": [
+        2.64,
+        0.0,
+        0.5874
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.096,
+        0.6,
+        0.1524
+       ],
+       "mirror": [
+        false,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 10,
+     "ret_ref": "o11836"
+    }
+   ]
+  },
+  "dataRafter.getRafterPos": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25744,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2056#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11838"
+      }
+     ],
+     "ret": [
+      [
+       3.312,
+       1.2,
+       0.096
+      ],
+      [
+       3.312,
+       0.6,
+       0.396
+      ],
+      [
+       3.312,
+       0.0,
+       0.816
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11839"
+    },
+    {
+     "seq": 25765,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:55#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11850"
+      }
+     ],
+     "ret": [
+      [
+       3.312,
+       1.2,
+       0.096
+      ],
+      [
+       3.312,
+       0.6,
+       0.396
+      ],
+      [
+       3.312,
+       0.0,
+       0.816
+      ]
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11851"
+    }
+   ]
+  },
+  "dataRafter._getCornerBeamRafter": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25745,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      4
+     ],
+     "ret": 0,
+     "ret_type": "int"
+    },
+    {
+     "seq": 25766,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      4
+     ],
+     "ret": 0,
+     "ret_type": "int"
+    }
+   ]
+  },
+  "dataRafter._getRafterTileWidth": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 25746,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      0,
+      "X",
+      0
+     ],
+     "ret": 3.276,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25754,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      1,
+      "X",
+      0
+     ],
+     "ret": 3.276,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25767,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      0,
+      "X",
+      0
+     ],
+     "ret": 3.276,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25775,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      1,
+      "X",
+      0
+     ],
+     "ret": 3.276,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataRafter._getRafterGap": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 25747,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      3.276
+     ],
+     "ret": 0.148909,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25755,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      3.276
+     ],
+     "ret": 0.148909,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25768,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      3.276
+     ],
+     "ret": 0.148909,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25776,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      3.276
+     ],
+     "ret": 0.148909,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataRafter._extendYanRafter": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25748,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ]
+     ],
+     "ret": [
+      0.074455,
+      1.872,
+      -0.108
+     ],
+     "ret_type": "Vector",
+     "ret_len": 3
+    },
+    {
+     "seq": 25769,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ]
+     ],
+     "ret": [
+      0.074455,
+      1.872,
+      -0.108
+     ],
+     "ret_type": "Vector",
+     "ret_len": 3
+    }
+   ]
+  },
+  "dataRafter._cylinderTransform": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 25749,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ]
+     ],
+     "ret": [
+      [
+       0.074455,
+       1.236,
+       0.21
+      ],
+      [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      1.422139
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o11840"
+    },
+    {
+     "seq": 25756,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      [
+       0.074455,
+       0.0,
+       0.948
+      ],
+      [
+       0.074455,
+       0.6,
+       0.528
+      ]
+     ],
+     "ret": [
+      [
+       0.074455,
+       0.3,
+       0.738
+      ],
+      [
+       -0.0,
+       0.610726,
+       1.570796
+      ],
+      0.732393
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o11845"
+    },
+    {
+     "seq": 25770,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ]
+     ],
+     "ret": [
+      [
+       0.074455,
+       1.236,
+       0.21
+      ],
+      [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      1.422139
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o11852"
+    },
+    {
+     "seq": 25777,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      [
+       0.074455,
+       0.0,
+       0.948
+      ],
+      [
+       0.074455,
+       0.6,
+       0.528
+      ]
+     ],
+     "ret": [
+      [
+       0.074455,
+       0.3,
+       0.738
+      ],
+      [
+       -0.0,
+       0.610726,
+       1.570796
+      ],
+      0.732393
+     ],
+     "ret_type": "tuple",
+     "ret_len": 3,
+     "ret_ref": "o11857"
+    }
+   ]
+  },
+  "dataRafter._getRafterLayerData": {
+   "count": 4,
+   "records": [
+    {
+     "seq": 25750,
+     "dur_ms": 0.1,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      [
+       [
+        0.0,
+        1.2,
+        0.228
+       ],
+       [
+        0.0,
+        0.6,
+        0.528
+       ],
+       [
+        0.0,
+        0.0,
+        0.948
+       ]
+      ],
+      0,
+      "X",
+      0,
+      0.048
+     ],
+     "ret": {
+      "rafterData": {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      "yanRafterStart": [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      "yanRafterEnd": [
+       0.074455,
+       1.872,
+       -0.108
+      ],
+      "location": [
+       0.074455,
+       1.236,
+       0.21
+      ],
+      "rotation": [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      "length": 1.422139,
+      "rafterCount": 22,
+      "rafter_gap": 0.148909
+     },
+     "ret_type": "dict",
+     "ret_len": 8,
+     "ret_ref": "o11841"
+    },
+    {
+     "seq": 25757,
+     "dur_ms": 0.05,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      [
+       [
+        0.0,
+        1.2,
+        0.228
+       ],
+       [
+        0.0,
+        0.6,
+        0.528
+       ],
+       [
+        0.0,
+        0.0,
+        0.948
+       ]
+      ],
+      1,
+      "X",
+      0,
+      0.048
+     ],
+     "ret": {
+      "rafterData": {
+       "type": "rafter_ji",
+       "location": [
+        0.074455,
+        0.3,
+        0.738
+       ],
+       "rotation": [
+        -0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        0.732393,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 1
+      },
+      "yanRafterStart": null,
+      "yanRafterEnd": null,
+      "location": [
+       0.074455,
+       0.3,
+       0.738
+      ],
+      "rotation": [
+       -0.0,
+       0.610726,
+       1.570796
+      ],
+      "length": 0.732393,
+      "rafterCount": 22,
+      "rafter_gap": 0.148909
+     },
+     "ret_type": "dict",
+     "ret_len": 8,
+     "ret_ref": "o11846"
+    },
+    {
+     "seq": 25771,
+     "dur_ms": 0.1,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      [
+       [
+        0.0,
+        1.2,
+        0.228
+       ],
+       [
+        0.0,
+        0.6,
+        0.528
+       ],
+       [
+        0.0,
+        0.0,
+        0.948
+       ]
+      ],
+      0,
+      "X",
+      0,
+      0.048
+     ],
+     "ret": {
+      "rafterData": {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      "yanRafterStart": [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      "yanRafterEnd": [
+       0.074455,
+       1.872,
+       -0.108
+      ],
+      "location": [
+       0.074455,
+       1.236,
+       0.21
+      ],
+      "rotation": [
+       0.0,
+       0.463648,
+       1.570796
+      ],
+      "length": 1.422139,
+      "rafterCount": 22,
+      "rafter_gap": 0.148909
+     },
+     "ret_type": "dict",
+     "ret_len": 8,
+     "ret_ref": "o11853"
+    },
+    {
+     "seq": 25778,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      [
+       [
+        0.0,
+        1.2,
+        0.228
+       ],
+       [
+        0.0,
+        0.6,
+        0.528
+       ],
+       [
+        0.0,
+        0.0,
+        0.948
+       ]
+      ],
+      1,
+      "X",
+      0,
+      0.048
+     ],
+     "ret": {
+      "rafterData": {
+       "type": "rafter_ji",
+       "location": [
+        0.074455,
+        0.3,
+        0.738
+       ],
+       "rotation": [
+        -0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        0.732393,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 1
+      },
+      "yanRafterStart": null,
+      "yanRafterEnd": null,
+      "location": [
+       0.074455,
+       0.3,
+       0.738
+      ],
+      "rotation": [
+       -0.0,
+       0.610726,
+       1.570796
+      ],
+      "length": 0.732393,
+      "rafterCount": 22,
+      "rafter_gap": 0.148909
+     },
+     "ret_type": "dict",
+     "ret_len": 8,
+     "ret_ref": "o11858"
+    }
+   ]
+  },
+  "dataRafter._getLKMData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25751,
+     "dur_ms": 0.02,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "lkm",
+      "location": [
+       1.656,
+       1.86234,
+       -0.014622
+      ],
+      "rotation": [
+       -0.463648,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       3.312,
+       0.072,
+       0.0864
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_lkm_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o11842"
+    },
+    {
+     "seq": 25772,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      [
+       0.074455,
+       0.6,
+       0.528
+      ],
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "lkm",
+      "location": [
+       1.656,
+       1.86234,
+       -0.014622
+      ],
+      "rotation": [
+       -0.463648,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       3.312,
+       0.072,
+       0.0864
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_lkm_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o11854"
+    }
+   ]
+  },
+  "dataRafter._getFlyrafterData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25752,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "rafter_fly",
+      "location": [
+       0.074454,
+       1.058833,
+       0.365666
+      ],
+      "rotation": [
+       -0.0,
+       0.386907,
+       1.570796
+      ],
+      "dimensions": [
+       1.284536,
+       0.072,
+       0.072
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": {
+       "count": 22,
+       "offset": [
+        0,
+        -0.148909,
+        0
+       ]
+      },
+      "bisect": null,
+      "aca_type": "flyrafter_fb",
+      "layer": 0,
+      "vectors": [
+       [
+        0.936385,
+        -0.0,
+        -0.072
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.936385,
+        -0.0,
+        -0.0
+       ],
+       [
+        1.284536,
+        -0.0,
+        -0.0
+       ],
+       [
+        1.284536,
+        -0.0,
+        -0.072
+       ]
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 11,
+     "ret_ref": "o11843"
+    },
+    {
+     "seq": 25773,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      [
+       0.074455,
+       1.872,
+       -0.108
+      ],
+      "X"
+     ],
+     "ret": {
+      "type": "rafter_fly",
+      "location": [
+       0.074454,
+       1.058833,
+       0.365666
+      ],
+      "rotation": [
+       -0.0,
+       0.386907,
+       1.570796
+      ],
+      "dimensions": [
+       1.284536,
+       0.072,
+       0.072
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": {
+       "count": 22,
+       "offset": [
+        0,
+        -0.148909,
+        0
+       ]
+      },
+      "bisect": null,
+      "aca_type": "flyrafter_fb",
+      "layer": 0,
+      "vectors": [
+       [
+        0.936385,
+        -0.0,
+        -0.072
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.936385,
+        -0.0,
+        -0.0
+       ],
+       [
+        1.284536,
+        -0.0,
+        -0.0
+       ],
+       [
+        1.284536,
+        -0.0,
+        -0.072
+       ]
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 11,
+     "ret_ref": "o11855"
+    }
+   ]
+  },
+  "dataRafter._getDLYData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25753,
+     "dur_ms": 0.02,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      {
+       "__ref__": "o11843"
+      },
+      "X"
+     ],
+     "ret": {
+      "type": "dly",
+      "location": [
+       1.656,
+       2.228909,
+       -0.033328
+      ],
+      "rotation": [
+       -0.386907,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       3.312,
+       0.072,
+       0.144
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_dly_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o11844"
+    },
+    {
+     "seq": 25774,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      {
+       "__ref__": "o11855"
+      },
+      "X"
+     ],
+     "ret": {
+      "type": "dly",
+      "location": [
+       1.656,
+       2.228909,
+       -0.033328
+      ],
+      "rotation": [
+       -0.386907,
+       0.0,
+       0.0
+      ],
+      "dimensions": [
+       3.312,
+       0.072,
+       0.144
+      ],
+      "mirror_axis": [
+       true,
+       true,
+       false
+      ],
+      "mirror_bisect": [
+       false,
+       false,
+       false
+      ],
+      "array": null,
+      "bisect": null,
+      "aca_type": "rafter_dly_fb",
+      "layer": 0
+     },
+     "ret_type": "dict",
+     "ret_len": 10,
+     "ret_ref": "o11856"
+    }
+   ]
+  },
+  "dataRafter._getRafterMainData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25758,
+     "dur_ms": 0.38,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      "X"
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        1.656,
+        1.86234,
+        -0.014622
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.0864
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.074454,
+        1.058833,
+        0.365666
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.284536,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.936385,
+         -0.0,
+         -0.072
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.936385,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.072
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        1.656,
+        2.228909,
+        -0.033328
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.144
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.074455,
+        0.3,
+        0.738
+       ],
+       "rotation": [
+        -0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        0.732393,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 1
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o11847"
+    },
+    {
+     "seq": 25779,
+     "dur_ms": 0.4,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      "X"
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        1.656,
+        1.86234,
+        -0.014622
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.0864
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.074454,
+        1.058833,
+        0.365666
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.284536,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.936385,
+         -0.0,
+         -0.072
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.936385,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.072
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        1.656,
+        2.228909,
+        -0.033328
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.144
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.074455,
+        0.3,
+        0.738
+       ],
+       "rotation": [
+        -0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        0.732393,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 1
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o11859"
+    }
+   ]
+  },
+  "dataRafter._markSkipRaftersData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25759,
+     "dur_ms": 0.01,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.074455,
+         1.236,
+         0.21
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         1.422139,
+         0.072,
+         0.072
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.148909,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.036,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.074455,
+         1.872,
+         -0.108
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         1.656,
+         1.86234,
+         -0.014622
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         3.312,
+         0.072,
+         0.0864
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.074454,
+         1.058833,
+         0.365666
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570796
+        ],
+        "dimensions": [
+         1.284536,
+         0.072,
+         0.072
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.148909,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          0.936385,
+          -0.0,
+          -0.072
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.936385,
+          -0.0,
+          -0.0
+         ],
+         [
+          1.284536,
+          -0.0,
+          -0.0
+         ],
+         [
+          1.284536,
+          -0.0,
+          -0.072
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         1.656,
+         2.228909,
+         -0.033328
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         3.312,
+         0.072,
+         0.144
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_ji",
+        "location": [
+         0.074455,
+         0.3,
+         0.738
+        ],
+        "rotation": [
+         -0.0,
+         0.610726,
+         1.570796
+        ],
+        "dimensions": [
+         0.732393,
+         0.072,
+         0.072
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.148909,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.036,
+        "layer": 1
+       }
+      ]
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    },
+    {
+     "seq": 25780,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.074455,
+         1.236,
+         0.21
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         1.422139,
+         0.072,
+         0.072
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.148909,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.036,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.074455,
+         1.872,
+         -0.108
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         1.656,
+         1.86234,
+         -0.014622
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         3.312,
+         0.072,
+         0.0864
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.074454,
+         1.058833,
+         0.365666
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570796
+        ],
+        "dimensions": [
+         1.284536,
+         0.072,
+         0.072
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.148909,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          0.936385,
+          -0.0,
+          -0.072
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.936385,
+          -0.0,
+          -0.0
+         ],
+         [
+          1.284536,
+          -0.0,
+          -0.0
+         ],
+         [
+          1.284536,
+          -0.0,
+          -0.072
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         1.656,
+         2.228909,
+         -0.033328
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         3.312,
+         0.072,
+         0.144
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_ji",
+        "location": [
+         0.074455,
+         0.3,
+         0.738
+        ],
+        "rotation": [
+         -0.0,
+         0.610726,
+         1.570796
+        ],
+        "dimensions": [
+         0.732393,
+         0.072,
+         0.072
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.148909,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.036,
+        "layer": 1
+       }
+      ]
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    }
+   ]
+  },
+  "dataRafter.getRafterData": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25760,
+     "dur_ms": 0.53,
+     "stack": [
+      "__buildRafterFrame:2064#单排柱垂花门",
+      "buildRoof:75#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11839"
+      },
+      {
+       "__ref__": "o11838"
+      }
+     ],
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        1.656,
+        1.86234,
+        -0.014622
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.0864
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.074454,
+        1.058833,
+        0.365666
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.284536,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.936385,
+         -0.0,
+         -0.072
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.936385,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.072
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        1.656,
+        2.228909,
+        -0.033328
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.144
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.074455,
+        0.3,
+        0.738
+       ],
+       "rotation": [
+        -0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        0.732393,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 1
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o11848"
+    },
+    {
+     "seq": 25781,
+     "dur_ms": 0.54,
+     "stack": [
+      "buildTile:59#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      {
+       "__ref__": "o11850"
+      }
+     ],
+     "kwargs": {
+      "isNormal": true
+     },
+     "ret": [
+      {
+       "type": "rafter_yan",
+       "location": [
+        0.074455,
+        1.236,
+        0.21
+       ],
+       "rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "dimensions": [
+        1.422139,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 0,
+       "aca_type": "rafter_fb",
+       "yanRafterEnd": [
+        0.074455,
+        1.872,
+        -0.108
+       ]
+      },
+      {
+       "type": "lkm",
+       "location": [
+        1.656,
+        1.86234,
+        -0.014622
+       ],
+       "rotation": [
+        -0.463648,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.0864
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_lkm_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_fly",
+       "location": [
+        0.074454,
+        1.058833,
+        0.365666
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.284536,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "aca_type": "flyrafter_fb",
+       "layer": 0,
+       "vectors": [
+        [
+         0.936385,
+         -0.0,
+         -0.072
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.936385,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.0
+        ],
+        [
+         1.284536,
+         -0.0,
+         -0.072
+        ]
+       ]
+      },
+      {
+       "type": "dly",
+       "location": [
+        1.656,
+        2.228909,
+        -0.033328
+       ],
+       "rotation": [
+        -0.386907,
+        0.0,
+        0.0
+       ],
+       "dimensions": [
+        3.312,
+        0.072,
+        0.144
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "aca_type": "rafter_dly_fb",
+       "layer": 0
+      },
+      {
+       "type": "rafter_ji",
+       "location": [
+        0.074455,
+        0.3,
+        0.738
+       ],
+       "rotation": [
+        -0.0,
+        0.610726,
+        1.570796
+       ],
+       "dimensions": [
+        0.732393,
+        0.072,
+        0.072
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": {
+        "count": 22,
+        "offset": [
+         0,
+         -0.148909,
+         0
+        ]
+       },
+       "bisect": null,
+       "side": "FB",
+       "radius": 0.036,
+       "layer": 1
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 5,
+     "ret_ref": "o11860"
+    }
+   ]
+  },
+  "dataTile.getGridData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25782,
+     "dur_ms": 0.07,
+     "stack": [
+      "buildTile:70#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11860"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      {
+       "tile_length": 0.299996,
+       "tile_height": 0.105891,
+       "tile_scale": 0.6,
+       "ridge_top_length": 0.3,
+       "ridge_top_height": 0.732,
+       "ridge_front_length": 0.3,
+       "ridge_front_height": 0.362358,
+       "ridge_back_length": 0.3,
+       "ridge_end_length": 0.472291,
+       "ridge_end_height": 0.381332,
+       "chiwen_length": 1.277189,
+       "eave_tile_width": 0.140024,
+       "eave_tile_length": 0.318852,
+       "drip_tile_width": 0.232426,
+       "circular_tile_height": 0.105891,
+       "paoshou_lengths": [
+        0.31675,
+        0.184189,
+        0.185385,
+        0.185252,
+        0.164251,
+        0.164842,
+        0.15264,
+        0.186777,
+        0.180223,
+        0.166692,
+        0.452618
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "direction": "X",
+       "eave_curve": {
+        "type": "tile_eave_yingshan",
+        "curve_points": [
+         [
+          0.0,
+          2.418275,
+          0.081606
+         ],
+         [
+          0.0,
+          2.418275,
+          0.081606
+         ],
+         [
+          1.708056,
+          2.418275,
+          0.081606
+         ],
+         [
+          3.416111,
+          2.418275,
+          0.081606
+         ]
+        ]
+       },
+       "tile_curve": {
+        "type": "tile_curve",
+        "curve_points": [
+         [
+          0.0,
+          2.418275,
+          0.081606
+         ],
+         [
+          0.0,
+          1.386886,
+          0.469773
+         ],
+         [
+          0.0,
+          0.839644,
+          0.738349
+         ],
+         [
+          0.0,
+          0.0,
+          1.3261
+         ]
+        ]
+       },
+       "side_curve": {
+        "type": "tile_side",
+        "curve_points": [
+         [
+          3.416111,
+          2.418275,
+          0.081606
+         ],
+         [
+          3.416111,
+          1.386886,
+          0.469773
+         ],
+         [
+          3.416111,
+          0.839644,
+          0.738349
+         ],
+         [
+          3.416111,
+          0.0,
+          1.3261
+         ]
+        ],
+        "origin_point": [
+         0.0,
+         2.418275,
+         0.081606
+        ]
+       },
+       "tile_cols": 14,
+       "tile_rows": 9,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        false,
+        false
+       ],
+       "flip_normal": false,
+       "tile_dir_index": 0,
+       "is_bool_inside": false,
+       "aca_type": "tile_grid",
+       "is_simple": false,
+       "is_corner": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 1,
+     "ret_ref": "o11861"
+    }
+   ]
+  },
+  "dataRidge._getTopRidgeLength": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 25783,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildTile:117#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      }
+     ],
+     "ret": 3.185477,
+     "ret_type": "float"
+    },
+    {
+     "seq": 25784,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildTile:117#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      }
+     ],
+     "ret": 3.185477,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataRidge.getRidgeData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 25785,
+     "dur_ms": 0.17,
+     "stack": [
+      "buildTile:117#单排柱垂花门",
+      "buildRoof:80#单排柱垂花门",
+      "wrapper:23",
+      "buildFloor:786#单排柱垂花门"
+     ],
+     "args": [
+      {
+       "__acaData__": "?"
+      },
+      {
+       "__ref__": "o11851"
+      },
+      {
+       "__ref__": "o11850"
+      },
+      {
+       "__ref__": "o11860"
+      },
+      {
+       "tile_length": 0.299996,
+       "tile_height": 0.105891,
+       "tile_scale": 0.6,
+       "ridge_top_length": 0.3,
+       "ridge_top_height": 0.732,
+       "ridge_front_length": 0.3,
+       "ridge_front_height": 0.362358,
+       "ridge_back_length": 0.3,
+       "ridge_end_length": 0.472291,
+       "ridge_end_height": 0.381332,
+       "chiwen_length": 1.277189,
+       "eave_tile_width": 0.140024,
+       "eave_tile_length": 0.318852,
+       "drip_tile_width": 0.232426,
+       "circular_tile_height": 0.105891,
+       "paoshou_lengths": [
+        0.31675,
+        0.184189,
+        0.185385,
+        0.185252,
+        0.164251,
+        0.164842,
+        0.15264,
+        0.186777,
+        0.180223,
+        0.166692,
+        0.452618
+       ]
+      }
+     ],
+     "ret": [
+      {
+       "type": "ridge_top",
+       "location": [
+        0.0,
+        0.0,
+        1.172845
+       ],
+       "length": 3.185477,
+       "is_baoding": false,
+       "baoding_location": null,
+       "chiwen_location": [
+        -3.185477,
+        0.0,
+        1.172845
+       ],
+       "wudian_chiwen_dl": null,
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        false,
+        false
+       ],
+       "use_chiwen": true,
+       "chiwen_flip": false,
+       "array_offset": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "type": "ridge_front",
+       "curve_points": [
+        [
+         3.453802,
+         2.37832,
+         -0.016458
+        ],
+        [
+         3.185477,
+         2.109995,
+         0.117705
+        ],
+        [
+         3.185477,
+         2.109995,
+         0.117705
+        ],
+        [
+         3.185477,
+         1.339531,
+         0.375061
+        ],
+        [
+         3.185477,
+         0.77892,
+         0.6516
+        ],
+        [
+         3.185477,
+         -0.6,
+         1.616845
+        ]
+       ],
+       "curve_tilt": 0.279253,
+       "is_skip": false,
+       "has_ridge_after": true,
+       "has_ridge_before": true,
+       "ridge_before_offset": 0.472291,
+       "has_ridge_end": true,
+       "ridge_end_length": 0.472291,
+       "has_chuishou": true,
+       "chuishou_offset_x": 0,
+       "paoshou_count": 5,
+       "paoshou_length": 1.972291,
+       "ridge_after_offset_x": 2.272291,
+       "chuishou_extra_offset_x": 1.972291,
+       "ridge_back_length": 0.3,
+       "ridge_front_length": 0.3,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "ridge_side_tile",
+       "curve_points": [
+        [
+         3.185477,
+         2.37832,
+         -0.016458
+        ],
+        [
+         3.185477,
+         1.339531,
+         0.375061
+        ],
+        [
+         3.185477,
+         0.77892,
+         0.6516
+        ],
+        [
+         3.185477,
+         0.0,
+         1.196845
+        ]
+       ],
+       "ridge_x": 3.185477,
+       "array_length": 2.666451,
+       "array_count": 11,
+       "array_span": 0.242405,
+       "corner_beam_rafter": 0,
+       "cut_point": null,
+       "eave_tile_offset": [
+        -0.290405,
+        0.0,
+        0.0
+       ],
+       "drip_tile_offset": [
+        -0.169202,
+        0.0,
+        0.0
+       ],
+       "ridge_front_length": 0.3,
+       "ridge_height": 0.362358,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        true,
+        false
+       ],
+       "mirror_axis_center": [
+        true,
+        false,
+        false
+       ],
+       "flip": false
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 3,
+     "ret_ref": "o11862"
+    }
+   ]
+  }
+ }
+}

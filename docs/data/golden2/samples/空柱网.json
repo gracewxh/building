@@ -1,0 +1,10540 @@
+{
+ "template": "空柱网",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 1.5,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.08,
+  "pillar_diameter": 0.45,
+  "combo_type": "combo_main",
+  "pillar_height": 4.93,
+  "platform_height": 1.0,
+  "platform_extend": 1.08,
+  "x_rooms": 3,
+  "x_1": 6.16,
+  "x_2": 5.28,
+  "x_3": 5.28,
+  "x_4": 1.76,
+  "y_rooms": 3,
+  "y_1": 3.52,
+  "y_2": 3.52,
+  "y_3": 1.76,
+  "template_name": "空柱网",
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": false,
+  "is_showBeam": false,
+  "is_showRafter": false,
+  "is_showTiles": false,
+  "step_net": null,
+  "pillar_net": "0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,",
+  "wall_net": null,
+  "fang_net": "0/0#1/0,0/0#0/1,0/1#0/2,0/2#0/3,0/3#1/3,1/0#2/0,1/3#2/3,2/0#3/0,2/3#3/3,3/0#3/1,3/1#3/2,3/2#3/3,",
+  "use_smallfang": true,
+  "wall_depth": 1.0,
+  "wall_span": 0.0,
+  "door_height": 3.36,
+  "door_num": 4,
+  "gap_num": 5,
+  "use_topwin": true,
+  "use_KanWall": true,
+  "use_dg": false,
+  "use_pingbanfang": true,
+  "dg_extend": 0.0,
+  "dg_height": 0.416,
+  "dg_gap": 0.88,
+  "roof_style": 3,
+  "use_hallway": false,
+  "rafter_count": 6,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "shengqi": 1,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "luding_rafterspan": 3.0,
+  "juzhe": 0,
+  "tile_width": 0.387,
+  "tile_length": 0.5,
+  "paoshou_count": 7,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "dg_style": 0,
+  "liangtou": 0.5,
+  "tile_color": 0,
+  "tile_alt_color": 0,
+  "paint_style": 0,
+  "dk_scale": 1.0,
+  "use_pie": true,
+  "tile_scale": 1.0,
+  "combo_floor_height": 0.0,
+  "is_showBalcony": true,
+  "use_terrace": false,
+  "pillar_insert": 0.0,
+  "wall_list": [],
+  "use_balcony_railing": false,
+  "dg_withbeam": true,
+  "use_double_eave": false,
+  "roof_height": 3.0,
+  "loggia_sign": null,
+  "juzhe_var": 0.1
+ },
+ "buildings": {
+  "空柱网": {
+   "aca_id": "01796794077321643700035417748890787",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.08,
+    "pillar_diameter": 0.45,
+    "combo_type": "combo_main",
+    "pillar_height": 4.93,
+    "platform_height": 1.0,
+    "platform_extend": 1.08,
+    "x_rooms": 3,
+    "x_1": 6.16,
+    "x_2": 5.28,
+    "x_3": 5.28,
+    "x_4": 1.76,
+    "y_rooms": 3,
+    "y_1": 3.52,
+    "y_2": 3.52,
+    "y_3": 1.76,
+    "template_name": "空柱网",
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": false,
+    "is_showBeam": false,
+    "is_showRafter": false,
+    "is_showTiles": false,
+    "step_net": null,
+    "pillar_net": "0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,",
+    "wall_net": null,
+    "fang_net": "0/0#1/0,0/0#0/1,0/1#0/2,0/2#0/3,0/3#1/3,1/0#2/0,1/3#2/3,2/0#3/0,2/3#3/3,3/0#3/1,3/1#3/2,3/2#3/3,",
+    "use_smallfang": true,
+    "wall_depth": 1.0,
+    "wall_span": 0.0,
+    "door_height": 3.36,
+    "door_num": 4,
+    "gap_num": 5,
+    "use_topwin": true,
+    "use_KanWall": true,
+    "use_dg": false,
+    "use_pingbanfang": true,
+    "dg_extend": 0.0,
+    "dg_height": 0.416,
+    "dg_gap": 0.88,
+    "roof_style": 3,
+    "use_hallway": false,
+    "rafter_count": 6,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "shengqi": 1,
+    "tuishan": 0.9,
+    "shoushan": 2.0,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "tile_width": 0.387,
+    "tile_length": 0.5,
+    "paoshou_count": 7,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "dg_style": 0,
+    "liangtou": 0.5,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "paint_style": 0,
+    "dk_scale": 1.0,
+    "use_pie": true,
+    "tile_scale": 1.0,
+    "combo_floor_height": 0.0,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_insert": 0.0,
+    "wall_list": [],
+    "use_balcony_railing": false,
+    "dg_withbeam": true,
+    "use_double_eave": false,
+    "roof_height": 3.0,
+    "loggia_sign": null,
+    "juzhe_var": 0.1
+   }
+  }
+ },
+ "calls": {
+  "dataBuilding.getFloorData": {
+   "count": 129,
+   "records": [
+    {
+     "seq": 1,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o1"
+    },
+    {
+     "seq": 4,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o3"
+    },
+    {
+     "seq": 7,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o4"
+    },
+    {
+     "seq": 10,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o5"
+    },
+    {
+     "seq": 13,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o6"
+    },
+    {
+     "seq": 16,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o7"
+    },
+    {
+     "seq": 19,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o8"
+    },
+    {
+     "seq": 22,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o9"
+    },
+    {
+     "seq": 25,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o10"
+    },
+    {
+     "seq": 28,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o11"
+    },
+    {
+     "seq": 31,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o12"
+    },
+    {
+     "seq": 34,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o13"
+    },
+    {
+     "seq": 37,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o14"
+    },
+    {
+     "seq": 40,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o15"
+    },
+    {
+     "seq": 43,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o16"
+    },
+    {
+     "seq": 46,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o17"
+    },
+    {
+     "seq": 51,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o19"
+    },
+    {
+     "seq": 56,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o20"
+    },
+    {
+     "seq": 57,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o21"
+    },
+    {
+     "seq": 58,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o22"
+    },
+    {
+     "seq": 59,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o23"
+    },
+    {
+     "seq": 64,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o24"
+    },
+    {
+     "seq": 65,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o25"
+    },
+    {
+     "seq": 66,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o26"
+    },
+    {
+     "seq": 67,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o27"
+    },
+    {
+     "seq": 72,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o28"
+    },
+    {
+     "seq": 73,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o29"
+    },
+    {
+     "seq": 74,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o30"
+    },
+    {
+     "seq": 75,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o31"
+    },
+    {
+     "seq": 80,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o32"
+    },
+    {
+     "seq": 81,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o33"
+    },
+    {
+     "seq": 82,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o34"
+    },
+    {
+     "seq": 83,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o35"
+    },
+    {
+     "seq": 88,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o36"
+    },
+    {
+     "seq": 89,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o37"
+    },
+    {
+     "seq": 90,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o38"
+    },
+    {
+     "seq": 91,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o39"
+    },
+    {
+     "seq": 96,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o40"
+    },
+    {
+     "seq": 97,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o41"
+    },
+    {
+     "seq": 98,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o42"
+    },
+    {
+     "seq": 99,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o43"
+    },
+    {
+     "seq": 104,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o44"
+    },
+    {
+     "seq": 105,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o45"
+    },
+    {
+     "seq": 106,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o46"
+    },
+    {
+     "seq": 107,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o47"
+    },
+    {
+     "seq": 112,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o48"
+    },
+    {
+     "seq": 113,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o49"
+    },
+    {
+     "seq": 114,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o50"
+    },
+    {
+     "seq": 115,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o51"
+    },
+    {
+     "seq": 120,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o52"
+    },
+    {
+     "seq": 121,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o53"
+    },
+    {
+     "seq": 122,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o54"
+    },
+    {
+     "seq": 123,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o55"
+    },
+    {
+     "seq": 128,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o56"
+    },
+    {
+     "seq": 129,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o57"
+    },
+    {
+     "seq": 130,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o58"
+    },
+    {
+     "seq": 131,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o59"
+    },
+    {
+     "seq": 136,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o60"
+    },
+    {
+     "seq": 137,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o61"
+    },
+    {
+     "seq": 138,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o62"
+    },
+    {
+     "seq": 139,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o63"
+    },
+    {
+     "seq": 144,
+     "dur_ms": 0.13,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o64"
+    },
+    {
+     "seq": 145,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o65"
+    },
+    {
+     "seq": 146,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o66"
+    },
+    {
+     "seq": 147,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o67"
+    },
+    {
+     "seq": 152,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o68"
+    },
+    {
+     "seq": 153,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o69"
+    },
+    {
+     "seq": 154,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o70"
+    },
+    {
+     "seq": 155,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o71"
+    },
+    {
+     "seq": 160,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o72"
+    },
+    {
+     "seq": 161,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o73"
+    },
+    {
+     "seq": 162,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o74"
+    },
+    {
+     "seq": 163,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o75"
+    },
+    {
+     "seq": 168,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o76"
+    },
+    {
+     "seq": 169,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o77"
+    },
+    {
+     "seq": 170,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o78"
+    },
+    {
+     "seq": 171,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o79"
+    },
+    {
+     "seq": 176,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o80"
+    },
+    {
+     "seq": 177,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o81"
+    },
+    {
+     "seq": 178,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o82"
+    },
+    {
+     "seq": 179,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o83"
+    },
+    {
+     "seq": 184,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o84"
+    },
+    {
+     "seq": 185,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o85"
+    },
+    {
+     "seq": 186,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o86"
+    },
+    {
+     "seq": 187,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o87"
+    },
+    {
+     "seq": 192,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o88"
+    },
+    {
+     "seq": 193,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o89"
+    },
+    {
+     "seq": 194,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o90"
+    },
+    {
+     "seq": 195,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o91"
+    },
+    {
+     "seq": 196,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o92"
+    },
+    {
+     "seq": 201,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o93"
+    },
+    {
+     "seq": 206,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o94"
+    },
+    {
+     "seq": 211,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o95"
+    },
+    {
+     "seq": 216,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o96"
+    },
+    {
+     "seq": 217,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o97"
+    },
+    {
+     "seq": 222,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o98"
+    },
+    {
+     "seq": 228,
+     "dur_ms": 0.03,
+     "stack": [
+      "__buildTaiming:45#空柱网",
+      "buildPlatform:800#空柱网",
+      "wrapper:23",
+      "buildFloor:778#空柱网"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o100"
+    },
+    {
+     "seq": 231,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o103"
+    },
+    {
+     "seq": 233,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o104"
+    },
+    {
+     "seq": 238,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o105"
+    },
+    {
+     "seq": 239,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o106"
+    },
+    {
+     "seq": 244,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o107"
+    },
+    {
+     "seq": 245,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o108"
+    },
+    {
+     "seq": 246,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o109"
+    },
+    {
+     "seq": 251,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o110"
+    },
+    {
+     "seq": 252,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o111"
+    },
+    {
+     "seq": 253,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o112"
+    },
+    {
+     "seq": 258,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o113"
+    },
+    {
+     "seq": 259,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o114"
+    },
+    {
+     "seq": 264,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o115"
+    },
+    {
+     "seq": 265,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o116"
+    },
+    {
+     "seq": 270,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o117"
+    },
+    {
+     "seq": 271,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o118"
+    },
+    {
+     "seq": 272,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o119"
+    },
+    {
+     "seq": 273,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o120"
+    },
+    {
+     "seq": 278,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o121"
+    },
+    {
+     "seq": 279,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o122"
+    },
+    {
+     "seq": 284,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o123"
+    },
+    {
+     "seq": 285,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o124"
+    },
+    {
+     "seq": 286,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o125"
+    },
+    {
+     "seq": 287,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o126"
+    },
+    {
+     "seq": 292,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o127"
+    },
+    {
+     "seq": 293,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o128"
+    },
+    {
+     "seq": 298,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o129"
+    },
+    {
+     "seq": 299,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o130"
+    },
+    {
+     "seq": 304,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o131"
+    },
+    {
+     "seq": 305,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o132"
+    },
+    {
+     "seq": 310,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o133"
+    },
+    {
+     "seq": 311,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:69#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      [
+       -8.36,
+       -3.08,
+       3.08,
+       8.36
+      ],
+      [
+       -5.28,
+       -1.76,
+       1.76,
+       5.28
+      ]
+     ],
+     "ret_type": "tuple",
+     "ret_len": 2,
+     "ret_ref": "o134"
+    }
+   ]
+  },
+  "dataPurlin.getLiftRatio": {
+   "count": 88,
+   "records": [
+    {
+     "seq": 2,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 5,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 8,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 11,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 14,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 17,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 20,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 23,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 26,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 29,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 32,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 35,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 38,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 41,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 44,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 47,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 52,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 54,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 60,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 62,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 68,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 70,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 76,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 78,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 84,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 86,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 92,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 94,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 100,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 102,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 108,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 110,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 116,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 118,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 124,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 126,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 132,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 134,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 140,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 142,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 148,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 150,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 156,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 158,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 164,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 166,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 172,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 174,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 180,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 182,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 188,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 190,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 197,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 199,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 202,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 204,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 207,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 209,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 212,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 214,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 218,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 220,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 223,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 225,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 234,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 236,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 240,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 242,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 247,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 249,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 254,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 256,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 260,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 262,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 266,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 268,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 274,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 276,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 280,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 282,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 288,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 290,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 294,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 296,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 300,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 302,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 306,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    },
+    {
+     "seq": 308,
+     "dur_ms": 0.0,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     "ret_type": "list",
+     "ret_len": 4,
+     "ret_ref": "o2"
+    }
+   ]
+  },
+  "dataPillar.getPillarHeight": {
+   "count": 88,
+   "records": [
+    {
+     "seq": 3,
+     "dur_ms": 0.05,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 6,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 9,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 12,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 15,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 18,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 21,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 24,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 27,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 30,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 33,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 36,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 39,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 42,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 45,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 48,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 53,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 55,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 61,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 63,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 69,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 71,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 77,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 79,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 85,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 87,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 93,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 95,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 101,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 103,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 109,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 111,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 117,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 119,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 125,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 127,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 133,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 135,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 141,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 143,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 149,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 151,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 157,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 159,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 165,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 167,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 173,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 175,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 181,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 183,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 189,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 191,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 198,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 200,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 203,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 205,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 208,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 210,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 213,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 215,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 219,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 221,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 224,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 226,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 235,
+     "dur_ms": 0.03,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 237,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 241,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 243,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 248,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 250,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 255,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 257,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 261,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "0/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 263,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 267,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 269,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 275,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "1/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 277,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 281,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 283,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 289,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "2/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 291,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 295,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/0"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 297,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 301,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/1"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 303,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 307,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/2"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    },
+    {
+     "seq": 309,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "3/3"
+     ],
+     "ret": 4.93,
+     "ret_type": "float"
+    }
+   ]
+  },
+  "dataPillar.getPillarData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 49,
+     "dur_ms": 0.69,
+     "stack": [
+      "buildPillars:481#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      {
+       "type": "pillar",
+       "location": [
+        -8.36,
+        -5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "0/0",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "0/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -3.08,
+        -5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "1/0",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "1/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        3.08,
+        -5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "2/0",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "2/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        8.36,
+        -5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "3/0",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "3/0"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -8.36,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "0/1",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "0/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -3.08,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "1/1",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "1/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        3.08,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "2/1",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "2/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        8.36,
+        -1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "3/1",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "3/1"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -8.36,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "0/2",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "0/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -3.08,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "1/2",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "1/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        3.08,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "2/2",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "2/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        8.36,
+        1.76,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "3/2",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "3/2"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -8.36,
+        5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "0/3",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "0/3"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        -3.08,
+        5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "1/3",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "1/3"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        3.08,
+        5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "2/3",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "2/3"
+      },
+      {
+       "type": "pillar",
+       "location": [
+        8.36,
+        5.28,
+        0.0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.45,
+        0.45,
+        4.93
+       ],
+       "pillarID": "3/3",
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "zhuding",
+       "location": [
+        0,
+        0,
+        -0.13
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        0.90009,
+        0.90009,
+        0.3
+       ],
+       "parentPillarID": "3/3"
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 32,
+     "ret_ref": "o18"
+    }
+   ]
+  },
+  "dataFang.getFangNet": {
+   "count": 2,
+   "records": [
+    {
+     "seq": 50,
+     "dur_ms": 0.08,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": "0/0#1/0,0/0#0/1,0/1#1/1,0/1#0/2,0/2#1/2,0/2#0/3,0/3#1/3,1/0#2/0,1/1#2/1,1/2#2/2,1/3#2/3,2/0#3/0,2/1#3/1,2/2#3/2,2/3#3/3,3/0#3/1,3/1#3/2,3/2#3/3,",
+     "ret_type": "str",
+     "ret_len": 144
+    },
+    {
+     "seq": 232,
+     "dur_ms": 0.06,
+     "stack": [
+      "buildWallLayout:64#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": "0/0#1/0,0/0#0/1,0/1#1/1,0/1#0/2,0/2#1/2,0/2#0/3,0/3#1/3,1/0#2/0,1/1#2/1,1/2#2/2,1/3#2/3,2/0#3/0,2/1#3/1,2/2#3/2,2/3#3/3,3/0#3/1,3/1#3/2,3/2#3/3,",
+     "ret_type": "str",
+     "ret_len": 144
+    }
+   ]
+  },
+  "dataFang.getFangData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 227,
+     "dur_ms": 3.04,
+     "stack": [
+      "buildPillars:504#空柱网",
+      "buildFloor:773#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      {
+       "type": "efang",
+       "location": [
+        -5.72,
+        -5.28,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/0#1/0",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/0#1/0"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -2.64,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "0/0#1/0",
+       "bwqX": -2.64,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        -8.36,
+        -3.52,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/0#0/1",
+       "pillarHeight": 4.93,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/0#0/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/0#0/1"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        1.76,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "0/0#0/1",
+       "bwqX": 1.76,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        -5.72,
+        -1.76,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/1#1/1",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/1#1/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/1#1/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -8.36,
+        0.0,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/1#0/2",
+       "pillarHeight": 4.93,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/1#0/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/1#0/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -5.72,
+        1.76,
+        4.689
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/2#1/2",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/2#1/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/2#1/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        -8.36,
+        3.52,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/2#0/3",
+       "pillarHeight": 4.93,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/2#0/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/2#0/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -1.76,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "0/2#0/3",
+       "bwqX": -1.76,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        -5.72,
+        5.28,
+        4.689
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "0/3#1/3",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "0/3#1/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "0/3#1/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        2.64,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "0/3#1/3",
+       "bwqX": 2.64,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        -5.28,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        6.16,
+        0.384,
+        0.48
+       ],
+       "fangID": "1/0#2/0",
+       "pillarHeight": 4.93,
+       "fangLength": 6.16
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.08,
+        0.16
+       ],
+       "fangID": "1/0#2/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.256,
+        0.32
+       ],
+       "fangID": "1/0#2/0"
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        -1.76,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        6.16,
+        0.384,
+        0.48
+       ],
+       "fangID": "1/1#2/1",
+       "pillarHeight": 4.93,
+       "fangLength": 6.16
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.08,
+        0.16
+       ],
+       "fangID": "1/1#2/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.256,
+        0.32
+       ],
+       "fangID": "1/1#2/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        1.76,
+        4.689
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        6.16,
+        0.384,
+        0.48
+       ],
+       "fangID": "1/2#2/2",
+       "pillarHeight": 4.93,
+       "fangLength": 6.16
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.08,
+        0.16
+       ],
+       "fangID": "1/2#2/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.256,
+        0.32
+       ],
+       "fangID": "1/2#2/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        0.0,
+        5.28,
+        4.689
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        6.16,
+        0.384,
+        0.48
+       ],
+       "fangID": "1/3#2/3",
+       "pillarHeight": 4.93,
+       "fangLength": 6.16
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.08,
+        0.16
+       ],
+       "fangID": "1/3#2/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        6.16,
+        0.256,
+        0.32
+       ],
+       "fangID": "1/3#2/3"
+      },
+      {
+       "type": "efang",
+       "location": [
+        5.72,
+        -5.28,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "2/0#3/0",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "2/0#3/0"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "2/0#3/0"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        2.64,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "2/0#3/0",
+       "bwqX": 2.64,
+       "rotZ": 0.0
+      },
+      {
+       "type": "efang",
+       "location": [
+        5.72,
+        -1.76,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "2/1#3/1",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "2/1#3/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "2/1#3/1"
+      },
+      {
+       "type": "efang",
+       "location": [
+        5.72,
+        1.76,
+        4.689
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "2/2#3/2",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "2/2#3/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "2/2#3/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        5.72,
+        5.28,
+        4.689
+       ],
+       "rotation": [
+        -0.0,
+        0.0,
+        3.141593
+       ],
+       "dimensions": [
+        5.280001,
+        0.384,
+        0.48
+       ],
+       "fangID": "2/3#3/3",
+       "pillarHeight": 4.93,
+       "fangLength": 5.280001
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.08,
+        0.16
+       ],
+       "fangID": "2/3#3/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        5.280001,
+        0.256,
+        0.32
+       ],
+       "fangID": "2/3#3/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -2.64,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "2/3#3/3",
+       "bwqX": -2.64,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        8.36,
+        -3.52,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.384,
+        0.48
+       ],
+       "fangID": "3/0#3/1",
+       "pillarHeight": 4.93,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.08,
+        0.16
+       ],
+       "fangID": "3/0#3/1"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "3/0#3/1"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        -1.76,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        3.141593
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "3/0#3/1",
+       "bwqX": -1.76,
+       "rotZ": 3.141593
+      },
+      {
+       "type": "efang",
+       "location": [
+        8.36,
+        0.0,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.384,
+        0.48
+       ],
+       "fangID": "3/1#3/2",
+       "pillarHeight": 4.93,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.08,
+        0.16
+       ],
+       "fangID": "3/1#3/2"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "3/1#3/2"
+      },
+      {
+       "type": "efang",
+       "location": [
+        8.36,
+        3.52,
+        4.689
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.384,
+        0.48
+       ],
+       "fangID": "3/2#3/3",
+       "pillarHeight": 4.93,
+       "fangLength": 3.52
+      },
+      {
+       "type": "youedianban",
+       "location": [
+        0.0,
+        0.0,
+        -0.32
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.08,
+        0.16
+       ],
+       "fangID": "3/2#3/3"
+      },
+      {
+       "type": "efang_small",
+       "location": [
+        0.0,
+        0.0,
+        -0.56
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "3/2#3/3"
+      },
+      {
+       "type": "bawangquan",
+       "location": [
+        1.76,
+        0,
+        0.24
+       ],
+       "rotation": [
+        0,
+        0,
+        0.0
+       ],
+       "dimensions": [
+        0.48,
+        0.24,
+        0.384
+       ],
+       "fangID": "3/2#3/3",
+       "bwqX": 1.76,
+       "rotZ": 0.0
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        -3.08,
+        -3.52,
+        4.45
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "1/0#1/1",
+       "startPoint": [
+        -3.08,
+        -5.28,
+        4.45
+       ],
+       "endPoint": [
+        -3.08,
+        -1.76,
+        4.45
+       ],
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        -3.08,
+        3.52,
+        4.45
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "1/3#1/2",
+       "startPoint": [
+        -3.08,
+        5.28,
+        4.45
+       ],
+       "endPoint": [
+        -3.08,
+        1.76,
+        4.45
+       ],
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        3.08,
+        -3.52,
+        4.45
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "2/0#2/1",
+       "startPoint": [
+        3.08,
+        -5.28,
+        4.45
+       ],
+       "endPoint": [
+        3.08,
+        -1.76,
+        4.45
+       ],
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "ccfang",
+       "location": [
+        3.08,
+        3.52,
+        4.45
+       ],
+       "rotation": [
+        0.0,
+        0.0,
+        -1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.256,
+        0.32
+       ],
+       "fangID": "2/3#2/2",
+       "startPoint": [
+        3.08,
+        5.28,
+        4.45
+       ],
+       "endPoint": [
+        3.08,
+        1.76,
+        4.45
+       ],
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "jinfang",
+       "location": [
+        -3.08,
+        0.0,
+        4.786
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.23,
+        0.278
+       ],
+       "fangID": "1/1#1/2",
+       "startPoint": [
+        -3.08,
+        -1.76,
+        4.786
+       ],
+       "endPoint": [
+        -3.08,
+        1.76,
+        4.786
+       ],
+       "pillarHeight": 4.93
+      },
+      {
+       "type": "jinfang",
+       "location": [
+        3.08,
+        0.0,
+        4.786
+       ],
+       "rotation": [
+        0.0,
+        -0.0,
+        1.570796
+       ],
+       "dimensions": [
+        3.52,
+        0.23,
+        0.278
+       ],
+       "fangID": "2/1#2/2",
+       "startPoint": [
+        3.08,
+        -1.76,
+        4.786
+       ],
+       "endPoint": [
+        3.08,
+        1.76,
+        4.786
+       ],
+       "pillarHeight": 4.93
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 68,
+     "ret_ref": "o99"
+    }
+   ]
+  },
+  "dataPlatform.getTaimingData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 229,
+     "dur_ms": 0.13,
+     "stack": [
+      "__buildTaiming:45#空柱网",
+      "buildPlatform:800#空柱网",
+      "wrapper:23",
+      "buildFloor:778#空柱网"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [
+      {
+       "type": "earth",
+       "location": [
+        0,
+        0,
+        0.445
+       ],
+       "dimensions": [
+        18.540001,
+        12.38,
+        0.77
+       ]
+      },
+      {
+       "type": "floor",
+       "location": [
+        0,
+        0,
+        0.92
+       ],
+       "dimensions": [
+        17.620001,
+        11.459999,
+        0.16
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        -8.486,
+        6.045,
+        0.92
+       ],
+       "dimensions": [
+        1.908,
+        0.63,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        -5.306,
+        6.045,
+        0.92
+       ],
+       "dimensions": [
+        4.452,
+        0.63,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        0.0,
+        6.045,
+        0.92
+       ],
+       "dimensions": [
+        6.16,
+        0.63,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        5.306,
+        6.045,
+        0.92
+       ],
+       "dimensions": [
+        4.452,
+        0.63,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        8.486,
+        6.045,
+        0.92
+       ],
+       "dimensions": [
+        1.908,
+        0.63,
+        0.16
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        9.125001,
+        -3.745,
+        0.92
+       ],
+       "dimensions": [
+        0.63,
+        3.97,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        9.125001,
+        0.0,
+        0.92
+       ],
+       "dimensions": [
+        0.63,
+        3.52,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "side_brick",
+       "location": [
+        9.125001,
+        3.745,
+        0.92
+       ],
+       "dimensions": [
+        0.63,
+        3.97,
+        0.16
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      },
+      {
+       "type": "corner",
+       "location": [
+        9.125001,
+        6.045,
+        0.445
+       ],
+       "dimensions": [
+        0.63,
+        0.63,
+        0.79
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        0,
+        6.28,
+        0.445
+       ],
+       "dimensions": [
+        17.620001,
+        0.16,
+        0.79
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "around",
+       "location": [
+        9.360001,
+        0,
+        0.445
+       ],
+       "dimensions": [
+        0.16,
+        11.459999,
+        0.79
+       ],
+       "mirror_axis": [
+        true,
+        false,
+        false
+       ]
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 13,
+     "ret_ref": "o101"
+    }
+   ]
+  },
+  "dataPlatform.getPlatformExpandData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 230,
+     "dur_ms": 0.04,
+     "stack": [
+      "__addPlatformExpand:485#空柱网",
+      "buildPlatform:806#空柱网",
+      "wrapper:23",
+      "buildFloor:778#空柱网"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      "tuchen",
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       18.880001,
+       12.719999,
+       0.95
+      ],
+      [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     ],
+     "ret": {
+      "type": "tuchen",
+      "location": [
+       0.0,
+       0.0,
+       0.025
+      ],
+      "dimensions": [
+       18.980001,
+       12.819999,
+       0.05
+      ],
+      "rotation": [
+       0.0,
+       -0.0,
+       0.0
+      ]
+     },
+     "ret_type": "dict",
+     "ret_len": 4,
+     "ret_ref": "o102"
+    }
+   ]
+  },
+  "dataWall.getWallData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 312,
+     "dur_ms": 0.07,
+     "stack": [
+      "buildWallLayout:69#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": [],
+     "ret_type": "list",
+     "ret_len": 0,
+     "ret_ref": "o135"
+    }
+   ]
+  },
+  "dataDoor.getDoorData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 313,
+     "dur_ms": 0.02,
+     "stack": [
+      "buildWallLayout:94#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      []
+     ],
+     "ret": [],
+     "ret_type": "list",
+     "ret_len": 0,
+     "ret_ref": "o136"
+    }
+   ]
+  },
+  "dataBalcony.getBalconyData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 314,
+     "dur_ms": 0.01,
+     "stack": [
+      "buildWallLayout:97#空柱网",
+      "buildFloor:783#空柱网",
+      "wrapper:23",
+      "buildSingle:426"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      },
+      []
+     ],
+     "ret": [],
+     "ret_type": "list",
+     "ret_len": 0,
+     "ret_ref": "o137"
+    }
+   ]
+  },
+  "dataPurlin.clampShoushan": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 315,
+     "dur_ms": 0.04,
+     "stack": [
+      "buildRoof:43#空柱网",
+      "wrapper:23",
+      "buildFloor:786#空柱网",
+      "wrapper:23"
+     ],
+     "args": [
+      {
+       "__acaData__": "01796794077321643700035417748890787"
+      }
+     ],
+     "ret": null,
+     "ret_type": "NoneType"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "template": "硬山卷棚",
+ "bdata": {
+  "DK": 0.064,
+  "roof_style": 7,
+  "dg_style": 0,
+  "dg_scale": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "tile_scale": 1.0,
+  "x_rooms": 3,
+  "y_rooms": 1,
+  "rafter_count": 4,
+  "use_hallway": false,
+  "roof_qiao_point": null
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "硬山卷棚",
+   "seq": 7829,
+   "call_site": "buildTile:70#硬山卷棚",
+   "rafter_seq": 7828,
+   "rafter_site": "buildTile:59#硬山卷棚",
+   "rafter_ref": "o3877",
+   "rafter_instance": "硬山卷棚",
+   "pair_ok": true,
+   "rpos_ref": "o3867",
+   "tile_scale": 0.8,
+   "aca_id": "01796790709813193900134867605043175",
+   "DK": 0.064,
+   "dg_style": 0,
+   "use_dg": true,
+   "use_pingbanfang": false,
+   "roof_style": 7,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": null,
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 40,
+     "step": -0.1936,
+     "loc": [
+      0.0968,
+      2.392,
+      0.34
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      8.32,
+      0.096,
+      0.1152
+     ],
+     "loc": [
+      4.16,
+      3.34712,
+      -0.019496
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 27,
+     "tile_rows": 11,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": null,
+     "dly_loc": null,
+     "tw": 0.309902,
+     "W_lo": 8.212403,
+     "W_hi": 8.522305,
+     "W_mid": 8.367354,
+     "H": null
+    }
+   ]
+  }
+ ]
+}

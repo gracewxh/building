@@ -1,0 +1,250 @@
+/**
+ * bData —— 与 Blender 端 `ACA_data_obj` 一一对应的参数快照（纯数据，无 three 依赖）
+ * ---------------------------------------------------------------------------
+ * 事实来源：`docs/data/golden/samples/*.json` 的 `bdata` 字段
+ *           （由 `scripts/blender/aca_golden.py` 从真实对象的 ACA_data 导出，
+ *            共 75 个字段；三间悬山为最简完整样本）
+ *
+ * 设计约定
+ *  1. 字段名与 Blender 侧**完全一致**，不做 camelCase 化 —— 便于用黄金库逐字段 diff，
+ *     也避免「同名字段含义漂移」。
+ *  2. 单位：除 `*_rooms` / `*_style` 等计数与枚举外，**全部为米**。
+ *     Blender 侧以斗口为单位存储然后乘 DK，这里已按 bData 实际值（米）落库。
+ *  3. 派生量（如 `dg_height` / `dg_extend` / `tile_width`）在这里**保留原值**：
+ *     它们由 `dg_scale` / `tile_scale` 缩放得来，Blender 不会自动重算，
+ *     所以本层也不重算（见 `core/spec/dougong.ts` 的说明）。
+ */
+
+/** 举折系数档位（ui 枚举，data.py:867） */
+export type JuZhe = 0 | 1 | 2 | 3
+
+/** 屋顶类型（ui 枚举 roof_style） */
+export const ROOF_STYLE = {
+  WUDIAN: 1, // 庑殿
+  XIESHAN: 2, // 歇山
+  XUANSHAN: 3, // 悬山
+  YINGSHAN: 4, // 硬山
+  /** 5 / 重檐下层顶（见七间重檐歇山下檐 roof_style=5） */
+  DOUBLE_LOWER: 5,
+  JUANPENG: 6, // 卷棚
+  LUDING: 9, // 盝顶
+} as const
+
+/** 有翼角（需要出冲/起翘、山面走推山或收山）的屋顶 */
+export const isHipRoof = (roofStyle: number) =>
+  roofStyle === ROOF_STYLE.WUDIAN || roofStyle === ROOF_STYLE.XIESHAN
+
+/** 无翼角（悬山 / 硬山 / 卷棚）—— 山面没有 `roof_qiao_point` */
+export const isGableRoof = (roofStyle: number) =>
+  roofStyle === ROOF_STYLE.XUANSHAN ||
+  roofStyle === ROOF_STYLE.YINGSHAN ||
+  roofStyle === ROOF_STYLE.JUANPENG
+
+/**
+ * 卷棚族（前后坡在 ±6DK 收头，脊部两根平行檩，无正脊）
+ *
+ * 实测：`roof_style ∈ {6,7,8}` 三个值都吃「步架 = (half_y − 6DK)/n」这条规则。
+ *  · 6 = 卷棚（垂花门 / 回廊）
+ *  · 7 = 硬山卷棚（硬山卷棚，实测步架 1.04 = (2.464−0.384)/2）
+ *  · 8 = 卷棚勾连搭（三卷勾连搭）
+ */
+export const isJuanpeng = (roofStyle: number) =>
+  roofStyle === 6 || roofStyle === 7 || roofStyle === 8
+
+export interface BData {
+  // ---------- 模数 ----------
+  DK: number
+  dk_scale: number
+  pillar_diameter: number
+  pillar_height: number
+  pillar_insert: number
+  platform_height: number
+  platform_extend: number
+
+  // ---------- 柱网（开间 / 进深） ----------
+  x_rooms: number
+  y_rooms: number
+  x_1: number
+  x_2: number
+  x_3: number
+  x_4: number
+  y_1: number
+  y_2: number
+  y_3: number
+  /** 柱网占用位图，形如 `0/0,0/1,...`，空柱位用 `x` 标记 */
+  pillar_net: string
+
+  // ---------- 斗栱 ----------
+  use_dg: boolean
+  use_pingbanfang: boolean
+  dg_style: number
+  dg_scale: [number, number, number]
+  /** 斗栱层高（米，已乘 dg_scale） */
+  dg_height: number
+  /** 斗栱出挑（米，已乘 dg_scale） */
+  dg_extend: number
+  /** 斗栱攒当（米）；Blender 不会随 DK 重算，见 docs/08 */
+  dg_gap: number
+  dg_withbeam: boolean
+
+  // ---------- 屋顶 ----------
+  roof_style: number
+  rafter_count: number
+  juzhe: JuZhe
+  juzhe_var: number
+  roof_height: number
+  /** 推山系数，1.0 = 不推 */
+  tuishan: number
+  /** 收山（米） */
+  shoushan: number
+  use_hallway: boolean
+  use_flyrafter: boolean
+  use_wangban: boolean
+  use_smallfang: boolean
+  use_pie: boolean
+  chong: number
+  qiqiao: number
+  shengqi: number
+  liangtou: number
+  luding_rafterspan: number
+  /** 翼角起翘参考点（局部坐标，米）。由插件回写；无翼角屋顶为空 */
+  roof_qiao_point: [number, number, number] | null
+
+  // ---------- 瓦作 ----------
+  tile_scale: number
+  tile_width: number
+  tile_width_real: number
+  tile_length: number
+  tile_color: number
+  tile_alt_color: number
+  paoshou_count: number
+
+  // ---------- 其他 ----------
+  use_double_eave: boolean
+  use_terrace: boolean
+  use_balcony_railing: boolean
+  is_showBalcony: boolean
+  is_showBeam: boolean
+  is_showDougong: boolean
+  is_showPillars: boolean
+  is_showPlatform: boolean
+  is_showRafter: boolean
+  is_showTiles: boolean
+  is_showWalls: boolean
+  is_4_sides: boolean
+  combo_floor_height: number
+  combo_type: string
+  paint_style: number
+  template_name: string
+}
+
+/**
+ * 默认参数（取自 `template.xml` 的「三间悬山」，是黄金库里字段最完整、层级最简的样本）
+ * 逐字段核对：`docs/data/golden/samples/三间悬山.json → bdata`
+ */
+export const DEFAULT_BDATA: BData = {
+  DK: 0.064,
+  dk_scale: 1,
+  pillar_diameter: 0.384,
+  pillar_height: 3.944,
+  pillar_insert: 0,
+  platform_height: 0.8,
+  platform_extend: 0.864,
+
+  x_rooms: 3,
+  y_rooms: 3,
+  x_1: 4.928,
+  x_2: 4.224,
+  x_3: 5.28,
+  x_4: 1.76,
+  y_1: 3.52,
+  y_2: 2.816,
+  y_3: 1.76,
+  pillar_net: '0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,',
+
+  use_dg: true,
+  use_pingbanfang: true,
+  dg_style: 2,
+  dg_scale: [0.8, 0.8, 0.8],
+  dg_height: 0.5888,
+  dg_extend: 0.384,
+  dg_gap: 0.704,
+  dg_withbeam: true,
+
+  roof_style: ROOF_STYLE.XUANSHAN,
+  rafter_count: 6,
+  juzhe: 0,
+  juzhe_var: 0.1,
+  roof_height: 3,
+  tuishan: 0.9,
+  shoushan: 1.336,
+  use_hallway: false,
+  use_flyrafter: true,
+  use_wangban: true,
+  use_smallfang: true,
+  use_pie: true,
+  chong: 3,
+  qiqiao: 4,
+  shengqi: 1,
+  liangtou: 0.5,
+  luding_rafterspan: 3,
+  roof_qiao_point: null,
+
+  tile_scale: 1,
+  tile_width: 0.309902,
+  tile_width_real: 0.32863,
+  tile_length: 0.399995,
+  tile_color: 0,
+  tile_alt_color: 0,
+  paoshou_count: 7,
+
+  use_double_eave: false,
+  use_terrace: false,
+  use_balcony_railing: false,
+  is_showBalcony: true,
+  is_showBeam: true,
+  is_showDougong: true,
+  is_showPillars: true,
+  is_showPlatform: true,
+  is_showRafter: true,
+  is_showTiles: true,
+  is_showWalls: true,
+  is_4_sides: true,
+  combo_floor_height: 0,
+  combo_type: 'combo_main',
+  paint_style: 0,
+  template_name: '三间悬山',
+}
+
+/**
+ * 把黄金库导出的原始 JSON 归一成 BData。
+ *
+ * 只做类型收窄，**不做任何取值修正**：
+ * Blender 侧导出的 `geshan_list` / `step_list` / `wall_list` 是 IDPropertyGroup
+ * 的 repr 字符串（无信息量），这里直接丢弃；`roof_qiao_point` 为 3 元数组或空。
+ */
+export function normalizeBData(raw: Record<string, unknown>): BData {
+  const out = { ...DEFAULT_BDATA } as Record<string, unknown>
+  for (const k of Object.keys(DEFAULT_BDATA) as (keyof BData)[]) {
+    if (!(k in raw)) continue
+    const v = raw[k]
+    if (v === null || v === undefined) continue
+    const def = DEFAULT_BDATA[k]
+    if (typeof def === 'number') {
+      const n = Number(v)
+      if (Number.isFinite(n)) out[k] = n
+    } else if (typeof def === 'boolean') {
+      out[k] = Boolean(v)
+    } else if (Array.isArray(def)) {
+      if (Array.isArray(v) && v.length === def.length) out[k] = v.map(Number)
+    } else {
+      out[k] = v
+    }
+  }
+  if (raw.roof_qiao_point === null || raw.roof_qiao_point === undefined) {
+    out.roof_qiao_point = null
+  } else if (Array.isArray(raw.roof_qiao_point) && raw.roof_qiao_point.length === 3) {
+    out.roof_qiao_point = raw.roof_qiao_point.map(Number) as [number, number, number]
+  }
+  return out as unknown as BData
+}

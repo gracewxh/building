@@ -1,0 +1,100 @@
+{
+ "template": "五间悬山前出廊",
+ "bdata": {
+  "DK": 0.064,
+  "roof_style": 3,
+  "dg_style": 0,
+  "dg_scale": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "use_dg": false,
+  "use_pingbanfang": false,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "tile_scale": 1.0,
+  "x_rooms": 5,
+  "y_rooms": 3,
+  "rafter_count": 8,
+  "use_hallway": false,
+  "roof_qiao_point": null
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "五间悬山前出廊",
+   "seq": 7461,
+   "call_site": "buildTile:70#五间悬山前出廊",
+   "rafter_seq": 7460,
+   "rafter_site": "buildTile:59#五间悬山前出廊",
+   "rafter_ref": "o3691",
+   "rafter_instance": "五间悬山前出廊",
+   "pair_ok": true,
+   "rpos_ref": "o3678",
+   "tile_scale": 0.8,
+   "aca_id": "01796790685230474300085791416778296",
+   "DK": 0.064,
+   "dg_style": 0,
+   "use_dg": false,
+   "use_pingbanfang": false,
+   "roof_style": 3,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": null,
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 57,
+     "step": -0.193965,
+     "loc": [
+      0.096982,
+      4.452,
+      0.366
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      11.104,
+      0.096,
+      0.1152
+     ],
+     "loc": [
+      5.552,
+      5.45912,
+      -0.019496
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 36,
+     "tile_rows": 18,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 11.104,
+     "dly_loc": [
+      5.552,
+      5.947879,
+      -0.044438
+     ],
+     "tw": 0.309902,
+     "W_lo": 11.001521,
+     "W_hi": 11.311423,
+     "W_mid": 11.156472,
+     "H": 11.104,
+     "c_lo": -0.102479,
+     "c_hi": 0.207423,
+     "c_mid": 0.052472
+    }
+   ]
+  }
+ ]
+}

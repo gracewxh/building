@@ -1,0 +1,100 @@
+{
+ "template": "硬山建筑",
+ "bdata": {
+  "DK": 0.064,
+  "roof_style": 4,
+  "dg_style": 0,
+  "dg_scale": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "tile_scale": 1.0,
+  "x_rooms": 3,
+  "y_rooms": 1,
+  "rafter_count": 6,
+  "use_hallway": false,
+  "roof_qiao_point": null
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "硬山建筑",
+   "seq": 7648,
+   "call_site": "buildTile:70#硬山建筑",
+   "rafter_seq": 7647,
+   "rafter_site": "buildTile:59#硬山建筑",
+   "rafter_ref": "o3785",
+   "rafter_instance": "硬山建筑",
+   "pair_ok": true,
+   "rpos_ref": "o3774",
+   "tile_scale": 0.8,
+   "aca_id": "01796790701779128100216097437283183",
+   "DK": 0.064,
+   "dg_style": 0,
+   "use_dg": true,
+   "use_pingbanfang": false,
+   "roof_style": 4,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": null,
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 32,
+     "step": -0.198,
+     "loc": [
+      0.099,
+      2.864667,
+      0.321667
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      6.912,
+      0.096,
+      0.1152
+     ],
+     "loc": [
+      3.456,
+      3.78312,
+      -0.019496
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 22,
+     "tile_rows": 13,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 6.912,
+     "dly_loc": [
+      3.456,
+      4.271879,
+      -0.044438
+     ],
+     "tw": 0.309902,
+     "W_lo": 6.662893,
+     "W_hi": 6.972795,
+     "W_mid": 6.817844,
+     "H": 6.912,
+     "c_lo": -0.249107,
+     "c_hi": 0.060795,
+     "c_mid": -0.094156
+    }
+   ]
+  }
+ ]
+}

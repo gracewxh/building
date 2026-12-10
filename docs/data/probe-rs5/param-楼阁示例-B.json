@@ -1,0 +1,1193 @@
+{
+ "base": "楼阁示例-B",
+ "rows": [
+  {
+   "i": 1,
+   "set": {
+    "y_1": "2.5",
+    "y_3": "1.0"
+   },
+   "dur_ms": 2.1,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     5.25,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     4.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     4.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     4.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     4.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 2,
+   "set": {
+    "y_1": "2.5",
+    "y_3": "1.76"
+   },
+   "dur_ms": 0.6,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     5.25,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     4.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     4.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     4.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     4.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 3,
+   "set": {
+    "y_1": "2.5",
+    "y_3": "3.0"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     5.25,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     4.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     4.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     4.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     4.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 4,
+   "set": {
+    "y_1": "3.52",
+    "y_3": "1.0"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     5.759999752044678,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     5.279999732971191,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.039999961853027,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     5.279999732971191,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.039999961853027,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 5,
+   "set": {
+    "y_1": "3.52",
+    "y_3": "1.76"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     5.759999752044678,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     5.279999732971191,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.039999961853027,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     5.279999732971191,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.039999961853027,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 6,
+   "set": {
+    "y_1": "3.52",
+    "y_3": "3.0"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     5.759999752044678,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     5.279999732971191,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.039999961853027,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     5.279999732971191,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.039999961853027,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 7,
+   "set": {
+    "y_1": "4.5",
+    "y_3": "1.0"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     6.25,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     5.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     5.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 8,
+   "set": {
+    "y_1": "4.5",
+    "y_3": "1.76"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     6.25,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     5.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     5.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 9,
+   "set": {
+    "y_1": "4.5",
+    "y_3": "3.0"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     6.25,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     5.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     5.769999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     5.53000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 10,
+   "set": {
+    "y_1": "5.5",
+    "y_3": "1.0"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     6.75,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     6.269999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     6.03000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     6.269999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     6.03000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 11,
+   "set": {
+    "y_1": "5.5",
+    "y_3": "1.76"
+   },
+   "dur_ms": 0.5,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     6.75,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     6.269999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     6.03000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     6.269999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     6.03000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  },
+  {
+   "i": 12,
+   "set": {
+    "y_1": "5.5",
+    "y_3": "3.0"
+   },
+   "dur_ms": 0.9,
+   "tile_dim": {
+    "tile_length": 0.4999933727087069,
+    "tile_height": 0.1764841785322685,
+    "tile_scale": 0.9999999776482582,
+    "ridge_top_length": 0.49999975040555533,
+    "ridge_top_height": 1.2200000013411039,
+    "ridge_front_length": 0.4999999888241291,
+    "ridge_front_height": 0.6039297445730174,
+    "ridge_back_length": 0.4999999888241291,
+    "ridge_end_length": 0.7871513786803619,
+    "ridge_end_height": 0.6355540014307048,
+    "chiwen_length": 2.128647518262694,
+    "eave_tile_width": 0.2333736963561095,
+    "eave_tile_length": 0.5314208150337452,
+    "drip_tile_width": 0.38737710444531337,
+    "circular_tile_height": 0.1764841785322685,
+    "paoshou_lengths": [
+     0.527917,
+     0.306982,
+     0.308976,
+     0.308753,
+     0.273751,
+     0.274736,
+     0.2544,
+     0.311294,
+     0.300371,
+     0.277821,
+     0.754364
+    ]
+   },
+   "tile_width": 0.38737710444531337,
+   "shoushan": 1.3209999799728394,
+   "lift_ratio": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "purlin_pos": [
+    [
+     8.84000015258789,
+     6.75,
+     0.1599999964237213
+    ],
+    [
+     8.360000610351562,
+     6.269999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     6.03000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "purlin_n": 20,
+   "purlin_types": [
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "tiaoyanheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "zhengxinheng",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "chengchuanfang",
+    "hengdianban",
+    "hengfang",
+    "ludingboard",
+    "ludingboard"
+   ],
+   "rafter_pos": [
+    [
+     8.360000610351562,
+     6.269999980926514,
+     0.3999999761581421
+    ],
+    [
+     8.120000839233398,
+     6.03000020980835,
+     0.5199999809265137
+    ]
+   ],
+   "rafter_error": "Traceback (most recent call last):\n  File \"D:\\桌面\\blender古建筑\\scripts\\blender\\aca_param_probe.py\", line 140, in pipeline\n    rd = M[\"dataRafter\"].getRafterData(bd, pos, rpos)\n  File \"acaEngine/dataModel.py\", line 228, in acaEngine.dataModel.verify_packed.wrapper\nIndexError: list index out of range\n"
+  }
+ ]
+}

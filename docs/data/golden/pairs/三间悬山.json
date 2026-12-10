@@ -1,0 +1,100 @@
+{
+ "template": "三间悬山",
+ "bdata": {
+  "DK": 0.064,
+  "roof_style": 3,
+  "dg_style": 2,
+  "dg_scale": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "use_dg": true,
+  "use_pingbanfang": true,
+  "chong": 3.0,
+  "qiqiao": 4.0,
+  "tuishan": 0.9,
+  "shoushan": 1.336,
+  "tile_scale": 1.0,
+  "x_rooms": 3,
+  "y_rooms": 3,
+  "rafter_count": 6,
+  "use_hallway": false,
+  "roof_qiao_point": null
+ },
+ "instances": [
+  {
+   "grid_index": 1,
+   "instance": "三间悬山",
+   "seq": 6904,
+   "call_site": "buildTile:70#三间悬山",
+   "rafter_seq": 6903,
+   "rafter_site": "buildTile:59#三间悬山",
+   "rafter_ref": "o3436",
+   "rafter_instance": "三间悬山",
+   "pair_ok": true,
+   "rpos_ref": "o3425",
+   "tile_scale": 0.8,
+   "aca_id": "01796790672165558600082444596021843",
+   "DK": 0.064,
+   "dg_style": 2,
+   "use_dg": true,
+   "use_pingbanfang": true,
+   "roof_style": 3,
+   "chong": 3.0,
+   "qiqiao": 4.0,
+   "qiao_point": null,
+   "rafter_yan": [
+    {
+     "axis": "Y",
+     "count": 39,
+     "step": -0.193231,
+     "loc": [
+      0.096615,
+      4.453334,
+      0.557333
+     ]
+    }
+   ],
+   "jiaoliang": [
+    {
+     "type": "lkm",
+     "dim": [
+      7.584,
+      0.096,
+      0.1152
+     ],
+     "loc": [
+      3.792,
+      5.843121,
+      -0.019496
+     ]
+    }
+   ],
+   "dirs": [
+    {
+     "direction": "X",
+     "tile_cols": 24,
+     "tile_rows": 19,
+     "is_corner": false,
+     "is_simple": false,
+     "height": null,
+     "dly_len": 7.584,
+     "dly_loc": [
+      3.792,
+      6.331879,
+      -0.044437
+     ],
+     "tw": 0.309902,
+     "W_lo": 7.282697,
+     "W_hi": 7.592599,
+     "W_mid": 7.437648,
+     "H": 7.584,
+     "c_lo": -0.301303,
+     "c_hi": 0.008599,
+     "c_mid": -0.146352
+    }
+   ]
+  }
+ ]
+}
