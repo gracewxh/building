@@ -36,7 +36,7 @@ const setParam = (label, value) =>
     { label, value },
   )
 
-/** 场景指纹：柱身高度最大值 + 屋顶层组 Y + 所有 Line 顶点数之和 */
+/** 场景指纹：柱数 + 柱身高度最大值 + 屋顶层组 Y + 所有 Line 顶点数之和 */
 const fingerprint = () =>
   page.evaluate(() => {
     // @ts-ignore
@@ -45,8 +45,11 @@ const fingerprint = () =>
     let maxCylH = 0
     let lineVerts = 0
     let roofY = 0
+    let pillarCount = 0
     scene.traverse((o) => {
       if (o.isMesh && o.geometry?.type === 'CylinderGeometry') {
+        // 柱身是圆柱；柱顶石/台明/预留柱都是 Box
+        pillarCount++
         const h = o.geometry.parameters?.height ?? 0
         if (h > maxCylH) maxCylH = h
       }
@@ -56,7 +59,7 @@ const fingerprint = () =>
       }
       if (o.isGroup && o.position.y > 1 && o.children.length >= 2) roofY = o.position.y
     })
-    return { maxCylH: +maxCylH.toFixed(3), roofY: +roofY.toFixed(3), lineVerts }
+    return { maxCylH: +maxCylH.toFixed(3), roofY: +roofY.toFixed(3), lineVerts, pillarCount }
   })
 
 const cases = [
@@ -64,6 +67,9 @@ const cases = [
   ['柱高', 3.944, 5.2, 'maxCylH', '改柱高 → 柱身高度变化'],
   ['柱高', 3.944, 5.2, 'roofY', '改柱高 → 屋顶层整体抬升'],
   ['面阔间数', 3, 5, 'lineVerts', '改面阔间数 → 柱网轴线/椽线顶点数变化'],
+  // 回归：曾因 pillar_net 写死 3 间柱位表，增加间数时新柱位变预留柱（台明变宽但柱不增）
+  ['面阔间数', 3, 5, 'pillarCount', '增加间数 → 真柱数量 16→24'],
+  ['面阔间数', 5, 1, 'pillarCount', '减少间数 → 真柱数量 24→8'],
   ['架数基数', 6, 10, 'lineVerts', '改架数 → 椽线顶点数变化'],
 ]
 

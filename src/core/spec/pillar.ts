@@ -149,6 +149,13 @@ export function getPillarData(b: BData, netX: number[], netY: number[]): PillarI
 
   const pn = parsePillarNet(b.pillar_net)
   const hidden = b.pillar_net === 'pillar_hide' || b.pillar_net === ''
+  /**
+   * `'auto'` = 按当前柱网回写（pyd `buildFloor.py:490-497` 本来就是回写 pillar_net）。
+   * 每个柱位都生成真柱，不产生预留柱。
+   * 之前默认值把 3 间时的 4×4 柱位表**写死**成了常量，
+   * 改大间数时新柱位不在表里 → 全变预留柱（灰半透明方块），表现为「台明变宽但柱子没增加」。
+   */
+  const autoNet = b.pillar_net === 'auto'
 
   const useBase =
     b.is_showPlatform && b.combo_type !== 'combo_multi_floor'
@@ -175,7 +182,7 @@ export function getPillarData(b: BData, netX: number[], netY: number[]): PillarI
         continue
       }
 
-      const listed = pn.has(id)
+      const listed = autoNet || pn.has(id)
       // 柱网上但未列出的位 → 预留柱（含月台 pillar_hide、重檐下檐内圈自动减柱）
       if (!listed || hidden) {
         items.push({

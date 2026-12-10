@@ -160,7 +160,12 @@ export const DEFAULT_BDATA: BData = {
   y_1: 3.52,
   y_2: 2.816,
   y_3: 1.76,
-  pillar_net: '0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,',
+  /**
+   * 柱位表：`'auto'` = 按柱网自动生成（每个柱位都立真柱）；
+   * 也可写 `'0/0,0/1,...'` 显式减柱，或 `'pillar_hide'` 全部预留。
+   * 语义与 pyd 一致——`buildFloor.py:490-497` 会在算完柱网后回写该字段。
+   */
+  pillar_net: 'auto',
 
   use_dg: true,
   use_pingbanfang: true,
@@ -217,6 +222,14 @@ export const DEFAULT_BDATA: BData = {
 }
 
 /**
+ * 早期默认值里被写死的「3 间 × 3 间」柱位表（4×4 = 16 位）。
+ * 它等价于「全部柱位都有柱」，迁移时归一成 `'auto'`，
+ * 否则改大间数后新柱位不在表内 → 变成预留柱（见 pillar.ts 的 autoNet 注释）。
+ */
+const LEGACY_FULL_NET_3X3 =
+  '0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,'
+
+/**
  * 把黄金库导出的原始 JSON 归一成 BData。
  *
  * 只做类型收窄，**不做任何取值修正**：
@@ -246,5 +259,7 @@ export function normalizeBData(raw: Record<string, unknown>): BData {
   } else if (Array.isArray(raw.roof_qiao_point) && raw.roof_qiao_point.length === 3) {
     out.roof_qiao_point = raw.roof_qiao_point.map(Number) as [number, number, number]
   }
+  // 老预设/老导出里的 4×4 字面量 → 'auto'（对 3×3 行为完全一致，对更大柱网是修复）
+  if (out.pillar_net === LEGACY_FULL_NET_3X3) out.pillar_net = 'auto'
   return out as unknown as BData
 }

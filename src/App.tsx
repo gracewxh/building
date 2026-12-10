@@ -73,7 +73,21 @@ export default function App() {
   /** 更新单个参数并让整栋建筑重算（柱网/檩位/椽件都由 useMemo 派生） */
   const patchParams = (patch: Partial<BData>) => {
     setDirty(true)
-    setParams((prev) => ({ ...prev, ...patch }))
+    setParams((prev) => {
+      const next = { ...prev, ...patch }
+      /**
+       * 改开间数时柱网会变，柱位表必须跟着回写（pyd 同语义），
+       * 否则新出现的柱位不在旧表里 → 生成预留柱而不是真柱。
+       * `pillar_hide`（月台/无柱）保持原样。
+       */
+      if (
+        (patch.x_rooms !== undefined || patch.y_rooms !== undefined) &&
+        next.pillar_net !== 'pillar_hide'
+      ) {
+        next.pillar_net = 'auto'
+      }
+      return next
+    })
   }
 
   /**
