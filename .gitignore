@@ -32,6 +32,8 @@ Thumbs.db
 docs/data/q48-full/
 # 调试/验证截图（需要时跑 scripts/shot.mjs 重新生成）
 docs/render-*.png
+# 临时截图目录（本项目一律用纯数值校验，不留截图）
+.tmp-shots/
 
 # ---- 保密 / 本地凭证 ----
 .env

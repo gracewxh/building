@@ -56,9 +56,14 @@ export interface DgPlacement {
   mirrorX: boolean
   mirrorY: boolean
   /**
-   * 柱头科挑尖梁应有的伸出长度（米）。
-   * ⚠️ 当前 GLB 资产里挑尖梁长度是**烘死的**（源码靠 GN modifier 的 Length 输入），
-   * 所以这个值先只做记录，渲染层暂不消费 —— 见 docs/36。
+   * 柱头科挑尖梁（抱头梁）从**正心线**向内的伸出长度（米）。其余 kind 为 0。
+   *
+   * 源码 `buildDougong.py:505-513` / `560-570`：
+   *   · 廊间（use_hallway）→ `|net_y[1]−net_y[0]| − PD/4`（伸到金柱轴线再过 1/4 柱径）
+   *   · 通檐             → `y_total / 2`（伸到进深中线，靠 Mirror 与对侧接上）
+   *
+   * 渲染层按它拉伸 `pbeam-<style>.glb` —— 檐外端（梁头）固定，室内端拉到 `−tail`。
+   * 见 `dg-beam.ts` 的 `beamStretch`。
    */
   tail: number
   /** 平身科异色：true 用第二套配色资产（源码 `dgFillSource` 分支） */
@@ -153,16 +158,18 @@ export function getDougongLayout(b: BData): DougongLayout {
   const pillarFrom = fourSlope ? 1 : 0
   const pillarTo = fourSlope ? netX.length - 2 : netX.length - 1
   for (let n = pillarFrom; n <= pillarTo; n++) {
-    for (const [suffix, x, y] of [
-      ['a', netX[n], yFirst],
-      ['b', netX[n], -yFirst],
+    for (const [suffix, x, y, rz] of [
+      // 斗栱资产的昂嘴朝局部 +z（= Blender +y），所以前后檐必须差 180°：
+      // 前檐（y 负）转 π 才朝外，后檐（y 正）保持 0。
+      ['a', netX[n], yFirst, Math.PI],
+      ['b', netX[n], -yFirst, 0],
     ] as const) {
       items.push({
         id: `pillar.front.${n}.${suffix}`,
         kind: 'pillar',
         x,
         y,
-        rz: 0,
+        rz,
         mirrorX: false,
         mirrorY: true,
         tail: tailFront,
@@ -174,16 +181,17 @@ export function getDougongLayout(b: BData): DougongLayout {
   if (fourSlope) {
     const tailSide = Math.abs(netX[1] - netX[0]) - pd / 4
     for (let n = 0; n < netY.length - 2; n++) {
-      for (const [suffix, x, y] of [
-        ['a', xLast, netY[n + 1]],
-        ['b', -xLast, netY[n + 1]],
+      for (const [suffix, x, y, rz] of [
+        // 山面同理：x 正侧（+xLand）要 3π/2，x 负侧 π/2，昂嘴才朝建筑外
+        ['a', xLast, netY[n + 1], (3 * Math.PI) / 2],
+        ['b', -xLast, netY[n + 1], Math.PI / 2],
       ] as const) {
         items.push({
           id: `pillar.side.${n}.${suffix}`,
           kind: 'pillar',
           x,
           y,
-          rz: Math.PI / 2,
+          rz,
           mirrorX: true,
           mirrorY: false,
           tail: tailSide,
@@ -202,9 +210,11 @@ export function getDougongLayout(b: BData): DougongLayout {
       // （源码 buildDougong.py:606-621，效果是绿|蓝|绿|【蓝|蓝】|绿|蓝|绿）
       let alt = m % 2 === 1
       if (count % 2 !== 0 && m >= count / 2) alt = !alt
-      for (const [suffix, k] of [
-        ['a', 1],
-        ['b', -1],
+      for (const [suffix, k, rz] of [
+        // 昂嘴朝局部 +z（= Blender +y）。front 的 at() 给的是 y 正侧（后檐）：
+        //   k=1 → 后檐 rz=0；k=-1 → 前檐 rz=π。山面 at() 给 x 负侧：k=1 → π/2，k=-1 → 3π/2。
+        ['a', 1, axis === 'front' ? 0 : Math.PI / 2],
+        ['b', -1, axis === 'front' ? Math.PI : (3 * Math.PI) / 2],
       ] as const) {
         const [x, y] = at(m)
         items.push({
@@ -212,7 +222,7 @@ export function getDougongLayout(b: BData): DougongLayout {
           kind: 'fillgap',
           x: axis === 'front' ? x : k * x,
           y: axis === 'front' ? k * y : y,
-          rz: axis === 'front' ? Math.PI : (3 * Math.PI) / 2,
+          rz,
           mirrorX: axis === 'side',
           mirrorY: axis === 'front',
           tail: 0,

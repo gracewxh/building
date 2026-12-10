@@ -58,4 +58,26 @@ for (const { name, patch } of cases) {
     byBay.set(k, (byBay.get(k) ?? 0) + 1)
   }
   console.log('  平身科分布:', [...byBay].map(([k, v]) => `${k}×${v}`).join(' '))
+
+  // 5. 朝向：昂嘴在资产局部 +z，转到世界后必须指向「该朵的外侧」
+  //    （檐面 = 远离进深中线，山面 = 远离面阔中线）。角科不在轴线上，另见 check-corner-dir.mjs。
+  let bad = 0
+  for (const it of L.items) {
+    if (it.kind === 'corner') continue
+    const cy = it.y >= 0 ? 1 : -1
+    const cx = it.x >= 0 ? 1 : -1
+    // id 里的轴最可靠（角柱上 |x|>|y|，按坐标判轴会误判）
+    const isSide = it.id.includes('.side.')
+    const ex = isSide ? cx : 0
+    const ey = isSide ? 0 : cy
+    // R_y(-rz) 作用在 (0,0,1) 上 = (sin(-rz), cos(-rz))
+    const dx = Math.sin(-it.rz)
+    const dz = Math.cos(-it.rz)
+    const dot = dx * ex + dz * ey
+    if (dot < 0.99) {
+      bad++
+      console.log(`  朝向 FAIL ${it.id} rz=${((it.rz * 180) / Math.PI).toFixed(0)}° dot=${dot.toFixed(2)}`)
+    }
+  }
+  console.log(`  朝向: ${bad === 0 ? 'OK 全部昂嘴朝外' : `FAIL ${bad} 朵`}`)
 }

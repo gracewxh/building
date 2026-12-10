@@ -12,7 +12,7 @@ import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape } from 'three'
+import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, BufferGeometry, Mesh } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -23,12 +23,19 @@ import {
   getTaimingData,
   getStepData,
   getDougongLayout,
+  getDgFangData,
+  beamSpecOf,
+  beamHeadStart,
+  beamBodyStretch,
+  remapBeamPositions,
+  type BufferAttributeLike,
   SPEC_DEPS,
   type TaimingItem,
   type StepPrism,
   type BuildingInstance,
   type DgPlacement,
   type PingbanfangItem,
+  type FangItem,
   roofOrigin,
   type BData,
 } from '../core/spec'
@@ -602,7 +609,7 @@ function ProceduralBodies({ items }: { items: BodyItem[] }) {
 // 斗栱层：平板枋 + 角科 / 柱头科 / 平身科（布局见 core/spec/dg-layout.ts）
 // ─────────────────────────────────────────────────────────────────────────────
 
-type DgAssetKind = 'corner' | 'pillar' | 'fillgap'
+type DgAssetKind = 'corner' | 'pillar' | 'fillgap' | 'pbeam'
 
 /**
  * 已导出到 `public/models/dg/` 的档位（6 档全导，见 scripts/blender/export-dougong.py）。
@@ -675,9 +682,108 @@ function DgKindLayer({
   )
 }
 
-/** 平板枋：贯穿整栋的扁枋（宽 3.5 DK × 高 2 DK），两坡顶山面裁到内圈柱位 */
-function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
+/**
+ * 柱头科的挑尖梁 / 抱头梁（`pbeam-<style>.glb`）。
+ *
+ * 梁本来是柱头科本体 mesh 里烘着的一根，长度靠 `dgPillarGN` 的 Length 现算
+ * （`buildDougong.py:410-417`）。导出时已按连通分量整块切出来单独出资产，
+ * 这里按 `DgPlacement.tail`（**从正心线**向内的伸出长度）把梁身拉到位。
+ *
+ * ⚠️ **只拉梁身，不动梁头**。第一版是整根 group 沿轴等比缩放，梁头那段「桃尖」
+ * 的斜度被一起拉平了（单翘单昂通檐时 k≈2.6），看上去梁头上下变窄。
+ * 现在改成按顶点重映射：`zHead`（挑檐枋所在的 z）以外一个顶点都不碰，
+ * 只有压在枋 / 斗 / 栱 底下的梁身按比例伸长 —— 见 `dg-beam.ts` 的
+ * `beamHeadStart` / `beamBodyStretch` / `remapBeamPositions`。
+ *
+ * 同一栋里通常只有两三种 `tail`（前后檐一个、两山一个），所以按拉伸比缓存
+ * 变体几何，不逐朵克隆。
+ */
+function PillarBeamLayer({
+  style,
+  items,
+  scale,
+  baseZ,
+}: {
+  style: number
+  items: DgPlacement[]
+  scale: [number, number, number]
+  baseZ: number
+}) {
+  const { scene } = useGLTF(`/models/dg/pbeam-${dgStyleOf(style)}.glb`)
+  const spec = beamSpecOf(style)
+  const zHead = beamHeadStart(style)
+  // 斗栱组的缩放：tail 是世界米数，先除回局部单位
+  const s = scale[2]
+
+  const tpl = useMemo(() => {
+    const obj = scene.clone(true)
+    const root = obj.children[0] as Object3D | undefined
+    if (root) root.position.set(0, 0, 0)
+    prepareAsset(obj)
+    return obj
+  }, [scene])
+
+  // 按拉伸比缓存**重映射后的几何**（原始几何 uuid → 新几何），不缓存 Object3D：
+  // 同一栋里通常只有两三种 tail，几何复用即可，节点还是要逐朵克隆。
+  const remapped = useMemo(() => {
+    const byK = new Map<string, Map<string, BufferGeometry>>()
+    for (const it of items) {
+      const { k } = beamBodyStretch(spec, zHead, it.tail, s)
+      const key = k.toFixed(5)
+      if (byK.has(key)) continue
+      const table = new Map<string, BufferGeometry>()
+      tpl.traverse((c) => {
+        const mesh = c as Mesh
+        if (!mesh.isMesh || table.has(mesh.geometry.uuid)) return
+        const g = mesh.geometry.clone()
+        remapBeamPositions(g.attributes.position as BufferAttributeLike, zHead, k)
+        g.computeBoundingBox()
+        g.computeBoundingSphere()
+        table.set(mesh.geometry.uuid, g)
+      })
+      byK.set(key, table)
+    }
+    return byK
+  }, [tpl, spec, zHead, s, items])
+
+  const clones = useMemo(
+    () =>
+      items.map((it) => {
+        const key = beamBodyStretch(spec, zHead, it.tail, s).k.toFixed(5)
+        const table = remapped.get(key)
+        const obj = tpl.clone(true)
+        if (table) {
+          obj.traverse((c) => {
+            const mesh = c as Mesh
+            if (!mesh.isMesh) return
+            const g = table.get(mesh.geometry.uuid)
+            if (g) mesh.geometry = g
+          })
+        }
+        return obj
+      }),
+    [tpl, remapped, spec, zHead, s, items],
+  )
+
   return (
+    <group position={[0, baseZ, 0]}>
+      {items.map((it, i) => (
+        <group
+          key={`pbeam.${it.id}`}
+          name={`pbeam.${it.id}`}
+          position={up(it.x, it.y, 0)}
+          rotation={[0, -it.rz, 0]}
+          scale={scale}
+        >
+          <primitive object={clones[i]} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** 平板枋：贯穿整栋的扁枋（宽 3.5 DK × 高 2 DK），两坡顶山面裁到内圈柱位 */
+function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {  return (
     <group>
       {items.flatMap((p, i) =>
         (p.mirrorX ? [-1, 1] : [1]).flatMap((sx) =>
@@ -703,9 +809,44 @@ function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
   )
 }
 
+/**
+ * 斗栱枋子：把各朵斗栱连成一条檐口的横向直料。
+ *
+ * 用 `boxGeometry` 而不是 GLB —— 全是等截面直料，也避开柱头科资产里那根
+ * 「长度待拉伸」的枋子模板几何（见 docs/37 §2）。三色对应源码三套材质：
+ * 连接枋 `M_FANG_DGCONNECT`（青绿）/ 挑檐枋 `M_FANG_TIAOYAN`（工王云偏蓝）/
+ * 栱垫板 `M_BOARD_DG`（赭红）。
+ */
+const FANG_COLOR: Record<FangItem['tone'], string> = {
+  connect: '#35604c',
+  tiaoyan: '#3d5f7d',
+  board: '#8a3b2a',
+}
+
+function DgFangs({ items }: { items: FangItem[] }) {
+  return (
+    <group>
+      {items.map((f) => (
+        <mesh
+          key={f.id}
+          name={`fang.${f.id}`}
+          position={up(f.x, f.y, f.z)}
+          rotation={[0, -f.rz, 0]}
+          castShadow
+          receiveShadow
+        >
+          <boxGeometry args={[f.len, f.h, f.w]} />
+          <meshStandardMaterial color={FANG_COLOR[f.tone]} roughness={0.7} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 const DougongLayer = memo(
   function DougongLayer({ b }: { b: BData }) {
     const L = useFieldMemo(b, getDougongLayout, SPEC_DEPS.getDougongLayout)
+    const F = useFieldMemo(b, getDgFangData, SPEC_DEPS.getDgFangData)
     const style = dgStyleOf(b.dg_style)
     const byKind = (k: DgAssetKind) => L.items.filter((i) => i.kind === k)
     const corner = byKind('corner')
@@ -716,6 +857,14 @@ const DougongLayer = memo(
       <group>
         {/* 平板枋在柱顶 [0, 2DK]，斗栱坐在它上面（baseZ） */}
         <Pingbanfangs items={L.pingbanfang} />
+        {F.items.length > 0 && <DgFangs items={F.items} />}
+        {/*
+          每个 kind 单独一层 Suspense。
+          角科 GLB 有 2.6 MB，四坡顶切换时首次加载要 7~10 秒（软渲染）；
+          若三类共用一层，整块子树会被一起挂起，柱头科 / 补间也跟着「卡住」——
+          表现就是「切了屋顶形式，柱头科没了」。拆开后柱头科与补间立即按新布局出现，
+          角科稍后到位即可。
+        */}
         <Suspense fallback={null}>
           {corner.length > 0 && (
             <DgKindLayer
@@ -727,23 +876,33 @@ const DougongLayer = memo(
               yawOffset={Math.PI / 2}
             />
           )}
-          {/*
-            柱头科暂借同档的平身科资产：柱头科专用资产（`单翘单昂.柱头科`）的 mesh 里
-            烘死着一根「挑尖梁 / 抱头梁」，长度由 dgPillarGN 按建筑（廊步 / 通檐）现算，
-            导成静态 GLB 必然对不上；那根梁属于梁架层，等 buildBeam 那条链接手。
-            同档下两者斗栱本体同宽（0.776 m），只差 0.09 m 高，柱头处看不出。
-          */}
+        </Suspense>
+        {/*
+          柱头科现在用**自己的资产**（`pillar-*.glb`）。导出时按连通分量把烘死在
+          mesh 里的「挑尖梁 / 抱头梁」整块切了出来，本体一点没动 —— 之前用 bisect
+          裁平面会把斗栱一起切断，一斗三升只剩 0.26 m。
+          切出来的梁单独进 `pbeam-<style>.glb`，下面那层按 tail 拉伸后摆回去。
+        */}
+        {pillar.length > 0 && (
+          <DgKindLayer kind="pillar" style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
+        )}
+        {/*
+          挑尖梁单独一层 Suspense：`pbeam-5.glb` 有 5.9 MB，和本体一起挂起会把
+          柱头科本体也拖住（同样的坑在角科上踩过，见上面的注释）。
+        */}
+        <Suspense fallback={null}>
           {pillar.length > 0 && (
-            <DgKindLayer kind="fillgap" style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
-          )}
-          {fillgap.length > 0 && (
-            <DgKindLayer kind="fillgap" style={style} items={fillgap} scale={b.dg_scale} baseZ={L.baseZ} />
+            <PillarBeamLayer style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
           )}
         </Suspense>
+        {fillgap.length > 0 && (
+          <DgKindLayer kind="fillgap" style={style} items={fillgap} scale={b.dg_scale} baseZ={L.baseZ} />
+        )}
       </group>
     )
   },
-  (a, b) => bEqual(a.b, b.b, mergeDeps(SPEC_DEPS.getDougongLayout, ['dg_scale', 'dg_style'])),
+  (a, b) =>
+    bEqual(a.b, b.b, mergeDeps(SPEC_DEPS.getDougongLayout, SPEC_DEPS.getDgFangData, ['dg_scale', 'dg_style'])),
 )
 
 const PillarGrid = memo(

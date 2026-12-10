@@ -12,6 +12,8 @@
  *   ✅ bdata     75 字段全量
  *   ✅ dougong   6 档斗栱 + 屋顶层原点 + 正心/挑檐桁标高
  *   ✅ dg-layout 斗栱布置（平板枋 / 角科 / 柱头科 / 平身科），docs/36
+ *   ✅ dg-fang   斗栱枋子（正心枋 / 拽枋 / 井口枋 / 挑檐枋 / 栱垫板 / 牛脊枋），docs/37
+ *   ✅ dg-beam   柱头科挑尖梁 / 抱头梁（实测六档 + tail 拉伸），docs/37
  *   ✅ floor     柱网（data.py 明文翻译）
  *   ✅ purlin    檩位（举架 / 步架 / 推山 / 收山），diff:purlin 50/50（含 rs=5 腰檐，docs/19）
  *   ✅ rafter    椽位（檩位去掉挑檐桁），diff:rafter 50/50（Q48 原始 double 实测表，docs/24）
@@ -24,6 +26,8 @@ export * from './bdata'
 export * from './combo'
 export * from './deps'
 export * from './dg-layout'
+export * from './dg-fang'
+export * from './dg-beam'
 export * from './dougong'
 export * from './floor'
 export * from './platform'

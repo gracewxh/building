@@ -23,11 +23,7 @@ blend, index_path, out_dir = argv[0], argv[1], argv[2]
 
 # 与 src/core/spec/dougong.ts 的 DOUGONG_TABLE 顺序严格一致
 NAMES = ['一斗三升', '斗口单昂', '单翘单昂', '斗口重昂', '单翘重昂', '宋-四铺作']
-GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner'}
-# 柱头科专用资产里烘着一根挑尖梁（长度随建筑变），当前渲染层用同档平身科代替，
-# 所以默认不导。等把「斗栱本体 / 梁」在 blend 里拆成两个对象后再说，见 docs/36 §5。
-if os.environ.get('DG_WITH_PILLAR') == '1':
-    GROUPS['dg_pillar_'] = 'pillar'
+GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner', 'dg_pillar_': 'pillar'}
 
 with open(index_path, encoding='utf-8') as f:
     assets = json.load(f)['assets']
@@ -112,26 +108,82 @@ for kind, style, obj_name in sorted(jobs, key=lambda j: (j[0], j[1])):
     # "Cannot apply to a multi user"。保留各自节点变换导出，运行时用 Box3 归一。
 
 
-    # 柱头科：按同档平身科的进深半宽裁掉两侧的梁（局部 y = 0 就是正心线，
-    # 因为对象 origin 在柱心/正心）。裁完只留斗栱本体。
-    if kind == 'fillgap':
-        ys = [v.co.y for v in obj.data.vertices]
-        if ys:
-            FILLGAP_HALF[style] = max(abs(min(ys)), abs(max(ys)))
-    if kind == 'pillar' and style in FILLGAP_HALF:
+    # 柱头科：mesh 里烘着一根「挑尖梁 / 抱头梁」（源码靠 dgPillarGN 的 Length 按建筑
+    # 现算长度，静态导出必然错）。它不是靠 bisect 能裁干净的 —— 裁平面会连斗栱本体
+    # 一起切断（一斗三升那一档只剩 0.26 m）。
+    #
+    # 实测（scripts/blender/probe-dg-pillar-parts.py）：梁是**独立连通分量**，
+    # 进深跨度 2.0~2.76 m 且 y_max 恒为 +1.600；其余分量（斗、栱、昂、升）
+    # 跨度都在 0.78 m 以内。所以按「跨度 > 1.0 m」整块切分，本体一点不碰。
+    # 拆成两个 mesh：本体进 pillar-<style>.glb，梁单独进 pbeam-<style>.glb，
+    # 梁由渲染层按 DgPlacement.tail 沿进深拉伸（梁长随建筑变，不能烘死）。
+    beam_obj = None
+    if kind == 'pillar':
         import bmesh
 
-        half = FILLGAP_HALF[style]
-        bm = bmesh.new()
-        bm.from_mesh(obj.data)
-        for co, no in ((-half, -1.0), (half, 1.0)):
-            geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
-            bmesh.ops.bisect_plane(
-                bm, geom=geom, plane_co=(0.0, co, 0.0), plane_no=(0.0, no, 0.0), clear_outer=True
-            )
-        bm.to_mesh(obj.data)
-        bm.free()
-        print('TRIM 柱头科 ±%.3f m（按平身科量取）' % half)
+        gn = obj.modifiers.get('dgPillarGN')
+        if gn is not None:
+            obj.modifiers.remove(gn)
+
+        src = obj.data
+
+        def component_masks(mesh):
+            """按连通分量切分，返回 (本体顶点下标集, 梁顶点下标集, 本体最长跨度)。"""
+            bm = bmesh.new()
+            bm.from_mesh(mesh)
+            bm.verts.ensure_lookup_table()
+            seen = set()
+            body_idx, beam_idx = set(), set()
+            body_max = 0.0
+            for seed in bm.verts:
+                if seed.index in seen:
+                    continue
+                stack = [seed]
+                comp = []
+                seen.add(seed.index)
+                while stack:
+                    cur = stack.pop()
+                    comp.append(cur.index)
+                    for e in cur.link_edges:
+                        o = e.other_vert(cur)
+                        if o.index not in seen:
+                            seen.add(o.index)
+                            stack.append(o)
+                ys = [bm.verts[i].co.y for i in comp]
+                span = max(ys) - min(ys)
+                if span > 1.0:
+                    beam_idx.update(comp)
+                else:
+                    body_idx.update(comp)
+                    body_max = max(body_max, span)
+            bm.free()
+            return body_idx, beam_idx, body_max
+
+        def mesh_keep(src_mesh, keep):
+            """复制 src_mesh 并删掉 keep 之外的顶点。"""
+            out = src_mesh.copy()
+            bm = bmesh.new()
+            bm.from_mesh(out)
+            bm.verts.ensure_lookup_table()
+            kill = [v for v in bm.verts if v.index not in keep]
+            if kill:
+                bmesh.ops.delete(bm, geom=kill, context='VERTS')
+            bm.to_mesh(out)
+            bm.free()
+            return out
+
+        body_idx, beam_idx, body_max = component_masks(src)
+        print('TRIM 柱头科 %s：本体 %d 顶点（最长 %.3f m）/ 挑尖梁 %d 顶点'
+              % (obj_name, len(body_idx), body_max, len(beam_idx)))
+
+        # 本体：去掉梁
+        obj.data = mesh_keep(src, body_idx)
+
+        # 挑尖梁：只留梁
+        if beam_idx:
+            beam_obj = bpy.data.objects.new(obj.name + '_beam', mesh_keep(src, beam_idx))
+            bpy.context.scene.collection.objects.link(beam_obj)
+            beam_obj.matrix_world = obj.matrix_world
 
     out_path = os.path.join(out_dir, '%s-%d.glb' % (kind, style))
     bpy.ops.export_scene.gltf(
@@ -145,5 +197,23 @@ for kind, style, obj_name in sorted(jobs, key=lambda j: (j[0], j[1])):
         export_lights=False,
     )
     print('EXPORT_OK %s -> %s (GN Length=%s)' % (obj_name, out_path, gn_len))
+
+    if kind == 'pillar' and beam_obj is not None:
+        bpy.ops.object.select_all(action='DESELECT')
+        beam_obj.select_set(True)
+        bpy.context.view_layer.objects.active = beam_obj
+        beam_path = os.path.join(out_dir, 'pbeam-%d.glb' % style)
+        bpy.ops.export_scene.gltf(
+            filepath=beam_path,
+            export_format='GLB',
+            use_selection=True,
+            export_apply=True,
+            export_yup=True,
+            export_materials='EXPORT',
+            export_cameras=False,
+            export_lights=False,
+        )
+        print('EXPORT_OK BEAM %s -> %s' % (beam_obj.name, beam_path))
+        bpy.data.objects.remove(beam_obj, do_unlink=True)
 
 print('ALL_DONE')
