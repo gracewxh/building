@@ -1312,7 +1312,15 @@ function rafterSectionOf(it: RafterItem, dk: number): RafterSection {
     const r = it.bevel_depth ?? 0.05
     return { round: true, radius: r, section: [2 * r, 2 * r] }
   }
-  // 翼角飞椽 / 翼角椽本体：截面 1.5DK 见方；DK 由 radius 反推（corner_rafter 带 radius）
+  // 飞椽是**方椽**：golden 的 rafter_fly 无 radius、断面 0.12×0.12 见方。
+  // 数据层为兼容檐椽口径多带了一个 radius:0.06，这里必须优先特判，
+  // 否则会被下面的 radius 分支误判成圆椽。
+  if (it.type === 'rafter_fly') {
+    const d1 = it.dimensions[1] || 1.5 * dk
+    const d2 = it.dimensions[2] || 1.5 * dk
+    return { round: false, radius: 0, section: [d1, d2] }
+  }
+  // 翼角椽本体：截面 1.5DK 见方；DK 由 radius 反推（corner_rafter 带 radius）
   if (it.radius) {
     return { round: true, radius: it.radius, section: [2 * it.radius, 2 * it.radius] }
   }
@@ -1473,10 +1481,13 @@ const RafterSkeleton = memo(
                   shape,
                 })
               } else {
-                // 先用未施加 sx/sy 的原始端点，对角镜像在原始坐标系里做，最后统一施加轴镜像
-                const half0: Triple3 = [(L / 2) * ax[0], (L / 2) * ax[1], (L / 2) * ax[2]]
-                const raw0: Triple3 = [c[0] + shift[0] - half0[0], c[1] + shift[1] - half0[1], c[2] + shift[2] - half0[2]]
-                const raw1: Triple3 = [c[0] + shift[0] + half0[0], c[1] + shift[1] + half0[1], c[2] + shift[2] + half0[2]]
+                // 飞椽的 vectors 从 location(椽根) 起算到 location+L(椽头)，椽头要挑出檐椽头；
+                // 其余椽件 location 是中心点，按 ±L/2 铺。若飞椽也居中，椽头会缩进檐内显得短。
+                const isFly = it.type === 'rafter_fly'
+                const t0 = isFly ? 0 : -L / 2
+                const t1 = isFly ? L : L / 2
+                const raw0: Triple3 = [c[0] + shift[0] + t0 * ax[0], c[1] + shift[1] + t0 * ax[1], c[2] + shift[2] + t0 * ax[2]]
+                const raw1: Triple3 = [c[0] + shift[0] + t1 * ax[0], c[1] + shift[1] + t1 * ax[1], c[2] + shift[2] + t1 * ax[2]]
                 const forms: Triple3[][] = [[raw0, raw1]]
                 if (it.type === 'corner_rafter') {
                   const dg = diagSpec(it)
