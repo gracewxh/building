@@ -43,7 +43,12 @@ export interface FrameBoxItem {
   z: number
   /** 未旋转前的 [长, 厚, 高]（米） */
   dim: [number, number, number]
-  /** 绕 Z 转角（趴梁 = π/2，其余 = 0） */
+  /**
+   * golden 元数据里的 rotation[2]（趴梁 = π/2，其余 = 0）。
+   * ⚠️ 只用于 check-beam-frame.ts 与 golden 1:1 对账，**渲染层不得消费**：
+   * 源码 __drawGabelBeam 是 addCube(location, dimension) 且不传 rotation，
+   * dimensions[0] 已经是面阔长度。若照此旋转会把趴梁转成进深方向。
+   */
   rotZ: number
   /** three 侧按 x / y / z 展开镜像 */
   mirror: [boolean, boolean, boolean]

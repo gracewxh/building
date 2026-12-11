@@ -935,11 +935,14 @@ function FrameBoxes({ items }: { items: FrameBoxItem[] }) {
         const xs = it.mirror[0] && Math.abs(it.x) > 1e-9 ? [-Math.abs(it.x), Math.abs(it.x)] : [it.x]
         const ys = it.mirror[1] && Math.abs(it.y) > 1e-9 ? [-Math.abs(it.y), Math.abs(it.y)] : [it.y]
         return xs.flatMap((x, ix) => ys.map((y, iy) => (
+          // 不消费 it.rotZ：golden 里只有趴梁 gabelbeam 带 rotation[2]=π/2，
+          // 但源码 __drawGabelBeam 是 addCube(location, dimension) 且不传 rotation，
+          // dimensions[0] 已经是「山面檩 x − 内侧梁架 x」的面阔长度。
+          // 若照 rotZ 再转 90°，趴梁会从面阔方向变成进深方向（见 docs/39 §4）。
           <mesh
             key={`${it.id}.${ix}.${iy}`}
             name={`frame.${it.id}`}
             position={up(x, y, it.z)}
-            rotation={[0, -it.rotZ, 0]}
             castShadow
             receiveShadow
           >
