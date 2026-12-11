@@ -43,6 +43,7 @@ import {
   type DgPlacement,
   type PingbanfangItem,
   type DgFangItem,
+  type FangItem,
   type BeamItem,
   type FrameBoxItem,
   type TieItem,
@@ -489,6 +490,8 @@ const SOLID_ASSET_DIM: Record<string, [number, number, number]> = {
   ccfang: [2.5, 0.32, 0.256],
   pingbanfang: [3.5, 0.16, 0.32],
   cornerbeam_s: [1, 0.36, 0.24],
+  /** 由额垫板：`Plate.Grass`（垫板·公母草）长 6.13 × 高 0.16 × 厚 0.08 */
+  youedianban: [6.13, 0.16, 0.08],
 }
 
 /** 每个资产 key 对应的 GLB（含预加载） */
@@ -502,6 +505,7 @@ const SOLID_URLS: Record<string, string> = {
   ccfang: '/models/solid/ccfang.glb',
   pingbanfang: '/models/solid/pingbanfang.glb',
   cornerbeam_s: '/models/solid/cornerbeam_s.glb',
+  youedianban: '/models/solid/youedianban.glb',
 }
 for (const u of Object.values(SOLID_URLS)) useGLTF.preload(u)
 
@@ -559,12 +563,15 @@ const SolidAsset = memo(function SolidAsset({
   dim,
   rotation = [0, 0, 0],
   extraRotY = 0,
+  name,
 }: {
   assetKey: string
   location: [number, number, number]
   dim: [number, number, number]
   rotation?: [number, number, number]
   extraRotY?: number
+  /** 便于调试/截图统计的对象名 */
+  name?: string
 }) {
   const tpl = useSolidAsset(assetKey)
   const obj = useMemo(() => {
@@ -577,8 +584,9 @@ const SolidAsset = memo(function SolidAsset({
     tileLongAxisTexture(o, scaleX)
     o.quaternion.copy(instanceQuaternion(rotation))
     if (extraRotY) o.quaternion.premultiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), extraRotY))
+    if (name) o.name = name
     return o
-  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY])
+  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY, name])
   if (!obj) return null
   return <primitive object={obj} position={up(...location)} />
 })
@@ -1058,15 +1066,16 @@ function Ties({ items, ext }: { items: TieItem[]; ext: number }) {
   )
 }
 
-/** 由额垫板是素木板，没有独立资产；额枋/小额枋走 `fang_big`/`fang_small` 彩画资产 */
-const EFANG_BOARD_COLOR = '#7a5230'
-
 /**
  * 柱间额枋族（`getEfangData`，docs/46）
  *
- * 额枋的 `location` 是绝对坐标（柱脚系，0 = 台明面）；由额垫板 / 小额枋的
- * `location` 是**相对所属额枋中心**的偏移（golden 语义），这里加回去。
- * 额枋 / 小额枋用单元件彩画资产（`SolidAsset`，长轴 X），由额垫板仍是盒体。
+ * 两套坐标语义（golden 原样，别混）：
+ *   · 额枋 `efang`：`location` 是**绝对坐标**（柱脚系，0 = 台明面）
+ *   · 由额垫板 / 小额枋：`location` 是**相对所属额枋中心**的偏移（只有 z 有值，
+ *     x/y 恒为 0），朝向也是相对父对象的 —— 必须从父额枋取 x/y 与 rotation。
+ *   早期把相对值当绝对值用，垫板/小额枋会全部堆到建筑原点（表现为「没放」）。
+ *
+ * 额枋 / 小额枋用单元件彩画资产（`SolidAsset`，长轴 X），由额垫板仍是素木盒体。
  */
 const Fangs = memo(
   function Fangs({ b }: { b: BData }) {
@@ -1077,42 +1086,37 @@ const Fangs = memo(
       SPEC_DEPS.getEfangData,
       [g.netX, g.netY],
     )
-    const zEfang = useMemo(() => {
-      const m = new Map<string, number>()
-      for (const it of items) if (it.type === 'efang') m.set(it.fangID, it.location[2])
+    /** fangID → 额枋（垫板/小额枋的定位与朝向母本） */
+    const parent = useMemo(() => {
+      const m = new Map<string, FangItem>()
+      for (const it of items) if (it.type === 'efang') m.set(it.fangID, it)
       return m
     }, [items])
     if (!items.length) return null
     return (
       <group>
         {items.map((it) => {
-          const alongY = Math.abs(Math.abs(it.rotation[2]) - Math.PI / 2) < 0.1
-          const baseZ = it.type === 'efang' ? it.location[2] : (zEfang.get(it.fangID) ?? 0) + it.location[2]
+          const p = parent.get(it.fangID)
+          // 额枋自己就是绝对坐标；其余两件 = 父额枋位置 + 相对偏移
+          const base: [number, number, number] =
+            it.type === 'efang' || !p
+              ? [it.location[0], it.location[1], it.location[2]]
+              : [p.location[0], p.location[1], p.location[2] + it.location[2]]
           const [span, depth, height] = it.dimensions
-          const loc: [number, number, number] = [it.location[0], it.location[1], baseZ]
-          if (it.type === 'youedianban') {
-            return (
-              <mesh
-                key={`${it.type}.${it.fangID}`}
-                name={`fang.${it.type}.${it.fangID}`}
-                position={up(...loc)}
-                rotation={[0, alongY ? 0 : Math.PI / 2, 0]}
-                castShadow
-                receiveShadow
-              >
-                <boxGeometry args={[alongY ? depth : height, alongY ? height : depth, span]} />
-                <meshStandardMaterial color={EFANG_BOARD_COLOR} roughness={0.9} />
-              </mesh>
-            )
-          }
+          const rot = it.type === 'efang' ? it.rotation : (p?.rotation ?? it.rotation)
+          // 三件都走资产（长轴 X、原点在中心）：
+          //   额枋 Paint.Fang.Big / 小额枋 Paint.Fang.Small / 由额垫板 Paint.BandPanel
           // 资产断面 = [长, 高, 厚]（glTF y-up），数据是 [长, 厚, 高]
+          const assetKey =
+            it.type === 'efang' ? 'fang_big' : it.type === 'efang_small' ? 'fang_small' : 'youedianban'
           return (
             <SolidAsset
               key={`${it.type}.${it.fangID}`}
-              assetKey={it.type === 'efang' ? 'fang_big' : 'fang_small'}
-              location={loc}
+              assetKey={assetKey}
+              name={`fang.${it.type}.${it.fangID}`}
+              location={base}
               dim={[span, height, depth]}
-              rotation={it.rotation}
+              rotation={rot}
             />
           )
         })}
