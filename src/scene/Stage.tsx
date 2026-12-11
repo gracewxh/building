@@ -6,7 +6,7 @@
  *   · 柱网柱 / 柱顶 / 预留柱 ← getPillarData（59/59，docs/22）
  *   · 檩条实体 / 椽架实体    ← getPurlinPos / getRafterData（docs/40）
  *
- * 檩（圆檩 + 垫板枋伏脊木）、椽（圆椽 + 方木角梁）已实体化；瓦作尚未覆盖。
+ * 檩 / 椽 / 飞椽 / 枋 已走 Blender 资产（彩绘贴图，docs/41）；梁架仍程序化；瓦作尚未覆盖。
  */
 import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
@@ -224,20 +224,14 @@ const PurlinSolid = memo(
     return (
       <group>
         {solids.cyls.map((c, i) => (
-          <mesh
+          <SolidAsset
             key={i}
-            position={c.pos}
-            // three 圆柱默认沿 Y；面阔檩需绕 Z 转 90°→X，两山檩需绕 X 转 90°→Z（进深）
-            rotation={c.axis === 'x' ? [0, 0, Math.PI / 2] : [Math.PI / 2, 0, 0]}
-            castShadow
-            receiveShadow
-          >
-            <cylinderGeometry args={[c.r, c.r, c.len, 10, 1]} />
-            <meshStandardMaterial
-              color={c.kind === 'fujimu' ? '#7d4a20' : c.kind === 'jin' ? '#9a3b2c' : '#8a6a1f'}
-              roughness={0.78}
-            />
-          </mesh>
+            assetKey="purlin"
+            // three 坐标 (x,y,z) 反解回 ACA (x=面阔, y=进深, z=标高)
+            location={[c.pos[0], c.pos[2], c.pos[1]]}
+            dim={[c.len, 2 * c.r, 2 * c.r]}
+            extraRotY={c.axis === 'y' ? Math.PI / 2 : 0}
+          />
         ))}
         {solids.boxes.map((s, i) => (
           <mesh key={i} position={s.pos} castShadow receiveShadow>
@@ -460,6 +454,84 @@ function prepareAsset(obj: Object3D) {
     for (const mat of mats) mat.side = FrontSide
   })
 }
+
+/* ============================================================================
+ * 构件资产化（docs/41）：檩 / 椽 / 飞椽 / 枋 走 Blender 资产，彩绘贴图原样保留。
+ * 资产由 scripts/blender/export-solid-assets.py 从 acaAssets.blend 导出，
+ * 约定：长轴 = glTF X、居中原点；运行时按 golden dimensions 缩放 + ACA rotation 定位。
+ * 梁架（金梁/蜀柱/趴梁等）源码本就是 addCube，无独立资产，保持程序化。
+ * ========================================================================== */
+
+/** 单元件资产在 glTF 空间的原始尺寸（导出脚本归一后实测，见 docs/41） */
+const SOLID_ASSET_DIM: Record<string, [number, number, number]> = {
+  purlin: [2, 0.321, 0.321],
+  rafter: [2, 0.5, 0.5],
+  flyrafter: [2, 0.5, 0.5],
+  fang_big: [6.13, 0.48, 0.38],
+  fang_small: [6.13, 0.48, 0.38],
+  cornerbeam: [5.635, 0.36, 0.24],
+  ccfang: [2.5, 0.32, 0.256],
+  pingbanfang: [3.5, 0.16, 0.32],
+  cornerbeam_s: [1, 0.36, 0.24],
+}
+
+/** 每个资产 key 对应的 GLB（含预加载） */
+const SOLID_URLS: Record<string, string> = {
+  purlin: '/models/solid/purlin.glb',
+  rafter: '/models/solid/rafter.glb',
+  flyrafter: '/models/solid/flyrafter.glb',
+  fang_big: '/models/solid/fang_big.glb',
+  fang_small: '/models/solid/fang_small.glb',
+  cornerbeam: '/models/solid/cornerbeam.glb',
+  ccfang: '/models/solid/ccfang.glb',
+  pingbanfang: '/models/solid/pingbanfang.glb',
+  cornerbeam_s: '/models/solid/cornerbeam_s.glb',
+}
+for (const u of Object.values(SOLID_URLS)) useGLTF.preload(u)
+
+/** 加载单元件资产模板（clone 前统一设置阴影/单面材质） */
+function useSolidAsset(key: string): Object3D | null {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { scene } = useGLTF(SOLID_URLS[key] ?? SOLID_URLS.purlin)
+  return useMemo(() => {
+    const tpl = scene.clone(true)
+    prepareAsset(tpl)
+    return tpl
+  }, [scene])
+}
+
+/**
+ * 单元件资产实例：按 golden 的 dim 缩放、ACA location/rotation 定位。
+ * location 是 ACA 坐标（x=面阔,y=进深,z=标高），rotation 是 ACA 欧拉角。
+ * 资产长轴 glTF X 已居中，dim[0] 沿 X、dim[1]/dim[2] 为断面。
+ * extraRot 用于把长轴 X 转到目标方向（如两山檩沿进深 = three Z）。
+ */
+const SolidAsset = memo(function SolidAsset({
+  assetKey,
+  location,
+  dim,
+  rotation = [0, 0, 0],
+  extraRotY = 0,
+}: {
+  assetKey: string
+  location: [number, number, number]
+  dim: [number, number, number]
+  rotation?: [number, number, number]
+  extraRotY?: number
+}) {
+  const tpl = useSolidAsset(assetKey)
+  const obj = useMemo(() => {
+    if (!tpl) return null
+    const o = tpl.clone(true)
+    const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.purlin
+    o.scale.set(dim[0] / base[0], dim[1] / base[1], dim[2] / base[2])
+    o.quaternion.copy(instanceQuaternion(rotation))
+    if (extraRotY) o.quaternion.premultiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), extraRotY))
+    return o
+  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY])
+  if (!obj) return null
+  return <primitive object={obj} position={up(...location)} />
+})
 
 /** 柱础资产（acaAssets.blend → PlainColumnBase，1.037×1.037×0.3）；pyd 里是「柱础」，不是柱顶石 */
 const PILLARBASE_URL = '/models/pillarbase.glb'
@@ -797,16 +869,14 @@ function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
             // 裁剪：山面只保留 |y| ≤ cutHalf 的一段（源码 buildDougong.py:118-139 的 bisect）
             const len = p.cutHalf !== undefined ? Math.abs(p.cutHalf) * 2 : p.lx
             return (
-              <mesh
+              // 平板枋走 Blender 资产（Pingban-Fang.Dragon，龙纹）；绕 three Y 转 -rz
+              <SolidAsset
                 key={`pbf${i}.${sx}.${sy}`}
-                position={up(p.cx * sx, p.cy * sy, p.cz)}
-                rotation={[0, -p.rz, 0]}
-                castShadow
-                receiveShadow
-              >
-                <boxGeometry args={[len, p.lh, p.lw]} />
-                <meshStandardMaterial color="#2f5d4a" roughness={0.72} />
-              </mesh>
+                assetKey="pingbanfang"
+                location={[p.cx * sx, p.cy * sy, p.cz]}
+                dim={[len, p.lh, p.lw]}
+                extraRotY={-p.rz}
+              />
             )
           }),
         ),
@@ -818,8 +888,8 @@ function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
 /**
  * 斗栱层之间的连接枋（正心枋 / 拽枋 / 挑檐枋 / 井口枋 / 栱垫板）
  *
- * 全是方料，直接 box 出，不走 GLB：截面与分层取自 `acaAssets.blend` 里
- * 柱头科子对象的实测尺寸（`core/spec/dg-fang.ts` 的 FANG_TABLE）。
+ * 截面与分层取自 `acaAssets.blend` 里柱头科子对象的实测尺寸
+ * （`core/spec/dg-fang.ts` 的 FANG_TABLE）；渲染已改走 Paint.Fang 资产（docs/41）。
  * 配色按源码 `mat.paint` 的三套材质分：
  *  · fang     斗栱连接件（青绿）
  *  · tiaoyan  挑檐枋（偏蓝，源码 M_FANG_TIAOYAN 带工王云）
@@ -835,22 +905,15 @@ function DgFangs({ items }: { items: DgFangItem[] }) {
   return (
     <group>
       {items.map((f) => (
-        <mesh
+        // 枋走 Blender 资产（Paint.Fang，带彩画）；断面按 golden 的 h/w 缩放，
+        // 绕 three Y 转 -rz（与原 box 版本 rotation={[0,-f.rz,0]} 一致）。
+        <SolidAsset
           key={f.id}
-          name={`fang.${f.id}`}
-          position={up(f.x, f.y, f.z)}
-          rotation={[0, -f.rz, 0]}
-          castShadow
-          receiveShadow
-        >
-          {/*
-            轴序：three 的 y 是「高」、z 是「进深」，而 item 的 w 是局部 y 厚、h 是局部 z 高。
-            所以必须是 [len, h, w]，写成 [len, w, h] 会把截面转 90°——枋就变成「平放」的扁条。
-            平板枋那边是 [len, lh, lw]，同一个口径。
-          */}
-          <boxGeometry args={[f.len, f.h, f.w]} />
-          <meshStandardMaterial color={FANG_COLOR[f.kind]} roughness={0.72} />
-        </mesh>
+          assetKey="fang_big"
+          location={[f.x, f.y, f.z]}
+          dim={[f.len, f.h, f.w]}
+          extraRotY={-f.rz}
+        />
       ))}
     </group>
   )
@@ -1300,8 +1363,8 @@ const RAFT_DEPS = mergeDeps(SPEC_DEPS.getPurlinPos, SPEC_DEPS.getRafterData, SPE
 
 /** 椽件实体断面：圆椽（radius）或方木（section = [进深, 高]） */
 type RafterSection = { round: boolean; radius: number; section: [number, number] }
-/** 一根椽件实体（three 坐标折线，1 段=直线件，多段=折线件） */
-type RafterSolid = { pts: Triple3[]; color: string; shape: RafterSection }
+/** 一根椽件实体（three 坐标折线，1 段=直线件，多段=折线件）；assetKey 为资产化替换用 */
+type RafterSolid = { pts: Triple3[]; color: string; shape: RafterSection; assetKey?: string }
 /** 非实体定位线（翼角曲线，pyd 侧无 loc/rot/dim） */
 type RafterGuide = { pts: Triple3[]; color: string; w: number }
 
@@ -1354,8 +1417,9 @@ function vectorsToWorld(it: RafterItem): Triple3[] {
   ])
 }
 
-/** 单根椽件实体：按折线逐段生成圆柱（圆椽）或方柱（方木） */
+/** 单根椽件实体：有 assetKey 走 Blender 资产（X 轴对齐段方向），否则程序化圆柱/方柱 */
 const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid }) {
+  const tpl = useSolidAsset(s.assetKey ?? 'rafter')
   const parts: React.ReactNode[] = []
   for (let i = 0; i < s.pts.length - 1; i++) {
     const a = new Vector3(...s.pts[i])
@@ -1364,6 +1428,12 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
     const len = dir.length()
     if (len < 1e-6) continue
     const mid = a.clone().add(b).multiplyScalar(0.5)
+    if (s.assetKey && tpl) {
+      // 资产长轴 glTF X → 对齐到段方向 dir；断面按 golden dim 缩放
+      const o = placeSolidSegment(tpl, s.assetKey, mid, dir, len, s.shape.section)
+      parts.push(<primitive key={i} object={o} />)
+      continue
+    }
     const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir.clone().normalize())
     if (s.shape.round) {
       parts.push(
@@ -1384,6 +1454,24 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
   }
   return <group>{parts}</group>
 })
+
+/** 把单元件资产实例摆到一段折线上（X 轴对齐 dir，断面按 dim 缩放）；放在组件外避免 hooks 在循环里 */
+function placeSolidSegment(
+  tpl: Object3D,
+  assetKey: string,
+  mid: Vector3,
+  dir: Vector3,
+  len: number,
+  section: [number, number],
+): Object3D {
+  const o = tpl.clone(true)
+  const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.rafter
+  // 资产断面 Y/Z 对应 section[0]/[1]；长轴 X 缩放到 len
+  o.scale.set(len / base[0], section[0] / base[1], section[1] / base[2])
+  o.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), dir.clone().normalize())
+  o.position.copy(mid)
+  return o
+}
 
 const RafterSkeleton = memo(
   function RafterSkeleton({ b }: { b: BData }) {
@@ -1523,6 +1611,10 @@ const RafterSkeleton = memo(
                     ])
                   }
                 }
+                // 圆椽 / 飞椽走 Blender 资产；方木（大连檐/里口木/由戗/角梁）保持程序化
+                let assetKey: string | undefined
+                if (it.type === 'rafter_fly') assetKey = 'flyrafter'
+                else if (it.type === 'rafter_yan' || it.type === 'rafter_hua' || it.type === 'rafter_ji' || it.type === 'corner_rafter') assetKey = 'rafter'
                 for (const form of forms) {
                   solids.push({
                     pts: [
@@ -1531,6 +1623,7 @@ const RafterSkeleton = memo(
                     ],
                     color: st.color,
                     shape,
+                    assetKey,
                   })
                 }
               }

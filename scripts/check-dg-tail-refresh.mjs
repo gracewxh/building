@@ -10,8 +10,8 @@ let bad = 0
 const b = await puppeteer.launch({ executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless:true, args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--no-sandbox'], defaultViewport:{width:1400,height:950} })
 const p = await b.newPage()
 p.on('pageerror', e=>console.log('[pageerror]', String(e).slice(0,200)))
-await p.goto('http://127.0.0.1:5178/',{waitUntil:'networkidle2'})
-await new Promise(r=>setTimeout(r,6000))
+await p.goto('http://127.0.0.1:5178/',{waitUntil:'domcontentloaded'})
+await new Promise(r=>setTimeout(r,10000))
 const setSel = (i,v) => p.evaluate(([i,v])=>{const s=document.querySelectorAll('select')[i];Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,String(v));s.dispatchEvent(new Event('change',{bubbles:true}))}, [i,v])
 const setChk = (i,v) => p.evaluate(([i,v])=>{const s=document.querySelectorAll('input[type=checkbox]')[i];if(s.checked!==v)s.click()},[i,v])
 await setSel(3,'all'); await new Promise(r=>setTimeout(r,1000))
@@ -27,10 +27,10 @@ const depths = () => p.evaluate(() => {
   return res
 })
 for (const rs of ['1','2','3','4','6']) {
-  await setSel(4,rs); await new Promise(r=>setTimeout(r,1000))
+  await setSel(4,rs); await new Promise(r=>setTimeout(r,1800))
   const a=await depths()
   const d=await p.evaluate(()=>document.querySelectorAll('input[type=checkbox]')[3].checked)
-  await setChk(3,!d); await new Promise(r=>setTimeout(r,600)); await setChk(3,d); await new Promise(r=>setTimeout(r,900))
+  await setChk(3,!d); await new Promise(r=>setTimeout(r,1200)); await setChk(3,d); await new Promise(r=>setTimeout(r,2200))
   const c=await depths()
   const ok = JSON.stringify(a) === JSON.stringify(c)
   if (!ok) bad++
