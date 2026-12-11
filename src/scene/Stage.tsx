@@ -12,7 +12,7 @@ import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, RepeatWrapping, type Material, type Texture, type Mesh } from 'three'
+import { Box3, BufferGeometry, DoubleSide, Float32BufferAttribute, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, RepeatWrapping, type Material, type Texture, type Mesh } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -493,6 +493,13 @@ const SOLID_ASSET_DIM: Record<string, [number, number, number]> = {
   ccfang: [2.5, 0.32, 0.256],
   pingbanfang: [3.5, 0.16, 0.32],
   cornerbeam_s: [1, 0.36, 0.24],
+  /**
+   * 仔角梁：与 cornerbeam_s 同一个源对象 `Paint.samll-corner-rafter`（1×0.36×0.24）。
+   * 源资产只是个「材质样板方盒」——真正的仔角梁在源码里是 `__drawCornerBeamChild`
+   * 按 vectors 现拼的变截面（尾方、头斜切起翘），没有可套的模型。
+   * 所以这里只借它的**材质**（底面转角龙 + 深绿漆），几何仍走数据挤出（docs/47）。
+   */
+  jiaoliang_child: [1, 0.36, 0.24],
   /** 由额垫板：`Plate.Grass`（垫板·公母草）长 6.13 × 高 0.16 × 厚 0.08 */
   youedianban: [6.13, 0.16, 0.08],
   /** 斗栱挑檐枋：`Paint.Cloud`（大青底 + 工王云），长 7.0 × 高 0.16 × 厚 0.08 */
@@ -514,12 +521,13 @@ const SOLID_URLS: Record<string, string> = {
   ccfang: '/models/solid/ccfang.glb',
   pingbanfang: '/models/solid/pingbanfang.glb',
   cornerbeam_s: '/models/solid/cornerbeam_s.glb',
+  jiaoliang_child: '/models/solid/cornerbeam_s.glb',
   youedianban: '/models/solid/youedianban.glb',
   dg_tiaoyan: '/models/solid/dg_tiaoyan.glb',
   dg_board: '/models/solid/dg_board.glb',
   dg_board_s: '/models/solid/dg_board_s.glb',
 }
-for (const u of Object.values(SOLID_URLS)) useGLTF.preload(u)
+for (const u of new Set(Object.values(SOLID_URLS))) useGLTF.preload(u)
 
 /**
  * 长轴横幅彩画贴图的 UV 平铺（docs/42）。
@@ -1754,6 +1762,84 @@ function boxQuaternionUpright(dir: Vector3): Quaternion {
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(bx, t, bz))
 }
 
+/**
+ * 仔角梁挤出体的贴图预处理（docs/47）——「用 Blender 资产」在这里只能借的材质。
+ *
+ * 源资产 `Paint.samll-corner-rafter`（导出为 cornerbeam_s.glb）实测只是个
+ * 1 × 0.36 × 0.24 的方盒：5 面 `Paint.Green.Dark` + **底面** `Paint.samll-corner-rafter`
+ * （Corner Dragon.png 72×170 转角龙）。源码 `__drawCornerBeamChild` 并没有引用它，
+ * 仔角梁是 vectors 现拼的变截面（尾方、头斜切起翘），方盒套不上。
+ *
+ * 于是几何仍按 golden vectors 挤出，这里把资产/源码的口径搬过来（`__setCCB` texture.py:1119）：
+ *   · 底面（法线·(0,0,-1) > 0.5）→ slot1 转角龙；其余 → slot0 深绿漆
+ *   · UV 用 cube projection，`cubesize = 仔角梁宽（=3DK）`、`correctAspect=False`
+ *     → u/v 同一密度 1/3DK（0.24 时即 1/0.24），底宽正好一幅图
+ *   · 投影基用**面内正交基**：u 沿梁长、v = n×u；仔角梁平面 45° 斜置，
+ *     按世界 x/z 立方投影会把龙纹斜切、密度 ×√2。
+ */
+
+/** 轮廓点里相距最远的两点连线 ≈ 梁长轴（不依赖 vectors 的排列顺序） */
+function longestAxis(P: Vector3[]): Vector3 {
+  let best = new Vector3(1, 0, 0)
+  let d2 = -1
+  for (let i = 0; i < P.length; i++) {
+    for (let j = i + 1; j < P.length; j++) {
+      const d = new Vector3().subVectors(P[j], P[i])
+      const l = d.lengthSq()
+      if (l > d2) {
+        d2 = l
+        best = d
+      }
+    }
+  }
+  return best.normalize()
+}
+
+function dressJiaoliangGeometry(geo: BufferGeometry, P: Vector3[], cubesize: number): BufferGeometry {
+  const g = geo.index ? geo.toNonIndexed() : geo.clone()
+  const pos = g.getAttribute('position')
+  const uv = new Float32Array(pos.count * 2)
+  const A = longestAxis(P)
+  // 源码 __setCCB：cubesize = 仔角梁宽（=3DK），correctAspect=False → u/v 同一密度
+  const dens = 1 / Math.max(cubesize, 1e-6)
+  const a = new Vector3()
+  const b = new Vector3()
+  const c = new Vector3()
+  const n = new Vector3()
+  const uDir = new Vector3()
+  const vDir = new Vector3()
+  const down: number[] = []
+  const side: number[] = []
+  const tris = pos.count / 3
+  for (let t = 0; t < tris; t++) {
+    const o = t * 3
+    a.fromBufferAttribute(pos, o)
+    b.fromBufferAttribute(pos, o + 1)
+    c.fromBufferAttribute(pos, o + 2)
+    n.subVectors(b, a)
+      .cross(new Vector3().subVectors(c, a))
+      .normalize()
+    // 面内正交基：u 尽量沿梁长，v = n × u（面内、垂直 u）。
+    // 端面（法线≈±梁轴）时 u 退化成 0，改用「轴向 × 法线」取横向。
+    if (Math.abs(n.dot(A)) > 0.85) uDir.crossVectors(A, n).normalize()
+    else uDir.copy(A)
+    vDir.crossVectors(n, uDir).normalize()
+    for (let k = 0; k < 3; k++) {
+      const p = k === 0 ? a : k === 1 ? b : c
+      uv[(o + k) * 2] = p.dot(uDir) * dens
+      uv[(o + k) * 2 + 1] = p.dot(vDir) * dens
+    }
+    // 源码判据：normal·(0,0,-1) > 0.5 即朝下的面 → slot1「龙肚子」
+    ;(n.y < -0.6 ? down : side).push(o, o + 1, o + 2)
+  }
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2))
+  g.setIndex([...down, ...side])
+  g.clearGroups()
+  g.addGroup(0, down.length, 1) // 1 = 转角龙（底面）
+  g.addGroup(down.length, side.length, 0) // 0 = 深绿漆
+  return g
+}
+
 /** 单根椽件实体：有 assetKey 走 Blender 资产（X 轴对齐段方向），否则程序化圆柱/方柱 */
 const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid }) {
   const tpl = useSolidAsset(s.assetKey ?? 'rafter')
@@ -1793,13 +1879,34 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
       0, 0, 0, 1,
     ))
     g.computeVertexNormals()
-    return g
-  }, [s.extrudeY, s.pts])
+    // 仔角梁：借资产的材质与 UV 口径（docs/47），其余挤出件（翼角飞椽）仍纯色
+    return s.assetKey === 'jiaoliang_child' ? dressJiaoliangGeometry(g, P, s.extrudeY) : g
+  }, [s.extrudeY, s.pts, s.assetKey])
   useEffect(() => () => extrudeGeo?.dispose(), [extrudeGeo])
 
+  // 仔角梁的双材质：GLB 的两个槽 [Paint.Green.Dark, Paint.samll-corner-rafter]
+  const jlMats = useMemo(() => {
+    const arr: Material[] = []
+    tpl?.traverse((o) => {
+      const m = o as unknown as { isMesh?: boolean; material?: Material | Material[] }
+      if (!m.isMesh || !m.material) return
+      for (const x of Array.isArray(m.material) ? m.material : [m.material]) {
+        if (!arr.includes(x)) arr.push(x)
+      }
+    })
+    if (arr.length < 2) return null
+    // 名字匹配优先（GLB 顺序改了就靠这个兜底），失败按槽序
+    const green = arr.find((m) => /Green\.Dark/i.test(m.name)) ?? arr[0]
+    const dragon = arr.find((m) => /samll|corner.?rafter|dragon/i.test(m.name)) ?? arr[1]
+    return [green, dragon]
+  }, [tpl])
+
   if (extrudeGeo) {
+    if (s.assetKey === 'jiaoliang_child' && jlMats) {
+      return <mesh name="jl.extrude" geometry={extrudeGeo} castShadow receiveShadow material={jlMats} />
+    }
     return (
-      <mesh geometry={extrudeGeo} castShadow receiveShadow>
+      <mesh name="jl.plain" geometry={extrudeGeo} castShadow receiveShadow>
         <meshStandardMaterial color={s.color} roughness={0.78} side={DoubleSide} />
       </mesh>
     )
@@ -1981,6 +2088,7 @@ const RafterSkeleton = memo(
                 color: st.color,
                 shape,
                 extrudeY: 3 * b.DK,
+                assetKey: 'jiaoliang_child',
               })
             }
           }
@@ -2045,7 +2153,8 @@ const RafterSkeleton = memo(
                   }
                 }
                 // 圆椽 / 飞椽 / 老角梁走 Blender 资产；方木（大连檐/里口木/由戗）保持程序化。
-                // 仔角梁(jiaoliang_child)是变截面曲梁，资产的直梁套不上，仍用挤出实体。
+                // 仔角梁(jiaoliang_child)走 extrudeY 分支（在循环外特判），几何数据驱动、
+                // 只借 cornerbeam_s 的材质（docs/47）。
                 let assetKey: string | undefined
                 if (it.type === 'rafter_fly') assetKey = 'flyrafter'
                 else if (it.type === 'rafter_yan' || it.type === 'rafter_hua' || it.type === 'rafter_ji' || it.type === 'corner_rafter') assetKey = 'rafter'
