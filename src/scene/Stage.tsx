@@ -21,6 +21,7 @@ import {
   getCornerRafterData,
   getRafterData,
   LR_STYLE_SET,
+  type RafterBisect,
   type RafterItem,
   getTaimingData,
   getStepData,
@@ -1437,6 +1438,50 @@ function rafterSectionOf(it: RafterItem, dk: number): RafterSection {
 }
 
 /**
+ * 按 RafterBisect 的竖直裁平面把一段椽裁成保留的那一截（或直接丢弃）。
+ *
+ * 平面由 pStart→pEnd 的 XY 投影定义：源码 utils.addBisect(direction='Z') 取
+ *   n = rotZ90(pEnd−pStart) 并归一化，平面过 pCut；
+ *   clear_outer=true 删「法线正侧」、clear_inner=true 删「法线负侧」。
+ * 裁完在由戗处留 1.5DK 让位（FB/LR 相向各让一次，合起来 = 角梁厚 3DK）。
+ *
+ * 用带符号距离 d(P)=dot(P−pCut, n)：
+ *   clear_outer → 保留 d<=0；clear_inner → 保留 d>=0。
+ * 对线段 [a,b] 求 d 异号时插值得交点，只留保留侧那一端。
+ */
+function clipSegmentByBisect(
+  a: Triple3,
+  b: Triple3,
+  bis: RafterBisect,
+): Triple3[] | null {
+  const dx = bis.pEnd[0] - bis.pStart[0]
+  const dy = bis.pEnd[1] - bis.pStart[1]
+  const nl = Math.hypot(dx, dy)
+  if (nl < 1e-12) return [a, b]
+  // rotZ90: (dx, dy) → (-dy, dx)
+  const nx = -dy / nl
+  const ny = dx / nl
+  const d = (p: Triple3) => (p[0] - bis.pCut[0]) * nx + (p[1] - bis.pCut[1]) * ny
+  const da = d(a)
+  const db = d(b)
+  // clear_outer 删正侧(留 d<=0)；clear_inner 删负侧(留 d>=0)
+  const keep = (v: number) => (bis.clear_outer ? v <= 1e-9 : bis.clear_inner ? v >= -1e-9 : true)
+  const ka = keep(da)
+  const kb = keep(db)
+  if (ka && kb) return [a, b]
+  if (!ka && !kb) return null
+  const denom = da - db
+  if (Math.abs(denom) < 1e-12) return null
+  const t = da / denom
+  const cut: Triple3 = [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t,
+  ]
+  return ka ? [a, cut] : [cut, b]
+}
+
+/**
  * 把 RafterItem.vectors（相对 location 的局部点，已套 setOrigin/changeOriginRotation）
  * 按 rotation=[0,ry,rz]（rx=0）还原到世界坐标。R = Rz·Ry。
  * 翼角飞椽与仔角梁共用这套还原。
@@ -1769,10 +1814,17 @@ const RafterSkeleton = memo(
                 else if (it.type === 'rafter_yan' || it.type === 'rafter_hua' || it.type === 'rafter_ji' || it.type === 'corner_rafter') assetKey = 'rafter'
                 else if (it.type === 'jiaoliang') assetKey = 'cornerbeam'
                 for (const form of forms) {
+                  // 源码顺序：先 bisect 再 mirror。对未镜像的 [world0,world1] 裁平面，
+                  // 再交给下面的 up(...) 做 X/Y 镜像 —— 四角的裁口自然对称。
+                  // 花架椽/脑椽越出由戗的那截就是在这里被切掉的。
+                  const clipped = it.bisect
+                    ? clipSegmentByBisect(form[0], form[1], it.bisect)
+                    : form
+                  if (!clipped) continue
                   solids.push({
                     pts: [
-                      up(form[0][0] * sx, form[0][1] * sy, form[0][2]),
-                      up(form[1][0] * sx, form[1][1] * sy, form[1][2]),
+                      up(clipped[0][0] * sx, clipped[0][1] * sy, clipped[0][2]),
+                      up(clipped[1][0] * sx, clipped[1][1] * sy, clipped[1][2]),
                     ],
                     color: st.color,
                     shape,

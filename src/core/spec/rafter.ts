@@ -460,6 +460,35 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
   const noBisect: [boolean, boolean, boolean] = [false, false, false]
   const radius = RAFTER_R * dk
 
+  /**
+   * 角部椽的 45° 对角裁剪（源码 buildRoof.py:371-398 FB / 555-566 LR）。
+   *
+   * 四坡顶/歇山的屋面沿对角线收进，正身椽满铺会越过由戗（角梁的向上延续），
+   * 源码在镜像**之前**对每一根花架椽/脑椽做一次 bisect：
+   *   · 平面法线 = rotZ90(pEnd−pStart 的 XY 投影)（utils.addBisect direction='Z'）
+   *   · FB 的 pCut = pStart − (JIAOLIANG_Y/2·DK, 0, 0)，clear_outer=true → 保留 x−y 较小（脊侧）那段
+   *   · LR 的 pCut = pStart − (0, JIAOLIANG_Y/2·DK, 0)，clear_inner=true → 保留 x−y 较大（檐侧）那段
+   * 两片在由戗处对接，中间让出 3DK = 角梁厚，正是源码注释「跨界交错，保证水密」。
+   * 坐标口径与 golden 的 `bisect` 字段逐位一致（已对 50 实例抽样核对）。
+   */
+  const cornerHalf = (3 /* JIAOLIANG_Y */ / 2) * dk
+  function cornerBisect(outer: Vec3, inner: Vec3, side: 'FB' | 'LR'): RafterBisect {
+    return {
+      pStart: [outer.x, outer.y, outer.z],
+      pEnd: [inner.x, inner.y, inner.z],
+      pCut: side === 'FB'
+        ? [outer.x - cornerHalf, outer.y, outer.z]
+        : [outer.x, outer.y - cornerHalf, outer.z],
+      clear_outer: side === 'FB',
+      clear_inner: side === 'LR',
+    }
+  }
+  // 裁剪范围（源码条件）：庑殿/盝顶所有花架椽+脑椽；歇山仅 rafter_count===8 的第一架花架椽。
+  const fbCut = (i: number) =>
+    rs === 1 || rs === 5 ||
+    ((rs === 2 || rs === 8) && b.rafter_count === 8 && i === yanIdx + 1)
+  const lrCut = () => rs === 1 || rs === 5 || rs === 2 || rs === 8
+
   /** 沿坡架：把 (内端, 外端) 变成 location / rotation / dimensions */
   function rafterSeg(
     type: string,
@@ -508,16 +537,16 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
     // 最后一架**仍有脑椽**（golden 5 件 = 檐椽 + 脑椽 + 里口木 + 飞椽 + 大连檐）。
     // `一殿一卷`(rs=6) 看似缺脑椽，只因它只有 1 架，循环本就不执行（Q45 罗锅椽另计）。
     const type = i === pts.length - 1 ? 'rafter_ji' : 'rafter_hua'
-    items.push(
-      rafterSeg(
-        type,
-        inner.y,
-        zSeat(inner),
-        outer.y,
-        zSeat(outer),
-        countOf(Math.max(outer.x, inner.x)),
-      ),
+    const seg = rafterSeg(
+      type,
+      inner.y,
+      zSeat(inner),
+      outer.y,
+      zSeat(outer),
+      countOf(Math.max(outer.x, inner.x)),
     )
+    if (fbCut(i)) seg.bisect = cornerBisect(outer, inner, 'FB')
+    items.push(seg)
   }
 
   // ---- 里口木（压在檐椽头，绕 X 转）----
@@ -693,9 +722,9 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
       const outer = pts[i - 1]
       if (!(inner.x < outer.x - 1e-9)) break
       const type = i === pts.length - 1 ? 'rafter_ji' : 'rafter_hua'
-      items.push(
-        lrSeg(type, inner.x, zSeat(inner), outer.x, zSeat(outer), cntOfLr(outer.y)),
-      )
+      const seg = lrSeg(type, inner.x, zSeat(inner), outer.x, zSeat(outer), cntOfLr(outer.y))
+      if (lrCut()) seg.bisect = cornerBisect(outer, inner, 'LR')
+      items.push(seg)
     }
 
     // 里口木 / 大连檐：长度 = W_lr，位置沿 y 居中；x 取 FB 式的「Δy 分量」
