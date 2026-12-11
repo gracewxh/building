@@ -119,11 +119,27 @@ function BuildingInstanceView({
   onMissPick?: () => void
 }) {
   const q = useMemo(() => instanceQuaternion(inst.rotation), [inst.rotation])
+  /**
+   * 月台 = 只有台基的「空台」，台上不长建筑。
+   *
+   * 源码 `buildOther/buildTerrace.py:86-110` 造完 `terraceRoot` 后只调了
+   * `buildPlatform.buildPlatform`（台明 / 踏跺）和 `buildFloor.buildPillars`
+   * （柱网定位标识，而月台的 `pillar_net = 'pillar_hide'` 所以一根柱也不出）
+   * —— 没有任何 buildRoof / buildDougong / buildFang / buildBeam。
+   *
+   * 渲染层此前对所有实例一视同仁，于是月台上空长出一整片**无柱的椽檩屋架**
+   * 外加额枋/雀替/霸王拳；而 `combo_terrace` 的 bdata 只是从主建筑继承来的
+   * 尺寸参数（x_rooms/y_rooms/rafter_count 都有值），所以各 spec 也能算出件数。
+   * 这里按 combo_type 裁掉上部结构。
+   */
+  const isTerrace = inst.b.combo_type === 'combo_terrace'
   return (
     <group position={up(...inst.location)} quaternion={q}>
       <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />
       {/* 踏跺：台明外沿的台阶（buildPlatform.py:276-700，见 docs/33） */}
       <Steps b={inst.b} netX={inst.netX} netY={inst.netY} />
+      {!isTerrace && (
+      <>
       {/*
         柱脚基准 = 台明顶面（z = platform_height）。
         getPillarData 的 location.z 是相对柱脚的局部值（0 = 柱脚，负值 = 插柱），
@@ -161,6 +177,8 @@ function BuildingInstanceView({
         <UpperFrame b={inst.b} />
         <Beams b={inst.b} />
       </group>
+      </>
+      )}
     </group>
   )
 }
