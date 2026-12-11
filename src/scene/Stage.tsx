@@ -400,6 +400,13 @@ const TaimingPlatform = memo(
  *   地栿 / 望柱 / 扶手 / 折柱 / 枋 `Paint` 红漆
  *   牙子 / 绦环板 木本色
  */
+/**
+ * 挂檐板贴图 `挂檐板.jpg` 的宽高比（1024×63）。源码 UV 走
+ * `cube_project(cube_size = 板高, correct_aspect=True)`，一幅正好占
+ * `宽高比 × 板高` 米（实测 W=8/H=0.4 → u 跨度 1.2304 ⇒ 6.5 m = 16.25×0.4）。
+ */
+const GUAYANBAN_ASPECT = 1024 / 63
+
 const PINGZUO_COLOR: Record<string, string> = {
   floor: '#d3cab8',
   eave_fb: '#8a6446',
@@ -420,6 +427,7 @@ const Pingzuo = memo(
       () =>
         data.boxes.map((it: PingzuoBox) => ({
           key: `${it.kind}-${it.loc.map((v) => v.toFixed(3)).join(',')}`,
+          kind: it.kind,
           loc: it.loc,
           dim: it.dim,
           color: PINGZUO_COLOR[it.kind] ?? '#b9ab92',
@@ -429,12 +437,36 @@ const Pingzuo = memo(
 
     return (
       <group>
-        {boxes.map((box) => (
-          <mesh key={box.key} position={up(box.loc[0], box.loc[1], box.loc[2])} castShadow receiveShadow>
-            <boxGeometry args={[box.dim[0], box.dim[2], box.dim[1]]} />
-            <meshStandardMaterial color={box.color} roughness={0.92} />
-          </mesh>
-        ))}
+        {boxes.map((box) =>
+          box.kind === 'eave_fb' || box.kind === 'eave_lr' ? (
+            /*
+             * 挂檐板：不是纯色木板，是 `Paint.FasciaBoard.Red` 的深红底金如意卷草
+             * （源码 `__paintFrontBack`：前后檐面贴花纹、UV 按板高立方投影）。
+             * 幅宽 = 图宽高比 × 板高，见 docs/52；两山那副转 90° 让长轴沿进深。
+             */
+            <SolidAsset
+              key={box.key}
+              assetKey="guayanban"
+              name={box.kind}
+              location={box.loc}
+              dim={
+                box.kind === 'eave_fb'
+                  ? [box.dim[0], box.dim[2], box.dim[1]]
+                  : [box.dim[1], box.dim[2], box.dim[0]]
+              }
+              rotation={box.kind === 'eave_lr' ? [0, 0, Math.PI / 2] : [0, 0, 0]}
+              repeatX={
+                (box.kind === 'eave_fb' ? box.dim[0] : box.dim[1]) /
+                (GUAYANBAN_ASPECT * box.dim[2])
+              }
+            />
+          ) : (
+            <mesh key={box.key} position={up(box.loc[0], box.loc[1], box.loc[2])} castShadow receiveShadow>
+              <boxGeometry args={[box.dim[0], box.dim[2], box.dim[1]]} />
+              <meshStandardMaterial color={box.color} roughness={0.92} />
+            </mesh>
+          ),
+        )}
         {data.railings.map((run: RailingRun) => (
           <RailingRunView key={`rail.${run.id}`} run={run} />
         ))}
@@ -669,6 +701,14 @@ const SOLID_ASSET_DIM: Record<string, [number, number, number]> = {
    * 所以 base 长取 2（= cubesize），`tileLongAxisTexture` 的 `len/2` 正好对上。
    */
   paint_red: [2, 1, 1],
+  /**
+   * 挂檐板：`Paint.FasciaBoard.Red`（深红底 + 金色如意卷草，图 1024×63）。
+   * 源对象在源码里是 box + `__paintFrontBack`，UV 走
+   * `cube_project(cube_size = 板高, correct_aspect=True)` —— 实测一幅 =
+   * `图片宽高比 × 板高`，所以这里导 1×1×1 立方体（每面 UV 0..1），
+   * 运行时按 `repeat.x = 板长 / (宽高比 × 板高)` 平铺（见 docs/52）。
+   */
+  guayanban: [1, 1, 1],
 }
 
 /** 每个资产 key 对应的 GLB（含预加载） */
@@ -688,6 +728,7 @@ const SOLID_URLS: Record<string, string> = {
   dg_board: '/models/solid/dg_board.glb',
   dg_board_s: '/models/solid/dg_board_s.glb',
   paint_red: '/models/solid/paint_red.glb',
+  guayanban: '/models/solid/guayanban.glb',
 }
 for (const u of new Set(Object.values(SOLID_URLS))) useGLTF.preload(u)
 
@@ -747,6 +788,7 @@ const SolidAsset = memo(function SolidAsset({
   extraRotY = 0,
   name,
   tileLongAxis = true,
+  repeatX,
 }: {
   assetKey: string
   location: [number, number, number]
@@ -761,6 +803,11 @@ const SolidAsset = memo(function SolidAsset({
    * 按比例 crop 会切掉图案、并把火焰推离板心（见 docs/41 §6）。
    */
   tileLongAxis?: boolean
+  /**
+   * 显式指定长轴重复数（覆盖按 `scaleX` 的默认平铺）。
+   * 挂檐板的幅宽 = `图宽高比 × 板高`，随 DK 变，用固定基准长度的比例会错位。
+   */
+  repeatX?: number
 }) {
   const tpl = useSolidAsset(assetKey)
   const obj = useMemo(() => {
@@ -770,12 +817,12 @@ const SolidAsset = memo(function SolidAsset({
     const scaleX = dim[0] / base[0]
     o.scale.set(scaleX, dim[1] / base[1], dim[2] / base[2])
     // 长轴彩画按「每资产基准长度一幅」平铺，抵消 scale.x 的横向拉伸（板件不平铺）
-    if (tileLongAxis) tileLongAxisTexture(o, scaleX)
+    if (tileLongAxis) tileLongAxisTexture(o, repeatX ?? scaleX)
     o.quaternion.copy(instanceQuaternion(rotation))
     if (extraRotY) o.quaternion.premultiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), extraRotY))
     if (name) o.name = name
     return o
-  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY, name, tileLongAxis])
+  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY, name, tileLongAxis, repeatX])
   if (!obj) return null
   return <primitive object={obj} position={up(...location)} />
 })
