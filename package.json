@@ -13,7 +13,9 @@
     "diff:rafter": "tsx scripts/diff/verify-rafter.ts",
     "diff:corner": "tsx scripts/diff/verify-corner.ts",
     "diff:platform": "tsx scripts/diff/verify-platform.ts",
-    "diff:pillar": "tsx scripts/diff/verify-pillar.ts"
+    "diff:pillar": "tsx scripts/diff/verify-pillar.ts",
+    "diff:fang": "tsx scripts/diff/verify-fang.ts",
+    "diff:queti": "tsx scripts/diff/verify-queti.ts"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",

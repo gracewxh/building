@@ -134,6 +134,23 @@ export function getPillarHeightAt(
   return h
 }
 
+/**
+ * 柱位集合（源码 `bData.pillar_net.rstrip(',').split(',')` 的存在性口径）
+ *
+ * `'auto'` = 当前柱网全部柱位（源码本身就把 pillar_net 回写成全表）；
+ * `''` / `'pillar_hide'` = 无柱；其余按字面量解析。
+ */
+export function pillarIdSet(b: BData, netX: number[], netY: number[]): Set<string> {
+  const out = new Set<string>()
+  if (b.pillar_net === 'pillar_hide' || b.pillar_net === '') return out
+  if (b.pillar_net === 'auto') {
+    for (let y = 0; y < netY.length; y++) for (let x = 0; x < netX.length; x++) out.add(`${x}/${y}`)
+    return out
+  }
+  for (const id of parsePillarNet(b.pillar_net).keys()) out.add(id)
+  return out
+}
+
 /** 解析 pillar_net 字符串 → 柱位映射（ID → 是否垂花柱） */
 function parsePillarNet(s: string): Map<string, boolean> {
   const out = new Map<string, boolean>()

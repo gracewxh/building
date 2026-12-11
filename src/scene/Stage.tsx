@@ -28,6 +28,11 @@ import {
   getDougongLayout,
   getDgFangData,
   getBeamData,
+  getEfangData,
+  getBawangquanData,
+  getQuetiData,
+  quetiNodeName,
+  type QuetiItem,
   getUpperFrameData,
   beamProfile,
   tieEndExtend,
@@ -129,6 +134,16 @@ function BuildingInstanceView({
           onPick={onPickPillar}
           picked={picked}
         />
+        {/*
+          额枋族 + 雀替：`getEfangData` / `getQuetiData` 的 z 都是**柱脚系绝对高度**
+          （golden 的 efang location.z 直接就是 3.751 这类台明面以上高度），
+          所以必须挂在柱脚基准层，不能跟梁架一起挂到 `roofOrigin`。
+        */}
+        <Suspense fallback={null}>
+          <Fangs b={inst.b} />
+          <Queti b={inst.b} />
+          <Bawangquans b={inst.b} />
+        </Suspense>
       </group>
       {/* 斗栱层根节点 = 柱顶（buildDougong.py:31-36 的 zLoc），dev 里 baseZ 再抬平板枋 */}
       <group position={[0, inst.b.platform_height + inst.b.pillar_height, 0]}>
@@ -1043,6 +1058,70 @@ function Ties({ items, ext }: { items: TieItem[]; ext: number }) {
   )
 }
 
+/** 由额垫板是素木板，没有独立资产；额枋/小额枋走 `fang_big`/`fang_small` 彩画资产 */
+const EFANG_BOARD_COLOR = '#7a5230'
+
+/**
+ * 柱间额枋族（`getEfangData`，docs/46）
+ *
+ * 额枋的 `location` 是绝对坐标（柱脚系，0 = 台明面）；由额垫板 / 小额枋的
+ * `location` 是**相对所属额枋中心**的偏移（golden 语义），这里加回去。
+ * 额枋 / 小额枋用单元件彩画资产（`SolidAsset`，长轴 X），由额垫板仍是盒体。
+ */
+const Fangs = memo(
+  function Fangs({ b }: { b: BData }) {
+    const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
+    const items = useFieldMemo(
+      b,
+      (bb) => getEfangData(bb, g.netX, g.netY),
+      SPEC_DEPS.getEfangData,
+      [g.netX, g.netY],
+    )
+    const zEfang = useMemo(() => {
+      const m = new Map<string, number>()
+      for (const it of items) if (it.type === 'efang') m.set(it.fangID, it.location[2])
+      return m
+    }, [items])
+    if (!items.length) return null
+    return (
+      <group>
+        {items.map((it) => {
+          const alongY = Math.abs(Math.abs(it.rotation[2]) - Math.PI / 2) < 0.1
+          const baseZ = it.type === 'efang' ? it.location[2] : (zEfang.get(it.fangID) ?? 0) + it.location[2]
+          const [span, depth, height] = it.dimensions
+          const loc: [number, number, number] = [it.location[0], it.location[1], baseZ]
+          if (it.type === 'youedianban') {
+            return (
+              <mesh
+                key={`${it.type}.${it.fangID}`}
+                name={`fang.${it.type}.${it.fangID}`}
+                position={up(...loc)}
+                rotation={[0, alongY ? 0 : Math.PI / 2, 0]}
+                castShadow
+                receiveShadow
+              >
+                <boxGeometry args={[alongY ? depth : height, alongY ? height : depth, span]} />
+                <meshStandardMaterial color={EFANG_BOARD_COLOR} roughness={0.9} />
+              </mesh>
+            )
+          }
+          // 资产断面 = [长, 高, 厚]（glTF y-up），数据是 [长, 厚, 高]
+          return (
+            <SolidAsset
+              key={`${it.type}.${it.fangID}`}
+              assetKey={it.type === 'efang' ? 'fang_big' : 'fang_small'}
+              location={loc}
+              dim={[span, height, depth]}
+              rotation={it.rotation}
+            />
+          )
+        })}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getEfangData),
+)
+
 const Beams = memo(
   function Beams({ b }: { b: BData }) {
     const D = useFieldMemo(b, getBeamData, SPEC_DEPS.getBeamData)
@@ -1060,6 +1139,114 @@ const Beams = memo(
     )
   },
   (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getBeamData),
+)
+
+/* ============================================================================
+ * 霸王拳（`getBawangquanData`，docs/46）
+ *
+ * 资产 `public/models/bawangquan.glb`（scripts/export-asset.py Paint.Bawangquan）：
+ * 原点在**顶面中心**、几何向下 0.384（= 资产 dk 下的高），长轴沿局部 X。
+ * 数据尺寸 = [长 1D, 厚 0.5D, 高 0.8D]（D = 檐柱径 6DK）。
+ * ========================================================================== */
+const BAWANGQUAN_URL = '/models/bawangquan.glb'
+useGLTF.preload(BAWANGQUAN_URL)
+/** 资产在 glTF 空间的原始尺寸（导出后实测） */
+const BAWANGQUAN_ASSET_DIM: [number, number, number] = [0.5, 0.384, 0.28]
+
+const Bawangquans = memo(
+  function Bawangquans({ b }: { b: BData }) {
+    const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
+    const items = useFieldMemo(
+      b,
+      (bb) => getBawangquanData(bb, g.netX, g.netY),
+      SPEC_DEPS.getBawangquanData,
+      [g.netX, g.netY],
+    )
+    const { scene } = useGLTF(BAWANGQUAN_URL)
+    const tpl = useMemo(() => {
+      const o = scene.clone(true)
+      prepareAsset(o)
+      return o
+    }, [scene])
+    if (!items.length) return null
+    return (
+      <group>
+        {items.map((it, i) => (
+          <group
+            key={`bwq.${it.fangID}.${i}`}
+            name={`bwq.${it.fangID}.${i}`}
+            position={up(it.location[0], it.location[1], it.location[2])}
+            rotation={[0, -it.rotation[2], 0]}
+            scale={[
+              it.dimensions[0] / BAWANGQUAN_ASSET_DIM[0],
+              it.dimensions[2] / BAWANGQUAN_ASSET_DIM[1],
+              it.dimensions[1] / BAWANGQUAN_ASSET_DIM[2],
+            ]}
+          >
+            <primitive object={tpl.clone(true)} />
+          </group>
+        ))}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getBawangquanData),
+)
+
+/* ============================================================================
+ * 雀替（`getQuetiData`，docs/46）
+ *
+ * 资产 `public/models/queti.glb`（scripts/export-queti.py）里有三个节点：
+ * queti-short / queti-mid / queti-long，原点在**柱中心**、局部 −X 向开间内伸出、
+ * 竖向 0 → −6DK，内侧的 `雀替插斗` 已烘在一起。
+ * 每个开间两件（两端柱各一件），朝向由 spec 的 Blender Rz 给出。
+ * ========================================================================== */
+const QUETI_URL = '/models/queti.glb'
+useGLTF.preload(QUETI_URL)
+
+const Queti = memo(
+  function Queti({ b }: { b: BData }) {
+    const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
+    const items = useFieldMemo(
+      b,
+      (bb) => getQuetiData(bb, g.netX, g.netY),
+      SPEC_DEPS.getQuetiData,
+      [g.netX, g.netY],
+    )
+    const { scene } = useGLTF(QUETI_URL)
+    // 三个变体各取一次母本（材质/贴图共享），实例再 clone
+    const tpl = useMemo(() => {
+      const m: Partial<Record<QuetiItem['variant'], Object3D>> = {}
+      for (const v of ['short', 'mid', 'long'] as const) {
+        const n = scene.getObjectByName(quetiNodeName(v))
+        if (n) {
+          prepareAsset(n)
+          m[v] = n
+        }
+      }
+      return m
+    }, [scene])
+    if (!items.length) return null
+    return (
+      <group>
+        {items.map((it) => {
+          const node = tpl[it.variant]
+          if (!node) return null
+          return (
+            <group
+              key={`queti.${it.fangID}.${it.pillarIndex[0]}/${it.pillarIndex[1]}`}
+              name={`queti.${it.fangID}.${it.pillarIndex[0]}/${it.pillarIndex[1]}`}
+              position={up(it.location[0], it.location[1], it.location[2])}
+              rotation={[0, -it.rotation[2], 0]}
+              scale={it.scale}
+            >
+              <primitive object={node.clone(true)} />
+            </group>
+          )
+        })}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getQuetiData),
 )
 
 /** 上层梁架的盒体构件（蜀柱 / 角背 / 趴梁 / 坨墩 / 太平梁） */

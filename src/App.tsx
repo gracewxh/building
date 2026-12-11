@@ -15,8 +15,11 @@ import {
   COMBO_PRESETS,
   DEFAULT_BDATA,
   normalizeBData,
+  getBawangquanData,
   getCornerRafterData,
+  getEfangData,
   getFloorGrid,
+  getQuetiData,
   getPurlinPos,
   getPillarData,
   getRafterData,
@@ -243,6 +246,11 @@ export default function App() {
   const cntPillar = (t: string) => pillars.filter((x) => x.type === t).length
   /** 台明件（diff:platform 40/40；含 mirror 前的原始数据） */
   const taiming = useMemo(() => getTaimingData(b, g.netX, g.netY), [b, g])
+  /** 柱间枋（diff:fang 48/57 · 字段 100%）与雀替（diff:queti 57/57） */
+  const fangs = useMemo(() => getEfangData(b, g.netX, g.netY), [b, g])
+  const quetis = useMemo(() => getQuetiData(b, g.netX, g.netY), [b, g])
+  const bwqs = useMemo(() => getBawangquanData(b, g.netX, g.netY), [b, g])
+  const cntFang = (t: string) => fangs.filter((x) => x.type === t).length
   /** 前后檐椽当（全屋统一，取檐椽行的阵列步长） */
   const gap = Math.abs(pick('rafter_yan', 'FB')[0]?.array?.offset[1] ?? 0)
   /** 两山椽当（另一套，由山面宽度单独分配） */
@@ -387,6 +395,23 @@ export default function App() {
                 <span className="note">
                   柱高两档 · diff:pillar 59/59
                 </span>
+              </div>
+              <div className="row">
+                <span className="k">额枋 / 垫板 / 小额枋</span>
+                <span />
+                <b className="v">
+                  {cntFang('efang') || '—'} / {cntFang('youedianban') || '—'} /{' '}
+                  {cntFang('efang_small') || '—'}
+                </b>
+                <span className="note">柱间枋 · diff:fang 字段 100%</span>
+              </div>
+              <div className="row">
+                <span className="k">雀替 / 霸王拳</span>
+                <span />
+                <b className="v">
+                  {quetis.length || '—'} / {bwqs.length || '—'}
+                </b>
+                <span className="note">含雀替插斗 · diff:queti 57/57</span>
               </div>
               <div className="row">
                 <span className="k">前檐 檐椽 / 飞椽</span>
