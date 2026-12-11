@@ -25,6 +25,7 @@ import {
   getDougongLayout,
   getDgFangData,
   getBeamData,
+  getUpperFrameData,
   beamProfile,
   tieEndExtend,
   SPEC_DEPS,
@@ -35,6 +36,7 @@ import {
   type PingbanfangItem,
   type DgFangItem,
   type BeamItem,
+  type FrameBoxItem,
   type TieItem,
   roofOrigin,
   type BData,
@@ -132,6 +134,7 @@ function BuildingInstanceView({
       <group position={[0, roofOrigin(inst.b), 0]}>
         <PurlinSkeleton b={inst.b} />
         <RafterSkeleton b={inst.b} />
+        <UpperFrame b={inst.b} />
         <Beams b={inst.b} />
       </group>
     </group>
@@ -822,6 +825,9 @@ const BEAM_COLOR: Record<BeamItem['kind'], string> = {
   // 抱头梁 / 通檐大梁：无斗栱时源码刷漆，这里用木色
   baotou: '#8a5a35',
   daliang: '#8a5a35',
+  baotouliang: '#8a5a35',
+  hengliang: '#8a5a35',
+  caibujin: '#8a5a35',
 }
 
 function BeamMesh({ item }: { item: BeamItem }) {
@@ -900,20 +906,66 @@ const Beams = memo(
     return (
       <group>
         {/*
-          挑尖梁（`kind === 'taojian'`）**不在这里画**：它就是柱头科资产自带的
-          那一根（梁头压在斗栱顶上、梁尾按 tail 拉伸，见 DgKindLayer / stretchTiaojian）。
-          beam.ts 里保留它只为长度 / 朝向 / 与柱头科 1:1 的数据校验。
+          横梁全部由上方的 `UpperFrame` 统一出（与 golden2 的 dataBeam.getBeamData
+          1:1 对齐）；这里的 beams 只留作首层长度 / 朝向 / 挑尖梁 1:1 的数据校验：
+            · 挑尖梁 = 柱头科资产自带的那一根（stretchTiaojian）
+            · 抱头梁 / 通檐大梁 = UpperFrame 里的 hengliang / baotouliang
         */}
-        {D.beams
-          .filter((it) => it.kind !== 'taojian')
-          .map((it) => (
-            <BeamMesh key={it.id} item={it} />
-          ))}
         <Ties items={D.ties} ext={tieEndExtend(b)} />
       </group>
     )
   },
   (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getBeamData),
+)
+
+/** 上层梁架的盒体构件（蜀柱 / 角背 / 趴梁 / 坨墩 / 太平梁） */
+const FRAME_BOX_COLOR: Record<FrameBoxItem['type'], string> = {
+  shuzhu: '#8a5a35',
+  jiaobei: '#7a5030',
+  tuodun: '#8a5a35',
+  safebeam: '#8a5a35',
+  gabelbeam: '#8a5a35',
+}
+
+function FrameBoxes({ items }: { items: FrameBoxItem[] }) {
+  return (
+    <group>
+      {items.flatMap((it) => {
+        // mirror 是源码相对梁架根节点的镜像标志；y=0 的脊部件不产生第二份
+        const xs = it.mirror[0] && Math.abs(it.x) > 1e-9 ? [-Math.abs(it.x), Math.abs(it.x)] : [it.x]
+        const ys = it.mirror[1] && Math.abs(it.y) > 1e-9 ? [-Math.abs(it.y), Math.abs(it.y)] : [it.y]
+        return xs.flatMap((x, ix) => ys.map((y, iy) => (
+          <mesh
+            key={`${it.id}.${ix}.${iy}`}
+            name={`frame.${it.id}`}
+            position={up(x, y, it.z)}
+            rotation={[0, -it.rotZ, 0]}
+            castShadow
+            receiveShadow
+          >
+            {/* three 的 y 是高，Blender 的 y 变成 three 的 z */}
+            <boxGeometry args={[it.dim[0], it.dim[2], it.dim[1]]} />
+            <meshStandardMaterial color={FRAME_BOX_COLOR[it.type]} roughness={0.82} />
+          </mesh>
+        )))
+      })}
+    </group>
+  )
+}
+
+/** `dataBeam.getBeamData` 的完整落地：横梁 + 蜀柱 / 角背 / 趴梁 / 太平梁 */
+const UpperFrame = memo(
+  function UpperFrame({ b }: { b: BData }) {
+    const D = useFieldMemo(b, getUpperFrameData, SPEC_DEPS.getUpperFrameData)
+    if (!D.beams.length && !D.boxes.length) return null
+    return (
+      <group>
+        {D.beams.map((it) => <BeamMesh key={it.id} item={it} />)}
+        <FrameBoxes items={D.boxes} />
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getUpperFrameData),
 )
 
 const DougongLayer = memo(

@@ -108,7 +108,7 @@ console.log('=== 3. 挑尖梁长度 ===')
 {
   const b = B({ hallway_side: 'all' })
   const ny = netYList(b)
-  const pd = b.pillar_diameter
+  const pd = 6 * b.DK
   const want = Math.abs(ny[1] - ny[0]) - pd / 4
   const tj = getBeamData(b).beams.filter((i) => i.kind === 'taojian' && i.rz === 0)
   ok(
@@ -135,7 +135,7 @@ console.log('=== 4. 断面轮廓 ===')
 {
   const b = B()
   const dk = b.DK
-  const pd = b.pillar_diameter
+  const pd = 6 * b.DK
   const items = getBeamData(b).beams
   let bad = 0
   let selfCross = 0

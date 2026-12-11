@@ -40,6 +40,8 @@ export const BEAM_DEPTH_PD = 1.1
 export const HENG_COMMON_D_DK = 4
 /** 檐桁垫板高 4.8 DK（首层梁） */
 export const BOARD_YANHENG_H_DK = 4.8
+/** 金桁 / 脊桁垫板高 4 DK（上层梁） */
+export const BOARD_JINHENG_H_DK = 4
 /** 穿插枋高 4 DK */
 export const CCFANG_H_DK = 4
 /** 穿插枋厚 3.2 DK */
@@ -49,7 +51,7 @@ export const EFANG_LARGE_H_DK = 6
 /** 穿插枋出梢 0.1 m（`buildFloor.py:539`，按 DK 缩放） */
 export const CCFANG_EXTEND_M = 0.1
 
-export type BeamKind = 'taojian' | 'baotou' | 'daliang'
+export type BeamKind = 'taojian' | 'baotou' | 'daliang' | 'baotouliang' | 'hengliang' | 'caibujin'
 
 /** 一根梁。几何在渲染侧按 `profile()` 挤出。 */
 export interface BeamItem {
@@ -132,7 +134,7 @@ export function beamProfile(it: BeamItem): [number, number][] {
 }
 
 /** 梁架横梁的 x 位（源码 `__buildBeam:1236-1268` 的三条裁剪） */
-function beamXList(b: BData, pu: { x: number }[]): number[] {
+export function beamXList(b: BData, pu: { x: number }[]): number[] {
   const netX = netXList(b)
   const dk = b.DK
   const rs = b.roof_style
@@ -162,7 +164,7 @@ export function getBeamData(b: BData): BeamData {
   if (netX.length < 2 || netY.length < 2) return EMPTY
 
   const dk = b.DK
-  const pd = b.pillar_diameter
+  const pd = 6 * dk // 源码 const.PILLAR_D_EAVE = 6（檐柱直径按 DK 算）
   const pu = getPurlinPos(b)
   if (!pu.length) return EMPTY
 
