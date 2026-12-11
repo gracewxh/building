@@ -1455,6 +1455,23 @@ function vectorsToWorld(it: RafterItem): Triple3[] {
   ])
 }
 
+/**
+ * 程序化方木的朝向：长轴（局部 Y=len）对齐 dir，且让截面的"高"轴（局部 Z=d2=dimensions[2]）
+ * 尽量朝世界竖直。boxGeometry=[d1,len,d2] 中 d1=dimensions[1]=进深、d2=dimensions[2]=高。
+ * 不能用 setFromUnitVectors(Y,dir) 的最短弧——它的 roll 任意，会让两山方向的大连檐
+ * （进深 1.5dk×高 3dk）整根竖起来。这里用 Gram-Schmidt 显式构造右手基 (bx,t,bz)，
+ * 令 bz≈竖直、bx≈水平进深。
+ */
+function boxQuaternionUpright(dir: Vector3): Quaternion {
+  const t = dir.clone().normalize()
+  const up = new Vector3(0, 1, 0)
+  let bz = up.clone().addScaledVector(t, -up.dot(t))
+  if (bz.lengthSq() < 1e-8) bz = new Vector3(0, 0, 1).addScaledVector(t, -t.z)
+  bz.normalize()
+  const bx = new Vector3().crossVectors(t, bz).normalize()
+  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(bx, t, bz))
+}
+
 /** 单根椽件实体：有 assetKey 走 Blender 资产（X 轴对齐段方向），否则程序化圆柱/方柱 */
 const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid }) {
   const tpl = useSolidAsset(s.assetKey ?? 'rafter')
@@ -1533,7 +1550,7 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
     } else {
       const [d1, d2] = s.shape.section
       parts.push(
-        <mesh key={i} position={mid} quaternion={q} castShadow>
+        <mesh key={i} position={mid} quaternion={boxQuaternionUpright(dir)} castShadow>
           <boxGeometry args={[d1, len, d2]} />
           <meshStandardMaterial color={s.color} roughness={0.82} />
         </mesh>,
@@ -1619,9 +1636,18 @@ const RafterSkeleton = memo(
         if (it.type === 'corner_flyrafter' && it.vectors?.length) {
           const world = vectorsToWorld(it)
           const dg = diagSpec(it)
-          const forms: Triple3[][] = [world]
-          if (dg) forms.push(world.map((p) => diagMirrorPoint(p, dg.c, dg.phi)))
-          const extrusion = 1.5 * b.DK
+          // 闭合轮廓 5 点里：v4=椽尾，(v1+v2)/2=椽头中点。只取这根主轴摆**一根** flyrafter
+          // 资产，保留椽头回纹彩画。两个历史错误：①把 5 点当折线拆 4 段→错位短块；
+          // ②改挤出几何→几何忠实但丢了资产彩画（用户："翼角飞椽没有彩画"）。
+          const tail = world[4]
+          const head: Triple3 = [
+            (world[1][0] + world[2][0]) / 2,
+            (world[1][1] + world[2][1]) / 2,
+            (world[1][2] + world[2][2]) / 2,
+          ]
+          const spine: Triple3[] = [tail, head]
+          const forms: Triple3[][] = [spine]
+          if (dg) forms.push(spine.map((p) => diagMirrorPoint(p, dg.c, dg.phi)))
           for (const form of forms) {
             for (const sx of it.mirror_axis?.[0] ? [1, -1] : [1]) {
               for (const sy2 of it.mirror_axis?.[1] ? [1, -1] : [1]) {
@@ -1629,7 +1655,7 @@ const RafterSkeleton = memo(
                   pts: form.map((p) => up(p[0] * sx, p[1] * sy2, p[2])),
                   color: st.color,
                   shape,
-                  extrudeY: extrusion,
+                  assetKey: 'flyrafter',
                 })
               }
             }
