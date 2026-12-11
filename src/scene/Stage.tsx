@@ -697,7 +697,10 @@ function DgKindLayer({
         if (kind === 'pillar') stretchTiaojian(o, it.tail, s)
         return o
       }),
-    [tpl, items.length, kind, s],
+    // ⚠️ 不能只依赖 items.length：切屋顶形式时柱头科支数可能不变，
+    // 但朝向 / tail（廊间 vs 通檐、前后檐 vs 两山）会变（如 悬山→庑殿 多出两山柱头科），
+    // 挑尖梁要按新的 tail 重新拉伸，所以必须依赖 items 本身。
+    [tpl, items, kind, s],
   )
   /**
    * 朝向一律**按位置重算**，不用 placement 的 rz。

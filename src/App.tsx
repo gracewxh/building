@@ -194,7 +194,15 @@ export default function App() {
   /** 组合实例 = 预设实例结构 + 当前安全参数覆盖（仅在用户动过参数后） */
   const comboInstances = useMemo(() => {
     if (!preset || !dirty) return preset?.instances
-    const patch = Object.fromEntries(COMBO_SAFE_KEYS.map((k) => [k, params[k]])) as Partial<BData>
+    // hallway_side 不能无条件联动：组合预设里各子建筑的廊可能不同（如「三间庑殿带月台」
+    // 主体四周廊、月台无廊）。params 取自第一个子建筑，只有用户**真的改过**廊时才下发，
+    // 否则动任何别的参数（如 use_dg）都会把第一个子建筑的廊强加给全部子建筑，
+    // 连带把梁长 / 穿插枋改错。
+    const hallChanged = params.hallway_side !== preset.instances[0].b.hallway_side
+    const patch = Object.fromEntries(
+      COMBO_SAFE_KEYS.filter((k) => k !== 'hallway_side').map((k) => [k, params[k]]),
+    ) as Partial<BData>
+    if (hallChanged) patch.hallway_side = params.hallway_side
     return preset.instances.map((inst) => {
       const nb = { ...inst.b, ...patch }
       // 廊的派生布尔要跟着 hallway_side 走，否则檩位（读 use_hallway）不同步
