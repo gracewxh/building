@@ -50,16 +50,28 @@ export const HALLWAY_SIDE_OPTIONS: HallwaySide[] = [
   'all',
 ]
 
-/** 屋顶类型（ui 枚举 roof_style） */
+/** 屋顶类型（ui 枚举 roof_style，取值与源码 const.py 一致） */
 export const ROOF_STYLE = {
-  WUDIAN: 1, // 庑殿
-  XIESHAN: 2, // 歇山
-  XUANSHAN: 3, // 悬山
-  YINGSHAN: 4, // 硬山
-  /** 5 / 重檐下层顶（见七间重檐歇山下檐 roof_style=5） */
-  DOUBLE_LOWER: 5,
-  JUANPENG: 6, // 卷棚
-  LUDING: 9, // 盝顶
+  WUDIAN: 1, // ROOF_WUDIAN 庑殿
+  XIESHAN: 2, // ROOF_XIESHAN 歇山
+  XUANSHAN: 3, // ROOF_XUANSHAN 悬山
+  YINGSHAN: 4, // ROOF_YINGSHAN 硬山
+  /**
+   * 5 = 源码 `ROOF_LUDING` 盝顶：一圈四坡下檐 + 平顶围脊。
+   * 重檐 / 楼阁的下檐用的是同一套几何（`luding_rafterspan` 就是盝顶檐步架宽），
+   * 所以预设里的「下檐」实例也取 5。UI 曾按用途误标为「重檐腰檐」。
+   */
+  LUDING: 5,
+  /** 6 = 源码 `ROOF_XUANSHAN_JUANPENG` 悬山卷棚（前后坡在 ±6DK 收头，无正脊） */
+  XUANSHAN_JUANPENG: 6,
+  YINGSHAN_JUANPENG: 7, // ROOF_YINGSHAN_JUANPENG 硬山卷棚
+  XIESHAN_JUANPENG: 8, // ROOF_XIESHAN_JUANPENG 歇山卷棚
+  /**
+   * 9 = 源码 `ROOF_BALCONY` 平坐：楼阁腰部的平台层（柱网 + 斗栱出梢 + 楼板栏杆），
+   * 不是独立屋顶。源码 build.py 另走 buildBalcony.py，本工程目前只复刻了
+   * 「斗栱出梢按四坡」与「梁架按庑殿跳过山面」两条，楼板/栏杆未建。
+   */
+  BALCONY: 9,
 } as const
 
 /** 有翼角（需要出冲/起翘、山面走推山或收山）的屋顶 */
@@ -70,15 +82,19 @@ export const isHipRoof = (roofStyle: number) =>
 export const isGableRoof = (roofStyle: number) =>
   roofStyle === ROOF_STYLE.XUANSHAN ||
   roofStyle === ROOF_STYLE.YINGSHAN ||
-  roofStyle === ROOF_STYLE.JUANPENG
+  roofStyle === ROOF_STYLE.XUANSHAN_JUANPENG
 
 /**
  * 卷棚族（前后坡在 ±6DK 收头，脊部两根平行檩，无正脊）
  *
  * 实测：`roof_style ∈ {6,7,8}` 三个值都吃「步架 = (half_y − 6DK)/n」这条规则。
- *  · 6 = 卷棚（垂花门 / 回廊）
+ *  · 6 = 悬山卷棚（源码 `ROOF_XUANSHAN_JUANPENG`；垂花门 / 回廊）
  *  · 7 = 硬山卷棚（硬山卷棚，实测步架 1.04 = (2.464−0.384)/2）
- *  · 8 = 卷棚勾连搭（三卷勾连搭）
+ *  · 8 = 歇山卷棚（源码 `ROOF_XIESHAN_JUANPENG`；三卷勾连搭的三个单体用的就是它）
+ *
+ * ⚠ 8 既不是「勾连搭」也不是悬山族：它的山面照样收山、翼角、角梁，
+ *   檩条出挑取 `dg_extend`（同歇山），只是举架走卷棚规则。曾因误标「卷棚勾连搭」
+ *   让它走了悬山通长 + 檐椽从正心桁起，导致挑檐桁短 6DK、檐椽多一件、翼角椽只剩 4 根。
  */
 export const isJuanpeng = (roofStyle: number) =>
   roofStyle === 6 || roofStyle === 7 || roofStyle === 8

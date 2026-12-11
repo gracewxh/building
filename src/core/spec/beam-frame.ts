@@ -176,7 +176,7 @@ export function getUpperFrameData(b: BData): UpperFrameData {
 
     // ── 横梁 ───────────────────────────────────────────────────────────────
     if (rs === 5) {
-      // 重檐腰檐：每一层都做抱头梁，不做蜀柱 / 角背（golden 四出抱厦 #0）
+      // 盝顶/下檐：每一层都做抱头梁，不做蜀柱 / 角背（golden 四出抱厦 #0）
       for (let n = firstBeamN; n <= maxBeamN; n++) {
         beams.push(makeBeam('baotouliang', `baotouliang.${bx.toFixed(3)}.${n}`,
           bx, pu[n].z, 2 * pu[n].y + 8 * dk, dk, pd))

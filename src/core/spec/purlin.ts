@@ -3,9 +3,10 @@
  * ---------------------------------------------------------------------------
  * 数据依据（全部为 `docs/data/golden2/samples/*.json` 的实测输出，非清式常规推导）：
  *  · y / z / x 规则：**50 个实例全部 1e-5 内命中**（diff:purlin 50/50）。
- *    其中重檐腰檐（rs=5）的步架走 `luding_rafterspan/n`、山面逐层推一个步架，
+ *    其中盝顶（rs=5，源码 `ROOF_LUDING`；重檐/楼阁下檐同构）的步架走
+ *    `luding_rafterspan/n`、山面逐层推一个步架，
  *    juzhe=3 且 rs=5 的举架系数分母解耦到 halfY，见 docs/19。
- *  · 山面 x 规则：庑殿（rs=1）推山、重檐腰檐（rs=5）推步架、悬山/硬山/卷棚
+ *  · 山面 x 规则：庑殿（rs=1）推山、盝顶/下檐（rs=5）推步架、悬山/硬山/悬山卷棚
  *    （rs=3/4/6/7）恒定；歇山（rs=2）山面另有细则，见 Q40。
  *
  * 坐标系：**相对屋顶层原点**（`roofOrigin()`），单位米。
@@ -87,7 +88,7 @@ const JUZHE3_NORM: Record<number, number[]> = {
  */
 export function getLiftRatio(b: BData, n: number, sx: number[]): number[] {
   if (b.juzhe === 3) {
-    // 重檐腰檐（rs=5）的举架系数 = roof_height / halfY（通进深半跨），
+    // 盝顶/下檐（rs=5）的举架系数 = roof_height / halfY（通进深半跨），
     // 与步架 sx 无关。楼阁示例C 实测 2.22/4.95 = 0.448485（正心抬升与逐架斜率同值）。
     // 旧实现误用 roof_height/sx 且恰好因 rs=5 步架取 halfY 而命中；docs/19 改正步架后
     // 必须把分母解耦到 halfY，否则 juzhe=3 的 rs=5 会偏（48/48 + 楼阁C 2 组）。
@@ -114,7 +115,7 @@ export function getLiftRatio(b: BData, n: number, sx: number[]): number[] {
  * 步架分段（docs/04 §4.2 四段式）
  *
  *  ① 卷棚族（roof_style ∈ {6,7,8}）：(half_y − 6·DK)/n，前后坡在 ±6DK 收头
- *  ② 重檐腰檐（roof_style = 5）：luding_rafterspan / n，全架等宽（见 docs/19）
+ *  ② 盝顶/下檐（roof_style = 5）：luding_rafterspan / n，全架等宽（见 docs/19）
  *     —— pyd 新版把腰檐步架交给「盝顶步架宽」字段，源码 buildBeam.py 的
  *        `roomDepth/rafterCount` 是旧规则，对 rs=5 **不成立**（48/48 实测）。
  *     例：七间重檐 0.88/1、四出抱厦下檐 2.816/2=1.408、亭子 0.55/1。
@@ -151,14 +152,13 @@ export function stepSpans(b: BData, n: number): number[] {
  *  · 悬山：14 DK（= 檐椽平出 YANCHUAN_EX）
  *  · 硬山 / 硬山卷棚：3.3 DK
  *  · 卷棚（垂花门 / 回廊）：14 DK
- *  · 勾连搭（rs=8）：0
+ *  · 歇山卷棚（rs=8）：**不走本表**，与歇山同为 `dg.extend`
  */
 const GABLE_EAVE_DK: Record<number, number> = {
   3: 14, // 悬山
   4: 3.3, // 硬山
   6: 14, // 卷棚（垂花门/回廊族）
   7: 3.3, // 硬山卷棚
-  8: 0, // 勾连搭
 }
 
 /**
@@ -166,7 +166,7 @@ const GABLE_EAVE_DK: Record<number, number> = {
  *
  * 庑殿（rs=1）：`x_k = half_x − Σ(j<k−1) s_j · ts^j`，首层不收（docs/04 §5，100%）
  *              九间庑殿实测 20.68 → 18.92 → 17.336 → 15.9104 → 14.62736
- * 重檐腰檐（rs=5）：逐层推 `x_k = half_x − k·步架`，无 ts 衰减（docs/19）
+ * 盝顶/下檐（rs=5）：逐层推 `x_k = half_x − k·步架`，无 ts 衰减（docs/19）
  *              步架 = luding_rafterspan/n；七间重檐 15.4→14.52（减 0.88）
  *              四出抱厦下檐 16.192→14.784→13.376（每层减 1.408）
  * 悬山/硬山/卷棚：全部等于 `half_x + 出挑`（檩条通长伸出）
@@ -186,17 +186,17 @@ function sideX(
 ): SideX {
   const rs = b.roof_style
 
-  // 悬山 / 硬山 / 卷棚（6/7）：檩条通长，**所有层（含正心桁）同一个 x**
+  // 悬山 / 硬山 / 悬山卷棚 / 硬山卷棚（3/4/6/7）：檩条通长，**所有层（含正心桁）同一个 x**
   // 依据：三间悬山 5 个点全为 7.584 = 6.688 + 0.896；硬山 4 个点全为 6.5472
   //
-  // 例外：rs=8（卷棚勾连搭）走歇山式 —— 实测「三卷勾连搭.中殿」
+  // 例外：rs=8（歇山卷棚）走歇山式 —— 实测「三卷勾连搭.中殿」
   //   11.616(=half_x) → 10.21867(=half_x−s0) → 11.36(=half_x−shoushan) ×2
   if (rs !== 1 && rs !== 2 && rs !== 5 && rs !== 8) {
     const x = halfX + overhang
     return { tiao: x, zheng: x, layers: new Array(n).fill(x) }
   }
 
-  // 重檐腰檐（rs=5）：逐层推一个步架，无 ts 衰减系数（docs/19，48/48 实测）
+  // 盝顶/下檐（rs=5）：逐层推一个步架，无 ts 衰减系数（docs/19，48/48 实测）
   if (rs === 5) {
     const layers: number[] = []
     for (let k = 1; k <= n; k++) layers.push(halfX - (b.luding_rafterspan / n) * k)
@@ -250,8 +250,11 @@ export function getPurlinPos(b: BData): Vec3[] {
   const coef = getLiftRatio(b, n, sx)
 
   const rs = b.roof_style
-  // 挑檐桁山面出挑：庑殿/歇山/重檐腰檐用 dg.extend，其余按各屋顶样式常数（docs/19）
-  const overhang = rs === 1 || rs === 2 || rs === 5 ? dg.extend : (GABLE_EAVE_DK[rs] ?? 0) * b.DK
+  // 挑檐桁山面出挑：庑殿/歇山/歇山卷棚/盝顶用 dg.extend，其余按各屋顶样式常数（docs/19）
+  //
+  // rs=8 曾按「卷棚勾连搭」处理成悬山通长（出挑 0），实测三间悬山切到 rs=8 时
+  // 挑檐桁 x = 7.072 = halfX + 0.384（=dg_extend），与歇山同口径 —— 它本就是歇山卷棚。
+  const overhang = rs === 1 || rs === 2 || rs === 5 || rs === 8 ? dg.extend : (GABLE_EAVE_DK[rs] ?? 0) * b.DK
 
   const xs = sideX(b, n, sx, halfX, overhang, Math.min(b.shoushan, shoushanLimitFor(b, sx)))
   const pts: Vec3[] = []

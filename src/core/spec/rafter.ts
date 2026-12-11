@@ -294,9 +294,9 @@ export const YANCHU_EAVE_DK = 14
 export const RAFTER_GAP_DK = 3
 
 /**
- * 有「两山椽 + 翼角」的屋顶样式：庑殿 1 / 歇山 2 / 重檐腰檐 5 / 勾连搭 8。
+ * 有「两山椽 + 翼角」的屋顶样式：庑殿 1 / 歇山 2 / 盝顶 5 / 歇山卷棚 8。
  *
- * 其余（悬山 3 / 硬山 4 / 卷棚 6 / 卷棚硬山 7）两山是山墙或直接出梢，
+ * 其余（悬山 3 / 硬山 4 / 悬山卷棚 6 / 硬山卷棚 7）两山是山墙或直接出梢，
  * 既无 LR 椽件，也无角梁与翼角椽 —— 50 个黄金实例里 9 个属于后者。
  */
 export const LR_STYLE_SET = [1, 2, 5, 8]
@@ -417,9 +417,14 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
   // 檐椽起点索引实测（27 模板）：
   //   有挑檐桁（dg_extend>0）→ pts[2] 是第 1 架（pts[0] 挑檐、pts[1] 正心）
   //   无挑檐桁（硬山/垂花门等，dg_extend=0）→ pts[0] 就是正心桁，第 1 架是 pts[1]
-  //   卷棚勾连搭（rs=8）→ 虽 dg_extend>0，但脊部两檩平行，檐椽仍从 pts[1] 起
+  //   歇山卷棚（rs=8）→ 与歇山同口径，有挑檐桁时檐椽仍从 pts[2] 起
   // 三种情况合起来 = 「第一个不是正心桁的点」
-  const yanIdx = Math.min(dg.extend > 1e-9 && rs !== 8 ? 2 : 1, pts.length - 1)
+  //
+  // 注：旧代码把 rs=8 当作「卷棚勾连搭」排除在外（檐椽从 pts[1] 起），依据是
+  // 「脊部两檩平行」—— 那其实是**组合**勾连搭（三卷勾连搭三个单体）的拼接特征。
+  // rs=8 的枚举真值是 ROOF_XIESHAN_JUANPENG（歇山卷棚），单体内没有第二组脊檩。
+  // 那份样本的 use_dg=false → dg_extend=0，这条例外从未被走到，掩盖了错误。
+  const yanIdx = Math.min(dg.extend > 1e-9 ? 2 : 1, pts.length - 1)
   const p1st = pts[yanIdx]
 
   // ---- 椽当（全屋统一）----
@@ -848,7 +853,7 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
   // 上位檩不再单调内收（`tail = hx − shoushan − cbr·s0` 可能大于下金桁 x），
   // 第一段就被切断，表现为「由戗有时整条消失」。这里改成源码的显式规则。
   // 源码 `buildRoof.py:2883-2888` 的调用门槛：庑殿 / 歇山 / 歇山卷棚 / 盝顶；
-  // 悬山 / 硬山 / 卷棚族没有由戗。重檐腰檐（rs=5）的四角在 golden 里确实带
+  // 悬山 / 硬山 / 卷棚族没有由戗。盝顶/下檐（rs=5）的四角在 golden 里确实带
   // 1 件由戗（四出抱厦·下檐），按既有行为保留。
   const yqSegs: Array<[Vec3, Vec3]> = []
   const YQ_STYLES = new Set([1, 2, 5, 8, 9])
@@ -912,7 +917,11 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
   const CV_STYLES = [6, 7, 8]
   if (CV_STYLES.includes(rs) && pts.length >= 2) {
     const last = pts[pts.length - 1]
-    const cntCv = Math.max(1, Math.floor((last.x - RAFTER_R * dk) / spacing))
+    // 阵列宽：悬山/硬山卷棚（6/7）止于博缝板内 0.75·DK；歇山卷棚（8）铺满收山线，
+  // 不再扣椽径 —— 实测三间悬山切 rs=8 时 golden = 29，`(last.x−0.75DK)/spacing = 28.98`
+  // 只差 0.024 就掉档（用户："两边各少一根"）；三卷勾连搭同口径 58.92→58 仍成立。
+    const cvHalf = rs === 8 ? last.x : last.x - RAFTER_R * dk
+    const cntCv = Math.max(1, Math.floor(cvHalf / spacing))
     const zTop = last.z + PURLIN_SEAT_DK * dk
     const yStep = last.y - RAFTER_GAP_DK * dk
     const zMid = zTop + 1.5 * dk
@@ -1172,7 +1181,11 @@ export function getCornerRafterData(
 
   const pts = purlinPos
   const dg = resolveDougong(b)
-  const yanIdx = Math.min(dg.extend > 1e-9 && rs !== 8 ? 2 : 1, pts.length - 1)
+  // 与 `getRafterData` 同口径：歇山卷棚（rs=8）的檐椽也起于第 1 架檩。
+  // 旧实现把它当「勾连搭」排除，`dg_extend=0`（一斗三升）时不走这条例外 → 翼角正常；
+  // 换成任何有出梢的斗栱后 yanIdx 落到正心桁，spanX 只剩 dg_extend 那一点，
+  // 翼角椽根数被算成 1~2 根（用户："其他形式的斗拱时翼角椽架缺少椽"）。
+  const yanIdx = Math.min(dg.extend > 1e-9 ? 2 : 1, pts.length - 1)
   const p1st = pts[yanIdx]
   const nStep = purlinStepCount(b)
   const coef = getLiftRatio(b, nStep, stepSpans(b, nStep))

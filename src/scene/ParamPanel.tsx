@@ -141,10 +141,13 @@ const GROUPS: Group[] = [
           { v: 2, label: '歇山' },
           { v: 3, label: '悬山' },
           { v: 4, label: '硬山' },
-          { v: 5, label: '重檐腰檐' },
-          { v: 6, label: '卷棚' },
+          { v: 5, label: '盝顶' },
+          { v: 6, label: '悬山卷棚' },
           { v: 7, label: '硬山卷棚' },
-          { v: 8, label: '卷棚勾连搭' },
+          { v: 8, label: '歇山卷棚顶' },
+          // 9 = 平坐（ROOF_BALCONY）暂无选项：它不是一个屋顶，而是楼阁腰部的平台层
+          // （源码走 buildBalcony.py：平坐楼板 + 平坐斗栱 + 栏杆），本工程未建，
+          // 选进去只会退化成默认屋面 + 山面斗栱错位，故不暴露。见 docs/50。
         ],
       },
     ],
@@ -157,7 +160,7 @@ const GROUPS: Group[] = [
       { key: 'tuishan', label: '推山', min: 0.5, max: 1.5, step: 0.05 },
       { key: 'shoushan', label: '收山', min: 0, max: 3, step: 0.05, unit: 'm' },
       { key: 'rafter_count', label: '架数基数', min: 2, max: 14, step: 2, note: '实际架数 = 值÷2' },
-      { key: 'luding_rafterspan', label: '腰檐步架总长', min: 1, max: 12, step: 0.1, unit: 'm', note: '仅重檐腰檐' },
+      { key: 'luding_rafterspan', label: '檐步架总长', min: 1, max: 12, step: 0.1, unit: 'm', note: '仅盝顶/下檐' },
       { key: 'liangtou', label: '梁头', min: 0, max: 1, step: 0.05, note: '仔角梁伸出' },
     ],
     bools: [
