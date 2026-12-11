@@ -8,11 +8,30 @@
  *
  * 檩 / 椽 / 飞椽 / 枋 已走 Blender 资产（彩绘贴图，docs/41）；梁架仍程序化；瓦作尚未覆盖。
  */
-import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
+import { memo, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, BufferGeometry, DoubleSide, Float32BufferAttribute, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, RepeatWrapping, type Material, type Texture, type Mesh } from 'three'
+import {
+  Box3,
+  BufferGeometry,
+  DoubleSide,
+  Float32BufferAttribute,
+  FrontSide,
+  Object3D,
+  Plane,
+  Quaternion,
+  Vector3,
+  ExtrudeGeometry,
+  Matrix4,
+  Shape,
+  RepeatWrapping,
+  type Group,
+  type Material,
+  type Texture,
+  type Mesh,
+} from 'three'
+import { useFrame } from '@react-three/fiber'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -35,6 +54,8 @@ import {
   getBawangquanData,
   getQuetiData,
   getPingzuoData,
+  computeSpliceCuts,
+  type SpliceCut,
   type PingzuoBox,
   type RailingRun,
   quetiNodeName,
@@ -112,10 +133,16 @@ function instanceQuaternion(rotation: [number, number, number]): Quaternion {
 /** 单个建筑实例：台明 + 柱网 + 屋顶层（檩椽骨线） */
 function BuildingInstanceView({
   inst,
+  cut,
+  order,
   onPickPillar,
   picked,
 }: {
   inst: BuildingInstance
+  /** 勾连搭裁剪面（见 spec/splice.ts），null/空 = 不裁 */
+  cut?: SpliceCut[] | null
+  /** 实例序号：台明用它的 polygonOffset 消 z-fighting（见 TaimingPlatform） */
+  order?: number
   onPickPillar?: (id: string) => void
   picked?: string[]
   /** 点空白处（取消点选） */
@@ -142,12 +169,31 @@ function BuildingInstanceView({
    */
   const isPingzuo = inst.b.roof_style === 9
   const noPlatform = inst.b.combo_type === 'combo_pingzuo' || inst.b.is_showPlatform === false
+  /**
+   * 分层开关（源码 build.py:1535-1560 / buildRoof.py:4163-4195）
+   *
+   * 组合建筑是「多个子建筑各管一层」：
+   *   柱网 / 垂花柱  → is_showPillars，只出土柱网 + 额枋（不画梁架/椽/瓦）
+   *   一殿 / 一卷    → is_showDougong/Beam/Rafter，只出斗栱 + 梁架 + 椽（不出柱、台明）
+   * 渲染层此前不看这些开关，每个实例都画全套，于是垂花门叠出两套一模一样的屋面
+   * （柱网、垂花柱两个实例也各画一套梁架），用户「一殿一卷垂花门不对」。
+   *
+   * 注意额枋 / 金枋 / 雀替 / 霸王拳在源码里挂在 `buildFloor.__buildFang`，
+   * 由 `is_showPillars` 一并在 `buildPillars` 里调用 —— 不是 `is_showBeam`。
+   */
+  const showPillars = inst.b.is_showPillars
+  const showDg = inst.b.is_showDougong
+  const showBeam = inst.b.is_showBeam
+  /** 瓦作层会强制拉起椽望（buildRoof.py:4163） */
+  const showRafter = inst.b.is_showRafter || inst.b.is_showTiles
   return (
     <group position={up(...inst.location)} quaternion={q}>
-      {!noPlatform && <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />}
+      {!noPlatform && (
+        <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} order={order ?? 0} />
+      )}
       {/* 踏跺：台明外沿的台阶（buildPlatform.py:276-700，见 docs/33） */}
       {!noPlatform && <Steps b={inst.b} netX={inst.netX} netY={inst.netY} />}
-      {!isTerrace && (
+      {!isTerrace && showPillars && (
       <>
       {/*
         柱脚基准 = 台明顶面（z = platform_height）。
@@ -176,24 +222,34 @@ function BuildingInstanceView({
           <Bawangquans b={inst.b} />
         </Suspense>
       </group>
-      {/* 斗栱层根节点 = 柱顶（buildDougong.py:31-36 的 zLoc），dev 里 baseZ 再抬平板枋 */}
-      <group position={[0, inst.b.platform_height + inst.b.pillar_height, 0]}>
-        <DougongLayer b={inst.b} />
-      </group>
-      <group position={[0, roofOrigin(inst.b), 0]}>
-        {isPingzuo ? (
-          /* 平坐：楼板 + 挂檐板 + 地栿 + 栏杆，无檩椽梁架 */
-          <Pingzuo b={inst.b} />
-        ) : (
-          <>
-            <PurlinSolid b={inst.b} />
-            <RafterSkeleton b={inst.b} />
-            <UpperFrame b={inst.b} />
-            <Beams b={inst.b} />
-          </>
-        )}
-      </group>
       </>
+      )}
+      {!isTerrace && showDg && (
+        /* 斗栱层根节点 = 柱顶（buildDougong.py:31-36 的 zLoc），dev 里 baseZ 再抬平板枋 */
+        <group position={[0, inst.b.platform_height + inst.b.pillar_height, 0]}>
+          <DougongLayer b={inst.b} />
+        </group>
+      )}
+      {!isTerrace && (isPingzuo || showBeam || showRafter) && (
+        <group position={[0, roofOrigin(inst.b), 0]}>
+          {isPingzuo ? (
+            /* 平坐：楼板 + 挂檐板 + 地栿 + 栏杆，无檩椽梁架 */
+            <Pingzuo b={inst.b} />
+          ) : (
+            (() => {
+              const roof = (
+                <>
+                  {showRafter && <PurlinSolid b={inst.b} />}
+                  {showRafter && <RafterSkeleton b={inst.b} />}
+                  {showBeam && <UpperFrame b={inst.b} />}
+                  {showBeam && <Beams b={inst.b} />}
+                </>
+              )
+              /* 勾连搭：裁掉越过两坡交线的那一段（docs/53） */
+              return cut && cut.length ? <ClipGroup cuts={cut}>{roof}</ClipGroup> : roof
+            })()
+          )}
+        </group>
       )}
     </group>
   )
@@ -308,10 +364,25 @@ const TaimingPlatform = memo(
     b,
     netX,
     netY,
+    order = 0,
   }: {
   b: BData
   netX?: number[]
   netY?: number[]
+  /**
+   * 实例序号（组合里的第几栋）。
+   *
+   * 组合建筑的子建筑各建自己的台明，而每块台明都按自己的柱网外扩
+   * `platform_extend`，于是相邻两栋的台明在平面上必然重叠一段
+   * （三卷勾连搭中殿与前殿重叠 25×3.2 m），顶面又都在同一标高
+   * （`platform_height` 从根节点同步）—— 两组共面三角形互相抢深度，
+   * 视角一动就是一片闪斑（用户「台基重合有闪烁」）。
+   *
+   * 源码在 Blender 里也是这么叠的，只是 EEVEE 的深度精度掩盖了；
+   * 这里给每栋台明一个递增的 polygonOffset，让共面处**稳定**由
+   * 「序号大的那栋」胜出 —— 同色同材质，看不出来，但不闪了。
+   */
+  order?: number
 }) {
   const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
   const nx = netX ?? g.netX
@@ -366,15 +437,23 @@ const TaimingPlatform = memo(
   }, [items])
 
   return (
-    <group>
+    /**
+     * `order` 还兼作竖向微抬（每栋 +1.2 mm）：polygonOffset 只改深度值，
+     * 遇到共面且同 offset 的构件（同栋台明的阶条石与缶地）仍可能打架；
+     * 抬 1.2 mm 后深度差远超 24 位深度缓冲精度，且肉眼与柱脚都看不出来。
+     */
+    <group position={[0, order * 0.0012, 0]}>
       {boxes.map((box) => (
-        <mesh key={box.key} position={up(...box.loc)} receiveShadow castShadow>
+        <mesh key={box.key} name={`taiming.${box.key}`} position={up(...box.loc)} receiveShadow castShadow>
           <boxGeometry args={box.dim} />
           <meshStandardMaterial
             color={box.color}
             roughness={0.96}
             transparent={box.opacity < 1}
             opacity={box.opacity}
+            polygonOffset={order > 0}
+            polygonOffsetFactor={-(order + 1)}
+            polygonOffsetUnits={-(order + 1) * 2}
           />
         </mesh>
       ))}
@@ -927,6 +1006,94 @@ function ProceduralBases({ items }: { items: BaseItem[] }) {
  */
 const PILLAR_URL = '/models/pillar.glb'
 useGLTF.preload(PILLAR_URL)
+
+/**
+ * 垂花柱资产（acaAssets.blend → `Hanging-Pillar`）。
+ *
+ * 源码 `buildFloor.py:1163-1230`：
+ *   · 资产**以顶部为原点**（`pillarZ = pillarHeight`，柱身向下悬垂）
+ *   · 等比缩放 `pillarLiftScale = pd / src.dimensions.x`
+ *     长度 = `src.dimensions.z × scale`（pd 0.22 → 0.606 m）
+ *   · `dimensions = (pd, pd, 柱长)`，柱身与柱头雕花一起等比，不拉伸
+ *   · 不做柱础 / 柱顶石
+ *
+ * 资产实测 0.5996 × 0.5996 × 1.6509（bbox z −1.651..0），5 个材质：
+ * `Paint.Red` 柱身 / `Paint.Pillar.Head` 柱头彩画 / `Paint.Green.Dark` /
+ * `Paint.Gold` / `Paint.Blue.Dark`（垂莲雕饰）。
+ *
+ * 旧实现（已废）用 `b.pillar_height` 当柱长画圆柱：垂花柱变成 3 m 落地长柱，
+ * 从台明一直顶到柱顶，既没有雕花柱头，也挡住门洞 —— 用户「一殿一卷垂花门不对」。
+ */
+const HANGING_PILLAR_URL = '/models/hanging-pillar.glb'
+useGLTF.preload(HANGING_PILLAR_URL)
+/** `Hanging-Pillar` 原尺寸（顶部原点，几何在 −z 侧） */
+const HP_SRC = { x: 0.5996, z: 1.6509 }
+
+interface HangingItem {
+  key: string
+  x: number
+  y: number
+  /** 柱顶标高（数据层 location.z） */
+  top: number
+  /** 柱径（缩放基准） */
+  pd: number
+  /** 柱头下移量（源码 GN 的 Z 输入，单位 m） */
+  headDrop: number
+}
+
+/**
+ * 柱头下移量 —— 源码 `buildFloor.py:1211-1228`：
+ *   headZ = −PILLAR_HEAD_DEFAULT·scale + EFANG_LARGE_H·dk
+ *           + (use_smallfang ? (EFANG_SMALL_H + BOARD_YOUE_H)·dk : 0)
+ *           + quetiH(=6DK)
+ * 常量：PILLAR_HEAD_DEFAULT=1，EFANG_LARGE_H=6，EFANG_SMALL_H=4，
+ *      BOARD_YOUE_H=2，QUETI_H_DK=6。
+ * 这一段把柱头雕饰拉到额枋/雀替以下，柱身藏在枋后 —— 不下移的话
+ * 整根垂花柱被额枋埋掉（柱顶 3.6、柱底 2.99，额枋 2.73..3.17）。
+ */
+function hangingHeadDrop(b: BData, pd: number): number {
+  const scale = pd / HP_SRC.x
+  const dk = b.DK
+  const small = b.use_smallfang ? 6 * dk : 0
+  return -1 * scale + 6 * dk + small + 6 * dk
+}
+
+function HangingPillars({ items }: { items: HangingItem[] }) {
+  const { scene } = useGLTF(HANGING_PILLAR_URL)
+  const tpl = useMemo(() => {
+    const obj = scene.clone(true)
+    // 导出时已把源对象位置归零，包围盒顶部在原点：不需要再平移
+    prepareAsset(obj)
+    return obj
+  }, [scene])
+  const clones = useMemo(() => {
+    const n = items.length
+    const out: Object3D[] = []
+    for (let i = 0; i < n; i++) out.push(tpl.clone(true))
+    return out
+  }, [tpl, items.length])
+  return (
+    <group>
+      {items.map((it, i) => {
+        const k = it.pd / HP_SRC.x
+        /**
+         * 竖直把「柱头下移量」补进长度：GN 在 Blender 里是把柱头段整体下拉，
+         * 导出的 GLB 是 Z=0 的形状，所以这里用「下移 + 竖向略拉伸」等效。
+         * 竖向放大系数 = (L0 + headDrop) / L0，柱径不变（水平仍按 pd 等比）。
+         */
+        const kz = k * ((HP_SRC.z + Math.max(0, it.headDrop)) / HP_SRC.z)
+        return (
+          <primitive
+            key={it.key}
+            object={clones[i] ?? tpl}
+            position={up(it.x, it.y, it.top - it.headDrop)}
+            scale={[k, kz, k]}
+          />
+        )
+      })}
+    </group>
+  )
+}
 
 interface BodyItem {
   /** 柱位 ID `x/y`（与 pillarID、踏跺 step_list 同一套编号） */
@@ -1700,6 +1867,60 @@ const DougongLayer = memo(
     ),
 )
 
+/**
+ * 勾连搭裁剪组 —— 用 three 的裁剪平面代替源码的布尔求交。
+ *
+ * 只包屋面层（檩 / 椽 / 梁 / 斗栱不裁，源码 `skip_colls` 也只跳过台基、柱网、墙体）。
+ * 材质必须**逐个 clone**：GLB 资产在 useGLTF 缓存里共享材质，
+ * 直接改会连带裁掉别的建筑。
+ */
+function ClipGroup({ cuts, children }: { cuts: SpliceCut[]; children: ReactNode }) {
+  const ref = useRef<Group>(null)
+  const { gl } = useThree()
+  const planes = useMemo(
+    () =>
+      cuts.map((c) =>
+        c.keep === 'low'
+          ? new Plane(new Vector3(0, 0, -1), c.z) // 保留 z ≤ c.z
+          : new Plane(new Vector3(0, 0, 1), -c.z), // 保留 z ≥ c.z
+      ),
+    [cuts],
+  )
+  const key = cuts.map((c) => `${c.keep}:${c.z.toFixed(4)}`).join('|')
+
+  useEffect(() => {
+    gl.localClippingEnabled = true
+  }, [gl])
+
+  // 资产是异步加载的（Suspense），所以持续扫描；每 8 帧一次，开销可忽略
+  const tick = useRef(0)
+  useFrame(() => {
+    tick.current = (tick.current + 1) % 8
+    if (tick.current !== 0) return
+    const root = ref.current
+    if (!root) return
+    root.traverse((o) => {
+      const mesh = o as Mesh
+      if (!(mesh as unknown as { isMesh?: boolean }).isMesh || !mesh.material) return
+      const apply = (m: Material): Material => {
+        if ((m as Material & { userData: { spliceKey?: string } }).userData.spliceKey === key) return m
+        const c = m.clone() as Material & { userData: { spliceKey?: string } }
+        c.clippingPlanes = planes
+        c.clipShadows = true
+        c.userData.spliceKey = key
+        return c
+      }
+      if (Array.isArray(mesh.material)) {
+        mesh.material = mesh.material.map(apply)
+      } else {
+        mesh.material = apply(mesh.material)
+      }
+    })
+  })
+
+  return <group ref={ref}>{children}</group>
+}
+
 const PillarGrid = memo(
   function PillarGrid({
     b,
@@ -1758,6 +1979,21 @@ const PillarGrid = memo(
     }
     return out
   }, [pillars])
+  /** 垂花柱（资产版）：数据层 dim.z=0、location.z=柱顶标高 */
+  const hangers = useMemo<HangingItem[]>(
+    () =>
+      pillars
+        .filter((it) => it.type === 'chuihua')
+        .map((it, i) => ({
+          key: `hp${i}`,
+          x: it.location[0],
+          y: it.location[1],
+          top: it.location[2],
+          pd: it.dimensions[0],
+          headDrop: hangingHeadDrop(b, it.dimensions[0]),
+        })),
+    [pillars],
+  )
   const pickedSet = useMemo(() => new Set(picked ?? []), [picked])
   const marked = useMemo(() => bodies.filter((it) => pickedSet.has(it.id)), [bodies, pickedSet])
   return (
@@ -1770,6 +2006,11 @@ const PillarGrid = memo(
       {bodies.length > 0 && (
         <Suspense fallback={<ProceduralBodies items={bodies} />}>
           <PillarBodies items={bodies} onPick={onPick} />
+        </Suspense>
+      )}
+      {hangers.length > 0 && (
+        <Suspense fallback={null}>
+          <HangingPillars items={hangers} />
         </Suspense>
       )}
       {/* 点选高亮：柱脚 + 柱顶各一圈黄环（比套一层筒更醒目，也不遮柱身贴图） */}
@@ -1802,15 +2043,8 @@ const PillarGrid = memo(
             </mesh>
           )
         }
-        if (it.type === 'chuihua') {
-          // dim.z=0：资产由 GN 生成，这里画一段短柱示意（顶部原点在 L.z）
-          return (
-            <mesh key={`ch${i}`} position={up(L[0], L[1], L[2] - b.pillar_height / 2)}>
-              <cylinderGeometry args={[D[0] / 2, D[0] / 2, b.pillar_height, 12]} />
-              <meshStandardMaterial color="#a8321f" roughness={0.8} />
-            </mesh>
-          )
-        }
+        // 垂花柱：由 HangingPillars（资产）渲染
+        if (it.type === 'chuihua') return null
         // 普通柱：由 PillarBodies（资产）渲染，带红漆贴图与柱头彩画
         return null
       })}
@@ -2619,6 +2853,8 @@ export function Stage({
     [b, grid, b.combo_type],
   )
   const list = instances?.length ? instances : solo
+  /** 勾连搭裁剪面（组合才有；单体返回 [null]） */
+  const cuts = useMemo(() => computeSpliceCuts(list), [list])
 
   /** 组合建筑包围盒 → 相机位置 / 观察点，避免抱厦、楼阁跑到画面外 */
   const view = useMemo(() => {
@@ -2685,6 +2921,8 @@ export function Stage({
         <BuildingInstanceView
           key={inst.id}
           inst={inst}
+          cut={cuts[i] ?? null}
+          order={i}
           // 组合建筑有多套柱网，柱位 ID 无法跨实例消歧 → 只在单体下开放点选
           onPickPillar={list.length === 1 && i === 0 ? onPickPillar : undefined}
           picked={list.length === 1 && i === 0 ? picked : undefined}
