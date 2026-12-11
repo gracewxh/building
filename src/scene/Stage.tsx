@@ -12,7 +12,7 @@ import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, type Mesh } from 'three'
+import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, RepeatWrapping, type Material, type Texture, type Mesh } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -489,6 +489,37 @@ const SOLID_URLS: Record<string, string> = {
 }
 for (const u of Object.values(SOLID_URLS)) useGLTF.preload(u)
 
+/**
+ * 长轴横幅彩画贴图的 UV 平铺（docs/42）。
+ * 根因：ACA 源码把檩/枋按开间切段、每段 UV 铺满一间，龙纹密度恒定；
+ * 资产化后一根 GLB 被 scale 到整栋长度，一张图被横向拉伸 N 倍。
+ * 修法：识别「宽高比>3 的横幅贴图」（Paint.Fang.XL/M、Pingban-Fang.Dragon），
+ * 按实例长度/资产基准长度设置 repeat.x，纹理改 RepeatWrapping；
+ * 端面坐龙（≈1:1）与椽头彩画不在此列，保持原样。
+ * 只 clone 需要平铺的材质/贴图（数量少：檩+枋几十件），避免全局污染。
+ */
+const LONG_BANNER_RATIO = 3
+function tileLongAxisTexture(obj: Object3D, repeatX: number) {
+  if (!isFinite(repeatX) || Math.abs(repeatX - 1) < 1e-4) return
+  obj.traverse((o) => {
+    const mesh = o as unknown as Mesh
+    if (!mesh.isMesh || !mesh.material) return
+    const cloneMat = (mat: Material): Material => {
+      const tex = (mat as unknown as { map?: { image?: { width?: number; height?: number } } }).map as Texture | undefined
+      const img = tex?.image as { width?: number; height?: number } | undefined
+      if (!tex || !img?.width || !img?.height || img.width / img.height <= LONG_BANNER_RATIO) return mat
+      const m = mat.clone()
+      const t = tex.clone()
+      t.wrapS = RepeatWrapping
+      t.repeat.set(repeatX, 1)
+      t.needsUpdate = true
+      ;(m as unknown as { map: Texture }).map = t
+      return m
+    }
+    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(cloneMat) : cloneMat(mesh.material)
+  })
+}
+
 /** 加载单元件资产模板（clone 前统一设置阴影/单面材质） */
 function useSolidAsset(key: string): Object3D | null {
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -524,7 +555,10 @@ const SolidAsset = memo(function SolidAsset({
     if (!tpl) return null
     const o = tpl.clone(true)
     const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.purlin
-    o.scale.set(dim[0] / base[0], dim[1] / base[1], dim[2] / base[2])
+    const scaleX = dim[0] / base[0]
+    o.scale.set(scaleX, dim[1] / base[1], dim[2] / base[2])
+    // 长轴彩画按「每资产基准长度一幅」平铺，抵消 scale.x 的横向拉伸
+    tileLongAxisTexture(o, scaleX)
     o.quaternion.copy(instanceQuaternion(rotation))
     if (extraRotY) o.quaternion.premultiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), extraRotY))
     return o
