@@ -45,6 +45,7 @@ const ROOF_NAME: Record<number, string> = {
   6: '悬山卷棚',
   7: '硬山卷棚',
   8: '歇山卷棚顶',
+  9: '平坐',
 }
 
 export default function App() {

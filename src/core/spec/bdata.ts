@@ -67,9 +67,9 @@ export const ROOF_STYLE = {
   YINGSHAN_JUANPENG: 7, // ROOF_YINGSHAN_JUANPENG 硬山卷棚
   XIESHAN_JUANPENG: 8, // ROOF_XIESHAN_JUANPENG 歇山卷棚
   /**
-   * 9 = 源码 `ROOF_BALCONY` 平坐：楼阁腰部的平台层（柱网 + 斗栱出梢 + 楼板栏杆），
-   * 不是独立屋顶。源码 build.py 另走 buildBalcony.py，本工程目前只复刻了
-   * 「斗栱出梢按四坡」与「梁架按庑殿跳过山面」两条，楼板/栏杆未建。
+   * 9 = 源码 `ROOF_BALCONY` 平坐：楼阁腰部的平台层（柱网 + 平坐斗栱 + 楼板 + 栏杆），
+   * 不是独立屋顶。源码 build.py 另走 buildBalcony.py，本工程已复刻楼板 / 挂檐板 /
+   * 地栿 / 栏杆（`spec/balcony.ts`，栏杆 24/24 副与 golden 对账，见 docs/51）。
    */
   BALCONY: 9,
 } as const

@@ -20,6 +20,11 @@ import {
   getDgFangData,
   getBeamData,
   getUpperFrameData,
+  getPingzuoData,
+  getEfangData,
+  getBawangquanData,
+  getJinfangData,
+  getQuetiData,
   roofOrigin,
   resolveDougong,
   purlinStepCount,
@@ -69,6 +74,11 @@ const targets: [string, (b: BData) => unknown][] = [
   ['getDgFangData', (b) => getDgFangData(b)],
   ['getBeamData', (b) => getBeamData(b)],
   ['getUpperFrameData', (b) => getUpperFrameData(b)],
+  ['getPingzuoData', (b) => getPingzuoData(b)],
+  ['getEfangData', (b) => getEfangData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
+  ['getBawangquanData', (b) => getBawangquanData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
+  ['getJinfangData', (b) => getJinfangData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
+  ['getQuetiData', (b) => getQuetiData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getCornerRafterData', (b) => {
     const pts = getPurlinPos(b)
     const base = getRafterData(b, pts)

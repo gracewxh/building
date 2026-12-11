@@ -34,6 +34,9 @@ import {
   getJinfangData,
   getBawangquanData,
   getQuetiData,
+  getPingzuoData,
+  type PingzuoBox,
+  type RailingRun,
   quetiNodeName,
   type QuetiItem,
   getUpperFrameData,
@@ -133,11 +136,17 @@ function BuildingInstanceView({
    * 这里按 combo_type 裁掉上部结构。
    */
   const isTerrace = inst.b.combo_type === 'combo_terrace'
+  /**
+   * 平坐层（`combo_pingzuo` / `roof_style=9`）没有自己的台明：
+   * 源码里它的 `is_showPlatform = false`，楼板就是平坐的地面（buildBalcony）。
+   */
+  const isPingzuo = inst.b.roof_style === 9
+  const noPlatform = inst.b.combo_type === 'combo_pingzuo' || inst.b.is_showPlatform === false
   return (
     <group position={up(...inst.location)} quaternion={q}>
-      <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />
+      {!noPlatform && <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} />}
       {/* 踏跺：台明外沿的台阶（buildPlatform.py:276-700，见 docs/33） */}
-      <Steps b={inst.b} netX={inst.netX} netY={inst.netY} />
+      {!noPlatform && <Steps b={inst.b} netX={inst.netX} netY={inst.netY} />}
       {!isTerrace && (
       <>
       {/*
@@ -172,10 +181,17 @@ function BuildingInstanceView({
         <DougongLayer b={inst.b} />
       </group>
       <group position={[0, roofOrigin(inst.b), 0]}>
-        <PurlinSolid b={inst.b} />
-        <RafterSkeleton b={inst.b} />
-        <UpperFrame b={inst.b} />
-        <Beams b={inst.b} />
+        {isPingzuo ? (
+          /* 平坐：楼板 + 挂檐板 + 地栿 + 栏杆，无檩椽梁架 */
+          <Pingzuo b={inst.b} />
+        ) : (
+          <>
+            <PurlinSolid b={inst.b} />
+            <RafterSkeleton b={inst.b} />
+            <UpperFrame b={inst.b} />
+            <Beams b={inst.b} />
+          </>
+        )}
       </group>
       </>
       )}
@@ -370,6 +386,123 @@ const TaimingPlatform = memo(
     prev.netX === next.netX &&
     prev.netY === next.netY,
 )
+
+/**
+ * 平坐（roof_style = 9）—— 楼阁腰部的平台层
+ *
+ * 源码 `buildBalcony.py`：楼板 + 挂檐板 + 地栿，楼上再做一圈栏杆。
+ * 数据在 `spec/balcony.ts`（栏杆数据 24/24 副与 golden 对账命中，见 docs/51），
+ * 这里只做装配与上色。
+ *
+ * 颜色分工（对应源码材质）：
+ *   楼板   `PlatformFloor` 方砖 → 灰米
+ *   挂檐板 `GuayanBan` 木板   → 木褐
+ *   地栿 / 望柱 / 扶手 / 折柱 / 枋 `Paint` 红漆
+ *   牙子 / 绦环板 木本色
+ */
+const PINGZUO_COLOR: Record<string, string> = {
+  floor: '#d3cab8',
+  eave_fb: '#8a6446',
+  eave_lr: '#8a6446',
+  difu_fb: '#9c4030',
+  difu_lr: '#9c4030',
+}
+const RAILING_RED = '#9c4030'
+const RAILING_WOOD = '#c8a06a'
+/** 净瓶：源码用 `railing_vase` 资产（瓶形），这里按细圆柱近似 */
+const VASE_RADIUS = 0.022
+
+const Pingzuo = memo(
+  function Pingzuo({ b }: { b: BData }) {
+    const data = useFieldMemo(b, getPingzuoData, SPEC_DEPS.getPingzuoData)
+
+    const boxes = useMemo(
+      () =>
+        data.boxes.map((it: PingzuoBox) => ({
+          key: `${it.kind}-${it.loc.map((v) => v.toFixed(3)).join(',')}`,
+          loc: it.loc,
+          dim: it.dim,
+          color: PINGZUO_COLOR[it.kind] ?? '#b9ab92',
+        })),
+      [data.boxes],
+    )
+
+    return (
+      <group>
+        {boxes.map((box) => (
+          <mesh key={box.key} position={up(box.loc[0], box.loc[1], box.loc[2])} castShadow receiveShadow>
+            <boxGeometry args={[box.dim[0], box.dim[2], box.dim[1]]} />
+            <meshStandardMaterial color={box.color} roughness={0.92} />
+          </mesh>
+        ))}
+        {data.railings.map((run: RailingRun) => (
+          <RailingRunView key={`rail.${run.id}`} run={run} />
+        ))}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getPingzuoData),
+)
+
+/** 一副栏杆：局部坐标系 +X 沿栏杆长度，原点在楼板面 */
+const RailingRunView = memo(function RailingRunView({ run }: { run: RailingRun }) {
+  const items = useMemo(() => {
+    const out: { key: string; loc: [number, number, number]; dim: [number, number, number]; color: string }[] = []
+    const red = RAILING_RED
+    const wood = RAILING_WOOD
+    for (const p of run.parts) {
+      const color =
+        p.type === 'yazi' || p.type === 'taohuan' ? wood : p.type === 'jingping' ? '#b0503a' : red
+      if (p.loc) {
+        out.push({
+          key: `${p.type}.${out.length}`,
+          loc: p.loc,
+          dim: p.dim ?? [0.05, 0.05, p.vaseH ?? 0.3],
+          color,
+        })
+      } else if (p.locFirst && p.count && p.offsetX) {
+        for (let n = 0; n < p.count; n++) {
+          out.push({
+            key: `${p.type}.${n}`,
+            loc: [p.locFirst[0] + n * p.offsetX, p.locFirst[1], p.locFirst[2]],
+            dim: p.dim ?? [0.05, 0.05, p.vaseH ?? 0.3],
+            color,
+          })
+        }
+      }
+    }
+    return out
+  }, [run])
+
+  // 净瓶单独用圆柱，别的一律方盒
+  const vaseDims = useMemo(() => {
+    const z = new Set<number>()
+    for (const p of run.parts) if (p.type === 'jingping' && p.vaseH != null) z.add(p.vaseH)
+    return z
+  }, [run])
+
+  return (
+    <group position={up(...run.location)} rotation={[0, -run.rotation[2], 0]}>
+      {items.map((it) => {
+        const isVase = it.key.startsWith('jingping') && vaseDims.size > 0
+        if (isVase) {
+          return (
+            <mesh key={it.key} position={up(...it.loc)} castShadow>
+              <cylinderGeometry args={[VASE_RADIUS, VASE_RADIUS * 1.35, it.dim[2], 10]} />
+              <meshStandardMaterial color={it.color} roughness={0.85} />
+            </mesh>
+          )
+        }
+        return (
+          <mesh key={it.key} position={up(...it.loc)} castShadow receiveShadow>
+            <boxGeometry args={[it.dim[0], it.dim[2], it.dim[1]]} />
+            <meshStandardMaterial color={it.color} roughness={0.9} />
+          </mesh>
+        )
+      })}
+    </group>
+  )
+})
 
 /** 踏跺石材：比阶条石略暖，与方砖缦地区分 */
 const STEP_STONE = '#cdc4b0'
@@ -852,6 +985,13 @@ type DgAssetKind = 'corner' | 'pillar' | 'fillgap'
  * 留这个集合是安全阀：万一某档文件缺失，回退到 style 2 而不是让整个 Canvas 进 error。
  */
 const DG_STYLE_EXPORTED = new Set<number>([0, 1, 2, 3, 4, 5])
+
+/** 平坐档已导出的资产（`balcony-*.glb`，见 scripts/blender/export-dougong.py） */
+const DG_BALCONY_EXPORTED: Record<DgAssetKind, Set<number>> = {
+  corner: new Set<number>(), // 资产库没有「角科.平坐」，平坐四角不摆斗栱
+  pillar: new Set<number>([0, 1, 2, 3, 4, 5]),
+  fillgap: new Set<number>([1, 2, 3, 4, 5]),
+}
 const dgStyleOf = (style: number) => (DG_STYLE_EXPORTED.has(style) ? style : 2)
 
 /**
@@ -861,8 +1001,22 @@ const dgStyleOf = (style: number) => (DG_STYLE_EXPORTED.has(style) ? style : 2)
  * 因此把根节点 position 归零即可得到「柱心 / 正心 / 底面」为原点的标准斗栱，
  * 直接落到柱位，不需要 Box3 求中心（那样反而会把正心对到几何中心，偏半跳）。
  */
-function useDgTemplate(kind: DgAssetKind, style: number) {
-  const { scene } = useGLTF(`/models/dg/${kind}-${style}.glb`)
+function useDgTemplate(kind: DgAssetKind, style: number, balcony = false) {
+  /**
+   * 平坐斗栱是**另一套资产**（源码 `dg_balcony_pillar_source` /
+   * `dg_balcony_fillgap_source`，对象名 `单翘单昂.平坐` / `单翘单昂.平身科.平坐`），
+   * 比屋面那套矮一层 —— 平坐楼板正压在它顶上，用屋面资产会戳穿楼板。
+   * 资产库里没有「角科.平坐」：源码 `dg_balcony_corner_source` 为空时
+   * `__addCorner` 直接 return None，所以平坐四角本来就不摆斗栱。
+   */
+  /**
+   * 平坐资产只导出了「柱头科（6 档）」和「平身科（1~5 档）」：
+   * 一斗三升没有平坐平身科（资产库缺 `一斗三升.平身科.平坐`），
+   * 回退用屋面那档 —— 一斗三升本来就矮，不会戳穿楼板。
+   */
+  const hasBalcony = balcony && DG_BALCONY_EXPORTED[kind].has(style)
+  const url = `/models/dg/${hasBalcony ? 'balcony-' : ''}${kind}-${style}.glb`
+  const { scene } = useGLTF(url)
   return useMemo(() => {
     const obj = scene.clone(true)
     const root = obj.children[0] as Object3D | undefined
@@ -914,6 +1068,7 @@ function DgKindLayer({
   items,
   scale,
   baseZ,
+  balcony = false,
 }: {
   kind: DgAssetKind
   style: number
@@ -921,21 +1076,23 @@ function DgKindLayer({
   scale: [number, number, number]
   /** 斗栱底面相对柱顶：有平板枋时 = 2 DK */
   baseZ: number
+  /** 平坐档（roof_style=9）用 `balcony-*.glb` 那套矮斗栱 */
+  balcony?: boolean
 }) {
-  const tpl = useDgTemplate(kind, style)
+  const tpl = useDgTemplate(kind, style, balcony)
   const s = scale[0] // dg_scale 是等比缩放（源码 copyObject(scale=dg_scale)）
   const clones = useMemo(
     () =>
       items.map((it) => {
         const o = tpl.clone(true)
         // 柱头科的挑尖梁长度随建筑变：按每朵的 tail 拉梁尾（其余营照旧）
-        if (kind === 'pillar') stretchTiaojian(o, it.tail, s)
+        if (kind === 'pillar' && !balcony) stretchTiaojian(o, it.tail, s)
         return o
       }),
     // ⚠️ 不能只依赖 items.length：切屋顶形式时柱头科支数可能不变，
     // 但朝向 / tail（廊间 vs 通檐、前后檐 vs 两山）会变（如 悬山→庑殿 多出两山柱头科），
     // 挑尖梁要按新的 tail 重新拉伸，所以必须依赖 items 本身。
-    [tpl, items, kind, s],
+    [tpl, items, kind, s, balcony],
   )
   /**
    * 朝向一律**按位置重算**，不用 placement 的 rz。
@@ -1429,8 +1586,19 @@ const DougongLayer = memo(
     const L = useFieldMemo(b, getDougongLayout, SPEC_DEPS.getDougongLayout)
     const F = useFieldMemo(b, getDgFangData, SPEC_DEPS.getDgFangData)
     const style = dgStyleOf(b.dg_style)
+    /**
+     * 平坐（rs=9）的斗栱在源码里是**专用资产**（`dg_balcony_corner/pillar/fillgap`），
+     * 比屋面斗栱矮一层；本工程只有屋面那套，直接复用会让顶层两件枋
+     * （井口枋 / 正心枋.上）比楼板面高 1DK、从楼板上戳出来。
+     * 这里按「顶面高于楼板面的一律不画」收口 —— 平坐枋本来就止于楼板。
+     */
+    const deckTopRel =
+      b.roof_style === 9 ? roofOrigin(b) + 2 * b.DK - (b.platform_height + b.pillar_height) : Infinity
+    const fangItems = F.items.filter((it) => it.z + it.h / 2 <= deckTopRel + 1e-6)
     const byKind = (k: DgAssetKind) => L.items.filter((i) => i.kind === k)
-    const corner = byKind('corner')
+    /** 平坐：`dg_balcony_*` 只有柱头科与平身科，四角不摆斗栱（源码 return None） */
+    const balcony = b.roof_style === 9
+    const corner = balcony ? [] : byKind('corner')
     const pillar = byKind('pillar')
     const fillgap = byKind('fillgap')
     if (!L.items.length && !L.pingbanfang.length) return null
@@ -1448,15 +1616,29 @@ const DougongLayer = memo(
             只剩斗栱本体；梁由梁架层 `core/spec/beam.ts` 按建筑现算。
           */}
           {pillar.length > 0 && (
-            <DgKindLayer kind="pillar" style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
+            <DgKindLayer
+              kind="pillar"
+              style={style}
+              items={pillar}
+              scale={b.dg_scale}
+              baseZ={L.baseZ}
+              balcony={balcony}
+            />
           )}
           {fillgap.length > 0 && (
-            <DgKindLayer kind="fillgap" style={style} items={fillgap} scale={b.dg_scale} baseZ={L.baseZ} />
+            <DgKindLayer
+              kind="fillgap"
+              style={style}
+              items={fillgap}
+              scale={b.dg_scale}
+              baseZ={L.baseZ}
+              balcony={balcony}
+            />
           )}
         </Suspense>
         {/* 枋子夹在斗栱之间，把散落的朵连成整体 */}
         <DgFangs
-          items={F.items}
+          items={fangItems}
           dgGap={layoutGap(b)}
           smallBoard={resolveDougong(b).extend <= 1e-9}
         />
@@ -1467,7 +1649,7 @@ const DougongLayer = memo(
     bEqual(
       a.b,
       b.b,
-      mergeDeps(SPEC_DEPS.getDougongLayout, SPEC_DEPS.getDgFangData, ['dg_scale', 'dg_style']),
+      mergeDeps(SPEC_DEPS.getDougongLayout, SPEC_DEPS.getDgFangData, ['dg_scale', 'dg_style', 'roof_style']),
     ),
 )
 

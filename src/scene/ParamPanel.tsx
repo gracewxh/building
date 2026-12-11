@@ -136,6 +136,7 @@ const GROUPS: Group[] = [
       {
         key: 'roof_style',
         label: '屋顶形式',
+        note: '「平坐」是楼阁的平台层：需开斗栱且出跳 > 0，无檩椽瓦面',
         options: [
           { v: 1, label: '庑殿' },
           { v: 2, label: '歇山' },
@@ -145,9 +146,9 @@ const GROUPS: Group[] = [
           { v: 6, label: '悬山卷棚' },
           { v: 7, label: '硬山卷棚' },
           { v: 8, label: '歇山卷棚顶' },
-          // 9 = 平坐（ROOF_BALCONY）暂无选项：它不是一个屋顶，而是楼阁腰部的平台层
-          // （源码走 buildBalcony.py：平坐楼板 + 平坐斗栱 + 栏杆），本工程未建，
-          // 选进去只会退化成默认屋面 + 山面斗栱错位，故不暴露。见 docs/50。
+          // 9 = 平坐（ROOF_BALCONY）：不是屋顶，而是楼阁腰部的平台层
+          // （buildBalcony.py：楼板 + 挂檐板 + 地栿 + 栏杆），见 docs/51。
+          { v: 9, label: '平坐' },
         ],
       },
     ],

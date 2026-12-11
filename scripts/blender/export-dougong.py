@@ -23,7 +23,12 @@ blend, index_path, out_dir = argv[0], argv[1], argv[2]
 
 # 与 src/core/spec/dougong.ts 的 DOUGONG_TABLE 顺序严格一致
 NAMES = ['一斗三升', '斗口单昂', '单翘单昂', '斗口重昂', '单翘重昂', '宋-四铺作']
-GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner', 'dg_pillar_': 'pillar'}
+GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner', 'dg_pillar_': 'pillar',
+          # 平坐专用斗栱（比屋面那套矮一层，源码 roof_style=9 时替换 dg_*_source）。
+          # 资产库里没有「角科.平坐」——源码 `dg_balcony_corner_source` 为空时
+          # `__addCorner` 直接 return None，平坐四角本来就不摆斗栱。
+          'dg_balcony_fillgap_': 'balcony-fillgap',
+          'dg_balcony_pillar_': 'balcony-pillar'}
 
 with open(index_path, encoding='utf-8') as f:
     assets = json.load(f)['assets']
@@ -82,7 +87,7 @@ for kind, style, obj_name in sorted(jobs, key=lambda j: (j[0], j[1])):
     # 做法跟源码的 GN 一致 —— 导出时把 Length 钉在资产的原始长度 1.6，
     # 运行时按每朵的 tail 把**梁尾那圈顶点**沿进深推到目标位置（见 Stage.tsx）。
     gn_len = None
-    if kind == 'pillar':
+    if kind in ('pillar', 'balcony-pillar'):
         gn = obj.modifiers.get('dgPillarGN')
         if gn is not None and gn.node_group is not None:
             gn.node_group = gn.node_group.copy()

@@ -25,6 +25,7 @@
  *   ✅ step      踏跺（台阶 / 垂带 / 象眼石），尺寸链来自 buildPlatform.py（docs/33）
  */
 
+export * from './balcony'
 export * from './bdata'
 export * from './combo'
 export * from './deps'
