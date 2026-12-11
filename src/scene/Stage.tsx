@@ -1335,6 +1335,25 @@ function rafterSectionOf(it: RafterItem, dk: number): RafterSection {
   return { round: false, radius: 0, section: [d1, d2] }
 }
 
+/**
+ * 把 RafterItem.vectors（相对 location 的局部点，已套 setOrigin/changeOriginRotation）
+ * 按 rotation=[0,ry,rz]（rx=0）还原到世界坐标。R = Rz·Ry。
+ * 翼角飞椽与仔角梁共用这套还原。
+ */
+function vectorsToWorld(it: RafterItem): Triple3[] {
+  const ry = it.rotation[1], rz = it.rotation[2]
+  const cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz)
+  const Xc: Triple3 = [cz * cy, sz * cy, -sy]
+  const Yc: Triple3 = [-sz, cz, 0]
+  const Zc: Triple3 = [cz * sy, sz * sy, cy]
+  const o = it.location
+  return (it.vectors ?? []).map((v): Triple3 => [
+    o[0] + Xc[0] * v[0] + Yc[0] * v[1] + Zc[0] * v[2],
+    o[1] + Xc[1] * v[0] + Yc[1] * v[1] + Zc[1] * v[2],
+    o[2] + Xc[2] * v[0] + Yc[2] * v[1] + Zc[2] * v[2],
+  ])
+}
+
 /** 单根椽件实体：按折线逐段生成圆柱（圆椽）或方柱（方木） */
 const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid }) {
   const parts: React.ReactNode[] = []
@@ -1416,18 +1435,7 @@ const RafterSkeleton = memo(
          * 与 custom 曲线的绝对坐标不同。用 rotation=[0,ry,rz] 变换到世界后再做镜像。
          */
         if (it.type === 'corner_flyrafter' && it.vectors?.length) {
-          const ry = it.rotation[1], rz = it.rotation[2]
-          const cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz)
-          // R=Rz·Ry 的三列（rx=0）
-          const Xc: Triple3 = [cz * cy, sz * cy, -sy]
-          const Yc: Triple3 = [-sz, cz, 0]
-          const Zc: Triple3 = [cz * sy, sz * sy, cy]
-          const org = it.location
-          const world: Triple3[] = it.vectors.map((v): Triple3 => [
-            org[0] + Xc[0] * v[0] + Yc[0] * v[1] + Zc[0] * v[2],
-            org[1] + Xc[1] * v[0] + Yc[1] * v[1] + Zc[1] * v[2],
-            org[2] + Xc[2] * v[0] + Yc[2] * v[1] + Zc[2] * v[2],
-          ])
+          const world = vectorsToWorld(it)
           const dg = diagSpec(it)
           const forms: Triple3[][] = [world]
           if (dg) forms.push(world.map((p) => diagMirrorPoint(p, dg.c, dg.phi)))
@@ -1436,6 +1444,23 @@ const RafterSkeleton = memo(
               for (const sy2 of it.mirror_axis?.[1] ? [1, -1] : [1]) {
                 solids.push({ pts: form.map((p) => up(p[0] * sx, p[1] * sy2, p[2])), color: st.color, shape })
               }
+            }
+          }
+          continue
+        }
+
+        /**
+         * 仔角梁（jiaoliang_child）：7 控制点挤出的弯曲变截面梁。
+         * vectors 顺序 [v1尾, v2身底, v3身顶, v4腰, v5翘头, v6翘头顶]，
+         * 主轴取 v2→v1→v4→v5（梁尾→梁身→腰→翘头端），断面用 dim[1]×dim[2]。
+         * 首版误按 dimensions[0]=0.98 画成孤立短柱（真实跨度 6.2m），此处改折线实体。
+         */
+        if (it.type === 'jiaoliang_child' && it.vectors?.length === 6) {
+          const w = vectorsToWorld(it)
+          const spine: Triple3[] = [w[1], w[0], w[3], w[4]]
+          for (const sx of it.mirror_axis?.[0] ? [1, -1] : [1]) {
+            for (const sy of it.mirror_axis?.[1] ? [1, -1] : [1]) {
+              solids.push({ pts: spine.map((p) => up(p[0] * sx, p[1] * sy, p[2])), color: st.color, shape })
             }
           }
           continue
