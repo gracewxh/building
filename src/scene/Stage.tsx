@@ -1429,8 +1429,10 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
     if (len < 1e-6) continue
     const mid = a.clone().add(b).multiplyScalar(0.5)
     if (s.assetKey && tpl) {
-      // 资产长轴 glTF X → 对齐到段方向 dir；断面按 golden dim 缩放
-      const o = placeSolidSegment(tpl, s.assetKey, mid, dir, len, s.shape.section)
+      // 资产长轴 glTF X → 对齐到段方向 dir；断面按 golden dim 缩放。
+      // 飞椽资产的回纹彩画只做在 X=-1 端（椽头），而 dir 指向檐外椽头，
+      // 若直接 +X→dir 会把彩画端翻进屋内，故对飞椽取反对齐轴。
+      const o = placeSolidSegment(tpl, s.assetKey, mid, dir, len, s.shape.section, s.assetKey === 'flyrafter')
       parts.push(<primitive key={i} object={o} />)
       continue
     }
@@ -1463,12 +1465,15 @@ function placeSolidSegment(
   dir: Vector3,
   len: number,
   section: [number, number],
+  reverseAxis = false,
 ): Object3D {
   const o = tpl.clone(true)
   const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.rafter
   // 资产断面 Y/Z 对应 section[0]/[1]；长轴 X 缩放到 len
   o.scale.set(len / base[0], section[0] / base[1], section[1] / base[2])
-  o.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), dir.clone().normalize())
+  // reverseAxis：把 glTF −X 端（飞椽彩画椽头）对齐到 dir 指向的檐外端
+  const axis = reverseAxis ? dir.clone().negate() : dir.clone()
+  o.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), axis.normalize())
   o.position.copy(mid)
   return o
 }
@@ -1530,7 +1535,8 @@ const RafterSkeleton = memo(
           for (const form of forms) {
             for (const sx of it.mirror_axis?.[0] ? [1, -1] : [1]) {
               for (const sy2 of it.mirror_axis?.[1] ? [1, -1] : [1]) {
-                solids.push({ pts: form.map((p) => up(p[0] * sx, p[1] * sy2, p[2])), color: st.color, shape })
+                // 翼角飞椽同样走 Blender 飞椽资产（回纹椽头彩画）；正身檐椽资产由 rafter 承担。
+                solids.push({ pts: form.map((p) => up(p[0] * sx, p[1] * sy2, p[2])), color: st.color, shape, assetKey: 'flyrafter' })
               }
             }
           }
