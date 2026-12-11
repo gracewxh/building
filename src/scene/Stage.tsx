@@ -1576,7 +1576,17 @@ function placeSolidSegment(
   o.scale.set(len / base[0], section[0] / base[1], section[1] / base[2])
   // reverseAxis：把 glTF −X 端（飞椽彩画椽头）对齐到 dir 指向的檐外端
   const axis = reverseAxis ? dir.clone().negate() : dir.clone()
-  o.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), axis.normalize())
+  // 显式正交基：长轴 X=axis，断面“高”轴(glTF Y)尽量朝世界竖直，
+  // 避免 setFromUnitVectors 在斜向(有坡度)椽上产生任意 roll，使方椽断面变成菱形(用户反馈)。
+  // 断面上“高”取 section 较大者所对应的资产轴（飞椽 1×1 无差，取 glTF Y 朝竖直）。
+  const t = axis.clone().normalize()
+  const up = new Vector3(0, 1, 0)
+  let ey = up.clone().addScaledVector(t, -up.dot(t))
+  if (ey.lengthSq() < 1e-8) ey = new Vector3(0, 0, 1).addScaledVector(t, -t.z)
+  ey.normalize()
+  const ez = new Vector3().crossVectors(t, ey).normalize()
+  // glTF X→t, Y→ey(竖直), Z→ez
+  o.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(t, ey, ez))
   o.position.copy(mid)
   return o
 }
@@ -1589,7 +1599,14 @@ const RafterSkeleton = memo(
     // 翼角椽在 pyd 里由 `dataRafterCorner.getCornerRafterData` 单独返回，不在 getRafterData 里
     const items = useFieldMemo(
       b,
-      (bb) => [...base, ...getCornerRafterData(bb, pts, base)],
+      (bb) => {
+        // 歇山的山花补齐檐椽(rafter_tympanum) 是 FB 檐椽的复制品：数据层 location/dimensions
+        // 与正身檐椽逐位相同，源码(buildRoof.py:270-306)靠 bisect 裁剪 + 独立"山花层"错开，
+        // 使其只补山花板外那一小段。渲染层不消费 bisect/分层，两份相同椽全长重叠 → z-fighting
+        // 闪烁（用户："只有歇山闪、像两根椽重合"）。FB 檐椽已铺满全长，跳过这份冗余补齐椽。
+        const main = base.filter((x) => x.type !== 'rafter_tympanum')
+        return [...main, ...getCornerRafterData(bb, pts, base)]
+      },
       SPEC_DEPS.getCornerRafterData,
       [pts, base],
     )
@@ -1745,10 +1762,12 @@ const RafterSkeleton = memo(
                     ])
                   }
                 }
-                // 圆椽 / 飞椽走 Blender 资产；方木（大连檐/里口木/由戗/角梁）保持程序化
+                // 圆椽 / 飞椽 / 老角梁走 Blender 资产；方木（大连檐/里口木/由戗）保持程序化。
+                // 仔角梁(jiaoliang_child)是变截面曲梁，资产的直梁套不上，仍用挤出实体。
                 let assetKey: string | undefined
                 if (it.type === 'rafter_fly') assetKey = 'flyrafter'
                 else if (it.type === 'rafter_yan' || it.type === 'rafter_hua' || it.type === 'rafter_ji' || it.type === 'corner_rafter') assetKey = 'rafter'
+                else if (it.type === 'jiaoliang') assetKey = 'cornerbeam'
                 for (const form of forms) {
                   solids.push({
                     pts: [

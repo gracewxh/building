@@ -81,6 +81,47 @@ def normalize_to_x(obj):
     for v, p in zip(mesh.vertices, pts):
         v.co = (p.x - ctr[0], p.y - ctr[1], p.z - ctr[2])
     mesh.update()
+
+    # 端面彩画片与椽身端面共面 → z-fighting 闪烁（用户反馈檐椽圆截面闪烁）。
+    # 源 blend 里 Paint.Rafter.Head/Head.Alt 等端面片的 X 与椽身端面同为 ±1，
+    # 完全共面且顶点共享。必须先拆顶点：复制端面 face、让它的顶点独立，
+    # 再沿 X 外移 EPS，使彩画片浮在端面前一点点而椽身不变。
+    half_x = max(abs(v.co.x) for v in mesh.vertices)
+    eps = 0.004 * max(1.0, half_x)
+    main_mat = max(range(len(mesh.materials)),
+                   key=lambda mi: sum(1 for p in mesh.polygons if p.material_index == mi)) if mesh.materials else -1
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.verts.ensure_lookup_table()
+    # 收集要外移的端面 face：（face, 符号）
+    end_faces = []
+    for f in bm.faces:
+        mi = f.material_index
+        if mi == main_mat or mi >= len(mesh.materials):
+            continue
+        xs = [v.co.x for v in f.verts]
+        sgn = 1 if sum(xs) >= 0 else -1
+        if all(sgn * x > half_x * 0.85 for x in xs):
+            end_faces.append((f, sgn))
+    moved = 0
+    for f, sgn in end_faces:
+        if not f.is_valid:
+            continue
+        # 复制 face 几何（连同顶点），得到独立副本；删除原 face，
+        # 然后把副本顶点沿 X 外移——椽身原顶点不受影响。
+        dup = bmesh.ops.duplicate(bm, geom=[f] + list(f.edges) + list(f.verts))
+        dup_faces = [g for g in dup['geom'] if isinstance(g, bmesh.types.BMFace)]
+        dup_verts = [g for g in dup['geom'] if isinstance(g, bmesh.types.BMVert)]
+        bmesh.ops.delete(bm, geom=[f], context='FACES')
+        for nv in dup_verts:
+            nv.co.x += sgn * eps
+        moved += 1
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    if moved:
+        print("  offset %d end-cap faces (verts split) by %.4f to avoid z-fighting" % (moved, eps))
     print("  normalize spans=%s longest=%d -> X" % (
         [round(s, 3) for s in spans], longest))
 
