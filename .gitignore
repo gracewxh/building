@@ -36,3 +36,7 @@ docs/render-*.png
 # ---- 保密 / 本地凭证 ----
 .env
 .env.local
+
+# Python 缓存
+__pycache__/
+*.pyc
