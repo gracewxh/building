@@ -70,8 +70,15 @@ export interface FangItem {
   fangLength: number
 }
 
-/** 4 坡顶（与 pillar.ts / dg-layout.ts 同口径） */
-const FOUR_SLOPE = new Set([1, 2, 5, 9])
+/**
+ * 4 坡顶 —— **按 `buildFloor.py` 的判据**：`(ROOF_LUDING, ROOF_WUDIAN, ROOF_XIESHAN,
+ * ROOF_XIESHAN_JUANPENG)` = {5, 1, 2, 8}。
+ *
+ * ⚠️ 别和 `dg-layout.FOUR_SLOPE`（{1,2,5,8,9}）混：那套是斗栱出梢的口径，含平坐 9；
+ * 而 buildFloor 里所有四坡判据都**不含 9**、且**含歇山卷棚 8**。写成 {1,2,5,9}
+ * 会让楼阁的平坐实例按四坡跳过山面金枋（楼阁A 少 2 条），歇山卷棚反而少做。
+ */
+const FOUR_SLOPE = new Set([1, 2, 5, 8])
 
 /**
  * 一条柱间的边。

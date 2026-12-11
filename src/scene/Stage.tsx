@@ -31,6 +31,7 @@ import {
   layoutGap,
   getBeamData,
   getEfangData,
+  getJinfangData,
   getBawangquanData,
   getQuetiData,
   quetiNodeName,
@@ -144,6 +145,8 @@ function BuildingInstanceView({
         */}
         <Suspense fallback={null}>
           <Fangs b={inst.b} />
+          {/* 金枋与额枋族同为柱脚系绝对高度，同层挂载 */}
+          <Jinfangs b={inst.b} />
           <Queti b={inst.b} />
           <Bawangquans b={inst.b} />
         </Suspense>
@@ -508,6 +511,13 @@ const SOLID_ASSET_DIM: Record<string, [number, number, number]> = {
   dg_board: [0.88, 0.416, 0.04],
   /** 栱垫板（小号，一斗三升用）：0.88 × 高 0.256 × 厚 0.04 */
   dg_board_s: [0.88, 0.256, 0.04],
+  /**
+   * 纯红漆方梁（金枋）：`Paint.Red`（Plastic007 红漆），长 2m 一根。
+   * 源码 `M_FANG_JIN` 在 paintStyle='0' 下就是 `mat_oilpaint`，
+   * `__paintMat` 对这类材质统一 `__setTileMat(CUBE, cubesize=2)` —— 每 2m 一幅。
+   * 所以 base 长取 2（= cubesize），`tileLongAxisTexture` 的 `len/2` 正好对上。
+   */
+  paint_red: [2, 1, 1],
 }
 
 /** 每个资产 key 对应的 GLB（含预加载） */
@@ -526,6 +536,7 @@ const SOLID_URLS: Record<string, string> = {
   dg_tiaoyan: '/models/solid/dg_tiaoyan.glb',
   dg_board: '/models/solid/dg_board.glb',
   dg_board_s: '/models/solid/dg_board_s.glb',
+  paint_red: '/models/solid/paint_red.glb',
 }
 for (const u of new Set(Object.values(SOLID_URLS))) useGLTF.preload(u)
 
@@ -1174,6 +1185,45 @@ const Fangs = memo(
     )
   },
   (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getEfangData),
+)
+
+/**
+ * 金枋（`getJinfangData`，buildFloor.py:551 `__buildJinFang`）
+ *
+ * 位置 = 较矮那根柱的柱顶 − HENGFANG_H/2（柱头），水平直梁，`location` 是**绝对坐标**。
+ * 尺寸 [长, 厚 3DK−0.01, 高 3.6DK−0.01]（源码注释：做小一圈以免与桁架的金枋打架）。
+ *
+ * 材质走 `paint_red`（`Paint.Red` 红漆）：源码 `mat.paint(obj, M_FANG_JIN)`，
+ * 在 paintStyle='0'（金龙和玺）下映射到 `mat_oilpaint`，**不是**彩画枋 ——
+ * 金枋在室内柱头、常被天花遮住，只上红漆。cube 投影每 2m 一幅（见资产注释）。
+ */
+const Jinfangs = memo(
+  function Jinfangs({ b }: { b: BData }) {
+    const g = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
+    const items = useFieldMemo(
+      b,
+      (bb) => getJinfangData(bb, g.netX, g.netY),
+      SPEC_DEPS.getJinfangData,
+      [g.netX, g.netY],
+    )
+    if (!items.length) return null
+    return (
+      <group>
+        {items.map((it) => (
+          <SolidAsset
+            key={`jinfang.${it.fangID}`}
+            assetKey="paint_red"
+            name={`jinfang.${it.fangID}`}
+            location={it.location}
+            // 数据 [长, 厚, 高] → 资产 [长, 高, 厚]
+            dim={[it.dimensions[0], it.dimensions[2], it.dimensions[1]]}
+            rotation={it.rotation}
+          />
+        ))}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getJinfangData),
 )
 
 const Beams = memo(
