@@ -111,8 +111,9 @@ const GROUPS: Group[] = [
     ],
     /**
      * 廊（源码 `data.py:680` 的 `use_hallway`「做廊步架」）。
-     * 原版只有「有/没有」，柱高上不区分哪一面——golden 的「前后廊」与「周围廊」
-     * 两样本内圈柱高完全相同。本层按用户要求做成逐面枚举，`周围廊` 走源码原逻辑。
+     * 原版只有「有/没有」，柱高上不区分哪一面——金柱圈托同一层金桁，必须同高
+     * （docs/34 的 golden 矩阵 + docs/45）。本层按用户要求做成逐面枚举，
+     * 「面」决定廊间构件（穿插枋/抱头梁）出在哪一边，柱高分档仍是檐柱圈/金柱圈。
      */
     selects: [
       {
@@ -262,8 +263,8 @@ export function ParamPanel({
     return b.y_rooms < 3
   }
   /**
-   * 廊的形态说明。源码不分面（`use_hallway` 一个布尔，内圈金柱全升），
-   * 这里的逐面档位是本层扩展（docs/34）。
+   * 廊的形态说明。柱高只有两档：外圈檐柱 / 内圈金柱（金柱托同一层金桁，必须同高）。
+   * `hallway_side` 的面只决定廊间构件（穿插枋/抱头梁）出在哪一边（docs/45）。
    */
   const hallNote = (() => {
     const hs = b.hallway_side
@@ -279,15 +280,22 @@ export function ParamPanel({
     } else if (b.y_rooms < 3) {
       return '当前进深 < 3 间，这一档不生效（没有金柱圈）'
     }
+    /** 2 坡（悬山/硬山/卷棚族）：山面是山墙，柱高上没有山面廊 */
+    const twoSlope = [3, 4, 6, 7, 8].includes(b.roof_style)
+    if (twoSlope && (hs === 'east_west' || hs === 'all')) {
+      return hs === 'east_west'
+        ? '两山廊：悬山/硬山山面是山墙，柱高按前后廊（山墙柱同金柱高），山面只加廊间枋'
+        : '周围廊：悬山/硬山只在前后出廊，山墙柱同金柱高'
+    }
     switch (hs) {
       case 'front':
-        return '前廊（南）：y=1 那排金柱升到金桁'
+        return '前廊（南）：南面出廊，檐柱圈只有前檐一排；内圈金柱升到金桁'
       case 'back':
-        return `后廊（北）：y=${b.y_rooms - 1} 那排金柱升到金桁`
+        return '后廊（北）：北面出廊，檐柱圈只有后檐一排；内圈金柱升到金桁'
       case 'front_back':
-        return '前后廊：南、北各一间，两排金柱升到金桁'
+        return '前后廊：南、北各一间，内圈金柱升到金桁'
       case 'east_west':
-        return '两山廊（左右）：x=1 与 x=末 两列金柱升到金桁'
+        return '两山廊（左右）：最外一圈檐柱环通，内圈金柱（x、y 都内圈）升到金桁'
       default:
         return b.x_rooms >= 3
           ? '周围廊：四面各一间，内圈金柱全部升到金桁'

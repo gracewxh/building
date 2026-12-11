@@ -22,6 +22,9 @@
  *        h += (|netY[1]−netY[0]| + use_dg?dg_extend:0)·lift0
  *        !use_dg 时再 += (4.8−4)·DK（垫板高差补偿）
  *
+ *       ⚠ 判据与「廊在哪一面」无关（docs/45）：金柱圈托同一层金桁，必须同高。
+ *       2 坡顶看 y 内圈，4 坡顶 x,y 都内圈；`hallway_side` 的面只管廊间构件。
+ *
  *   lift0 = getLiftRatio(b)[0]；juzhe=3 时由 roof_height 反解（docs/04 / purlin.ts）。
  *
  * ## 插柱（buildFloor.py:1193）
@@ -58,39 +61,30 @@ const BOARD_YANHENG_H = 4.8
 const BALCONY_FANG_H = 5
 const PILLARBASE_WIDTH = 2
 const ROOF_BALCONY = 9
-/** 2 坡顶（悬山族）：金柱 = y 在内圈 */
-const ROOF_2 = new Set([3, 4, 6, 7])
-/** 4 坡顶（庑殿/歇山/盝顶/平坐）：金柱 = x,y 均内圈 */
-const ROOF_4 = new Set([1, 2, 5, 8, 9])
+/** 2 坡顶（悬山族：悬山/硬山/卷棚/硬山卷棚/卷棚勾连搭）：金柱 = y 在内圈 */
+const ROOF_2 = new Set([3, 4, 6, 7, 8])
+/** 4 坡顶（庑殿/歇山/攒尖/腰檐/盝顶）：金柱 = x,y 均内圈 */
+const ROOF_4 = new Set([1, 2, 5, 9])
 
 /**
- * 某根柱是否因廊步架而升高（`buildFloor.py:1000-1029` + 逐面扩展，见 docs/34）
+ * 某根柱是否因廊步架而升高（`buildFloor.py:1000-1029`，见 docs/34 / docs/45）
  *
- * · `'all'` 完全照源码：2 坡顶只判 y（山面 x 边界的柱也升），4 坡顶要 x,y 都内圈；
- *   golden 的「五间歇山前后廊 / 七间歇山周围廊 / 九间庑殿周围廊」都是这条路径。
- * · 其余档位是本层扩展：先要求是金柱（x,y 都内圈），再按面过滤。
+ * **与「廊在哪一面」无关**：升高的柱子是「金柱圈」—— 它们托的是同一层金桁，
+ * 所以必须同高。分面只会造成同一排金柱一高一矮（如五间 3 进深「前廊」时
+ * y=1 排中间 4 根升到 6.396、两端 2 根停在 5.276），梁架坐不下来。
+ *
+ * 因此判据只有源码那一条：
+ *   · 2 坡顶只判 y（山面 x 边界的柱是「山墙/排山梁架」柱，与金柱同高）；
+ *   · 4 坡顶要 x、y 都内圈（庑殿/歇山最外一圈檐柱是环通的，含角柱）。
+ *
+ * `hallway_side` 的面只影响**廊间构件**（穿插枋 / 抱头梁，见 beam.ts 的 ccFang），
+ * 以及 `none` 与「有廊」的开关。
  */
 export function hallwayLifts(b: BData, x: number, y: number): boolean {
-  const hs = b.hallway_side
-  if (hs === 'none' || b.y_rooms < 3) return false
-  const xr = b.x_rooms
-  const yr = b.y_rooms
-  const inX = x !== 0 && x !== xr
-  const inY = y !== 0 && y !== yr
-  if (hs === 'all') return ROOF_2.has(b.roof_style) ? inY : inX && inY
-  if (!inX || !inY) return false
-  switch (hs) {
-    case 'front':
-      return y === 1
-    case 'back':
-      return y === yr - 1
-    case 'front_back':
-      return y === 1 || y === yr - 1
-    case 'east_west':
-      return x === 1 || x === xr - 1
-    default:
-      return false
-  }
+  if (b.hallway_side === 'none' || b.y_rooms < 3) return false
+  const inX = x !== 0 && x !== b.x_rooms
+  const inY = y !== 0 && y !== b.y_rooms
+  return ROOF_2.has(b.roof_style) ? inY : inX && inY
 }
 
 /**
