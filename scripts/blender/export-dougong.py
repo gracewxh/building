@@ -23,11 +23,7 @@ blend, index_path, out_dir = argv[0], argv[1], argv[2]
 
 # 与 src/core/spec/dougong.ts 的 DOUGONG_TABLE 顺序严格一致
 NAMES = ['一斗三升', '斗口单昂', '单翘单昂', '斗口重昂', '单翘重昂', '宋-四铺作']
-GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner'}
-# 柱头科专用资产里烘着一根挑尖梁（长度随建筑变），当前渲染层用同档平身科代替，
-# 所以默认不导。等把「斗栱本体 / 梁」在 blend 里拆成两个对象后再说，见 docs/36 §5。
-if os.environ.get('DG_WITH_PILLAR') == '1':
-    GROUPS['dg_pillar_'] = 'pillar'
+GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner', 'dg_pillar_': 'pillar'}
 
 with open(index_path, encoding='utf-8') as f:
     assets = json.load(f)['assets']
@@ -51,10 +47,6 @@ os.makedirs(out_dir, exist_ok=True)
 
 bpy.ops.wm.open_mainfile(filepath=blend)
 bpy.ops.object.mode_set(mode='OBJECT')
-
-# style -> 平身科斗栱的进深半宽（局部坐标，用来给柱头科裁梁）
-FILLGAP_HALF = {}
-
 
 def set_gn_input(mod, input_name, value):
     """照抄 ACA utils.setGN_Input（utils.py:2343，Blender 5.2+ 走 properties.inputs）"""
@@ -84,54 +76,25 @@ for kind, style, obj_name in sorted(jobs, key=lambda j: (j[0], j[1])):
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
 
-    # 柱头科本体带「挑尖梁」，长度由 dgPillarGN 的 Length 输入控制
-    # （源码 __buildPillarDG:410-417 每朵按 tailExtend 单独设）：
-    #   · 廊间 → |net_y[1]−net_y[0]| − PD/4
-    #   · 通檐 → y_total/2
-    # 这个长度随建筑变化，烘死在资产里必然错。这里归零，只导「纯斗栱」；
-    # 挑尖梁 / 抱头梁另作一根可拉伸的梁资产（见 docs/36 待办）。
-    # 柱头科本体上挂着 dgPillarGN（把 mesh 里自带的一根「挑尖梁 / 抱头梁」拉长），
-    # 源码 __buildPillarDG:410-417 每朵按 tailExtend 单独设 Length：
-    #   · 廊间 → |net_y[1]−net_y[0]| − PD/4    · 通檐 → y_total/2
-    # 梁长随建筑变，烘死必然错，而梁本身属于**梁架层**（buildBeam 那条链）。
-    # 这里先把 Length 压到 0（源码里梁最短的状态），下面再按平身科的量把梁裁掉，
-    # 只留纯斗栱。
-    gn = obj.modifiers.get('dgPillarGN')
+    # 柱头科本体里烘着一根**挑尖梁**（源码 `__buildPillarDG:410-417` 每朵按
+    # tailExtend 设 `dgPillarGN.Length`）。梁不是要摘掉，而是**保留**：
+    # 梁头（带卷杀 / 台阶的那段）跟斗栱本体是一套几何，拆开就再也对不上桁椀。
+    # 做法跟源码的 GN 一致 —— 导出时把 Length 钉在资产的原始长度 1.6，
+    # 运行时按每朵的 tail 把**梁尾那圈顶点**沿进深推到目标位置（见 Stage.tsx）。
     gn_len = None
-    if gn is not None and gn.node_group is not None:
-        gn.node_group = gn.node_group.copy()
-        try:
-            set_gn_input(gn, 'Length', 0.0)
-            gn_len = 0.0
-        except Exception as e:  # noqa: BLE001
-            print('WARN 设 dgPillarGN.Length 失败: %s' % e)
-
+    if kind == 'pillar':
+        gn = obj.modifiers.get('dgPillarGN')
+        if gn is not None and gn.node_group is not None:
+            gn.node_group = gn.node_group.copy()
+            try:
+                set_gn_input(gn, 'Length', 1.6)
+                gn_len = 1.6
+            except Exception as e:  # noqa: BLE001
+                print('WARN 设 dgPillarGN.Length 失败: %s' % e)
 
     # 不做 transform_apply：斗栱资产是「斗栱本体 + 若干枋子」的父子结构，
     # 且多个对象共享同一个 mesh datablock（枋.大青 等），apply 会报
-    # "Cannot apply to a multi user"。保留各自节点变换导出，运行时用 Box3 归一。
-
-
-    # 柱头科：按同档平身科的进深半宽裁掉两侧的梁（局部 y = 0 就是正心线，
-    # 因为对象 origin 在柱心/正心）。裁完只留斗栱本体。
-    if kind == 'fillgap':
-        ys = [v.co.y for v in obj.data.vertices]
-        if ys:
-            FILLGAP_HALF[style] = max(abs(min(ys)), abs(max(ys)))
-    if kind == 'pillar' and style in FILLGAP_HALF:
-        import bmesh
-
-        half = FILLGAP_HALF[style]
-        bm = bmesh.new()
-        bm.from_mesh(obj.data)
-        for co, no in ((-half, -1.0), (half, 1.0)):
-            geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
-            bmesh.ops.bisect_plane(
-                bm, geom=geom, plane_co=(0.0, co, 0.0), plane_no=(0.0, no, 0.0), clear_outer=True
-            )
-        bm.to_mesh(obj.data)
-        bm.free()
-        print('TRIM 柱头科 ±%.3f m（按平身科量取）' % half)
+    # "Cannot apply to a multi user"。保留各自节点变换导出。
 
     out_path = os.path.join(out_dir, '%s-%d.glb' % (kind, style))
     bpy.ops.export_scene.gltf(

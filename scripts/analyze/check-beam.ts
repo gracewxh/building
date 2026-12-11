@@ -5,7 +5,7 @@
  * 所以这里钉死「几何关系」与「支数」两类硬指标：
  *
  *  1. **梁头上皮 = 桁中心**：`item.z` 必须等于 挑檐桁 / 正心桁 的 z（逐档）
- *  2. **梁头端落在柱心**：桃尖梁的 (x,y) 与柱头科 placement 一一对应，1:1
+ *  2. **梁头端落在柱心**：挑尖梁的 (x,y) 与柱头科 placement 一一对应，1:1
  *  3. **廊间 / 通檐长度**：廊间 tail = 廊步 − PD/4；通檐 tail = y_total/2
  *  4. **断面合法**：8 个点、面积 > 0、无自交、梁身比梁头高 offset、
  *     肩的水平投影 = 1.5 桁径
@@ -80,22 +80,22 @@ console.log('=== 1. 梁头上皮 vs 桁中心 ===')
   const dk = b.DK
   const zTiao = 2 * dk // 挑檐桁中心（相对 roofOrigin）
   const tj = d.beams.filter((i) => i.kind === 'taojian')
-  ok(tj.length > 0, `柱头科桃尖梁 ${tj.length} 根`)
+  ok(tj.length > 0, `柱头科挑尖梁 ${tj.length} 根`)
   ok(
     tj.every((i) => Math.abs(i.z - zTiao) < 1e-12),
-    `桃尖梁梁头上皮 = 挑檐桁中心 ${zTiao.toFixed(4)} m（全部 ${tj.length} 根）`,
+    `挑尖梁梁头上皮 = 挑檐桁中心 ${zTiao.toFixed(4)} m（全部 ${tj.length} 根）`,
   )
 }
 
-// ── 2. 桃尖梁与柱头科 1:1 ──────────────────────────────────────────────
-console.log('=== 2. 桃尖梁 ↔ 柱头科 ===')
+// ── 2. 挑尖梁与柱头科 1:1 ──────────────────────────────────────────────
+console.log('=== 2. 挑尖梁 ↔ 柱头科 ===')
 {
   const { getDougongLayout } = await import('../../src/core/spec/index')
   for (const roof_style of [3, 2, 1]) {
     const b = B({ x_rooms: 5, roof_style, hallway_side: roof_style === 3 ? 'front_back' : 'all' })
     const dg = getDougongLayout(b).items.filter((i) => i.kind === 'pillar')
     const tj = getBeamData(b).beams.filter((i) => i.kind === 'taojian')
-    ok(dg.length === tj.length, `roof${roof_style}: 柱头科 ${dg.length} 朵 ↔ 桃尖梁 ${tj.length} 根`)
+    ok(dg.length === tj.length, `roof${roof_style}: 柱头科 ${dg.length} 朵 ↔ 挑尖梁 ${tj.length} 根`)
     const miss = dg.filter(
       (p) => !tj.some((t) => Math.abs(t.x - p.x) < 1e-9 && Math.abs(t.y - p.y) < 1e-9),
     )
@@ -104,7 +104,7 @@ console.log('=== 2. 桃尖梁 ↔ 柱头科 ===')
 }
 
 // ── 3. 廊间 / 通檐长度 ─────────────────────────────────────────────────
-console.log('=== 3. 桃尖梁长度 ===')
+console.log('=== 3. 挑尖梁长度 ===')
 {
   const b = B({ hallway_side: 'all' })
   const ny = netYList(b)

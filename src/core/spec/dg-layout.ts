@@ -15,7 +15,7 @@
  *     两侧外圈柱列对称后落点一致，不需要「修正」成同一个起点。
  *  2. 攒当 `dg_gap` 小于 11 斗口时，源码把 bData 改成 11 斗口（`buildDougong.py:580-581`）。
  *     这里只在**计算时**取 max，不回写 bData —— 回写会让 UI 与数据层互相打架。
- *  3. 四坡顶两山柱头科的桃尖梁长度取 `|net_x[1]−net_x[0]| − PD/4`，
+ *  3. 四坡顶两山柱头科的挑尖梁长度取 `|net_x[1]−net_x[0]| − PD/4`，
  *     即「第一间面阔」而不是进深 —— 源码 `564` 行就是这么写的。
  */
 
@@ -56,9 +56,9 @@ export interface DgPlacement {
   mirrorX: boolean
   mirrorY: boolean
   /**
-   * 柱头科挑尖梁应有的伸出长度（米）。
-   * ⚠️ 当前 GLB 资产里挑尖梁长度是**烘死的**（源码靠 GN modifier 的 Length 输入），
-   * 所以这个值先只做记录，渲染层暂不消费 —— 见 docs/36。
+   * 柱头科挑尖梁的伸出长度（米，从柱心量到梁尾）。廊间 = 廊步 − PD/4，
+   * 通檐 = y_total/2。源码靠 `dgPillarGN.Length` 逐朵拉伸，这里渲染层
+   * 按这个值把柱头科资产里的梁尾顶点推到位（`Stage.tsx` 的 stretchTiaojian）。
    */
   tail: number
   /** 平身科异色：true 用第二套配色资产（源码 `dgFillSource` 分支） */
@@ -145,7 +145,7 @@ export function getDougongLayout(b: BData): DougongLayout {
   }
 
   // ── 2. 柱头科 ──────────────────────────────────────────────────────
-  // 桃尖梁：廊间取「廊步 − PD/4」，否则通檐半深（buildDougong.py:502-513）
+  // 挑尖梁：廊间取「廊步 − PD/4」，否则通檐半深（buildDougong.py:502-513）
   const tailFront = b.use_hallway
     ? Math.abs(netY[1] - netY[0]) - pd / 4
     : yTotal / 2

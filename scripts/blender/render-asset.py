@@ -7,6 +7,7 @@
 约定：世界坐标 Z-up，相机从 +X+Y 斜上方看，正交投影，自动按包围盒取景。
 """
 import bpy
+import os
 import sys
 from mathutils import Vector
 
@@ -14,12 +15,21 @@ argv = sys.argv[sys.argv.index('--') + 1:]
 obj_name, out_path = argv[0], argv[1]
 blend = argv[2] if len(argv) > 2 else 'D:/桌面/ACA建筑古韵/acaAssets.blend'
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 bpy.ops.wm.open_mainfile(filepath=blend)
 bpy.ops.object.mode_set(mode='OBJECT')
 
 obj = bpy.data.objects.get(obj_name)
 if obj is None:
     raise SystemExit('找不到对象: %s' % obj_name)
+
+# DROP_BEAM=1：摘掉柱头科 mesh 里烘死的挑尖梁，只看斗栱本体（与导出同一条代码）
+if os.environ.get('DROP_BEAM') == '1':
+    from dg_beam import drop_baked_beam
+
+    n = drop_baked_beam(obj)
+    print('DROP_BEAM 删除 %d 顶点' % n)
 
 # 只留目标对象
 bpy.ops.object.select_all(action='DESELECT')

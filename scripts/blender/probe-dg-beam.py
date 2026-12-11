@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""探针：量柱头科资产里烘死的那根桃尖梁（位置 / 出跳 / 断面）。
+"""探针：量柱头科资产里烘死的那根挑尖梁（位置 / 出跳 / 断面）。
 
 用法：
   blender -b --factory-startup --python scripts/blender/probe-dg-beam.py -- <acaAssets.blend>

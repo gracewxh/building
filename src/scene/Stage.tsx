@@ -12,7 +12,7 @@ import { memo, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
-import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape } from 'three'
+import { Box3, DoubleSide, FrontSide, Object3D, Quaternion, Vector3, ExtrudeGeometry, Matrix4, Shape, type Mesh } from 'three'
 import {
   DEFAULT_BDATA,
   getFloorGrid,
@@ -637,6 +637,41 @@ function useDgTemplate(kind: DgAssetKind, style: number) {
   }, [scene])
 }
 
+/**
+ * 柱头科自带的挑尖梁：导出时把 `dgPillarGN.Length` 钉在资产的原始长度 1.6，
+ * 这里按每朵的 `tail` 把**梁尾那圈顶点**沿进深推到目标位置 —— 等价于源码
+ * GN 里的 Set Position（`Offset = Length − 1.6`、`Selection = BeamEnd`），
+ * 梁头那段（带卷杀 / 台阶，压在斗栱顶上）一个顶点都不动。
+ *
+ * 导出 yup 后 glTF z = −Blender y，所以梁尾端面是整份几何的 **z 最小端**；
+ * 斗栱本体进深只到 ±0.83 m，不会撞上这个阈值。
+ */
+function stretchTiaojian(root: Object3D, tail: number, s: number) {
+  const meshes: Mesh[] = []
+  root.traverse((o) => {
+    const m = o as Mesh
+    if (m.isMesh && m.geometry) meshes.push(m)
+  })
+  if (!meshes.length) return
+  let zMin = Infinity
+  for (const m of meshes) {
+    const pos = m.geometry.getAttribute('position')
+    for (let i = 0; i < pos.count; i++) zMin = Math.min(zMin, pos.getZ(i))
+  }
+  const target = -tail / s
+  if (!Number.isFinite(target) || Math.abs(target - zMin) < 1e-6) return
+  const eps = 1e-3
+  for (const m of meshes) {
+    const g = m.geometry.clone()
+    const pos = g.getAttribute('position')
+    for (let i = 0; i < pos.count; i++) if (pos.getZ(i) <= zMin + eps) pos.setZ(i, target)
+    pos.needsUpdate = true
+    g.computeBoundingBox()
+    g.computeBoundingSphere()
+    m.geometry = g
+  }
+}
+
 /** 同一种斗栱摆 N 朵：克隆池按数量复用，位置全在外层 group 上 */
 function DgKindLayer({
   kind,
@@ -653,7 +688,17 @@ function DgKindLayer({
   baseZ: number
 }) {
   const tpl = useDgTemplate(kind, style)
-  const clones = useMemo(() => items.map(() => tpl.clone(true)), [tpl, items.length])
+  const s = scale[0] // dg_scale 是等比缩放（源码 copyObject(scale=dg_scale)）
+  const clones = useMemo(
+    () =>
+      items.map((it) => {
+        const o = tpl.clone(true)
+        // 柱头科的挑尖梁长度随建筑变：按每朵的 tail 拉梁尾（其余营照旧）
+        if (kind === 'pillar') stretchTiaojian(o, it.tail, s)
+        return o
+      }),
+    [tpl, items.length, kind, s],
+  )
   /**
    * 朝向一律**按位置重算**，不用 placement 的 rz。
    *
@@ -760,7 +805,7 @@ function DgFangs({ items }: { items: DgFangItem[] }) {
 }
 
 /**
- * 梁架第一层：桃尖梁 / 抱头梁 / 通檐大梁 + 穿插枋（`core/spec/beam.ts`，docs/38）
+ * 梁架第一层：挑尖梁 / 抱头梁 / 通檐大梁 + 穿插枋（`core/spec/beam.ts`，docs/38）
  *
  * 断面按源码 `__drawBeam` 的 8 点挤出，不推导、不近似：
  *   梁头上皮 z=0（= 桁中心）、梁头高 = 桁半径 + 檐桁垫板、梁身再高出 offset（桁椀肩）、
@@ -769,7 +814,7 @@ function DgFangs({ items }: { items: DgFangItem[] }) {
  * 轴序沿用 PrismMesh 那套置换：shape 的 (a=b→z 高, b=u 进深) → three(y, z)，挤出 → x。
  */
 const BEAM_COLOR: Record<BeamItem['kind'], string> = {
-  // 桃尖梁本来就属于柱头科，跟着斗栱用青绿
+  // 挑尖梁本来就属于柱头科，跟着斗栱用青绿
   taojian: '#2f5d4a',
   // 抱头梁 / 通檐大梁：无斗栱时源码刷漆，这里用木色
   baotou: '#8a5a35',
@@ -851,9 +896,16 @@ const Beams = memo(
     if (!D.beams.length && !D.ties.length) return null
     return (
       <group>
-        {D.beams.map((it) => (
-          <BeamMesh key={it.id} item={it} />
-        ))}
+        {/*
+          挑尖梁（`kind === 'taojian'`）**不在这里画**：它就是柱头科资产自带的
+          那一根（梁头压在斗栱顶上、梁尾按 tail 拉伸，见 DgKindLayer / stretchTiaojian）。
+          beam.ts 里保留它只为长度 / 朝向 / 与柱头科 1:1 的数据校验。
+        */}
+        {D.beams
+          .filter((it) => it.kind !== 'taojian')
+          .map((it) => (
+            <BeamMesh key={it.id} item={it} />
+          ))}
         <Ties items={D.ties} ext={tieEndExtend(b)} />
       </group>
     )
@@ -880,13 +932,12 @@ const DougongLayer = memo(
             <DgKindLayer kind="corner" style={style} items={corner} scale={b.dg_scale} baseZ={L.baseZ} />
           )}
           {/*
-            柱头科暂借同档的平身科资产：柱头科专用资产（`单翘单昂.柱头科`）的 mesh 里
-            烘死着一根「挑尖梁 / 抱头梁」，长度由 dgPillarGN 按建筑（廊步 / 通檐）现算，
-            导成静态 GLB 必然对不上；那根梁属于梁架层，等 buildBeam 那条链接手。
-            同档下两者斗栱本体同宽（0.776 m），只差 0.09 m 高，柱头处看不出。
+            柱头科走**专用资产**（`pillar-*.glb`）。导出时按 `BeamEnd` 顶点组
+            把烘死在 mesh 里的挑尖梁整块摘掉（scripts/blender/dg_beam.py），
+            只剩斗栱本体；梁由梁架层 `core/spec/beam.ts` 按建筑现算。
           */}
           {pillar.length > 0 && (
-            <DgKindLayer kind="fillgap" style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
+            <DgKindLayer kind="pillar" style={style} items={pillar} scale={b.dg_scale} baseZ={L.baseZ} />
           )}
           {fillgap.length > 0 && (
             <DgKindLayer kind="fillgap" style={style} items={fillgap} scale={b.dg_scale} baseZ={L.baseZ} />
