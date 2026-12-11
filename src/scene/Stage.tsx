@@ -576,6 +576,7 @@ const SolidAsset = memo(function SolidAsset({
   rotation = [0, 0, 0],
   extraRotY = 0,
   name,
+  tileLongAxis = true,
 }: {
   assetKey: string
   location: [number, number, number]
@@ -584,6 +585,12 @@ const SolidAsset = memo(function SolidAsset({
   extraRotY?: number
   /** 便于调试/截图统计的对象名 */
   name?: string
+  /**
+   * 长轴贴图是否按长度平铺（docs/42）。默认 true（檩/枋这类长横幅）。
+   * **单件一图的板件必须关掉**：栱垫板一块一幅火焰山形，整张图铺满一块板，
+   * 按比例 crop 会切掉图案、并把火焰推离板心（见 docs/41 §6）。
+   */
+  tileLongAxis?: boolean
 }) {
   const tpl = useSolidAsset(assetKey)
   const obj = useMemo(() => {
@@ -592,13 +599,13 @@ const SolidAsset = memo(function SolidAsset({
     const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.purlin
     const scaleX = dim[0] / base[0]
     o.scale.set(scaleX, dim[1] / base[1], dim[2] / base[2])
-    // 长轴彩画按「每资产基准长度一幅」平铺，抵消 scale.x 的横向拉伸
-    tileLongAxisTexture(o, scaleX)
+    // 长轴彩画按「每资产基准长度一幅」平铺，抵消 scale.x 的横向拉伸（板件不平铺）
+    if (tileLongAxis) tileLongAxisTexture(o, scaleX)
     o.quaternion.copy(instanceQuaternion(rotation))
     if (extraRotY) o.quaternion.premultiply(new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), extraRotY))
     if (name) o.name = name
     return o
-  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY, name])
+  }, [tpl, assetKey, dim[0], dim[1], dim[2], rotation[0], rotation[1], rotation[2], extraRotY, name, tileLongAxis])
   if (!obj) return null
   return <primitive object={obj} position={up(...location)} />
 })
@@ -989,6 +996,7 @@ function DgFangs({ items, dgGap, smallBoard }: { items: DgFangItem[]; dgGap: num
             dim={[w, f.h, f.w]}
             extraRotY={-f.rz}
             name={`dgf.board.${f.id}.${n}`}
+            tileLongAxis={false}
           />,
         )
       }
