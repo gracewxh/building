@@ -64,6 +64,28 @@ export function resolveDougong(b: BData): { height: number; extend: number; hasT
 }
 
 /**
+ * UI 改 `dg_style` 后**必须**回写的派生量。
+ *
+ * `dg_height` / `dg_extend` 在 Blender 端是独立写入的自定义属性，换档时**不会**重算
+ * （照搬该行为，见 bdata.ts 头注）。但网页侧没有「重新生成」这一步，
+ * 只把 dg_style 改掉就会得到「斗栱按新档、桁按旧档」的错位：
+ *
+ *   单体默认 DK=0.08、dg_scale=0.8、dg_height=0.5888（= 0.736×0.8，单翘单昂）
+ *   换成 一斗三升（表高 0.416）→ 桁少降 0.256 m，挑檐桁 / 正心桁整排浮在枋顶之上；
+ *   换成 单翘重昂（表高 0.896）→ 反过来压进枋里 0.128 m。
+ *
+ * 因此只在下拉**改档**时按 `DOUGONG_TABLE × dg_scale` 回写一次；
+ * 黄金库里带快照的建筑照旧走 `resolveDougong` 的第一优先级。
+ */
+export function derivedDougongSize(b: { dg_style: number; dg_scale: [number, number, number] }) {
+  const spec = dougongSpec(b.dg_style)
+  return {
+    dg_height: spec.height * (b.dg_scale[2] || 1),
+    dg_extend: spec.extend * (b.dg_scale[0] || 1),
+  }
+}
+
+/**
  * 斗栱攒当（米）。
  * 实测 `= 11 × DK`（三间悬山 DK=0.064 → 0.704；九间庑殿 DK=0.08 → 0.88）。
  * Blender 端不随 DK 重算，若 bData 已有值则照用。

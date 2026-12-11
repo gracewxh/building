@@ -1,69 +1,54 @@
-/**
- * 枋子近景：贴近某一间看「斗栱 + 枋子 + 桁」的层叠关系
- *   node scripts/shot-dg-fang-detail.mjs
- */
+/** 斗栱枋细节：南檐外侧近景（挑檐枋工王云 / 栱垫板火焰宝珠 / 桁坐在枋上） */
 import puppeteer from 'puppeteer-core'
-
 const b = await puppeteer.launch({
   executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--no-sandbox'],
-  defaultViewport: { width: 1200, height: 900 },
+  defaultViewport: { width: 1400, height: 1000 },
 })
 const p = await b.newPage()
 p.on('pageerror', (e) => console.log('[pageerror]', String(e).slice(0, 300)))
-await p.goto('http://127.0.0.1:5178/', { waitUntil: 'networkidle2' })
-await new Promise((r) => setTimeout(r, 6000))
-const wait = (ms = 900) => new Promise((r) => setTimeout(r, ms))
-
-const cam = (x, y, z, tx = 0, ty = 3.0, tz = 0) =>
-  p.evaluate(
-    ([x, y, z, tx, ty, tz]) => {
-      const { camera, controls } = window.__aca
-      camera.position.set(x, y, z)
-      controls.target.set(tx, ty, tz)
-      camera.lookAt(tx, ty, tz)
-    },
-    [x, y, z, tx, ty, tz],
-  )
-
-const shot = async (path) => {
-  await wait(600)
-  await p.screenshot({ path })
-  console.log('->', path)
-}
-
-// 把辅助线（椽/桁骨架）关掉，只看实体
-const hideLines = () =>
-  p.evaluate(() => {
-    const removed = []
-    window.__aca.scene.traverse((o) => {
-      if ((o.type.includes('Line')) && o.visible) {
-        o.visible = false
-        removed.push(o.name || o.type)
-      }
-    })
-    return removed.length
+await p.goto('http://127.0.0.1:5178/', { waitUntil: 'domcontentloaded' })
+await new Promise((r) => setTimeout(r, 9000))
+const setRow = (label, val) => p.evaluate(([label, val]) => {
+  const row = [...document.querySelectorAll('.row')].find((r) => r.querySelector('.k')?.textContent?.trim() === label)
+  const el = row?.querySelector('select'); if (!el) return 'no-row'
+  const opt = [...el.options].find((o) => o.textContent.trim() === String(val))
+  if (!opt) return 'no-opt'
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(el, opt.value)
+  el.dispatchEvent(new Event('change', { bubbles: true }))
+  return opt.value
+}, [label, val])
+const setRange = (label, val) => p.evaluate(([label, val]) => {
+  const row = [...document.querySelectorAll('.row')].find((r) => r.querySelector('.k')?.textContent?.trim() === label)
+  const el = row?.querySelector('input[type=range]'); if (!el) return 'no'
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, String(val))
+  el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }))
+  return el.value
+}, [label, val])
+if (process.env.K) { await setRange('面阔间数', Number(process.env.K)); await new Promise((r) => setTimeout(r, 2000)) }
+if (process.env.STYLE) { await setRow('斗栱做法', process.env.STYLE); await new Promise((r) => setTimeout(r, 2500)) }
+// 量出檐口位置，相机贴着南檐外侧
+const info = await p.evaluate(() => {
+  const { scene } = window.__aca
+  let z = -Infinity, y = -Infinity
+  scene.traverse((o) => {
+    if (!o.name) return
+    if (o.name.startsWith('purlin.tiao') || o.name.startsWith('dgf.tiaoyan')) {
+      const v = new o.position.constructor(); o.getWorldPosition(v)
+      if (v.z < z || z === -Infinity) z = v.z
+      if (v.y > y) y = v.y
+    }
   })
-
-console.log('隐藏线框:', await hideLines(), '条')
-
-// 标高：台明 0.8 + 柱高 3.94 = 柱顶 4.74；平板枋顶 4.868；斗栱顶 5.457；
-// 正心枋.上顶 5.777（= 正心桁底）。檐柱 y = -4.05（进深 8.1 的一半）。
-// 1) 檐外 3/4 近景
-await cam(3.2, 5.0, -7.2, 0, 5.05, -4.05)
-await shot('docs/_fang-detail-a.png')
-
-// 2) 正对檐口（略仰）
-await cam(0, 4.9, -7.0, 0, 5.1, -4.05)
-await shot('docs/_fang-detail-b.png')
-
-// 3) 廊内看井口枋 / 里拽枋
-await cam(0, 5.1, -1.6, 0, 5.25, -4.05)
-await shot('docs/_fang-detail-c.png')
-
-// 4) 顺面阔方向切片（近似剖面）
-await cam(7.0, 5.05, -4.05, 0, 5.05, -4.05)
-await shot('docs/_fang-detail-d.png')
-
+  return { z, y }
+})
+const camPos = [Number(process.env.CX || 2.6), info.y - 0.35, info.z - Number(process.env.DIST || 2.4)]
+await p.evaluate(([pos, tgt, fov]) => {
+  const { camera, controls } = window.__aca
+  camera.fov = fov; camera.updateProjectionMatrix(); camera.position.set(...pos)
+  controls.target.set(...tgt); camera.lookAt(...tgt); controls.update?.()
+}, [camPos, [2.6, info.y - 0.25, info.z + 0.3], Number(process.env.FOV || 26)])
+await new Promise((r) => setTimeout(r, 1200))
+await p.screenshot({ path: process.env.OUT || 'docs/render-dg-fang-detail.png', clip: { x: 0, y: 58, width: 1000, height: 900 } })
+console.log('cam', camPos.map((v) => v.toFixed(2)), 'eave', info)
 await b.close()

@@ -27,6 +27,8 @@ import {
   getStepData,
   getDougongLayout,
   getDgFangData,
+  resolveDougong,
+  layoutGap,
   getBeamData,
   getEfangData,
   getBawangquanData,
@@ -248,6 +250,7 @@ const PurlinSolid = memo(
             location={[c.pos[0], c.pos[2], c.pos[1]]}
             dim={[c.len, 2 * c.r, 2 * c.r]}
             extraRotY={c.axis === 'y' ? Math.PI / 2 : 0}
+            name={`purlin.${c.kind}.${i}`}
           />
         ))}
         {solids.boxes.map((s, i) => (
@@ -492,6 +495,12 @@ const SOLID_ASSET_DIM: Record<string, [number, number, number]> = {
   cornerbeam_s: [1, 0.36, 0.24],
   /** 由额垫板：`Plate.Grass`（垫板·公母草）长 6.13 × 高 0.16 × 厚 0.08 */
   youedianban: [6.13, 0.16, 0.08],
+  /** 斗栱挑檐枋：`Paint.Cloud`（大青底 + 工王云），长 7.0 × 高 0.16 × 厚 0.08 */
+  dg_tiaoyan: [7, 0.16, 0.08],
+  /** 栱垫板（普通号）：`Dougong-Fill-Plate`，一攒一块 0.88 × 高 0.416 × 厚 0.04 */
+  dg_board: [0.88, 0.416, 0.04],
+  /** 栱垫板（小号，一斗三升用）：0.88 × 高 0.256 × 厚 0.04 */
+  dg_board_s: [0.88, 0.256, 0.04],
 }
 
 /** 每个资产 key 对应的 GLB（含预加载） */
@@ -506,6 +515,9 @@ const SOLID_URLS: Record<string, string> = {
   pingbanfang: '/models/solid/pingbanfang.glb',
   cornerbeam_s: '/models/solid/cornerbeam_s.glb',
   youedianban: '/models/solid/youedianban.glb',
+  dg_tiaoyan: '/models/solid/dg_tiaoyan.glb',
+  dg_board: '/models/solid/dg_board.glb',
+  dg_board_s: '/models/solid/dg_board_s.glb',
 }
 for (const u of Object.values(SOLID_URLS)) useGLTF.preload(u)
 
@@ -947,35 +959,57 @@ function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
  * 斗栱层之间的连接枋（正心枋 / 拽枋 / 挑檐枋 / 井口枋 / 栱垫板）
  *
  * 截面与分层取自 `acaAssets.blend` 里柱头科子对象的实测尺寸
- * （`core/spec/dg-fang.ts` 的 FANG_TABLE）；渲染已改走 Paint.Fang 资产（docs/41）。
- * 配色按源码 `mat.paint` 的三套材质分：
- *  · fang     斗栱连接件（青绿）
- *  · tiaoyan  挑檐枋（偏蓝，源码 M_FANG_TIAOYAN 带工王云）
- *  · board    栱垫板（垫栱板，赭红）
+ * （`core/spec/dg-fang.ts` 的 FANG_TABLE），三套材质按源码 `mat.paint` 分派：
+ *
+ *  · fang     斗栱连接件（`M_FANG_DGCONNECT`）→ 通用 `Paint.Fang` 彩画（`fang_big`）
+ *  · tiaoyan  挑檐枋（`M_FANG_TIAOYAN` → `aData.mat_paint_cloud`）：
+ *             **工王云**，且源码 `__paintFrontBack` 只在前后面做彩画、上下两面留大青
+ *             → 资产 `Paint.Cloud`（7.0×0.08×0.16，slot0 大青 / slot1 工王云）
+ *  · board    栱垫板（`M_BOARD_DG` / `M_BOARD_DG_S` → `mat_paint_dgfillboard`）：
+ *             源码 `__setDgBoard` 把源对象按**攒**复制：`count = ⌊(len+0.001)/dg_gap⌋`，
+ *             每块宽 `len/count`，第 n 块中心 `(n+0.5)·w − len/2`。
+ *             一斗三升（`dg_extend == 0`）用小号（高 0.256），其余用普通号（高 0.416）。
  */
-const FANG_COLOR: Record<DgFangItem['kind'], string> = {
-  fang: '#2f5d4a',
-  tiaoyan: '#345a86',
-  board: '#7a2f24',
+function DgFangs({ items, dgGap, smallBoard }: { items: DgFangItem[]; dgGap: number; smallBoard: boolean }) {
+  const out: React.ReactElement[] = []
+  for (const f of items) {
+    if (f.kind === 'board') {
+      // 按攒切开：每块一幅火焰宝珠，和源码 __setDgBoard 的复制逻辑同构
+      const count = Math.max(1, Math.floor((f.len + 0.001) / (dgGap || f.len)))
+      const w = f.len / count
+      const assetKey = smallBoard ? 'dg_board_s' : 'dg_board'
+      const alongY = Math.abs(Math.sin(f.rz)) > 0.5
+      for (let n = 0; n < count; n++) {
+        const off = (n + 0.5) * w - f.len / 2
+        out.push(
+          <SolidAsset
+            key={`${f.id}.${n}`}
+            assetKey={assetKey}
+            location={[f.x + (alongY ? 0 : off), f.y + (alongY ? off : 0), f.z]}
+            dim={[w, f.h, f.w]}
+            extraRotY={-f.rz}
+            name={`dgf.board.${f.id}.${n}`}
+          />,
+        )
+      }
+      continue
+    }
+    // 枋走 Blender 资产（Paint.Fang / Paint.Cloud）；断面按 golden 的 h/w 缩放，
+    // 绕 three Y 转 -rz（与原 box 版本 rotation={[0,-f.rz,0]} 一致）。
+    out.push(
+      <SolidAsset
+        key={f.id}
+        assetKey={f.kind === 'tiaoyan' ? 'dg_tiaoyan' : 'fang_big'}
+        location={[f.x, f.y, f.z]}
+        dim={[f.len, f.h, f.w]}
+        extraRotY={-f.rz}
+        name={`dgf.${f.kind}.${f.id}`}
+      />,
+    )
+  }
+  return <group>{out}</group>
 }
 
-function DgFangs({ items }: { items: DgFangItem[] }) {
-  return (
-    <group>
-      {items.map((f) => (
-        // 枋走 Blender 资产（Paint.Fang，带彩画）；断面按 golden 的 h/w 缩放，
-        // 绕 three Y 转 -rz（与原 box 版本 rotation={[0,-f.rz,0]} 一致）。
-        <SolidAsset
-          key={f.id}
-          assetKey="fang_big"
-          location={[f.x, f.y, f.z]}
-          dim={[f.len, f.h, f.w]}
-          extraRotY={-f.rz}
-        />
-      ))}
-    </group>
-  )
-}
 
 /**
  * 梁架第一层：挑尖梁 / 抱头梁 / 通檐大梁 + 穿插枋（`core/spec/beam.ts`，docs/38）
@@ -1337,7 +1371,11 @@ const DougongLayer = memo(
           )}
         </Suspense>
         {/* 枋子夹在斗栱之间，把散落的朵连成整体 */}
-        <DgFangs items={F.items} />
+        <DgFangs
+          items={F.items}
+          dgGap={layoutGap(b)}
+          smallBoard={resolveDougong(b).extend <= 1e-9}
+        />
       </group>
     )
   },

@@ -97,6 +97,16 @@ export interface DougongLayout {
 
 const EMPTY: DougongLayout = { baseZ: 0, pingbanfang: [], items: [] }
 
+/**
+ * 实际用的攒当（米）——**源码强制 ≥ 11 斗口**（buildDougong.py）。
+ *
+ * 斗栱排布与栱垫板分块必须用同一个值：栱垫板按 `⌊间宽/攒当⌋` 等分、
+ * 每块居中于两攒之间（`__setDgBoard`），拿 `dg_gap` 原值和排布对不上就会错位。
+ */
+export function layoutGap(b: BData): number {
+  return Math.max(resolveDougongGap(b), 11 * b.DK)
+}
+
 export function getDougongLayout(b: BData): DougongLayout {
   if (!b.use_dg) return EMPTY
 
@@ -117,7 +127,7 @@ export function getDougongLayout(b: BData): DougongLayout {
   const baseZ = b.use_pingbanfang ? PINGBANFANG_H_DK * dk : 0
 
   // 攒当：源码强制 ≥ 11 斗口
-  const gap = Math.max(resolveDougongGap(b), 11 * dk)
+  const gap = layoutGap(b)
 
   const items: DgPlacement[] = []
 

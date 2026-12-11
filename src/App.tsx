@@ -25,6 +25,7 @@ import {
   getRafterData,
   getTaimingData,
   resolveDougong,
+  derivedDougongSize,
   purlinStepCount,
   buildStepList,
   normalizeStepId,
@@ -91,6 +92,12 @@ export default function App() {
     setDirty(true)
     setParams((prev) => {
       const next = { ...prev, ...patch }
+      // 换斗栱档 → 回写 dg_height / dg_extend（否则桁按旧档、枋按新档，桁浮在枋上）
+      if (patch.dg_style !== undefined) Object.assign(next, derivedDougongSize(next))
+      // 改 DK / 缩放时同理（三者都由表 × dg_scale 派生）
+      if (patch.DK !== undefined && patch.dg_style === undefined) {
+        Object.assign(next, derivedDougongSize(next))
+      }
       /**
        * 改开间数时柱网会变，柱位表必须跟着回写（pyd 同语义），
        * 否则新出现的柱位不在旧表里 → 生成预留柱而不是真柱。
@@ -208,6 +215,8 @@ export default function App() {
     if (hallChanged) patch.hallway_side = params.hallway_side
     return preset.instances.map((inst) => {
       const nb = { ...inst.b, ...patch }
+      // 换档后各子建筑按**自己的** dg_scale 重算派生量（组合预设里各层缩放可能不同）
+      if (patch.dg_style !== undefined) Object.assign(nb, derivedDougongSize(nb))
       // 廊的派生布尔要跟着 hallway_side 走，否则檩位（读 use_hallway）不同步
       if (patch.hallway_side !== undefined) {
         nb.use_hallway = patch.hallway_side !== 'none'
