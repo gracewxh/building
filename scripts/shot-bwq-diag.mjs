@@ -49,7 +49,7 @@ const pick = await p.evaluate(() => {
   return { ...it, perp: [perp[0] * sgn, 0, perp[2] * sgn] }
 })
 console.log('pick', JSON.stringify(pick))
-const D = 3.0
+const D = Number(process.env.D || 3)
 const camPos = [
   pick.pos[0] + (pick.dir[0] * 0.75 + pick.perp[0] * 0.75) * D,
   pick.pos[1] + 1.0,
