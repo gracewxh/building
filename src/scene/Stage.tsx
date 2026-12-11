@@ -1458,17 +1458,41 @@ function vectorsToWorld(it: RafterItem): Triple3[] {
 /** 单根椽件实体：有 assetKey 走 Blender 资产（X 轴对齐段方向），否则程序化圆柱/方柱 */
 const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid }) {
   const tpl = useSolidAsset(s.assetKey ?? 'rafter')
-  // 翼角飞椽：pts 是闭合截面轮廓（world X-Z），沿 three Y 挤出成一根完整扭向椽。
-  // 源码 __drawCornerFlyrafter 正是把 5 点截面沿 Y 挤出；不能当折线拆成多段资产。
+  // 翼角飞椽：pts 是 5 点闭合截面轮廓（已变换到 three 世界坐标且共面），沿该截面法线
+  // 居中挤出成一根完整扭向椽。源码 __drawCornerFlyrafter 正是把截面沿局部 Y 挤出。
+  // 注意：不能假设截面在 X-Z 平面用 (p[0],p[2]) 建 Shape —— 经 rz/ry 旋转后截面是倾斜的，
+  // 那样会退化成零面积薄片（椽子看起来"没了"）。这里用三点求平面法线，在平面自身坐标系里投影。
   const extrudeGeo = useMemo(() => {
     if (!s.extrudeY || s.pts.length < 3) return null
     const t = s.extrudeY
+    const P = s.pts.map((p) => new Vector3(p[0], p[1], p[2]))
+    const p0 = P[0]
+    // 找不共线的三点求法线 n，取首段为平面内 u，v = n × u
+    let n = new Vector3()
+    for (let i = 1; i + 1 < P.length && n.lengthSq() < 1e-12; i++) {
+      n = new Vector3().subVectors(P[i], p0).cross(new Vector3().subVectors(P[i + 1], p0))
+    }
+    if (n.lengthSq() < 1e-12) return null
+    n.normalize()
+    const u = new Vector3().subVectors(P[1], p0).normalize()
+    const v = new Vector3().crossVectors(n, u).normalize()
     const shape = new Shape()
-    s.pts.forEach((p, i) => (i === 0 ? shape.moveTo(p[0], p[2]) : shape.lineTo(p[0], p[2])))
+    P.forEach((p, i) => {
+      const d = new Vector3().subVectors(p, p0)
+      const a = d.dot(u), b = d.dot(v)
+      if (i === 0) shape.moveTo(a, b)
+      else shape.lineTo(a, b)
+    })
     shape.closePath()
     const g = new ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 1 })
-    // shape 平面 (a,b)=(x,z)，挤出 depth=three Y；映射到世界 (x, y=depth−t/2, z)
-    g.applyMatrix4(new Matrix4().set(1, 0, 0, 0, 0, 0, 1, -t / 2, 0, 1, 0, 0, 0, 0, 0, 1))
+    // 局部 (a,b,depth) → 世界 p0 + u*a + v*b + n*(depth - t/2)，挤出居中
+    const o = new Vector3().copy(p0).addScaledVector(n, -t / 2)
+    g.applyMatrix4(new Matrix4().set(
+      u.x, v.x, n.x, o.x,
+      u.y, v.y, n.y, o.y,
+      u.z, v.z, n.z, o.z,
+      0, 0, 0, 1,
+    ))
     g.computeVertexNormals()
     return g
   }, [s.extrudeY, s.pts])
@@ -1614,17 +1638,25 @@ const RafterSkeleton = memo(
         }
 
         /**
-         * 仔角梁（jiaoliang_child）：7 控制点挤出的弯曲变截面梁。
-         * vectors 顺序 [v1尾, v2身底, v3身顶, v4腰, v5翘头, v6翘头顶]，
-         * 主轴取 v2→v1→v4→v5（梁尾→梁身→腰→翘头端），断面用 dim[1]×dim[2]。
-         * 首版误按 dimensions[0]=0.98 画成孤立短柱（真实跨度 6.2m），此处改折线实体。
+         * 仔角梁（jiaoliang_child）：6 个 vectors 是一个**闭合六边形截面**
+         * （源码 __drawSmallCornerBeam buildRoof.py:1263-1350：尾面 v0-v1-v2-v3 +
+         *  头面 v0-v3-v4-v5 共享腰边；外轮廓按 v0→v1→v2→v3→v4→v5 闭合），
+         *  沿 Y 挤出 JIAOLIANG_Y=3DK 厚度成**一根**变截面梁。
+         * 局部 vectors 全在 Y=0 平面，经 rotation=[0,ry,rz] 后仍在 Xc-Zc 平面内，
+         * 故与翼角飞椽共用 extrudeY 挤出单根实体。
+         * 曾误取 [w1,w0,w3,w4] 当折线 → 渲染成 3 段方柱（用户反馈"为什么是三段"）。
          */
         if (it.type === 'jiaoliang_child' && it.vectors?.length === 6) {
           const w = vectorsToWorld(it)
-          const spine: Triple3[] = [w[1], w[0], w[3], w[4]]
+          const outline: Triple3[] = w
           for (const sx of it.mirror_axis?.[0] ? [1, -1] : [1]) {
             for (const sy of it.mirror_axis?.[1] ? [1, -1] : [1]) {
-              solids.push({ pts: spine.map((p) => up(p[0] * sx, p[1] * sy, p[2])), color: st.color, shape })
+              solids.push({
+                pts: outline.map((p) => up(p[0] * sx, p[1] * sy, p[2])),
+                color: st.color,
+                shape,
+                extrudeY: 3 * b.DK,
+              })
             }
           }
           continue
