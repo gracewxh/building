@@ -1836,6 +1836,96 @@ const RafterSkeleton = memo(
           }
         }
       }
+
+      /**
+       * 翼角大连檐（docs/44）—— pyd **不生成**这件（golden `getCornerRafterData`
+       * 只有 corner_rafter / corner_flyrafter / 两条定位线），正身大连檐止于里口木半长
+       * `x = Lx`，转角处断开。本段是超出源码的**增补**，只在渲染层合成，不进数据层，
+       * 因此不参与任何 golden 差分。
+       *
+       * 几何口径全部复用已闭合的上游量，不引入新参数：
+       *   · 中心线 = 翼角飞椽定位线（下皮线）上的点 + 正身端头的「下皮→中心」偏移；
+       *     定位线第 0 点 `f0` 正是正身大连檐端面所在的 x，故起点天然接严。
+       *   · 中间点为每根翼角飞椽的 `cfrHead`（飞椽头与定位线交点，41/41 已闭合）；
+       *     末点取定位线端点 `f3`（角梁翘头处），连檐随翘收头。
+       *   · 截面同正身 dly：dimensions[1]×[2] = 1.5DK 宽 × 3DK 高，竖直立放。
+       *   · 折角处按半宽 tan(θ/2) 做斜接（miter）补齐，不用固定搭接量。
+       */
+      const dlyFb = items.find((x) => x.aca_type === 'rafter_dly_fb')
+      const flyCurveIt = items.find((x) => x.aca_type === 'corner_flyrafter_curve')
+      const cfrs = items.filter((x) => x.aca_type === 'corner_flyrafter')
+      if (dlyFb && flyCurveIt?.curve_points?.length && cfrs.length) {
+        const cp = flyCurveIt.curve_points as Triple3[]
+        const f0 = cp[0]
+        const f3 = cp[cp.length - 1]
+        const offY = dlyFb.location[1] - f0[1]
+        const offZ = dlyFb.location[2] - f0[2]
+        // 中心线点（spec 坐标，正象限）：起点 = 正身连檐端头中心
+        const start: Triple3 = [f0[0], dlyFb.location[1], dlyFb.location[2]]
+        const heads = cfrs.map((c) => {
+          const h = (c.cfrHead as Triple3) ?? [0, 0, 0]
+          return [h[0], h[1] + offY, h[2] + offZ] as Triple3
+        })
+        const end: Triple3 = [f3[0], f3[1] + offY, f3[2] + offZ]
+        const dg = diagSpec(flyCurveIt)
+        const runs: Triple3[][] = [[start, ...heads, end]]
+        if (dg) {
+          // 对角弧只镜像中间点：起点落在山面正身连檐端头（镜像后与它逐位重合），
+          // 终点则共用 `f3`（翼角定位线端点 = 角梁翘头），否则镜像会把角端错开
+          // 约 0.1m，两弧在角梁两侧收不了同一个头。
+          runs.push([start, ...heads, end].map((p, i, a) =>
+            i === a.length - 1 ? end : diagMirrorPoint(p, dg.c, dg.phi),
+          ))
+        }
+
+        const sec: [number, number] = [
+          dlyFb.dimensions[1] || 1.5 * b.DK,
+          dlyFb.dimensions[2] || 3 * b.DK,
+        ]
+        const EXT = 0.03
+        for (const run of runs) {
+          // 每段方向单位向量 + 端点外伸量（斜接：外侧在角平分面处补齐，
+          // 不用固定搭接量——固定值会让折角外侧冒出尖刺、内侧重叠过厚）
+          const dirs: Triple3[] = []
+          for (let i = 0; i < run.length - 1; i++) {
+            const d: Triple3 = [
+              run[i + 1][0] - run[i][0],
+              run[i + 1][1] - run[i][1],
+              run[i + 1][2] - run[i][2],
+            ]
+            const l = Math.hypot(d[0], d[1], d[2])
+            dirs.push(l > 1e-9 ? [d[0] / l, d[1] / l, d[2] / l] : [1, 0, 0])
+          }
+          /** 相邻两段夹角的一半 → 斜接外伸 = 半宽·tan(θ/2)，夹在 [0, 5cm] */
+          const miter = (i: number, j: number): number => {
+            if (i < 0 || j >= dirs.length) return 0
+            const dot = Math.max(-1, Math.min(1, dirs[i][0] * dirs[j][0] + dirs[i][1] * dirs[j][1] + dirs[i][2] * dirs[j][2]))
+            return Math.min(0.05, (sec[0] / 2) * Math.tan(Math.acos(dot) / 2))
+          }
+          for (const sx of [1, -1]) {
+            for (const sy of [1, -1]) {
+              for (let i = 0; i < run.length - 1; i++) {
+                const a = run[i]
+                const c = run[i + 1]
+                const u = dirs[i]
+                const len = Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2])
+                if (len < 1e-6) continue
+                // 首段起点伸入正身连檐、末段终点包过角梁头，各留 3cm
+                const e0 = i === 0 ? EXT : miter(i - 1, i)
+                const e1 = i === run.length - 2 ? EXT : miter(i, i + 1)
+                solids.push({
+                  pts: [
+                    up((a[0] - u[0] * e0) * sx, (a[1] - u[1] * e0) * sy, a[2] - u[2] * e0),
+                    up((c[0] + u[0] * e1) * sx, (c[1] + u[1] * e1) * sy, c[2] + u[2] * e1),
+                  ],
+                  color: RAFTER_STYLE.dly.color,
+                  shape: { round: false, radius: 0, section: sec },
+                })
+              }
+            }
+          }
+        }
+      }
       return { solids, guides }
     }, [items])
 
