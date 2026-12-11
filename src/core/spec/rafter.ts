@@ -837,14 +837,31 @@ export function getRafterData(b: BData, purlinPos: Vec3[]): RafterItem[] {
   //   三间庑殿 pts[2]=(82.5,44,16) → pts[3]=(62.7,22,31.4)
   //   实测端点 (82.5,44,20) / (62.7,22,35.4)，残差 0
   //
-  // 生成几段与两山续架**同一个判据**：上位檩的 x 继续变短才续。
-  //   九间庑殿 236.5→216.7→198.9→182.8 → 3 段（17 件全库吻合）
-  //   七间上檐 162.25→143.0 → 1 段，再往上 149.8 变长即停
-  // 17/17 段残差 1.7e-6 m。
-  for (let i = yanIdx + 1; i < pts.length; i++) {
-    const pa = pts[i - 1]
-    const pb = pts[i]
-    if (!(pb.x < pa.x - 1e-9)) break
+  // 段数严格按源码 `__buildCornerBeam`（`buildRoof.py:1408-1445`）的循环判据，
+  // **不是**「上位檩 x 递减才续段」：
+  //   · 庑殿 / 盝顶等：`for n in range(len(purlin_pos)-1)`，n>=1 每段无条件生成；
+  //     九间庑殿 L0→L1→L2→L3 → 3 段。
+  //   · 歇山（rs=2/8）：源码原注释「歇山只有老角梁，没有由戗」，仅
+  //     `rafter_count==8 and n==1` 时做**下金桁→上金桁这一段**，其余层 continue。
+  //
+  // 旧实现用 `pb.x < pa.x` 作 break 条件，只是碰巧拟合了歇山特判 —— 一旦收山让
+  // 上位檩不再单调内收（`tail = hx − shoushan − cbr·s0` 可能大于下金桁 x），
+  // 第一段就被切断，表现为「由戗有时整条消失」。这里改成源码的显式规则。
+  // 源码 `buildRoof.py:2883-2888` 的调用门槛：庑殿 / 歇山 / 歇山卷棚 / 盝顶；
+  // 悬山 / 硬山 / 卷棚族没有由戗。重檐腰檐（rs=5）的四角在 golden 里确实带
+  // 1 件由戗（四出抱厦·下檐），按既有行为保留。
+  const yqSegs: Array<[Vec3, Vec3]> = []
+  const YQ_STYLES = new Set([1, 2, 5, 8, 9])
+  if (YQ_STYLES.has(rs)) {
+    if (rs === 2 || rs === 8) {
+      if (b.rafter_count === 8 && yanIdx + 1 < pts.length) {
+        yqSegs.push([pts[yanIdx], pts[yanIdx + 1]])
+      }
+    } else {
+      for (let i = yanIdx + 1; i < pts.length; i++) yqSegs.push([pts[i - 1], pts[i]])
+    }
+  }
+  for (const [pa, pb] of yqSegs) {
     const dx = pb.x - pa.x
     const dy = pb.y - pa.y
     const dz = pb.z - pa.z

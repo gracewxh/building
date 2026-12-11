@@ -181,7 +181,9 @@ interface SideX {
   layers: number[]
 }
 
-function sideX(b: BData, n: number, sx: number[], halfX: number, overhang: number): SideX {
+function sideX(
+  b: BData, n: number, sx: number[], halfX: number, overhang: number, shoushan: number,
+): SideX {
   const rs = b.roof_style
 
   // 悬山 / 硬山 / 卷棚（6/7）：檩条通长，**所有层（含正心桁）同一个 x**
@@ -213,13 +215,17 @@ function sideX(b: BData, n: number, sx: number[], halfX: number, overhang: numbe
     return { tiao: halfX + overhang, zheng: halfX, layers }
   }
 
-  // 歇山（rs=2）：见 Q40。实测规律（18 个实例全中，但成因未确认）：
-  //   · 前 m 层按推山逐层减步架（**不带 ts 系数**）：m = n≥4 ? n−2 : 1
-  //   · 其余层落到同一位置 tail：
-  //       n ≤ 3 时 tail = hx − shoushan
-  //       n = 4 时 tail = hx − shoushan − s0
-  const m = n >= 4 ? n - 2 : 1
-  const tail = halfX - b.shoushan - (n >= 4 ? sx[0] : 0)
+  // 歇山（rs=2/8）：源码 `buildBeam.py:236-299`
+  //   · 循环里的局部 `cornerBeamRafter = 1 if rafter_count==8 else 0`
+  //   · 判据 `n > cornerBeamRafter` 才切到收山位置，否则按檐步架累减
+  //   → 前 `cbr+1` 层逐层减步架，其余层落到同一位置 tail：
+  //       tail = hx − shoushan − cbr·s0
+  //   rc=4/6 → cbr=0：前 1 层累减，其余 tail = hx − shoushan
+  //   rc=8   → cbr=1：前 2 层累减，其余 tail = hx − shoushan − s0
+  //   rc=10/12/14 → cbr=0：仍只有前 1 层累减（旧实现按 n−2 会算到 3/4/5 层，架数 >8 就错）
+  const cbr = b.rafter_count === 8 ? 1 : 0
+  const m = cbr + 1
+  const tail = halfX - shoushan - cbr * sx[0]
   const layers: number[] = []
   let acc = 0
   for (let k = 0; k < m && k < n; k++) {
@@ -247,7 +253,7 @@ export function getPurlinPos(b: BData): Vec3[] {
   // 挑檐桁山面出挑：庑殿/歇山/重檐腰檐用 dg.extend，其余按各屋顶样式常数（docs/19）
   const overhang = rs === 1 || rs === 2 || rs === 5 ? dg.extend : (GABLE_EAVE_DK[rs] ?? 0) * b.DK
 
-  const xs = sideX(b, n, sx, halfX, overhang)
+  const xs = sideX(b, n, sx, halfX, overhang, Math.min(b.shoushan, shoushanLimitFor(b, sx)))
   const pts: Vec3[] = []
 
   // 挑檐桁
@@ -273,12 +279,34 @@ export function getPurlinPos(b: BData): Vec3[] {
 /**
  * `dataPurlin.clampShoushan(bData)` —— 收山夹取
  *
- * 已知：注释称「最大不超过檐步架」，但现有 28 个模板的 `shoushan` 全部小于檐步架，
- *       clamp 分支**从未被触发**（Q23）。这里按「min(shoushan, 檐步架)」实现，
- *       与原注释一致；等 Q23 有样本后再校正。
+ * 源码 `buildBeam.py:281-290`（歇山 / 歇山卷棚，`n > cornerBeamRafter` 分支内）：
+ *
+ * ```python
+ * shoushanLimit = (rafterSpan0              # 檐步架
+ *     - con.BOFENG_WIDTH*dk                 # 博缝板厚 1.2 DK
+ *     - con.XYB_WIDTH*dk                    # 山花板厚 0.99 DK
+ *     - con.BEAM_DEPTH*pd/2)                # 梁架中线 1.1·6DK/2
+ * if bData.shoushan > shoushanLimit:
+ *     utils.set_aca_prop(buildingObj, 'shoushan', shoushanLimit)
+ * ```
+ *
+ * 这条限值的几何意义：山花板收到「最外一榀梁架（踩步金）中线再让半个梁厚」为止，
+ * 再往里收，梁架就会穿出山花。golden 全库 10 个歇山样本的 `shoushan` 都 ≤ 限值
+ * （0.59~1.32），所以该分支在源码侧从未被触发 —— 但它是**参数编辑时的护栏**，必须复刻。
  */
+export function shoushanLimitFor(b: BData, sx?: number[]): number {
+  if (b.roof_style !== 2 && b.roof_style !== 8) return Infinity
+  const spans = sx ?? stepSpans(b, purlinStepCount(b))
+  const dk = b.DK
+  const pd = 6 * dk
+  return spans[0] - 1.2 * dk - 0.99 * dk - (1.1 * pd) / 2
+}
+
+/** 同上，自行推导步架（外部调用用这个） */
+export function shoushanLimit(b: BData): number {
+  return shoushanLimitFor(b)
+}
+
 export function clampShoushan(b: BData): number {
-  const n = purlinStepCount(b)
-  const sx = stepSpans(b, n)
-  return Math.min(b.shoushan, sx[0])
+  return Math.min(b.shoushan, shoushanLimit(b))
 }

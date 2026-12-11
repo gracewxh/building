@@ -15,6 +15,7 @@ import {
   matchStepSide,
   outerBayKeyX,
   outerBayKeyY,
+  shoushanLimit,
   type BData,
 } from '../core/spec'
 
@@ -313,16 +314,24 @@ export function ParamPanel({
             <div className="param-group-title">{grp.title}</div>
             {grp.nums?.map((p) => {
               const raw = b[p.key] as number
-              const shown = p.scale ? raw * p.scale : raw
+              // 收山：上限由源码 shoushanLimit 决定（山花板不得收过最外一榀梁架），
+              // 随屋顶形式 / 架数 / 斗口动态变化，滑块直接卡在该值上。
+              const isShou = p.key === 'shoushan'
+              const lim = isShou ? shoushanLimit(b) : Infinity
+              const maxUp = isShou && Number.isFinite(lim)
+                ? Math.max(p.min, Math.min(p.max, Math.floor(lim / p.step + 1e-9) * p.step))
+                : p.max
+              const rawUp = isShou ? Math.min(raw, maxUp) : raw
+              const shown = p.scale ? rawUp * p.scale : rawUp
               return (
                 <div className="row" key={p.key}>
                   <span className="k">{p.label}</span>
                   <input
                     type="range"
                     min={p.min}
-                    max={p.max}
+                    max={maxUp}
                     step={p.step}
-                    value={raw}
+                    value={rawUp}
                     disabled={locked(p.key)}
                     onChange={(ev) => onChange({ [p.key]: Number(ev.target.value) } as Partial<BData>)}
                   />
