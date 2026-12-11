@@ -1397,8 +1397,12 @@ const RAFT_DEPS = mergeDeps(SPEC_DEPS.getPurlinPos, SPEC_DEPS.getRafterData, SPE
 
 /** 椽件实体断面：圆椽（radius）或方木（section = [进深, 高]） */
 type RafterSection = { round: boolean; radius: number; section: [number, number] }
-/** 一根椽件实体（three 坐标折线，1 段=直线件，多段=折线件）；assetKey 为资产化替换用 */
-type RafterSolid = { pts: Triple3[]; color: string; shape: RafterSection; assetKey?: string }
+/**
+ * 一根椽件实体（three 坐标折线，1 段=直线件，多段=折线件）；assetKey 为资产化替换用。
+ * extrudeY>0 表示 pts 是一个闭合截面轮廓（X-Z 平面），沿 three Y 挤出该厚度——
+ * 用于翼角飞椽：源码 vectors 是 5 点截面轮廓沿 Y 挤出的一根扭向椽，不是折线主轴。
+ */
+type RafterSolid = { pts: Triple3[]; color: string; shape: RafterSection; assetKey?: string; extrudeY?: number }
 /** 非实体定位线（翼角曲线，pyd 侧无 loc/rot/dim） */
 type RafterGuide = { pts: Triple3[]; color: string; w: number }
 
@@ -1454,6 +1458,30 @@ function vectorsToWorld(it: RafterItem): Triple3[] {
 /** 单根椽件实体：有 assetKey 走 Blender 资产（X 轴对齐段方向），否则程序化圆柱/方柱 */
 const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid }) {
   const tpl = useSolidAsset(s.assetKey ?? 'rafter')
+  // 翼角飞椽：pts 是闭合截面轮廓（world X-Z），沿 three Y 挤出成一根完整扭向椽。
+  // 源码 __drawCornerFlyrafter 正是把 5 点截面沿 Y 挤出；不能当折线拆成多段资产。
+  const extrudeGeo = useMemo(() => {
+    if (!s.extrudeY || s.pts.length < 3) return null
+    const t = s.extrudeY
+    const shape = new Shape()
+    s.pts.forEach((p, i) => (i === 0 ? shape.moveTo(p[0], p[2]) : shape.lineTo(p[0], p[2])))
+    shape.closePath()
+    const g = new ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 1 })
+    // shape 平面 (a,b)=(x,z)，挤出 depth=three Y；映射到世界 (x, y=depth−t/2, z)
+    g.applyMatrix4(new Matrix4().set(1, 0, 0, 0, 0, 0, 1, -t / 2, 0, 1, 0, 0, 0, 0, 0, 1))
+    g.computeVertexNormals()
+    return g
+  }, [s.extrudeY, s.pts])
+  useEffect(() => () => extrudeGeo?.dispose(), [extrudeGeo])
+
+  if (extrudeGeo) {
+    return (
+      <mesh geometry={extrudeGeo} castShadow receiveShadow>
+        <meshStandardMaterial color={s.color} roughness={0.78} side={DoubleSide} />
+      </mesh>
+    )
+  }
+
   const parts: React.ReactNode[] = []
   for (let i = 0; i < s.pts.length - 1; i++) {
     const a = new Vector3(...s.pts[i])
@@ -1558,19 +1586,27 @@ const RafterSkeleton = memo(
         }
 
         /**
-         * 翼角飞椽本体：vectors 是相对 cfr.location 的局部坐标（5 点折线），
-         * 与 custom 曲线的绝对坐标不同。用 rotation=[0,ry,rz] 变换到世界后再做镜像。
+         * 翼角飞椽本体：vectors 是相对 cfr.location 的局部坐标 —— 但它是**闭合截面轮廓**
+         * （源码 __drawCornerFlyrafter：v0椽腰下皮→v1椽头下皮→v2椽头上皮→v3椽腰上皮→v4椽尾，
+         *  飞头四边面 + 飞尾三角面），沿局部 Y 挤出 FLYRAFTER_H(=1.5DK) 成一整根扭向椽。
+         * 曾误当折线拆成 4 段各摆一根 flyrafter 资产，翼角处出现多截错位短块（用户反馈）。
+         * 此处改按截面挤出单根实体。用 rotation=[0,ry,rz] 变换到世界后再做镜像。
          */
         if (it.type === 'corner_flyrafter' && it.vectors?.length) {
           const world = vectorsToWorld(it)
           const dg = diagSpec(it)
           const forms: Triple3[][] = [world]
           if (dg) forms.push(world.map((p) => diagMirrorPoint(p, dg.c, dg.phi)))
+          const extrusion = 1.5 * b.DK
           for (const form of forms) {
             for (const sx of it.mirror_axis?.[0] ? [1, -1] : [1]) {
               for (const sy2 of it.mirror_axis?.[1] ? [1, -1] : [1]) {
-                // 翼角飞椽同样走 Blender 飞椽资产（回纹椽头彩画）；正身檐椽资产由 rafter 承担。
-                solids.push({ pts: form.map((p) => up(p[0] * sx, p[1] * sy2, p[2])), color: st.color, shape, assetKey: 'flyrafter' })
+                solids.push({
+                  pts: form.map((p) => up(p[0] * sx, p[1] * sy2, p[2])),
+                  color: st.color,
+                  shape,
+                  extrudeY: extrusion,
+                })
               }
             }
           }
