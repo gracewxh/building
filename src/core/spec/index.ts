@@ -23,6 +23,7 @@
  *   ✅ queti     雀替 + 雀替插斗（檐面/两山，随额枋派生），docs/46
  *   ✅ pillar    柱网柱（柱位/柱高/柱顶/垂花/预留），diff:pillar 59/59（docs/22）
  *   ✅ step      踏跺（台阶 / 垂带 / 象眼石），尺寸链来自 buildPlatform.py（docs/33）
+   ✅ wangban   望板四类盒体（前后檐/两山/山花补齐/压飞尾），diff:wangban，docs/62
  */
 
 export * from './balcony'
@@ -44,3 +45,4 @@ export * from './queti'
 export * from './rafter'
 export * from './splice'
 export * from './step'
+export * from './wangban'

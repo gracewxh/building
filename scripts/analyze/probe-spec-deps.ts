@@ -25,6 +25,7 @@ import {
   getBawangquanData,
   getJinfangData,
   getQuetiData,
+  getWangbanData,
   roofOrigin,
   resolveDougong,
   purlinStepCount,
@@ -79,6 +80,13 @@ const targets: [string, (b: BData) => unknown][] = [
   ['getBawangquanData', (b) => getBawangquanData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getJinfangData', (b) => getJinfangData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
   ['getQuetiData', (b) => getQuetiData(b, getFloorGrid(b).netX, getFloorGrid(b).netY)],
+  ['getWangbanData', (b) => {
+    const pts = getPurlinPos(b)
+    const base = getRafterData(b, pts)
+    // 望板的第 2 入参是 rafterPos：有挑檐桁时去掉第 1 点
+    const rafterPos = resolveDougong(b).extend > 1e-9 ? pts.slice(1) : pts
+    return getWangbanData(b, rafterPos, base)
+  }],
   ['getCornerRafterData', (b) => {
     const pts = getPurlinPos(b)
     const base = getRafterData(b, pts)

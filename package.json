@@ -16,7 +16,8 @@
     "diff:pillar": "tsx scripts/diff/verify-pillar.ts",
     "diff:fang": "tsx scripts/diff/verify-fang.ts",
     "diff:queti": "tsx scripts/diff/verify-queti.ts",
-    "diff:balcony": "tsx scripts/diff/verify-balcony.ts"
+    "diff:balcony": "tsx scripts/diff/verify-balcony.ts",
+    "diff:wangban": "tsx scripts/diff/verify-wangban.ts --"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",

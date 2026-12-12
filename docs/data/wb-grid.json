@@ -1,0 +1,1086 @@
+{
+ "template": "三间悬山",
+ "W": 7.5839996337890625,
+ "cases": [
+  {
+   "tag": "grid",
+   "dy": 1.0,
+   "dz": 0.0,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.5,
+      0.24000001
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -1.57079649
+     ],
+     "dimensions": [
+      1.0,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.16480004,
+     "origin_offset": [
+      0.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 1.0,
+   "dz": 0.25,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.51552248,
+      0.363089144
+     ],
+     "rotation": [
+      0.0,
+      -0.244978577,
+      -1.57079649
+     ],
+     "dimensions": [
+      1.03077663,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.204193814,
+     "origin_offset": [
+      0.51538831,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 1.0,
+   "dz": 0.5,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.528621674,
+      0.483243346
+     ],
+     "rotation": [
+      0.0,
+      -0.463647634,
+      -1.57079649
+     ],
+     "dimensions": [
+      1.118033989,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.315883569,
+     "origin_offset": [
+      0.559017003,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 1.0,
+   "dz": 0.75,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.538400173,
+      0.602200031
+     ],
+     "rotation": [
+      0.0,
+      -0.643500984,
+      -1.570796371
+     ],
+     "dimensions": [
+      1.250000191,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.484799902,
+     "origin_offset": [
+      0.625000119,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 2.0,
+   "dz": 0.0,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.0,
+      0.24000001
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      -1.57079649
+     ],
+     "dimensions": [
+      2.0,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.16480004,
+     "origin_offset": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 2.0,
+   "dz": 0.5,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.01552248,
+      0.488089144
+     ],
+     "rotation": [
+      0.0,
+      -0.244978651,
+      -1.57079649
+     ],
+     "dimensions": [
+      2.061553044,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.204193838,
+     "origin_offset": [
+      1.030776501,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 2.0,
+   "dz": 1.0,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.028621674,
+      0.733243346
+     ],
+     "rotation": [
+      0.0,
+      -0.463647634,
+      -1.57079649
+     ],
+     "dimensions": [
+      2.236067977,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.315883569,
+     "origin_offset": [
+      1.118034005,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 2.0,
+   "dz": 1.5,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.038400173,
+      0.977200031
+     ],
+     "rotation": [
+      0.0,
+      -0.643501043,
+      -1.570796609
+     ],
+     "dimensions": [
+      2.500000191,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.484799973,
+     "origin_offset": [
+      1.250000119,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 1.5,
+   "dz": 0.3,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.262551308,
+      0.388757199
+     ],
+     "rotation": [
+      0.0,
+      -0.197395593,
+      -1.570796371
+     ],
+     "dimensions": [
+      1.529705621,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.190149045,
+     "origin_offset": [
+      0.764852822,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 1.5,
+   "dz": 0.9,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.282927513,
+      0.680879533
+     ],
+     "rotation": [
+      0.0,
+      -0.540419638,
+      -1.570796371
+     ],
+     "dimensions": [
+      1.749285348,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.377523857,
+     "origin_offset": [
+      0.87464267,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 0.8,
+   "dz": 0.4,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.628621578,
+      0.433243364
+     ],
+     "rotation": [
+      0.0,
+      -0.463647634,
+      -1.57079649
+     ],
+     "dimensions": [
+      0.894427164,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.315883569,
+     "origin_offset": [
+      0.44721359,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "grid",
+   "dy": 0.8,
+   "dz": 0.8,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.64525485,
+      0.621254861
+     ],
+     "rotation": [
+      0.0,
+      -0.785398304,
+      -1.570796132
+     ],
+     "dimensions": [
+      1.131370706,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.694993675,
+     "origin_offset": [
+      0.565685332,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "x-scan",
+   "dy": 1.0,
+   "dz": 0.5,
+   "x": 7.5839996337890625,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.791999817,
+      3.528621674,
+      0.483243346
+     ],
+     "rotation": [
+      0.0,
+      -0.463647634,
+      -1.57079649
+     ],
+     "dimensions": [
+      1.118033989,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 1.315883569,
+     "origin_offset": [
+      0.559017003,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.791999817,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      7.583999634,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "x-scan",
+   "dy": 1.0,
+   "dz": 0.5,
+   "x": 6.06719970703125,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      3.033599854,
+      3.528621674,
+      0.483243346
+     ],
+     "rotation": [
+      0.0,
+      -0.463647634,
+      -1.57079649
+     ],
+     "dimensions": [
+      1.118033989,
+      6.067199707,
+      0.032000002
+     ],
+     "extend_hyp": 1.315883569,
+     "origin_offset": [
+      0.559017003,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      3.033599854,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      6.067199707,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  },
+  {
+   "tag": "x-scan",
+   "dy": 1.0,
+   "dz": 0.5,
+   "x": 9.100799560546875,
+   "items": [
+    {
+     "type": "wangban_fb",
+     "location": [
+      4.55039978,
+      3.528621674,
+      0.483243346
+     ],
+     "rotation": [
+      0.0,
+      -0.463647634,
+      -1.57079649
+     ],
+     "dimensions": [
+      1.118033989,
+      9.100799561,
+      0.032000002
+     ],
+     "extend_hyp": 1.315883569,
+     "origin_offset": [
+      0.559017003,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "wangban_flywang",
+     "location": [
+      4.55039978,
+      5.517528057,
+      0.200979531
+     ],
+     "rotation": [
+      -1.7e-08,
+      0.386906952,
+      1.570796251
+     ],
+     "dimensions": [
+      1.597514926,
+      9.100799561,
+      0.032000002
+     ],
+     "extend_hyp": 0.0,
+     "origin_offset": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "type": "xiangyanban",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    },
+    {
+     "type": "bofeng",
+     "location": null,
+     "rotation": null,
+     "dimensions": null,
+     "extend_hyp": null,
+     "origin_offset": null
+    }
+   ]
+  }
+ ]
+}
