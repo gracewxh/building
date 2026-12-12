@@ -192,15 +192,41 @@ function BuildingInstanceView({
   /** 瓦作层会强制拉起椽望（buildRoof.py:4163） */
   const showRafter = inst.b.is_showRafter || inst.b.is_showTiles
   /**
-   * 两类裁剪分开包：
-   *  · `scope: 'all'`（四出抱厦那种面条屋）连台明、柱网、斗栱一起裁，否则地板互相重叠、
-   *    柱子戳在主建筑屋里；
-   *  · 其余（勾连搭）只裁屋面层，源码 `skip_colls` 也只跳过台基/柱网/墙体。
-   * 一个材质只能带一套 clippingPlanes + 一个 clipIntersection，所以只能分组包。
+   * 三类裁剪分开包：
+   *  · `all`  —— 整栋（目前不用，留作兜底）；
+   *  · `base` —— 台明/踏跺/柱网/斗栱（面条屋中段要连这些一起挖，否则地板重叠、
+   *    柱子戳在主建筑屋里）；
+   *  · `roof` —— 只包屋面层（源码 `skip_colls` 也只跳过台基/柱网/墙体）。
+   * 屋面与屋面以外必须分成两棵子树，才能各包一层。
    */
   const allCuts = cut?.filter((c) => c.scope === 'all') ?? []
-  const roofCuts = cut?.filter((c) => c.scope !== 'all') ?? []
-  const body = (
+  const baseCuts = cut?.filter((c) => c.scope === 'base') ?? []
+  const roofCuts = cut?.filter((c) => c.scope !== 'all' && c.scope !== 'base') ?? []
+  /** 屋面层 */
+  const roofEl =
+    !isTerrace && (isPingzuo || showBeam || showRafter) ? (
+      <group position={[0, roofOrigin(inst.b), 0]}>
+        {isPingzuo ? (
+          /* 平坐：楼板 + 挂檐板 + 地栿 + 栏杆，无檩椽梁架 */
+          <Pingzuo b={inst.b} />
+        ) : (
+          (() => {
+            const roof = (
+              <>
+                {showRafter && <PurlinSolid b={inst.b} />}
+                {showRafter && <RafterSkeleton b={inst.b} />}
+                {showBeam && <UpperFrame b={inst.b} />}
+                {showBeam && <Beams b={inst.b} />}
+              </>
+            )
+            /* 勾连搭 / 抱厦拼接：裁掉越过交线的那一段（docs/53、docs/56） */
+            return <ClipWrap cuts={roofCuts}>{roof}</ClipWrap>
+          })()
+        )}
+      </group>
+    ) : null
+  /** 屋面以外 */
+  const head = (
     <>
       {!noPlatform && (
         <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} order={order ?? 0} />
@@ -244,32 +270,17 @@ function BuildingInstanceView({
           <DougongLayer b={inst.b} />
         </group>
       )}
-      {!isTerrace && (isPingzuo || showBeam || showRafter) && (
-        <group position={[0, roofOrigin(inst.b), 0]}>
-          {isPingzuo ? (
-            /* 平坐：楼板 + 挂檐板 + 地栿 + 栏杆，无檩椽梁架 */
-            <Pingzuo b={inst.b} />
-          ) : (
-            (() => {
-              const roof = (
-                <>
-                  {showRafter && <PurlinSolid b={inst.b} />}
-                  {showRafter && <RafterSkeleton b={inst.b} />}
-                  {showBeam && <UpperFrame b={inst.b} />}
-                  {showBeam && <Beams b={inst.b} />}
-                </>
-              )
-              /* 勾连搭：裁掉越过两坡交线的那一段（docs/53） */
-              return roofCuts.length ? <ClipGroup cuts={roofCuts}>{roof}</ClipGroup> : roof
-            })()
-          )}
-        </group>
-      )}
+    </>
+  )
+  const body = (
+    <>
+      <ClipWrap cuts={baseCuts}>{head}</ClipWrap>
+      {roofEl}
     </>
   )
   return (
     <group position={up(...inst.location)} quaternion={q}>
-      {allCuts.length ? <ClipGroup cuts={allCuts}>{body}</ClipGroup> : body}
+      <ClipWrap cuts={allCuts}>{body}</ClipWrap>
     </group>
   )
 }
@@ -2209,6 +2220,97 @@ function ClipGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode
   })
 
   return <group ref={ref}>{children}</group>
+}
+
+/**
+ * 裁剪组（着色器版）—— 直接把裁剪逻辑塞进 fragment shader。
+ *
+ * 为什么不用 three 的 `clippingPlanes`：它一个材质只能挂**一套**平面 + 一个
+ * `clipIntersection` 开关，而抱厦拼接要的是**若干个互不相交的三维楔形**
+ * （抱厦带 ∩ 主檐以内 ∩ 高于主檐屋面），一次要 6~10 组，且每组是「落在里面才丢」。
+ * 这里把每组写成 `if (n1·p+c1>0 && n2·p+c2>0 && …) discard;`，平面系数直接烘成字面量，
+ * 每个材质一套 `customProgramCacheKey`，不需要 uniform。
+ *
+ * 多层嵌套（`base` 组 + `roof` 组 + 整栋组）时把代码**拼接**起来：
+ * 同一 mesh 可能被外层和内层各包一次，后包的那次会把前一次的 `onBeforeCompile`
+ * 覆盖掉，所以累积到 `userData.acaSpliceCode` 里一起注入。
+ */
+function SpliceGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode }) {
+  const ref = useRef<Group>(null)
+  const code = useMemo(() => {
+    const f = (v: number) => (Math.abs(v) < 1e-6 ? '0.0' : v.toFixed(5))
+    const out: string[] = []
+    for (const r of cuts) {
+      const conds = r.planes.map(
+        (p) =>
+          `dot(vAcaW, vec3(${f(p.n[0])}, ${f(p.n[1])}, ${f(p.n[2])})) + ${f(p.d)} > 0.0`,
+      )
+      if (!conds.length) continue
+      if (r.mode === 'union') out.push(...conds.map((c) => `if (${c}) discard;`))
+      else out.push(`if (${conds.join(' && ')}) discard;`)
+    }
+    return out.join('\n  ')
+  }, [cuts])
+
+  // 资产异步加载（Suspense），持续扫描；每 8 帧一次
+  const tick = useRef(0)
+  useFrame(() => {
+    tick.current = (tick.current + 1) % 8
+    if (tick.current !== 0) return
+    const root = ref.current
+    if (!root || !code) return
+    root.traverse((o) => {
+      const mesh = o as Mesh
+      if (!(mesh as unknown as { isMesh?: boolean }).isMesh || !mesh.material) return
+      const apply = (m: Material): Material => {
+        const meta = m as Material & { userData: { acaSpliceCode?: string } }
+        const merged = meta.userData.acaSpliceCode
+          ? `${meta.userData.acaSpliceCode}\n  ${code}`
+          : code
+        if (meta.userData.acaSpliceCode === merged && meta.userData.acaSpliceCode) return m
+        const c = m.clone() as Material & { userData: { acaSpliceCode?: string } }
+        c.userData.acaSpliceCode = merged
+        c.onBeforeCompile = (shader) => {
+          shader.vertexShader =
+            'varying vec3 vAcaW;\n' +
+            shader.vertexShader.replace(
+              '#include <project_vertex>',
+              '#include <project_vertex>\n  vAcaW = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+            )
+          shader.fragmentShader =
+            'varying vec3 vAcaW;\n' +
+            shader.fragmentShader.replace(
+              '#include <clipping_planes_fragment>',
+              `#include <clipping_planes_fragment>\n  ${merged}`,
+            )
+        }
+        c.customProgramCacheKey = () => merged
+        c.needsUpdate = true
+        return c
+      }
+      if (Array.isArray(mesh.material)) {
+        mesh.material = mesh.material.map(apply)
+      } else {
+        mesh.material = apply(mesh.material)
+      }
+    })
+  })
+
+  return <group ref={ref}>{children}</group>
+}
+
+/**
+ * 有裁剪就包一层。
+ *
+ * 只有「单刀 / 单个矩形」这类 **union** 区域继续走 three 自带的 clippingPlanes
+ * （A/B 逐像素验证过的那套），楔形 / 多矩形（`intersect`）才走 `SpliceGroup`：
+ * 后者一个材质只能挂一套平面，表达不了「多个互不相交的凸区域」。
+ * 两条路径不混用 —— 每个组合只会有其中一类区域。
+ */
+function ClipWrap({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode }) {
+  if (!cuts.length) return <>{children}</>
+  const onlyUnion = cuts.every((c) => c.mode === 'union')
+  return onlyUnion ? <ClipGroup cuts={cuts}>{children}</ClipGroup> : <SpliceGroup cuts={cuts}>{children}</SpliceGroup>
 }
 
 const PillarGrid = memo(
