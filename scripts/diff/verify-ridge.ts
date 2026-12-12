@@ -40,15 +40,24 @@ function statOf(type: string, field: string) {
 /** gold 的 snake_case → mine 的 camelCase */
 const camel = (s: string) => s.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase())
 
+/** 两条点列比较：先比长度，再逐点取最大距离；长度不同返回极大值 */
+function compareCurves(gold: number[][], mine: number[][]) {
+  if (gold.length !== mine.length) return Number.POSITIVE_INFINITY
+  let d = 0
+  for (let i = 0; i < gold.length; i++) d = Math.max(d, dist(gold[i], mine[i]))
+  return d
+}
+
 function cmpField(type: string, field: string, gold: unknown, mine: unknown, tag: string) {
   const s = statOf(type, field)
   s.n++
   let d = 0
   if (typeof gold === 'number' && typeof mine === 'number') d = Math.abs(gold - mine)
   else if (Array.isArray(gold) && Array.isArray(mine)) {
-    if (gold.length !== mine.length) d = Number.POSITIVE_INFINITY
-    else if (gold.every((v) => typeof v === 'number'))
-      d = dist(gold as number[], mine as number[])
+    if (gold.length === 0 && mine.length === 0) d = 0
+    else if (typeof gold[0] === 'number')
+      d = gold.length === mine.length ? dist(gold as number[], mine as number[]) : Number.POSITIVE_INFINITY
+    else if (Array.isArray(gold[0])) d = compareCurves(gold as number[][], mine as number[][])
     else d = JSON.stringify(gold) === JSON.stringify(mine) ? 0 : Number.POSITIVE_INFINITY
   } else d = JSON.stringify(gold) === JSON.stringify(mine) ? 0 : Number.POSITIVE_INFINITY
 

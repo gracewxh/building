@@ -395,7 +395,13 @@ export function getGridData(
   const pu0 = dg.extend > 1e-9 ? pu[1] : pu[0]
   const puEave = pu[0]
 
-  /** 有无两山坡面（Y 向网格） */
+  /**
+   * 有无两山坡面（Y 向网格）
+   *
+   * ⚠ 实测 gold 对 `rs=8`（歇山卷棚，三卷勾连搭）也会出 Y 向网格，
+   * 但它的 Y 向剖面走「收山 + 圆脊」，本实现尚未复刻，先维持只出 X 一张网
+   * （宁可少一张网，也不要交一张曲线错到 2.7 m 的网）。见 docs/63 §7。
+   */
   const twoSides = b.roof_style === 1 || b.roof_style === 2 || b.roof_style === 5
   /** 有无翼角（檐角起翘） */
   const hasCorner = twoSides

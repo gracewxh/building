@@ -221,11 +221,24 @@ const TOP_OFFSET_DK = {
 /** 攒尖顶退化成宝顶时的正脊长度（DK） */
 const BAODING_RIDGE_DK = 3.744
 
-/** 正脊中心相对瓦面脊顶的下落量（tile_height 的倍数） */
-const TOP_DROP_TILE = 1.5
+/**
+ * 正脊脊心相对剖面末点的高度：`6.5·DK·secθ − 0.5·DK`
+ *
+ * 29 条记录反解 `(Δz + 0.5·DK)/(DK·secθ)` 得到 6.5000 ± 1e-5，
+ * 与垂脊法向偏移的 6.5·DK 同源（脊件都坐在「沿坡面法向外推 6.5·DK」的那条面上），
+ * 再减去半个 DK 落回脊件中心。θ 取**末架步架**的坡度，`secθ = √(1+tan²θ)`。
+ *
+ * ⚠ 该偏移与 `tile_scale` 无关：十字歇山（tile_scale 0.8）用的仍是名义瓦高。
+ */
+const RIDGE_SEAT_DK = 6.5
+const RIDGE_SEAT_SINK_DK = 0.5
 
 /** 垂脊 / 排山曲线相对檩位的法向偏移（DK）—— 逐点命中 */
 const RIDGE_OFFSET_DK = 6.5
+
+/** 卷棚圆脊：脊檩点先就地外移、再主轴减半后抬高（DK） */
+const JUANPENG_OUT_DK = 4
+const JUANPENG_LIFT_DK = 4
 
 /** 垂脊末点越过建筑中轴的长度（DK） */
 const FRONT_END_DK = 12.5
@@ -238,16 +251,36 @@ const SIDE_TILE_IN_DK = 1.23
 /** 排山勾滴每块勾头的步距（DK）—— 实测 4.96 ~ 5.00 */
 const ARRAY_STEP_DK = 4.97
 
+/** 排山线首块勾头让出的搭接量（DK）—— 弧长减掉它才是排瓦长度 */
+const ARRAY_TRIM_DK = 0.4077
+
 /** 博脊（山花下沿）相对脊檩的抬升（DK） */
 const SIDE_RIDGE_LIFT_DK = 3.1
 /** 围脊横向内收（DK） */
 const SURROUND_IN_DK = 6
 
+/**
+ * 悬山 / 硬山 / 卷棚 垂脊起头的「瓦口段」偏移（DK，相对檐口檩位与正脊半长 L）
+ *
+ * 实测 8 条记录逐位一致（残差 < 1e-6·DK）：第一点在山面外、滴水之下，
+ * 第二点落回山面线并与第一点相差一个 45° 的退步，且该点在曲线里**重复一次**
+ * （Blender 侧把瓦口与垂脊本体拼成两条子曲线，接头处留了重合点）。
+ */
+const EAVE_MOUTH_X_DK = 5.5901
+const EAVE_MOUTH_0_Y_DK = 24.5483
+const EAVE_MOUTH_0_Z_DK = -2.3429
+const EAVE_MOUTH_1_Y_DK = 18.9582
+const EAVE_MOUTH_1_Z_DK = 0.4522
+
 /** 该族是否有翼角（檐角起翘）—— 与 `tile.ts` 同源 */
 const hasYijiao = (rs: number) => rs === 1 || rs === 2 || rs === 5 || rs === 8
 
-/** 该族发正脊 */
-const hasTop = (rs: number) => rs !== 5 && rs !== 7 && rs !== 8
+/**
+ * 该族发正脊 —— 只有 庑殿/歇山/悬山/硬山 四族尖顶才有。
+ * 卷棚三族（6 悬山卷棚 / 7 硬山卷棚 / 8 歇山卷棚）前后坡在脊部圆接，
+ * 盝顶（5）是平顶围脊，都不发正脊。实测 50 条记录无一例外。
+ */
+const hasTop = (rs: number) => rs === 1 || rs === 2 || rs === 3 || rs === 4
 
 /** 该族发垂脊 + 排山 */
 const hasFront = (rs: number) => rs === 2 || rs === 3 || rs === 4 || rs === 6 || rs === 7 || rs === 8
@@ -286,11 +319,9 @@ export function getRidgeData(
   const L = profEnd.x + roofTopOffset(rs, b.x_rooms, dk)
 
   // ── 1. 正脊 ────────────────────────────────────────────────────────
-  let topZ = profEnd.z + TOP_DROP_TILE * dim.tileHeight
+  // 脊心高 = 剖面末点 + 6.5·DK·secθ − 0.5·DK（29 条记录残差 < 3e-5 m）
+  const topZ = profEnd.z + RIDGE_SEAT_DK * dk * Math.hypot(1, lastSlope(purl)) - RIDGE_SEAT_SINK_DK * dk
   if (hasTop(rs)) {
-    const gx = pickGrid(b, rafterData, rafterPos, dim)
-    if (gx) topZ = gx.tileCurve.curvePoints[gx.tileCurve.curvePoints.length - 1][2] - TOP_DROP_TILE * dim.tileHeight
-
     const isBaoding = rs === 1 && b.x_rooms === 1 && b.y_rooms === 1
     const len = isBaoding ? BAODING_RIDGE_DK * dk : L
     out.push({
@@ -311,15 +342,16 @@ export function getRidgeData(
   }
 
   // ── 2. 垂脊（前后檐）──────────────────────────────────────────────
-  const front = hasFront(rs) ? buildFrontCurve(purl, dk, L, rs, b) : null
-  if (front) {
+  const curves = hasFront(rs) ? buildFrontCurve(purl, dk, L, profEnd.x, rs, b) : null
+  if (curves) {
     const yijiao = hasYijiao(rs)
     const endLen = dim.ridgeEndLength
     // 无翼角族：檐口段封头 + 瓦当；翼角族：垂脊直接压在正脊端
-    const paoLen = yijiao ? 0 : endLen + paoshouExtra(rs, b.x_rooms, dk)
+    // 跑兽段 = 脊端封头 + 跑兽数 × 单件垂脊长（8 条记录逐位命中，误差 0）
+    const paoLen = yijiao ? 0 : endLen + b.paoshou_count * dim.ridgeFrontLength
     out.push({
       type: 'ridge_front',
-      curvePoints: front,
+      curvePoints: curves.front,
       curveTilt: yijiao ? null : 0.279253,
       isSkip: false,
       hasRidgeAfter: true,
@@ -329,7 +361,7 @@ export function getRidgeData(
       ridgeEndLength: endLen,
       hasChuishou: true,
       chuishouOffsetX: yijiao ? -dim.ridgeBackLength : 0,
-      paoshouCount: paoshouCount(paoLen, dim, yijiao),
+      paoshouCount: b.paoshou_count,
       paoshouLength: paoLen,
       ridgeAfterOffsetX: paoLen + dim.ridgeBackLength,
       chuishouExtraOffsetX: paoLen,
@@ -341,17 +373,15 @@ export function getRidgeData(
   }
 
   // ── 3. 排山勾滴 ────────────────────────────────────────────────────
-  if (front && hasFront(rs)) {
+  if (curves && hasFront(rs)) {
     const yijiao = hasYijiao(rs)
-    const rx = yijiao ? L - SIDE_TILE_IN_DK * dk : L
-    const pts = front.slice(0, -1).map((p) => [rx, p[1], p[2]] as [number, number, number])
-    // 中轴收头：沿最后一段坡度外推到 y = 0
-    const a = front[front.length - 2]
-    const slope = lastSlope(purl)
-    pts.push([rx, 0, a[2] + Math.abs(a[1]) * slope])
-    // 勾头沿排山线等距铺开：块距 ≈ 4.97·DK，总长取排山线弧长
+    const pts = curves.side
+    const rx = pts[0][0]
+    // 勾头沿排山线铺开：排山线上真正排瓦的长度 = 弧长 − 0.4077·DK
+    // （7 个不同 DK 上比值恒为 0.4077，是首块勾头让出的搭接量），
+    // 块数按 4.97·DK 折算，块距 = 长度 / 块数
     const span0 = ARRAY_STEP_DK * dk
-    const arc = polyline(pts)
+    const arc = polyline(pts) - ARRAY_TRIM_DK * dk
     const cnt = Math.max(1, Math.round(arc / span0))
     const span = arc / cnt
     out.push({
@@ -377,7 +407,8 @@ export function getRidgeData(
   // ── 4. 戗脊 / 垂脊（庑殿、歇山、腰檐）──────────────────────────────
   if (hasCorner(rs)) {
     const endLen = dim.ridgeEndLength
-    const paoLen = endLen + paoshouExtra(rs, b.x_rooms, dk)
+    // 与垂脊同一条跑兽公式：脊端封头 + 跑兽数 × 单件脊长
+    const paoLen = endLen + b.paoshou_count * dim.ridgeFrontLength
     // 歇山/勾连搭：交点在排山线根部；腰檐：交点在最后一檩外侧 1.54·DK
     const lastPurl = purl[purl.length - 1]
     const cut: [number, number, number] =
@@ -395,7 +426,7 @@ export function getRidgeData(
       ridgeBeforeOffset: endLen,
       hasRidgeAfter: true,
       ridgeAfterOffset: paoLen + dim.ridgeBackLength,
-      paoshouCount: paoshouCount(paoLen, dim, false),
+      paoshouCount: b.paoshou_count,
       paoshouLength: paoLen,
       hasChuishou: true,
       chuishouLocationOffset: [paoLen, 0, 0],
@@ -503,20 +534,34 @@ function sampleProfile(purl: readonly [number, number, number][], y: number): nu
 }
 
 /**
- * 垂脊曲线：檩位剖面逐点沿法向外偏 `6.5·DK`，末点越过中轴外延。
+ * 垂脊 + 排山勾滴两条曲线（同一次檩位扫描出来）
  *
- * `x` 固定取正脊半长 `L`（悬山出际、歇山收山都已在 `L` 里体现）。
+ * - 垂脊：檩位剖面逐点沿法向外偏 `6.5·DK`，末点越过中轴外延；
+ *   `x` 固定取正脊半长 `L`（悬山出际、歇山收山都已在 `L` 里体现）。
+ * - 排山：同样的 `y/z`，`x` 再内收一段（翼角族 `2L − 剖面末点 x`，无翼角族就取 `L`），
+ *   并**丢掉瓦口段的重复点**、末点落回 `y = 0`。
  */
 function buildFrontCurve(
   purl: readonly [number, number, number][],
   dk: number,
   L: number,
+  profEndX: number,
   rs: number,
   b: BData,
-): [number, number, number][] | null {
+): { front: [number, number, number][]; side: [number, number, number][] } | null {
   if (purl.length < 2) return null
+  const yijiao = hasYijiao(rs)
   const k = RIDGE_OFFSET_DK * dk
   const out: [number, number, number][] = []
+  // 无翼角族（悬山/硬山/卷棚）先从檐口的「瓦口段」起步：两个点，其中第二点重复一次
+  if (!yijiao) {
+    const p = purl[0]
+    out.push(
+      [L + EAVE_MOUTH_X_DK * dk, p[1] + EAVE_MOUTH_0_Y_DK * dk, p[2] + EAVE_MOUTH_0_Z_DK * dk],
+      [L, p[1] + EAVE_MOUTH_1_Y_DK * dk, p[2] + EAVE_MOUTH_1_Z_DK * dk],
+    )
+    out.push([...out[out.length - 1]] as [number, number, number])
+  }
   // 到倒数第二个檩为止逐点法向偏移（最后一个是脊檩，由外延点取代）
   for (let i = 0; i < purl.length - 1; i++) {
     const p = purl[i]
@@ -526,30 +571,36 @@ function buildFrontCurve(
     const len = Math.hypot(dy, dz) || 1
     out.push([L, p[1] + (k * dz) / len, p[2] + (k * -dy) / len])
   }
-  // 末点：越过中轴
-  const oneBy = rs === 2 && b.x_rooms === 1 && b.y_rooms === 1
-  const endY = isJuanpeng(rs) || rs === 7 || rs === 8 ? 0 : -(oneBy ? FRONT_END_1x1_DK : FRONT_END_DK) * dk
+  // 末点：尖顶族越过中轴；卷棚族走圆脊（就地外移 4DK → 主轴减半 + 抬 4DK → 落中轴）
   const prev = out[out.length - 1]
   const s = lastSlope(purl)
-  out.push([L, endY, prev[2] + Math.abs(prev[1] - endY) * s])
-  return out
-}
+  if (isJuanpeng(rs)) {
+    const p = purl[purl.length - 1]
+    const q = purl[purl.length - 2]
+    const dy = p[1] - q[1]
+    const dz = p[2] - q[2]
+    const len = Math.hypot(dy, dz) || 1
+    const out4 = Math.sign(p[1]) * JUANPENG_OUT_DK * dk
+    const y = p[1] + (k * dz) / len + out4
+    const z = p[2] + (k * -dy) / len
+    out.push([L, y, z], [L, y / 2, z + JUANPENG_LIFT_DK * dk], [L, 0, z + JUANPENG_LIFT_DK * dk])
+  } else {
+    const oneBy = rs === 2 && b.x_rooms === 1 && b.y_rooms === 1
+    const endY = -(oneBy ? FRONT_END_1x1_DK : FRONT_END_DK) * dk
+    out.push([L, endY, prev[2] + Math.abs(prev[1] - endY) * s])
+  }
 
-/** 跑兽段的长度增量（DK）：按屋顶族常数，悬山随开间递减 */
-function paoshouExtra(rs: number, xRooms: number, dk: number): number {
-  if (rs === 1) return 43.75 * dk
-  if (rs === 2 || rs === 8) return 37.5 * dk
-  if (rs === 5) return (18.75 + (25 / 6) * (xRooms - 1)) * dk
-  if (rs === 3 || rs === 6) return (43.75 - 3.125 * (xRooms - 3)) * dk
-  if (rs === 4 || rs === 7) return 25 * dk
-  return 37.5 * dk
-}
-
-/** 跑兽数量：按 `dripTileWidth + eaveTileWidth` 的步距取整 */
-function paoshouCount(paoLen: number, dim: TileDim, yijiao: boolean): number {
-  if (yijiao) return 6
-  const step = dim.dripTileWidth + dim.eaveTileWidth
-  return Math.max(1, Math.round(paoLen / step))
+  // 排山：x 内收、去掉瓦口段的重复点、末点落回 y = 0（z 沿末段坡度外推）
+  const rx = yijiao ? 2 * L - profEndX : L
+  const end = out[out.length - 1]
+  const side: [number, number, number][] = []
+  for (let i = 0; i < out.length - 1; i++) {
+    // 无翼角族跳过瓦口段的第二点与重复点（排山线从瓦口外端起算）
+    if (!yijiao && (i === 1 || i === 2)) continue
+    side.push([rx, out[i][1], out[i][2]])
+  }
+  side.push([rx, 0, end[2] + end[1] * s])
+  return { front: out, side }
 }
 
 /** 折线长度（米） */
