@@ -64,7 +64,9 @@
  */
 
 import type { BData } from './bdata'
+import { isJuanpeng } from './bdata'
 import { resolveDougong } from './dougong'
+import { getFloorGrid } from './floor'
 import type { RafterItem, Triple } from './rafter'
 
 export type WangbanType =
@@ -74,6 +76,10 @@ export type WangbanType =
   | 'wangban_flywang'
   | 'wangban_corner_rafter'
   | 'wangban_corner_flyrafter'
+  | 'wangban_juanpeng'
+  | 'bofeng'
+  | 'xiangyanban'
+  | 'shanwall'
 
 export interface WangbanItem {
   type: WangbanType
@@ -105,6 +111,31 @@ export interface WangbanItem {
   diagonalBisect?: [boolean, boolean, boolean]
   diagonalRotation?: number
   diagonalLocation?: Triple
+  /** 卷棚望板：圆脊三点（局部坐标，x=0），用样条/挤出铺面 */
+  curvePoints?: Triple[]
+  curveHeight?: number
+  curveWidth?: number
+  curveResolution?: number
+  /** 象眼板 / 山墙：轮廓多边形（绝对坐标，含镜像前的一半） */
+  verts?: Triple[]
+  xybWidth?: number
+  shanqiangWidth?: number
+  tileBase?: number
+  bottom?: { height: number; length: number; width: number; location: Triple }
+  acaType?: string
+  layer?: number
+  /** 博缝板：上沿曲线点（绝对坐标）+ 板高/外伸/板厚 */
+  ridgeCurveVerts?: Triple[]
+  bofengHeight?: number
+  bofengExt?: number
+  bofengWidth?: number
+  cornerBeamRafter?: number
+  useNails?: boolean
+  bofengMat?: string
+  position?: 'L' | 'R'
+  pCut?: Triple
+  cutdir?: Triple
+  cutPoint?: Triple
 }
 
 /**
@@ -141,6 +172,35 @@ const FLY_OFF_DK = 0.25
 /** 45° 剪裁面沿 x 的内移：前后檐朝外 1.5·DK、两山朝内 1.5·DK、山花补齐 2.125·DK */
 const BISECT_DK = 1.5
 const BISECT_TYMPANUM_DK = 2.125
+/** 卷棚圆脊：p1 比 p0 再抬 1.75·DK（三档坡度实测恒为 0.112 / DK 0.064） */
+const JUANPENG_POP_DK = 1.75
+/** 博缝板：上沿曲线 = 剖面各点沿上法向偏移 6.5·DK（31 件 spread 0.0000） */
+const BOFENG_OFF_DK = 6.5
+/** 博缝板：檐口外点比檐口檩外再出 22·DK（= 檐椽平出 14 + 飞椽平出 7 + 1） */
+const BOFENG_EAVE_DK = 22
+/** 博缝板：檐口外点的绝对 z（正心桁基准面之上 0.695·DK，多模板恒定） */
+const BOFENG_EAVE_Z_DK = 0.695
+/** 博缝板高 = 8.5·DK；板厚 = 1.2·DK（`con.BOFENG_WIDTH`） */
+const BOFENG_H_DK = 8.5
+const BOFENG_W_DK = 1.2
+/** 博缝板下缘距桁下皮：歇山族 6·DK、硬山/悬山族 9·DK（`con.BOFENG_OFFSET_*`） */
+const BOFENG_EXT_XS_DK = 6
+const BOFENG_EXT_YS_DK = 9
+/** 卷棚博缝板：圆脊过渡点沿坡再出 4·DK，脊点再抬 4·DK */
+const BOFENG_JUANPENG_STEP_DK = 4
+/** 象眼板厚 = 0.8·DK（`con.XYB_WIDTH`，略退让避免与由额垫板打架） */
+const XYB_WIDTH_DK = 0.8
+/** 象眼板下皮：无斗拱基准 6.8·DK / 斗拱附加 1.2·DK / 小额枋 6·DK / 平板枋 5·DK */
+const XYB_BASE_DK = 6.8
+const XYB_DG_EXTRA_DK = 1.2
+const XYB_SMALLFANG_DK = 6
+const XYB_PINGBANFANG_DK = 5
+/** 山墙：上缘比剖面高 4·DK（瓦厚），墀头外角 20.8696·DK / −4.0835·DK */
+const SHANWALL_TOP_DK = 4
+const SHANWALL_OUT_Y_DK = 20.869625
+const SHANWALL_OUT_Z_DK = 4.083453
+/** 山墙厚 = 9·DK（`con.SHANQIANG_WIDTH`，即 1.5 柱径） */
+const SHANQIANG_WIDTH_DK = 9
 const EPS = 1e-9
 
 interface Bay {
@@ -419,6 +479,51 @@ export function getWangbanData(
     })
   }
 
+  // ------------------------------------------------- 卷棚望板 juanpeng
+  //
+  // 卷棚没有正脊，末架剖面停在 y = +6DK（两根脊檩），望板要越过脊线铺到
+  // y = 0 的对侧。pyd 给的是**圆脊三点**（局部 x = 0），渲染层按样条铺面带
+  // `curve_height` 挤出。四点系数由 `probe-wangban-shan.py` 的合成样本定死
+  // （末架 tan 0.5 / 0.7 / 0.8 三档，误差 < 1 µm）：
+  // ```
+  //   p0.y = y_末 + DK·sinθ            Δ = DK·tan·cosθ（cosθ = 1/√(1+tan²)）
+  //   p0.z = z_末 + 2.75·DK + DK·cosθ   2.75 = 椽轴心在檩上皮（同 fb）
+  //   p1 = (0, p0.y/2, p0.z + 1.75·DK)   1.75·DK = 三档下 Δz 增量恒为 0.112（DK 0.064）
+  //   p2 = (0, 0,      p1.z)
+  // ```
+  // 判据：卷棚族（roof_style 6/7/8）且剖面末点 y > 0（真卷棚才收头）。
+  if (isJuanpeng(rs) && nb >= 1) {
+    const A = pts[nb - 1]
+    const B = pts[nb]
+    if (B.y > 1e-6) {
+      const g = bayOf(A.y, B.y, A.z, B.z)
+      const cos = 1 / Math.hypot(1, g.tan)
+      const py = B.y + dk * g.tan * cos
+      const pz = B.z + SEAT_DK * dk + dk * cos
+      const p1z = pz + JUANPENG_POP_DK * dk
+      items.push({
+        type: 'wangban_juanpeng',
+        location: [B.x / 2, 0, 0],
+        rotation: [0, 0, 0],
+        dimensions: [0, 0, 0],
+        extendHyp: 0,
+        originOffset: [0, 0, 0],
+        mirrorAxis: mirrorXY,
+        mirrorBisect: noBisect,
+        mirrorMerge: false,
+        curvePoints: [
+          [0, py, pz],
+          [0, py / 2, p1z],
+          [0, 0, p1z],
+        ],
+        curveHeight: THICK_DK * dk,
+        curveWidth: B.x,
+        curveResolution: 2,
+        bisect: null as never,
+      })
+    }
+  }
+
   // ------------------------------------------------- 翼角两类（bmesh 点列）
   //
   // 这两类**不是盒体**：pyd 只给点列，几何在 buildRoof.py 的
@@ -503,6 +608,182 @@ export function getWangbanData(
         ...diagOf(cfrCurve),
       })
     }
+  }
+
+  // ------------------------------------------------ 博缝板 bofeng
+  //
+  // 山面最外一道板，盖住山花/山墙顶端。pyd 只给「上沿曲线点」
+  // （`ridgeCurveVerts`），几何在 `buildRoof.__buildBofeng` 里用曲线拟合
+  // modifier 沿它弯一块板（板高 `bofengHeight`、厚 `bofengWidth`）。
+  //
+  // 曲线点结构（`n` = 剖面点数，`v` = 输出点数）：
+  // ```
+  //  v[0]             檐口外点：y = 檐口檩 + dg_extend + 22·DK，z = 0.695·DK（绝对）
+  //  v[1..n-1]        prof[0..n-2] 各点沿**上法向**偏移 6.5·DK
+  //  v[n]（平脊）      (x, 0, z_末 + 6.5·DK·√(1+tan²))   —— 竖直偏移，望板过脊
+  //  v[n..n+2]（卷棚） 圆脊三点：过渡点 → y 减半再抬 4·DK → (x,0,同 z)
+  // ```
+  // 6.5·DK 在 31 件、7 种屋顶、四档坡度上 `spread = 0.0000`（docs/63）。
+  //
+  // x 定位：硬山族贴山墙外皮 `halfX + 9·DK`，悬山族贴檩端 `halfX + 14·DK`，
+  // 歇山族贴收山后的山花线 `prof.x`（三族实测逐位相等）。
+  // 判据：歇山 2 / 悬山 3 / 硬山 4 / 悬山卷棚 6 / 硬山卷棚 7 / 歇山卷棚 8。
+  // 庑殿（1）与盝顶（5）没有山面 —— 全库 45 条记录里这两类 0 件。
+  if (rs >= 2 && rs <= 8 && rs !== 5) {
+    const { halfX } = getFloorGrid(b)
+    // 歇山族贴收山后的山花线：剖面末点 x（= halfX − shoushan，实测逐位相等）
+    const x0 = rs === 3 || rs === 6 ? halfX + 14 * dk : rs === 4 || rs === 7 ? halfX + 9 * dk : pts[nb].x
+    const isXs = rs === 2 || rs === 8
+    const lastTan = bayOf(pts[nb - 1].y, pts[nb].y, pts[nb - 1].z, pts[nb].z).tan
+    const verts: Triple[] = [[x0, pts[0].y + dg.extend + BOFENG_EAVE_DK * dk, BOFENG_EAVE_Z_DK * dk]]
+    for (let i = 0; i < nb; i++) {
+      const A = pts[i]
+      const B = pts[i + 1]
+      const g = bayOf(A.y, B.y, A.z, B.z)
+      const off = BOFENG_OFF_DK * dk
+      verts.push([x0, A.y + g.n[0] * off, A.z + g.n[1] * off])
+    }
+    // 末点：平脊竖直偏移 6.5DK/cosθ；卷棚按圆脊三点收头
+    const end = pts[nb]
+    if (Math.abs(end.y) < 1e-6) {
+      verts.push([x0, 0, end.z + BOFENG_OFF_DK * dk * Math.hypot(1, lastTan)])
+    } else {
+      const g = bayOf(pts[nb - 1].y, pts[nb].y, pts[nb - 1].z, pts[nb].z)
+      const off = BOFENG_OFF_DK * dk
+      const ty = end.y + g.n[0] * off + BOFENG_JUANPENG_STEP_DK * dk
+      const tz = end.z + g.n[1] * off
+      verts.push([x0, ty, tz])
+      verts.push([x0, ty / 2, tz + BOFENG_JUANPENG_STEP_DK * dk])
+      verts.push([x0, 0, tz + BOFENG_JUANPENG_STEP_DK * dk])
+    }
+    items.push({
+      type: 'bofeng',
+      location: verts[0],
+      rotation: [0, 0, 0],
+      dimensions: [0, 0, 0],
+      extendHyp: 0,
+      originOffset: [0, 0, 0],
+      mirrorAxis: [true, true, false],
+      mirrorBisect: noBisect,
+      mirrorMerge: false,
+      ridgeCurveVerts: verts,
+      bofengHeight: BOFENG_H_DK * dk,
+      bofengExt: (isXs ? BOFENG_EXT_XS_DK : BOFENG_EXT_YS_DK) * dk,
+      bofengWidth: BOFENG_W_DK * dk,
+      cornerBeamRafter: 0,
+      useNails: true,
+      bofengMat: 'Paint',
+      position: 'R',
+      bisect: null as never,
+    })
+  }
+
+  // ------------------------------------------- 象眼板 xiangyanban
+  //
+  // 悬山/硬山没有山花，山面三角形空隙用一块板封住（源码按 `ROOF_XUANSHAN`
+  // 刷石材、歇山刷山花漆）。pyd 给的是**轮廓多边形**，渲染层直接按面挤出。
+  //
+  // 轮廓（`n` = 剖面点数）：`prof` 反序镜像（y 取负，z 不动）→ 竖直落到
+  // `zbot` → 横过 → `prof` 正序镜像回来。点数 = `2n + 2`（7 条记录全中）。
+  //
+  // `zbot = 檐口檩 z − H`，H 按「山面上皮到下皮」逐层叠（7 条记录零例外）：
+  // ```
+  //   H = 6.8·DK                      无斗拱的基准（垂花门 / 无斗拱悬山，4 条）
+  //     + dg_height + 1.2·DK          有斗拱再加一层（回廊 6.4、廊罩 11.6、三间悬山 10.4）
+  //     + 6·DK                        小额枋（`use_smallfang`）
+  //     + 5·DK                        平板枋（`use_pingbanfang`）
+  // ```
+  // 常数 6.8 / 1.2 / 6 / 5 由 7 条记录反解（4 条 use_dg=false、1 条只有小额枋、
+  // 1 条没有枋、1 条全有，四组互相独立验证）。
+  // 判据：悬山族（3 / 6）与硬山族（4 / 7）才有山面封板 —— 全库 7 条 xiangyanban
+  // 全在 3/6，2 条 shanwall 全在 4/7，零交叉。
+  if (rs === 3 || rs === 6) {
+    const { halfX } = getFloorGrid(b)
+    const n = pts.length
+    const dgOn = Boolean(b.use_dg)
+    // 枋项只在有斗拱时才叠（五间悬山前出廊 use_smallfang=true 但 use_dg=false，实测仍是 6.8）
+    const H = dgOn
+      ? XYB_BASE_DK + b.dg_height / dk + XYB_DG_EXTRA_DK +
+        (b.use_smallfang ? XYB_SMALLFANG_DK : 0) +
+        (b.use_pingbanfang ? XYB_PINGBANFANG_DK : 0)
+      : XYB_BASE_DK
+    const zbot = pts[0].z - H * dk
+    const halfVerts: Triple[] = []
+    for (let i = n - 1; i >= 0; i--) halfVerts.push([halfX, -pts[i].y, pts[i].z])
+    halfVerts.push([halfX, -pts[0].y, zbot])
+    halfVerts.push([halfX, pts[0].y, zbot])
+    for (let i = 0; i < n; i++) halfVerts.push([halfX, pts[i].y, pts[i].z])
+    items.push({
+      type: 'xiangyanban',
+      location: [halfX, 0, 0],
+      rotation: [0, 0, 0],
+      dimensions: [0, 0, 0],
+      extendHyp: 0,
+      originOffset: [0, 0, 0],
+      mirrorAxis: [true, true, false],
+      mirrorBisect: noBisect,
+      mirrorMerge: false,
+      verts: halfVerts,
+      xybWidth: XYB_WIDTH_DK * dk,
+      bisect: null as never,
+    })
+  }
+
+  // ------------------------------------------------ 山墙 shanwall
+  //
+  // 硬山的山墙包住整个山面：上缘随屋坡（剖面镜像 + 4·DK 瓦厚），檐口处外挑
+  // 墀头，再竖直落到墙底。pyd 给轮廓多边形 + 一个墀头底座（`bottom`）。
+  //
+  // 轮廓（`n` 点剖面 → 每侧 `n + 4` 点，镜像后 `2n + 8`；硬山 4/2 点 → 16/14）：
+  // ```
+  //  [0..n-1]  剖面反序镜像，z + 4·DK
+  //  [n]       墀头外角：y = 檐口 + 20.8696·DK，z = 檐口 − 4.0835·DK
+  //  [n+1]     线脚：y = +17·DK，z = −12·DK
+  //  [n+2]     墙身外皮：y = +11·DK（= `con.SHANQIANG_EX`），z = −15·DK
+  //  [n+3]     竖直落到 −tile_base
+  // ```
+  // 20.8696 / 4.0835 由仅有的 2 条记录反解（飞椽关掉时变 13.396 / 3.109，
+  // 即飞椽贡献 7.4734·DK 与 0.975·DK）—— 样本不足，未独立验证。
+  //
+  // `tile_base = pillar_height + dg_height`（= 柱顶 + 斗拱高，实测逐位相等）。
+  if (rs === 4 || rs === 7) {
+    const { halfX } = getFloorGrid(b)
+    const n = pts.length
+    const p0 = pts[0]
+    const tileBase = b.pillar_height + (b.use_dg ? b.dg_height : 0)
+    const halfVerts: Triple[] = []
+    for (let i = n - 1; i >= 0; i--) halfVerts.push([halfX, -pts[i].y, pts[i].z + SHANWALL_TOP_DK * dk])
+    halfVerts.push([halfX, -(p0.y + SHANWALL_OUT_Y_DK * dk), p0.z - SHANWALL_OUT_Z_DK * dk])
+    halfVerts.push([halfX, -(p0.y + 17 * dk), p0.z - 12 * dk])
+    halfVerts.push([halfX, -(p0.y + 11 * dk), p0.z - 15 * dk])
+    halfVerts.push([halfX, -(p0.y + 11 * dk), -tileBase])
+    const verts: Triple[] = [
+      ...halfVerts,
+      ...[...halfVerts].reverse().map((p) => [p[0], -p[1], p[2]] as Triple),
+    ]
+    items.push({
+      type: 'shanwall',
+      location: [halfX, 0, 0],
+      rotation: [0, 0, 0],
+      dimensions: [0, 0, 0],
+      extendHyp: 0,
+      originOffset: [0, 0, 0],
+      mirrorAxis: [true, false, false],
+      mirrorBisect: noBisect,
+      mirrorMerge: false,
+      verts,
+      shanqiangWidth: SHANQIANG_WIDTH_DK * dk,
+      tileBase,
+      acaType: 'shanwall',
+      layer: 0,
+      bottom: {
+        height: 19 * dk,
+        length: 2 * (p0.y + 11 * dk) + 0.03,
+        width: 9.469 * dk,
+        location: [halfX + 4.5 * dk, 0, -tileBase + 9.5 * dk],
+      },
+      bisect: null as never,
+    })
   }
 
   return items

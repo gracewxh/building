@@ -1,13 +1,216 @@
 {
- "total": 1,
- "elapsed_s": 20.5,
+ "total": 30,
+ "elapsed_s": 5237.6,
  "items": [
+  {
+   "template": "空柱网",
+   "ok": true,
+   "functions": 0,
+   "calls": 0,
+   "elapsed_s": 3.86
+  },
+  {
+   "template": "三间庑殿带月台",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 26.23
+  },
+  {
+   "template": "九间庑殿周围廊",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 124.99
+  },
+  {
+   "template": "七间重檐歇山",
+   "ok": true,
+   "functions": 1,
+   "calls": 2,
+   "elapsed_s": 188.25
+  },
+  {
+   "template": "七间歇山周围廊",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 63.5
+  },
+  {
+   "template": "五间歇山前后廊",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 53.73
+  },
+  {
+   "template": "五间歇山",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 30.84
+  },
+  {
+   "template": "歇山仿宋四铺作",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 20.74
+  },
   {
    "template": "三间悬山",
    "ok": true,
    "functions": 1,
    "calls": 1,
-   "elapsed_s": 20.51
+   "elapsed_s": 22.21
+  },
+  {
+   "template": "五间悬山前出廊",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 27.75
+  },
+  {
+   "template": "硬山建筑",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 12.65
+  },
+  {
+   "template": "硬山卷棚",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 12.82
+  },
+  {
+   "template": "楼阁示例-A",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 152.13
+  },
+  {
+   "template": "楼阁示例-B",
+   "ok": true,
+   "functions": 1,
+   "calls": 3,
+   "elapsed_s": 185.36
+  },
+  {
+   "template": "楼阁示例-C",
+   "ok": true,
+   "functions": 1,
+   "calls": 3,
+   "elapsed_s": 127.4
+  },
+  {
+   "template": "楼阁示例-D",
+   "ok": true,
+   "functions": 1,
+   "calls": 4,
+   "elapsed_s": 391.96
+  },
+  {
+   "template": "楼阁示例-塔",
+   "ok": true,
+   "functions": 1,
+   "calls": 5,
+   "elapsed_s": 300.81
+  },
+  {
+   "template": "亭子",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 36.89
+  },
+  {
+   "template": "亭子-重檐",
+   "ok": true,
+   "functions": 1,
+   "calls": 2,
+   "elapsed_s": 66.51
+  },
+  {
+   "template": "十字歇山",
+   "ok": true,
+   "functions": 1,
+   "calls": 2,
+   "elapsed_s": 71.99
+  },
+  {
+   "template": "平行式抱厦",
+   "ok": true,
+   "functions": 1,
+   "calls": 2,
+   "elapsed_s": 193.63
+  },
+  {
+   "template": "三卷勾连搭",
+   "ok": true,
+   "functions": 1,
+   "calls": 3,
+   "elapsed_s": 535.68
+  },
+  {
+   "template": "工字顶组合",
+   "ok": true,
+   "functions": 1,
+   "calls": 3,
+   "elapsed_s": 697.99
+  },
+  {
+   "template": "四出抱厦",
+   "ok": true,
+   "functions": 1,
+   "calls": 4,
+   "elapsed_s": 887.2
+  },
+  {
+   "template": "一殿一卷垂花门",
+   "ok": true,
+   "functions": 1,
+   "calls": 2,
+   "elapsed_s": 262.7
+  },
+  {
+   "template": "单排柱垂花门",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 196.72
+  },
+  {
+   "template": "廊罩式垂花门",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 203.85
+  },
+  {
+   "template": "回廊",
+   "ok": true,
+   "functions": 1,
+   "calls": 1,
+   "elapsed_s": 177.73
+  },
+  {
+   "template": "院墙.单面",
+   "ok": false,
+   "functions": 0,
+   "calls": 0,
+   "elapsed_s": 142.11
+  },
+  {
+   "template": "院墙.四面环绕",
+   "ok": false,
+   "functions": 0,
+   "calls": 0,
+   "elapsed_s": 6.86
   }
  ]
 }

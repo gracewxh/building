@@ -24,8 +24,12 @@ const COVERED: WangbanType[] = [
   'wangban_flywang',
   'wangban_corner_rafter',
   'wangban_corner_flyrafter',
+  'wangban_juanpeng',
+  'bofeng',
+  'xiangyanban',
+  'shanwall',
 ]
-/** 翼角两类是点列，没有 rotation/dimensions；单独比点列 */
+/** 点列类：没有盒体字段，单独比点列 */
 const CORNER: string[] = ['wangban_corner_rafter', 'wangban_corner_flyrafter']
 const STRICT = 1e-5
 const GEOM_POS = 0.05
@@ -174,7 +178,7 @@ function main() {
         }
 
         for (const [gi, mi] of pairs) {
-          const dLoc = dist(gi.location, mi.location as unknown as number[])
+          const dLoc = gi.location ? dist(gi.location, mi.location as unknown as number[]) : 0
           const dDim = gi.dimensions ? dist(gi.dimensions, mi.dimensions as unknown as number[]) : 0
           // 旋转按 2π 归一（pyd 的 lr 用 +π，TS 用 −π，是同一个姿态）
           const dRot = gi.rotation
@@ -226,6 +230,125 @@ function main() {
           if (gmb.length === 3 && gmb.some((v, k) => v !== mi.mirrorBisect[k])) mirrorBad.push(`${where} ${t} bisectAxis`)
           if (gi.mirror_merge !== undefined && gi.mirror_merge !== null && gi.mirror_merge !== mi.mirrorMerge)
             mirrorBad.push(`${where} ${t} merge`)
+
+          if (t === 'xiangyanban' || t === 'shanwall') {
+            const g = gi as unknown as {
+              verts?: number[][]
+              xyb_width?: number
+              shanqiang_width?: number
+              tile_base?: number
+              bottom?: { height: number; length: number; width: number; location: number[] }
+            }
+            const gv = g.verts ?? []
+            const mv = (mi.verts ?? []) as unknown as number[][]
+            let e = gv.length === mv.length ? 0 : Infinity
+            let at = 0
+            if (gv.length === mv.length) {
+              for (let i = 0; i < gv.length; i++)
+                for (let k = 0; k < 3; k++) {
+                  const d = Math.abs(gv[i][k] - mv[i][k])
+                  if (d > e) {
+                    e = d
+                    at = i
+                  }
+                }
+            }
+            e = Math.max(
+              e,
+              Math.abs((g.xyb_width ?? 0) - (mi.xybWidth ?? 0)),
+              Math.abs((g.shanqiang_width ?? 0) - (mi.shanqiangWidth ?? 0)),
+              Math.abs((g.tile_base ?? 0) - (mi.tileBase ?? 0)),
+            )
+            if (g.bottom && mi.bottom) {
+              e = Math.max(
+                e,
+                Math.abs(g.bottom.height - mi.bottom.height),
+                Math.abs(g.bottom.length - mi.bottom.length),
+                Math.abs(g.bottom.width - mi.bottom.width),
+                dist(g.bottom.location, mi.bottom.location as unknown as number[]),
+              )
+            }
+            const key = `${t}.verts`
+            const pkey = `${key}@`
+            if (e > (ptStat[key] ?? 0)) {
+              ptStat[key] = e
+              ptStat[pkey] = `${where} 点#${at} (mine ${mv.length} / gold ${gv.length})` as unknown as number
+            }
+            if (e > GEOM_POS) rows.push({ template: where, where: `${t} 轮廓`, err: e, rotErr: 0 })
+            continue
+          }
+
+          if (t === 'bofeng') {
+            const g = gi as unknown as {
+              ridgeCurveVerts?: number[][]
+              bofengHeight?: number
+              bofengExt?: number
+              bofengWidth?: number
+            }
+            const gv = g.ridgeCurveVerts ?? []
+            const mv = (mi.ridgeCurveVerts ?? []) as unknown as number[][]
+            let e = gv.length === mv.length ? 0 : Infinity
+            let at = 0
+            if (gv.length === mv.length) {
+              for (let i = 0; i < gv.length; i++)
+                for (let k = 0; k < 3; k++) {
+                  const d = Math.abs(gv[i][k] - mv[i][k])
+                  if (d > e) {
+                    e = d
+                    at = i
+                  }
+                }
+            }
+            const e2 = Math.max(
+              e,
+              Math.abs((g.bofengHeight ?? 0) - (mi.bofengHeight ?? 0)),
+              Math.abs((g.bofengExt ?? 0) - (mi.bofengExt ?? 0)),
+              Math.abs((g.bofengWidth ?? 0) - (mi.bofengWidth ?? 0)),
+            )
+            const key = `${t}.ridgeCurveVerts`
+            const pkey = `${key}@`
+            const prev = (ptStat[pkey] as unknown as string) ?? ''
+            if (e2 > (ptStat[key] ?? 0)) {
+              ptStat[key] = e2
+              ptStat[pkey] = `${where} 点#${at} (mine ${mv.length} / gold ${gv.length})` as unknown as number
+            } else if (!prev) {
+              ptStat[key] = ptStat[key] ?? 0
+              ptStat[pkey] = `${where} (mine ${mv.length} / gold ${gv.length})` as unknown as number
+            }
+            if (e2 > GEOM_POS) rows.push({ template: where, where: `${t} 点列`, err: e2, rotErr: 0 })
+            continue
+          }
+
+          if (t === 'wangban_juanpeng') {
+            const g = gi as unknown as {
+              curve_points?: number[][]
+              curve_height?: number
+              curve_width?: number
+              curve_resolution?: number
+            }
+            const ptMax = (a?: number[][], m?: number[][]) => {
+              if (!a || !m) return a?.length === m?.length ? 0 : Infinity
+              if (a.length !== m.length) return Infinity
+              let mx = 0
+              for (let i = 0; i < a.length; i++)
+                for (let k = 0; k < 3; k++) mx = Math.max(mx, Math.abs(a[i][k] - m[i][k]))
+              return mx
+            }
+            const e = Math.max(
+              dLoc,
+              ptMax(g.curve_points, mi.curvePoints as unknown as number[][]),
+              Math.abs((g.curve_height ?? 0) - (mi.curveHeight ?? 0)),
+              Math.abs((g.curve_width ?? 0) - (mi.curveWidth ?? 0)),
+              Math.abs((g.curve_resolution ?? 0) - (mi.curveResolution ?? 0)),
+            )
+            const key = `${t}.curve_points`
+            if (e > (ptStat[key] ?? 0)) {
+              ptStat[key] = e
+              ptStat[`${key}@`] = `${where} (mine ${mi.curvePoints?.length} / gold ${g.curve_points?.length})` as unknown as number
+            }
+            if (e > GEOM_POS) rows.push({ template: where, where: `${t} 点列`, err: e, rotErr: 0 })
+            continue
+          }
 
           if (CORNER.includes(t as string)) {
             const ptMax = (g?: number[][], m?: number[][]) => {

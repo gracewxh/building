@@ -1,0 +1,830 @@
+{
+ "template": "廊罩式垂花门",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 203.85,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.032,
+  "pillar_diameter": 0.19,
+  "combo_type": "combo_main",
+  "pillar_height": 2.6,
+  "platform_height": 0.48,
+  "platform_extend": 0.4,
+  "x_rooms": 1,
+  "x_1": 3.5,
+  "x_2": 5.28,
+  "x_3": 5.28,
+  "x_4": 1.76,
+  "y_rooms": 3,
+  "y_1": 1.8,
+  "y_2": 0.8,
+  "y_3": 1.76,
+  "template_name": "廊罩式垂花门",
+  "combo_floor_height": 0.0,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": true,
+  "is_showBeam": true,
+  "is_showRafter": true,
+  "is_showTiles": true,
+  "is_showBalcony": true,
+  "use_terrace": false,
+  "step_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB廊罩式垂花门\", name=\"\", address=0x000001F84DE6B108>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB廊罩式垂花门\", name=\"\", address=0x000001F84DE6B198>>"
+  ],
+  "pillar_net": "0/0#lift,0/1,0/2,0/3#lift,1/0#lift,1/1,1/2,1/3#lift,",
+  "use_smallfang": true,
+  "pillar_insert": 0.0,
+  "wall_list": [],
+  "paint_style": 0,
+  "use_balcony_railing": false,
+  "use_dg": true,
+  "use_pingbanfang": false,
+  "dg_style": 0,
+  "dg_extend": 0.0,
+  "dg_height": 0.1664,
+  "dk_scale": 1.0,
+  "dg_gap": 0.352,
+  "dg_withbeam": true,
+  "roof_style": 6,
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 4,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 2.0,
+  "luding_rafterspan": 3.0,
+  "juzhe": 0,
+  "roof_height": 3.0,
+  "tile_scale": 1.0,
+  "tile_color": 0,
+  "tile_alt_color": 0,
+  "tile_width": 0.154951,
+  "tile_length": 0.199997,
+  "paoshou_count": 5,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "dg_scale": [
+   0.4,
+   0.4,
+   0.4
+  ],
+  "tile_width_real": 0.167956
+ },
+ "buildings": {
+  "廊罩式垂花门": {
+   "aca_id": "01797090858217891900256601857385020",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.032,
+    "pillar_diameter": 0.19,
+    "combo_type": "combo_main",
+    "pillar_height": 2.6,
+    "platform_height": 0.48,
+    "platform_extend": 0.4,
+    "x_rooms": 1,
+    "x_1": 3.5,
+    "x_2": 5.28,
+    "x_3": 5.28,
+    "x_4": 1.76,
+    "y_rooms": 3,
+    "y_1": 1.8,
+    "y_2": 0.8,
+    "y_3": 1.76,
+    "template_name": "廊罩式垂花门",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "step_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB廊罩式垂花门\", name=\"\", address=0x000001F84DE6B108>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB廊罩式垂花门\", name=\"\", address=0x000001F84DE6B198>>"
+    ],
+    "pillar_net": "0/0#lift,0/1,0/2,0/3#lift,1/0#lift,1/1,1/2,1/3#lift,",
+    "use_smallfang": true,
+    "pillar_insert": 0.0,
+    "wall_list": [],
+    "paint_style": 0,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": false,
+    "dg_style": 0,
+    "dg_extend": 0.0,
+    "dg_height": 0.1664,
+    "dk_scale": 1.0,
+    "dg_gap": 0.352,
+    "dg_withbeam": true,
+    "roof_style": 6,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 4,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 2.0,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "tile_width": 0.154951,
+    "tile_length": 0.199997,
+    "paoshou_count": 5,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "dg_scale": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "tile_width_real": 0.167956
+   }
+  }
+ },
+ "calls": {
+  "dataWangban.getWangbanData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 49,
+     "dur_ms": 0.33,
+     "stack": [
+      "__buildRafterFrame:2111#廊罩式垂花门",
+      "buildRoof:75#廊罩式垂花门",
+      "wrapper:23",
+      "buildFloor:786#廊罩式垂花门"
+     ],
+     "bdata": {
+      "DK": 0.03200000151991844,
+      "aca_type": "building",
+      "chong": 3.0,
+      "combo_floor_height": 0.0,
+      "combo_type": "combo_main",
+      "dg_extend": 0.0,
+      "dg_gap": 0.35199999809265137,
+      "dg_height": 0.1664000153541565,
+      "dg_scale": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "dg_style": "0",
+      "dg_withbeam": true,
+      "dk_scale": 1.0,
+      "is_4_sides": true,
+      "is_showBalcony": true,
+      "is_showBeam": true,
+      "is_showDougong": true,
+      "is_showPillars": true,
+      "is_showPlatform": true,
+      "is_showRafter": true,
+      "is_showTiles": true,
+      "is_showWalls": true,
+      "juzhe": "0",
+      "juzhe_var": 0.10000000149011612,
+      "liangtou": 0.5,
+      "luding_rafterspan": 3.0,
+      "paint_style": "0",
+      "paoshou_count": 5,
+      "pillar_diameter": 0.1899999976158142,
+      "pillar_height": 2.5999999046325684,
+      "pillar_insert": 0.0,
+      "platform_extend": 0.4000000059604645,
+      "platform_height": 0.47999998927116394,
+      "qiqiao": 4.0,
+      "rafter_count": 4,
+      "roof_height": 3.0,
+      "roof_style": "6",
+      "shengqi": 1,
+      "shoushan": 2.0,
+      "template_name": "廊罩式垂花门",
+      "tile_alt_color": "0",
+      "tile_color": "0",
+      "tile_length": 0.20000000298023224,
+      "tile_scale": 1.0,
+      "tile_width": 0.1550000011920929,
+      "tile_width_real": 0.0,
+      "tuishan": 0.8999999761581421,
+      "use_balcony_railing": false,
+      "use_dg": true,
+      "use_double_eave": false,
+      "use_flyrafter": true,
+      "use_hallway": false,
+      "use_pie": true,
+      "use_pingbanfang": false,
+      "use_smallfang": true,
+      "use_terrace": false,
+      "use_wangban": true,
+      "x_1": 3.5,
+      "x_2": 5.28000020980835,
+      "x_3": 5.28000020980835,
+      "x_4": 1.7599999904632568,
+      "x_rooms": 1,
+      "y_1": 1.7999999523162842,
+      "y_2": 0.800000011920929,
+      "y_3": 1.7599999904632568,
+      "y_rooms": 3,
+      "roof_qiao_point": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "args": [
+      {
+       "__acaData__": "01797090858217891900256601857385020"
+      },
+      [
+       [
+        2.198,
+        1.7,
+        0.064
+       ],
+       [
+        2.198,
+        0.946,
+        0.441
+       ],
+       [
+        2.198,
+        0.192,
+        0.9688
+       ]
+      ],
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.049409,
+         1.547,
+         0.2285
+        ],
+        "rotation": [
+         -0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         1.343877,
+         0.048,
+         0.048
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.098818,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.024,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.049409,
+         2.148,
+         -0.072
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         1.099,
+         2.14156,
+         -0.009748
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         2.198,
+         0.048,
+         0.0576
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.049409,
+         1.605889,
+         0.243777
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570797
+        ],
+        "dimensions": [
+         0.856357,
+         0.048,
+         0.048
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.098818,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          0.624256,
+          -0.0,
+          -0.048
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.624256,
+          -0.0,
+          0.0
+         ],
+         [
+          0.856357,
+          -0.0,
+          0.0
+         ],
+         [
+          0.856357,
+          -0.0,
+          -0.048
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         1.099,
+         2.38594,
+         -0.022219
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         2.198,
+         0.048,
+         0.096
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_ji",
+        "location": [
+         0.049409,
+         0.569,
+         0.7929
+        ],
+        "rotation": [
+         0.0,
+         0.610726,
+         1.570797
+        ],
+        "dimensions": [
+         0.920374,
+         0.048,
+         0.048
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0,
+          -0.098818,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.024,
+        "layer": 1
+       },
+       {
+        "type": "rafter_curve",
+        "location": [
+         0.049409,
+         0.0,
+         0.0
+        ],
+        "rotation": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         0,
+         0,
+         0
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 22,
+         "offset": [
+          0.098818,
+          0,
+          0
+         ]
+        },
+        "bisect": null,
+        "curve_points": [
+         [
+          0.0,
+          0.192,
+          1.0568
+         ],
+         [
+          0.0,
+          0.096,
+          1.1048
+         ],
+         [
+          0.0,
+          -0.01,
+          1.1048
+         ]
+        ],
+        "bevel_depth": 0.024,
+        "bevel_resolution": 5
+       }
+      ],
+      []
+     ],
+     "ret": [
+      {
+       "type": "wangban_fb",
+       "location": [
+        1.099,
+        1.339331,
+        0.367919
+       ],
+       "rotation": [
+        0.0,
+        -0.463236,
+        -1.570796
+       ],
+       "dimensions": [
+        0.838308,
+        2.198,
+        0.016
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": null,
+       "extend_hyp": 0.443176,
+       "origin_offset": [
+        0.419154,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_fb",
+       "location": [
+        1.099,
+        0.587351,
+        0.819115
+       ],
+       "rotation": [
+        0.0,
+        -0.610726,
+        -1.570796
+       ],
+       "dimensions": [
+        0.920374,
+        2.198,
+        0.016
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": null,
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.460187,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_juanpeng",
+       "curve_points": [
+        [
+         0.0,
+         0.210351,
+         1.083015
+        ],
+        [
+         0.0,
+         0.105175,
+         1.139015
+        ],
+        [
+         0.0,
+         0.0,
+         1.139015
+        ]
+       ],
+       "curve_height": 0.016,
+       "curve_width": 2.198,
+       "curve_resolution": 2,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": false,
+       "location": [
+        1.099,
+        0.0,
+        0.0
+       ],
+       "bisect": null
+      },
+      {
+       "type": "wangban_flywang",
+       "location": [
+        1.099,
+        1.978764,
+        0.10049
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570797
+       ],
+       "dimensions": [
+        0.798757,
+        2.198,
+        0.016
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "mirror_merge": false,
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "xiangyanban",
+       "verts": [
+        [
+         1.75,
+         -0.192,
+         0.9688
+        ],
+        [
+         1.75,
+         -0.946,
+         0.441
+        ],
+        [
+         1.75,
+         -1.7,
+         0.064
+        ],
+        [
+         1.75,
+         -1.7,
+         -0.5504
+        ],
+        [
+         1.75,
+         1.7,
+         -0.5504
+        ],
+        [
+         1.75,
+         1.7,
+         0.064
+        ],
+        [
+         1.75,
+         0.946,
+         0.441
+        ],
+        [
+         1.75,
+         0.192,
+         0.9688
+        ]
+       ],
+       "xyb_width": 0.0256,
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ]
+      },
+      {
+       "type": "bofeng",
+       "ridgeCurveVerts": [
+        [
+         2.198,
+         2.404051,
+         0.022233
+        ],
+        [
+         2.198,
+         1.79302,
+         0.250041
+        ],
+        [
+         2.198,
+         1.06528,
+         0.6114
+        ],
+        [
+         2.198,
+         0.43928,
+         1.1392
+        ],
+        [
+         2.198,
+         0.21964,
+         1.2672
+        ],
+        [
+         2.198,
+         0.0,
+         1.2672
+        ]
+       ],
+       "bofengHeight": 0.272,
+       "bofengExt": 0.288,
+       "bofengWidth": 0.0384,
+       "pCut": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "cutdir": [
+        1.0,
+        1.0,
+        0.0
+       ],
+       "cutPoint": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "cornerBeamRafter": 0,
+       "useNails": true,
+       "bofengMat": "Paint",
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "position": "R"
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 6,
+     "ret_ref": "o49"
+    }
+   ]
+  }
+ }
+}
