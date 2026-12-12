@@ -18,15 +18,89 @@ import type { BuildingInstance } from './combo'
 import { getPurlinPos } from './purlin'
 import { getFloorGrid } from './floor'
 
-export interface SpliceCut {
-  /** 世界 z 坐标（进深方向）的裁剪面 */
-  z: number
-  /** 'low' = 保留 z ≤ 面（前侧）；'high' = 保留 z ≥ 面（后侧） */
-  keep: 'low' | 'high'
+/**
+ * 世界坐标平面：three 的裁剪 shader 丢掉 `n·p + d > 0` 的一侧，
+ * 即**保留 `n·p + d ≤ 0`**（法线指向被丢掉的那边）。
+ */
+export interface ClipPlane {
+  n: [number, number, number]
+  d: number
+}
+
+/**
+ * 一组裁剪面 + 组合方式。
+ *
+ * · `union`     —— 逐面裁掉、取并集：勾连搭「两坡各裁一半」。
+ * · `intersect` —— 只裁掉**同时落在所有面负侧**的部分：对应源码的 bool 立方体/棱柱挖洞，
+ *                  也就是「矩形范围内整段挖掉」，这是平面裁剪唯一能做到“挖洞”的写法。
+ */
+export interface ClipRegion {
+  mode: 'union' | 'intersect'
+  planes: ClipPlane[]
+  /**
+   * 作用范围：`roof` 只裁屋面层（檩/椽/梁，源码 skip 台基柱网墙体的那几组布尔）；
+   * `all` 整栋都裁（四出抱厦这种“面条屋”连台明和柱网也要裁，否则地板重叠、柱子在
+   * 主建筑内部乱立）。
+   */
+  scope?: 'roof' | 'all'
+}
+
+/** 旧名兼容：勾连搭单刀就是 `union` 组 */
+export type SpliceCut = ClipRegion
+
+/**
+ * 交集裁剪用的平面（负侧 = 矩形内部，`.intersect` 只挖掉这个交叠区）。
+ *
+ * 约定：three 的裁剪 shader 是 `if (dot(pos, n) > w) discard`，**丢 n 指向的一侧**，
+ * 也就是保留 `n·p + d ≤ 0`。所以每个面写「丢外侧的那半边」，四个面的交集正好是矩形内部。
+ */
+function rectPlanes(x0: number, x1: number, z0: number, z1: number): ClipPlane[] {
+  return [
+    { n: [1, 0, 0], d: -x0 }, // 丢 x > x0
+    { n: [-1, 0, 0], d: x1 }, // 丢 x < x1
+    { n: [0, 0, 1], d: -z0 }, // 丢 z > z0
+    { n: [0, 0, -1], d: z1 }, // 丢 z < z1
+  ]
+}
+
+/**
+ * 单刀（勾连搭）。
+ *
+ * 注意语义与名字相反（历史原因，A/B 实测过：docs/render-ab-*）：
+ *  · `keep: 'low'`  → 实际保留 **z ≥ 刀口**（靠近后栋的那半）；
+ *  · `keep: 'high'` → 实际保留 **z ≤ 刀口**。
+ * three 的裁剪 shader 是「丢掉 n·p + d > 0 的一侧」，两栋各留自己檐口那一半，
+ * 裁完的断面在刀口处对齐。
+ */
+function cutPlane(z: number, keep: 'low' | 'high'): ClipPlane {
+  return keep === 'low' ? { n: [0, 0, -1], d: z } : { n: [0, 0, 1], d: -z }
 }
 
 /** 檐出 = 檐椽平出 14DK + 飞椽平出 7DK（const.py:242-243） */
 const EAVE_DK = 14 + 7
+
+interface Rect {
+  x0: number
+  x1: number
+  z0: number
+  z1: number
+}
+
+/** 实例在**世界**里的平面矩形：柱网外皮（net）与屋面挑出后的（eave） */
+function roofRects(it: BuildingInstance): { net: Rect; eave: Rect } {
+  const g = getFloorGrid(it.b)
+  const eave = EAVE_DK * it.b.DK
+  // 源码只按 0 / 90° 摆抱厦，这里也只处理这两种朝向（转 90° 时面阔进深互换）
+  const swap = Math.abs(Math.sin(it.rotation[2])) > 0.5
+  const hx = swap ? g.halfY : g.halfX
+  const hz = swap ? g.halfX : g.halfY
+  const cx = it.location[0]
+  const cz = it.location[1]
+  return {
+    net: { x0: cx - hx, x1: cx + hx, z0: cz - hz, z1: cz + hz },
+    eave: { x0: cx - hx - eave, x1: cx + hx + eave, z0: cz - hz - eave, z1: cz + hz + eave },
+  }
+}
 
 interface Pt {
   /** 世界 z（进深） */
@@ -107,19 +181,27 @@ function heightAt(line: Pt[], z: number): number | null {
 }
 
 /**
- * 计算组合里每个实例的勾连搭裁剪面（没有则 null）。
+ * 计算组合里每个实例的裁剪区域（没有则 null）。
  *
- * 只处理「前后平行、面阔有重叠」的一对：前栋的后坡 × 后栋的前坡。
- * 抱厦 / 十字 / 转角等拼接（__union_T_Cross 等）暂不处理，保持 null。
+ * 两类：
+ *  1. **勾连搭**（`__unionGoulianda`）：前后平行、面阔有重叠的一对，前栋裁后坡、
+ *     后栋裁前坡 —— 一刀平面，`mode: 'union'`。
+ *  2. **十字 / 抱厦交叉**（`__union_X_Cross` / `__union_T_Cross`）：同一中心、薄而长的
+ *     「屋面条」从主建筑中间穿过（四出抱厦的两条抱厦就是 39 m 长的面条屋），
+ *     源码用 bool 棱柱把它挖成四个短抱厦。这里换成「主建筑柱网矩形内整段挖掉」
+ *     （`mode: 'intersect'`）：切口落在主建筑檐檩线上，外面正好是抱厦该有的长度，
+ *     切口被主檐压住看不见。
  */
-export function computeSpliceCuts(insts: BuildingInstance[]): (SpliceCut[] | null)[] {
-  const cuts: (SpliceCut[] | null)[] = insts.map(() => null)
-  const pushCut = (i: number, c: SpliceCut) => {
+export function computeSpliceCuts(insts: BuildingInstance[]): (ClipRegion[] | null)[] {
+  const cuts: (ClipRegion[] | null)[] = insts.map(() => null)
+  const pushPlane = (i: number, p: ClipPlane) => {
     const arr = cuts[i] ?? []
-    const prev = arr.find((x) => x.keep === c.keep)
-    if (!prev) arr.push(c)
-    else if (c.keep === 'low') prev.z = Math.min(prev.z, c.z)
-    else prev.z = Math.max(prev.z, c.z)
+    let reg = arr.find((r) => r.mode === 'union')
+    if (!reg) {
+      reg = { mode: 'union', planes: [] }
+      arr.push(reg)
+    }
+    reg.planes.push(p)
     cuts[i] = arr
   }
 
@@ -178,9 +260,56 @@ export function computeSpliceCuts(insts: BuildingInstance[]): (SpliceCut[] | nul
       const hB = heightAt(lb.minus, zc)
       if (hA == null || hB == null || Math.abs(hA - hB) > 0.12) continue
 
-      pushCut(front.i, { z: zc, keep: 'low' })
-      pushCut(back.i, { z: zc, keep: 'high' })
+      pushPlane(front.i, cutPlane(zc, 'low'))
+      pushPlane(back.i, cutPlane(zc, 'high'))
     }
   }
+
+  /**
+   * ---- 十字 / 抱厦交叉 ------------------------------------------------
+   *
+   * 判据（对应 `__getSpliceType` 方案五 + 丁字抱厦那几支）：
+   *  · 中心重合（抱厦与主建筑同原点，四出抱厦的 5 个子建筑 location 全是 0）；
+   *  · 同标高（楼阁上下层差 3.97 m，靠这条排掉）；
+   *  · 一栋「薄而长」：短边 ≤ 长边的 40%，且短边只有主建筑短边的 1/2.5 以下
+   *    —— 两条抱厦互相之间也满足中心重合，靠这个比例把它们自己排除（4.16 vs 5.56 不够）。
+   *
+   * 命中后，把「面条屋」在主建筑柱网矩形内整段挖掉：剩下两段正好是抱厦，
+   * 切口落在主建筑檐檩线上，被主檐的挑出压住。
+   */
+  for (let a = 0; a < roofIdx.length; a++) {
+    for (let b = 0; b < roofIdx.length; b++) {
+      if (a === b) continue
+      const strip = roofIdx[a].it
+      const main = roofIdx[b].it
+      if (Math.abs(strip.location[2] - main.location[2]) > 0.5) continue
+      if (Math.hypot(strip.location[0] - main.location[0], strip.location[1] - main.location[1]) > 0.6)
+        continue
+
+      const rs = roofRects(strip)
+      const rm = roofRects(main)
+      const sx = rs.net.x1 - rs.net.x0
+      const sz = rs.net.z1 - rs.net.z0
+      const mx = rm.net.x1 - rm.net.x0
+      const mz = rm.net.z1 - rm.net.z0
+      const sMin = Math.min(sx, sz)
+      const sMax = Math.max(sx, sz)
+      const mMin = Math.min(mx, mz)
+      if (sMin > sMax * 0.4) continue // 不是面条屋
+      if (sMin * 2.5 > mMin) continue // 主建筑不够大（两条抱厦互相命中时挡在这里）
+      // 面条屋必须真的伸出主建筑之外，否则是上下叠层
+      if (sMax < Math.max(mx, mz) - 0.5) continue
+
+      const arr = cuts[roofIdx[a].i] ?? []
+      if (arr.some((r) => r.mode === 'intersect')) continue
+      arr.push({
+        mode: 'intersect',
+        scope: 'all',
+        planes: rectPlanes(rm.net.x0, rm.net.x1, rm.net.z0, rm.net.z1),
+      })
+      cuts[roofIdx[a].i] = arr
+    }
+  }
+
   return cuts
 }

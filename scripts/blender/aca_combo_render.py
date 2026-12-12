@@ -28,7 +28,7 @@ def get_args():
     argv = sys.argv
     argv = argv[argv.index("--") + 1:] if "--" in argv else []
     a = {"template": "一殿一卷垂花门", "img": "docs/render-blender-combo",
-         "views": "iso,front,side,back"}
+         "views": "iso,front,side,back", "res": 1400}
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -38,19 +38,23 @@ def get_args():
             a["img"] = argv[i + 1]; i += 2
         elif k == "--views" and i + 1 < len(argv):
             a["views"] = argv[i + 1]; i += 2
+        elif k == "--res" and i + 1 < len(argv):
+            a["res"] = int(argv[i + 1]); i += 2
+        elif k == "--norender":
+            a["norender"] = True; i += 1
         else:
             i += 1
     return a
 
 
-def setup_render():
+def setup_render(res=1400):
     sc = bpy.context.scene
     try:
         sc.render.engine = 'BLENDER_EEVEE_NEXT'
     except Exception:
         sc.render.engine = 'BLENDER_EEVEE'
-    sc.render.resolution_x = 1400
-    sc.render.resolution_y = 1000
+    sc.render.resolution_x = res
+    sc.render.resolution_y = int(res * 1000 / 1400)
     sc.render.film_transparent = False
     w = sc.world or bpy.data.worlds.new("World")
     sc.world = w
@@ -98,6 +102,25 @@ DIRS = {
 }
 
 
+def dump(root, center, size):
+    """不开渲染，只打印构件包围盒（看拼接把切口切在哪）。"""
+    print('[dump] center', [round(v, 2) for v in center], 'size', [round(v, 2) for v in size])
+    rows = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH':
+            continue
+        ad = getattr(o, 'ACA_data', None)
+        t = (getattr(ad, 'aca_type', '') or '') if ad is not None else ''
+        pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        mn = [round(min(p[i] for p in pts), 2) for i in range(3)]
+        mx = [round(max(p[i] for p in pts), 2) for i in range(3)]
+        coll = o.users_collection[0].name if o.users_collection else ''
+        rows.append((mx[0] - mn[0], o.name, t, coll, mn, mx, len(o.data.vertices)))
+    rows.sort(key=lambda r: -r[0])
+    for r in rows[:30]:
+        print('[dump] %-26s %-14s %-10s min%s max%s v=%d' % (r[1], r[2], r[3], r[4], r[5], r[6]))
+
+
 def main():
     args = get_args()
     bpy.ops.wm.open_mainfile(filepath='D:/桌面/ACA建筑古韵/acaAssets.blend')
@@ -116,7 +139,7 @@ def main():
 
     bpy.context.view_layer.update()
 
-    setup_render()
+    setup_render(args.get('res', 1400))
 
     # 包围盒：只遍历本建筑层级
     pts = []
@@ -137,6 +160,9 @@ def main():
     size = mx - mn
     print('[combo] objects', len(seen), 'bbox', [round(v, 2) for v in mn], [round(v, 2) for v in mx])
     s = max(size.x, size.y) * 1.35
+    dump(b, c, size)
+    if args.get('norender'):
+        return
     for v in [x.strip() for x in args["views"].split(',') if x.strip()]:
         shoot('%s-%s' % (args["img"], v), DIRS.get(v, DIRS['iso']), s, c)
 

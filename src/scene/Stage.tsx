@@ -60,6 +60,7 @@ import {
   getPingzuoData,
   computeSpliceCuts,
   type SpliceCut,
+  type ClipRegion,
   type PingzuoBox,
   type RailingRun,
   quetiNodeName,
@@ -190,8 +191,17 @@ function BuildingInstanceView({
   const showBeam = inst.b.is_showBeam
   /** 瓦作层会强制拉起椽望（buildRoof.py:4163） */
   const showRafter = inst.b.is_showRafter || inst.b.is_showTiles
-  return (
-    <group position={up(...inst.location)} quaternion={q}>
+  /**
+   * 两类裁剪分开包：
+   *  · `scope: 'all'`（四出抱厦那种面条屋）连台明、柱网、斗栱一起裁，否则地板互相重叠、
+   *    柱子戳在主建筑屋里；
+   *  · 其余（勾连搭）只裁屋面层，源码 `skip_colls` 也只跳过台基/柱网/墙体。
+   * 一个材质只能带一套 clippingPlanes + 一个 clipIntersection，所以只能分组包。
+   */
+  const allCuts = cut?.filter((c) => c.scope === 'all') ?? []
+  const roofCuts = cut?.filter((c) => c.scope !== 'all') ?? []
+  const body = (
+    <>
       {!noPlatform && (
         <TaimingPlatform b={inst.b} netX={inst.netX} netY={inst.netY} order={order ?? 0} />
       )}
@@ -250,11 +260,16 @@ function BuildingInstanceView({
                 </>
               )
               /* 勾连搭：裁掉越过两坡交线的那一段（docs/53） */
-              return cut && cut.length ? <ClipGroup cuts={cut}>{roof}</ClipGroup> : roof
+              return roofCuts.length ? <ClipGroup cuts={roofCuts}>{roof}</ClipGroup> : roof
             })()
           )}
         </group>
       )}
+    </>
+  )
+  return (
+    <group position={up(...inst.location)} quaternion={q}>
+      {allCuts.length ? <ClipGroup cuts={allCuts}>{body}</ClipGroup> : body}
     </group>
   )
 }
@@ -2132,25 +2147,35 @@ const DougongLayer = memo(
 )
 
 /**
- * 勾连搭裁剪组 —— 用 three 的裁剪平面代替源码的布尔求交。
+ * 勾连搭 / 抱厦裁剪组 —— 用 three 的裁剪平面代替源码的布尔求交。
  *
- * 只包屋面层（檩 / 椽 / 梁 / 斗栱不裁，源码 `skip_colls` 也只跳过台基、柱网、墙体）。
+ * 两种组合方式（见 `spec/splice.ts` 的 `ClipRegion`）：
+ *  · `union`     —— 每个面各裁一半（勾连搭）；
+ *  · `intersect` —— 只裁掉同时落在所有面负侧的部分，等价于「矩形范围内挖掉」
+ *                  （四出抱厦面条屋、源码里的 bool 棱柱/立方体）。
+ *     three 的 `Material.clipIntersection` 就是第二种语义，一个材质只能取一种，
+ *    所以同一实例的两类裁剪必须分到不同构件组上（屋面组 / 整栋组各包一层）。
+ *
  * 材质必须**逐个 clone**：GLB 资产在 useGLTF 缓存里共享材质，
  * 直接改会连带裁掉别的建筑。
  */
-function ClipGroup({ cuts, children }: { cuts: SpliceCut[]; children: ReactNode }) {
+function ClipGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode }) {
   const ref = useRef<Group>(null)
   const { gl } = useThree()
+  const mode: ClipRegion['mode'] = cuts.some((c) => c.mode === 'intersect') ? 'intersect' : 'union'
   const planes = useMemo(
     () =>
-      cuts.map((c) =>
-        c.keep === 'low'
-          ? new Plane(new Vector3(0, 0, -1), c.z) // 保留 z ≤ c.z
-          : new Plane(new Vector3(0, 0, 1), -c.z), // 保留 z ≥ c.z
-      ),
+      cuts
+        .flatMap((c) => c.planes)
+        .map((p) => new Plane(new Vector3(p.n[0], p.n[1], p.n[2]), p.d)),
     [cuts],
   )
-  const key = cuts.map((c) => `${c.keep}:${c.z.toFixed(4)}`).join('|')
+  const key =
+    mode +
+    '|' +
+    cuts
+      .map((c) => c.planes.map((p) => `${p.n.join(',')},${p.d.toFixed(4)}`).join(';'))
+      .join('|')
 
   useEffect(() => {
     gl.localClippingEnabled = true
@@ -2170,6 +2195,7 @@ function ClipGroup({ cuts, children }: { cuts: SpliceCut[]; children: ReactNode 
         if ((m as Material & { userData: { spliceKey?: string } }).userData.spliceKey === key) return m
         const c = m.clone() as Material & { userData: { spliceKey?: string } }
         c.clippingPlanes = planes
+        c.clipIntersection = mode === 'intersect'
         c.clipShadows = true
         c.userData.spliceKey = key
         return c
