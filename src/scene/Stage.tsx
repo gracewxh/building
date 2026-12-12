@@ -30,6 +30,7 @@ import {
   Shape,
   RepeatWrapping,
   SRGBColorSpace,
+  type DirectionalLight,
   type Group,
   type Material,
   type Texture,
@@ -3547,6 +3548,128 @@ function StaticShadow({ rev }: { rev: unknown }) {
   return null
 }
 
+/** 找场景里那个投影平行光。`traverse` 回调给的是 Object3D，这里显式收窄。 */
+function findShadowLight(scene: Object3D): DirectionalLight | null {
+  let found: DirectionalLight | null = null
+  scene.traverse((o) => {
+    const l = o as unknown as DirectionalLight
+    if (!found && l.isDirectionalLight && l.castShadow) found = l
+  })
+  return found
+}
+
+/** 阴影贴图边长（docs/59 §6.5）。静态阴影下这笔填充只在重建时付一次。 */
+const SHADOW_MAP_SIZE = 2048
+/** 包围盒外扩：避免边缘构件正好压在视锥边界上被切掉阴影 */
+const SHADOW_PAD = 1.08
+
+/**
+ * 阴影相机自适应（docs/59 §6.5）
+ *
+ * 问题：`<directionalLight castShadow />` 不写相机参数时用的是 three 默认
+ * `OrthographicCamera(-5, 5, 5, -5, 0.5, 500)` —— 视锥只有 10 × 10 m。
+ * 本建筑实测世界包围盒 15.2 × 9.2 × 13.4 m，光源空间需要 x 跨 19.9 m、y 跨 21.5 m，
+ * 于是**约 77% 的构件根本投不出影子**（边缘一片干净，中间才有影）。
+ *
+ * 做法：每次几何变化（同 `StaticShadow` 的 `rev` 信号，外加资产异步落地的结构签名）时，
+ * 把场景包围盒的 8 个角点变换到光源空间，按其投影范围设 left/right/top/bottom，
+ * 深度收到实际 near/far。视锥跟着建筑长，切屋顶形式 / 加抱厦都不会再退回默认值。
+ *
+ * 不改变构件本身，只改「阴影覆盖到哪儿」。
+ */
+function ShadowFit({ rev }: { rev: unknown }) {
+  const { gl, scene } = useThree()
+  const revRef = useRef<unknown>(Symbol('init'))
+  const structRef = useRef('')
+  const keyRef = useRef('')
+
+  useFrame(() => {
+    const struct = `${gl.info.memory.geometries}|${gl.info.memory.textures}|${scene.children.length}`
+    if (rev === revRef.current && struct === structRef.current) return
+    revRef.current = rev
+    structRef.current = struct
+
+    const light = findShadowLight(scene)
+    if (!light) return
+    const shadow = light.shadow
+
+    // 场景包围盒：排除网格地面（drei Grid 的 ShaderMaterial，80 × 80 会污染）
+    // 与线框；InstancedMesh 的 boundingBox 是缓存值，改过矩阵必须重算。
+    scene.updateMatrixWorld(true)
+    const box = new Box3()
+    scene.traverse((o) => {
+      const m = o as unknown as Mesh & { isInstancedMesh?: boolean }
+      if (!m.isMesh || !m.geometry) return
+      const mats = Array.isArray(m.material) ? m.material : [m.material]
+      if (mats.some((mt) => mt && (mt.type === 'ShaderMaterial' || mt.type === 'LineMaterial')))
+        return
+      if (m.isInstancedMesh) (m as unknown as InstancedMesh).computeBoundingBox()
+      box.expandByObject(m as unknown as Mesh)
+    })
+    if (box.isEmpty()) return
+
+    // 光源空间投影：相机就在光源位置看向 target，所以偏移量直接取自变换后的角点
+    const cam = shadow.camera
+    cam.position.copy(light.position)
+    cam.lookAt(light.target.position)
+    cam.updateMatrixWorld(true)
+    const inv = cam.matrixWorldInverse
+    const v = new Vector3()
+    let xMin = Infinity
+    let xMax = -Infinity
+    let yMin = Infinity
+    let yMax = -Infinity
+    let zMin = Infinity
+    let zMax = -Infinity
+    for (let i = 0; i < 8; i++) {
+      v.set(
+        i & 1 ? box.max.x : box.min.x,
+        i & 2 ? box.max.y : box.min.y,
+        i & 4 ? box.max.z : box.min.z,
+      ).applyMatrix4(inv)
+      if (v.x < xMin) xMin = v.x
+      if (v.x > xMax) xMax = v.x
+      if (v.y < yMin) yMin = v.y
+      if (v.y > yMax) yMax = v.y
+      if (v.z < zMin) zMin = v.z
+      if (v.z > zMax) zMax = v.z
+    }
+
+    const cx = (xMin + xMax) / 2
+    const cy = (yMin + yMax) / 2
+    const hx = ((xMax - xMin) / 2) * SHADOW_PAD
+    const hy = ((yMax - yMin) / 2) * SHADOW_PAD
+    const near = Math.max(0.1, -zMax - 1)
+    const far = -zMin + 1
+
+    // 只在真的需要时改投影 + 重建贴图：拖动滑块时 rev 每帧都变，但多数参数的
+    // 改动不足以改变包围盒，没必要反复重建 2048² 阴影贴图。
+    const key = [cx, cy, hx, hy, near, far].map((n) => n.toFixed(3)).join('|')
+    if (key === keyRef.current) return
+    keyRef.current = key
+
+    cam.left = cx - hx
+    cam.right = cx + hx
+    cam.bottom = cy - hy
+    cam.top = cy + hy
+    cam.near = near
+    cam.far = far
+    cam.updateProjectionMatrix()
+
+    if (shadow.mapSize.x !== SHADOW_MAP_SIZE || shadow.mapSize.y !== SHADOW_MAP_SIZE) {
+      shadow.mapSize.set(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE)
+      // 运行中改 mapSize 不会重建已生成的贴图，必须释放让它按新尺寸重来
+      shadow.map?.dispose()
+      shadow.map = null
+    }
+    gl.shadowMap.needsUpdate = true
+    const w = window as unknown as { __shadowUpdates?: number }
+    w.__shadowUpdates = (w.__shadowUpdates ?? 0) + 1
+  })
+
+  return null
+}
+
 function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
   const { scene, gl } = useThree()
   const clay = useMemo(
@@ -3704,6 +3827,7 @@ export function Stage({
       <color attach="background" args={['#cfd8de']} />
       <ClayMode on={clay} rev={b} />
       <StaticShadow rev={b} />
+      <ShadowFit rev={b} />
       <hemisphereLight args={['#ffffff', '#8d8375', 1.1]} />
       <directionalLight position={[9, 14, 7]} intensity={2.1} castShadow />
       <directionalLight position={[-8, 6, -9]} intensity={0.5} />
