@@ -19,6 +19,7 @@ import {
   DoubleSide,
   Float32BufferAttribute,
   FrontSide,
+  InstancedMesh,
   Object3D,
   Plane,
   Quaternion,
@@ -2836,13 +2837,9 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
   }
 
   const parts: React.ReactNode[] = []
-  for (let i = 0; i < s.pts.length - 1; i++) {
-    const a = new Vector3(...s.pts[i])
-    const b = new Vector3(...s.pts[i + 1])
-    const dir = b.clone().sub(a)
-    const len = dir.length()
-    if (len < 1e-6) continue
-    const mid = a.clone().add(b).multiplyScalar(0.5)
+  const segs = solidAssetParts(s)
+  for (let i = 0; i < segs.length; i++) {
+    const { mid, dir, len } = segs[i]
     if (s.assetKey && tpl) {
       // 资产长轴 glTF X → 对齐到段方向 dir；断面按 golden dim 缩放。
       // 飞椽资产的回纹彩画只做在 X=-1 端（椽头），而 dir 指向檐外椽头，
@@ -2872,6 +2869,58 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
   return <group>{parts}</group>
 })
 
+/**
+ * 一根椽件的折线 → 若干「资产段」（位置 / 方向 / 长度）。
+ *
+ * 合批与单件渲染共用这一份拆分，避免两条路径各写一遍而慢慢走样。
+ */
+function solidAssetParts(s: RafterSolid): { mid: Vector3; dir: Vector3; len: number }[] {
+  const out: { mid: Vector3; dir: Vector3; len: number }[] = []
+  for (let i = 0; i < s.pts.length - 1; i++) {
+    const a = new Vector3(...s.pts[i])
+    const b = new Vector3(...s.pts[i + 1])
+    const dir = b.clone().sub(a)
+    const len = dir.length()
+    if (len < 1e-6) continue
+    out.push({ mid: a.clone().add(b).multiplyScalar(0.5), dir, len })
+  }
+  return out
+}
+
+/**
+ * 一段椽 → 资产实例的变换矩阵（纯函数，不碰 Object3D）。
+ *
+ * 单件渲染走 `placeSolidSegment`（clone + 摆位），合批走 InstancedMesh 直接写
+ * 这套矩阵 —— 两条路径必须逐位一致，所以数学只保留在这里一份。
+ *
+ * 显式正交基：长轴 X=axis，断面“高”轴(glTF Y)尽量朝世界竖直，
+ * 避免 setFromUnitVectors 在斜向(有坡度)椽上产生任意 roll，使方椽断面变成菱形(用户反馈)。
+ * `reverseAxis`：把 glTF −X 端（飞椽彩画椽头）对齐到 dir 指向的檐外端。
+ */
+function solidSegmentMatrix(
+  assetKey: string,
+  mid: Vector3,
+  dir: Vector3,
+  len: number,
+  section: [number, number],
+  reverseAxis = false,
+  out = new Matrix4(),
+): Matrix4 {
+  const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.rafter
+  // 资产断面 Y/Z 对应 section[0]/[1]；长轴 X 缩放到 len
+  const scale = new Vector3(len / base[0], section[0] / base[1], section[1] / base[2])
+  const axis = reverseAxis ? dir.clone().negate() : dir.clone()
+  const t = axis.clone().normalize()
+  const up = new Vector3(0, 1, 0)
+  let ey = up.clone().addScaledVector(t, -up.dot(t))
+  if (ey.lengthSq() < 1e-8) ey = new Vector3(0, 0, 1).addScaledVector(t, -t.z)
+  ey.normalize()
+  const ez = new Vector3().crossVectors(t, ey).normalize()
+  // glTF X→t, Y→ey(竖直), Z→ez
+  const q = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(t, ey, ez))
+  return out.compose(mid, q, scale)
+}
+
 /** 把单元件资产实例摆到一段折线上（X 轴对齐 dir，断面按 dim 缩放）；放在组件外避免 hooks 在循环里 */
 function placeSolidSegment(
   tpl: Object3D,
@@ -2883,25 +2932,99 @@ function placeSolidSegment(
   reverseAxis = false,
 ): Object3D {
   const o = tpl.clone(true)
-  const base = SOLID_ASSET_DIM[assetKey] ?? SOLID_ASSET_DIM.rafter
-  // 资产断面 Y/Z 对应 section[0]/[1]；长轴 X 缩放到 len
-  o.scale.set(len / base[0], section[0] / base[1], section[1] / base[2])
-  // reverseAxis：把 glTF −X 端（飞椽彩画椽头）对齐到 dir 指向的檐外端
-  const axis = reverseAxis ? dir.clone().negate() : dir.clone()
-  // 显式正交基：长轴 X=axis，断面“高”轴(glTF Y)尽量朝世界竖直，
-  // 避免 setFromUnitVectors 在斜向(有坡度)椽上产生任意 roll，使方椽断面变成菱形(用户反馈)。
-  // 断面上“高”取 section 较大者所对应的资产轴（飞椽 1×1 无差，取 glTF Y 朝竖直）。
-  const t = axis.clone().normalize()
-  const up = new Vector3(0, 1, 0)
-  let ey = up.clone().addScaledVector(t, -up.dot(t))
-  if (ey.lengthSq() < 1e-8) ey = new Vector3(0, 0, 1).addScaledVector(t, -t.z)
-  ey.normalize()
-  const ez = new Vector3().crossVectors(t, ey).normalize()
-  // glTF X→t, Y→ey(竖直), Z→ez
-  o.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(t, ey, ez))
-  o.position.copy(mid)
+  solidSegmentMatrix(assetKey, mid, dir, len, section, reverseAxis).decompose(
+    o.position,
+    o.quaternion,
+    o.scale,
+  )
   return o
 }
+
+/**
+ * 椽件合批：把几百根「同资产同材质」的椽合成 InstancedMesh（性能，docs/58）。
+ *
+ * 为什么要合：椽子的几何与材质本来就**完全共享**（rafter.glb 只有 3 个 primitive、
+ * flyrafter.glb 只有 2 个），却因为「每根 clone 一份 Object3D」而每根发一次绘制调用。
+ * 3 间悬山实测：合批前 2478 个 mesh / 2474 次绘制调用，其中椽子 1716 次（69%），
+ * 而整场三角形有 54.6 万 —— 瓶颈是驱动层逐物体开销 + 阴影 pass 再来一遍，不是算力。
+ * 合批后 767 个 mesh / 763 次绘制调用，椽子部分只剩 5 次。
+ *
+ * 合批粒度 = (资产, primitive)：rafter 的 3 个 primitive 各出 1 个 InstancedMesh，
+ * 实例数 = 椽根数（468），于是 1404 次调用变成 **3 次**；飞椽同理 312 → 2 次。
+ *
+ * 单实例矩阵由 `solidSegmentMatrix` 给出，与单件路径逐位相同（同一份数学），
+ * 所以合批不会改变任何一根椽的朝向/断面 —— 非等比缩放在 three 的 instancing
+ * 法线变换里是精确的（等价于 inverse-transpose），不会把方椽照成菱形。
+ *
+ * `castShadow` 保持 true：合批后椽子的阴影只多 5 次绘制调用（实测关掉后总调用数
+ * 仍是 763，无变化），而檐下的接触阴影是有用的，所以不做「椽子不投影」。
+ */
+const RAFTER_BATCH_KEYS = new Set(['rafter', 'flyrafter'])
+
+const RafterBatch = memo(function RafterBatch({
+  solids,
+  castShadow = true,
+}: {
+  solids: RafterSolid[]
+  castShadow?: boolean
+}) {
+  // 两个模板都把几何/材质以引用形式带过来（useGLTF 缓存共享），这里只取用不改
+  const rafter = useSolidAsset('rafter')
+  const fly = useSolidAsset('flyrafter')
+
+  const meshes = useMemo(() => {
+    // 按资产收集实例矩阵
+    const groups = new Map<string, Matrix4[]>()
+    for (const s of solids) {
+      const key = s.assetKey
+      if (!key || !RAFTER_BATCH_KEYS.has(key)) continue
+      let list = groups.get(key)
+      if (!list) groups.set(key, (list = []))
+      for (const p of solidAssetParts(s)) {
+        list.push(
+          solidSegmentMatrix(key, p.mid, p.dir, p.len, s.shape.section, key === 'flyrafter'),
+        )
+      }
+    }
+    const src: Record<string, Object3D | null> = { rafter, flyrafter: fly }
+    const out: InstancedMesh[] = []
+    for (const [key, mats] of groups) {
+      const tpl = src[key]
+      if (!tpl || !mats.length) continue
+      tpl.traverse((o) => {
+        const m = o as Mesh
+        if (!m.isMesh || !m.geometry || !m.material) return
+        const inst = new InstancedMesh(m.geometry, m.material as Material, mats.length)
+        for (let i = 0; i < mats.length; i++) inst.setMatrixAt(i, mats[i])
+        inst.instanceMatrix.needsUpdate = true
+        inst.castShadow = castShadow
+        inst.receiveShadow = true
+        // 整批覆盖整栋，逐批视锥剔除反而多一次计算
+        inst.frustumCulled = false
+        inst.name = `rb.${key}.${m.name || out.length}`
+        inst.computeBoundingSphere()
+        out.push(inst)
+      })
+    }
+    return out
+  }, [solids, rafter, fly, castShadow])
+
+  useEffect(
+    () => () => {
+      // 只释放实例缓冲；几何/材质归 useGLTF 缓存，不能在这里 dispose
+      for (const m of meshes) m.dispose()
+    },
+    [meshes],
+  )
+
+  return (
+    <group name="rafter.batch">
+      {meshes.map((m) => (
+        <primitive key={m.uuid} object={m} />
+      ))}
+    </group>
+  )
+})
 
 const RafterSkeleton = memo(
   function RafterSkeleton({ b }: { b: BData }) {
@@ -3198,9 +3321,25 @@ const RafterSkeleton = memo(
       return { solids, guides }
     }, [items])
 
+    /**
+     * 分流：能合批的（rafter / flyrafter，共用 3 份 / 2 份几何）走 InstancedMesh，
+     * 其余（仔角梁挤出体、翼角飞椽挤出体、程序化方木/圆柱、老角梁）保持单件。
+     * 判据必须与 `RafterBatch` 内部一致，否则会出现零件被两边都画或都不画。
+     */
+    const batching = useMemo(() => {
+      const batch: RafterSolid[] = []
+      const single: RafterSolid[] = []
+      for (const s of built.solids) {
+        if (!s.extrudeY && s.assetKey && RAFTER_BATCH_KEYS.has(s.assetKey)) batch.push(s)
+        else single.push(s)
+      }
+      return { batch, single }
+    }, [built])
+
     return (
       <group>
-        {built.solids.map((s, i) => (
+        <RafterBatch solids={batching.batch} />
+        {batching.single.map((s, i) => (
           <RafterSolidMesh key={i} s={s} />
         ))}
         {built.guides.map((g, i) => (
