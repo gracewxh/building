@@ -3497,6 +3497,56 @@ function isClayReplaceable(m: Material): boolean {
   return CLAY_REPLACEABLE.has(m.type)
 }
 
+/**
+ * 静态场景阴影：阴影贴图只在**场景内容变化**时重算（docs/59 §6.1）。
+ *
+ * three 默认 `shadowMap.autoUpdate = true` —— 每帧把所有 `castShadow` 对象
+ * 再画进阴影贴图。本场景是静态建筑（无动画）、方向光固定、且**阴影结果与相机无关**
+ * （平行光正投影），所以转视角时每帧重算一遍完全是浪费：545 个 mesh 的阴影 pass
+ * 等于每帧多画半场几何。这是「转视角掉帧」最常见的成因。
+ *
+ * 何时需要重算（两条独立的触发）：
+ *   ① 参数变更（`rev` = BData）—— 构件会重建，形状变了
+ *   ② 场景结构/资产变化 —— 用「几何数 + 子节点数 + 纹理数」做廉价签名，
+ *      每帧只比较一次字符串，不做 traverse。资产是异步落地的，必须有这条兜底。
+ *
+ * 不改观感：静态场景的阴影贴图内容本来就不随时间变，只是不再重复计算。
+ */
+function StaticShadow({ rev }: { rev: unknown }) {
+  const { gl, scene } = useThree()
+  const sig = useRef('')
+  /** 诊断出口：累计「阴影重算次数」，用来证明静止时不再每帧重算 */
+  const bump = () => {
+    gl.shadowMap.needsUpdate = true
+    const w = window as unknown as { __shadowUpdates?: number }
+    w.__shadowUpdates = (w.__shadowUpdates ?? 0) + 1
+  }
+  useEffect(() => {
+    const prev = gl.shadowMap.autoUpdate
+    gl.shadowMap.autoUpdate = false
+    bump()
+    return () => {
+      gl.shadowMap.autoUpdate = prev
+    }
+  }, [gl])
+  // ① 参数变更：setState 之后 React 会先完成 commit，再进入下一帧渲染，
+  //    所以这里置的 needsUpdate 正好作用于重建后的几何。
+  useEffect(() => {
+    gl.shadowMap.needsUpdate = true
+    const w = window as unknown as { __shadowUpdates?: number }
+    w.__shadowUpdates = (w.__shadowUpdates ?? 0) + 1
+  }, [gl, rev])
+  // ② 结构/资产变化兜底
+  useFrame(() => {
+    const s = `${gl.info.memory.geometries}|${gl.info.memory.textures}|${scene.children.length}`
+    if (s !== sig.current) {
+      sig.current = s
+      bump()
+    }
+  })
+  return null
+}
+
 function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
   const { scene, gl } = useThree()
   const clay = useMemo(
@@ -3653,6 +3703,7 @@ export function Stage({
     >
       <color attach="background" args={['#cfd8de']} />
       <ClayMode on={clay} rev={b} />
+      <StaticShadow rev={b} />
       <hemisphereLight args={['#ffffff', '#8d8375', 1.1]} />
       <directionalLight position={[9, 14, 7]} intensity={2.1} castShadow />
       <directionalLight position={[-8, 6, -9]} intensity={0.5} />
