@@ -60,6 +60,42 @@ export const BOARD_YOUE_Y_DK = 1
 
 export type EfangKind = 'efang' | 'youedianban' | 'efang_small'
 
+/**
+ * 彩画档位（`texture.__setFangMat`，texture.py:834）
+ *
+ * 额枋材质 asset `Paint.Fang.Big` / `Paint.Fang.Small` 各有 **8 个槽**：
+ *   0 XL / 1 L / 2 M / 3 S + 4 异色 XL / 5 异色 L / 6 异色 M / 7 异色 S
+ * 图尺寸分别是 2912 / 1600 / 1200 / 900 × 228 —— 宽高比正好等于「该档开间长度 ÷ 枋高」，
+ * 所以 **一根枋铺满一整幅**（图里自带左右箍头），不是按长度重复平铺。
+ *
+ * 选档：`fangLength` 与 `1.8 / 2.8 / 5 × dkScale` 比（dkScale = DK/0.08）；
+ * 正/异色：开间序号 `roomIndex`（= 该边起点柱的 i 或 j）与
+ * `int((rooms+1)/2)%2` 同奇偶则用异色（次间），否则正色（明间）。
+ */
+export type FangTexKey = 'xl' | 'l' | 'm' | 's'
+
+/** 一档彩画：档位 + 是否异色 */
+export interface FangSlot {
+  tex: FangTexKey
+  alt: boolean
+}
+
+/** `const.DEFAULT_DK`（texture.py:873 的 dkScale 基准） */
+export const DEFAULT_DK = 0.08
+
+/** 按源码规则选彩画槽（`__setFangMat`） */
+export function fangSlotOf(b: BData, e: NetEdge, span: number): FangSlot {
+  const dkScale = b.DK / DEFAULT_DK
+  const roomIndex = e.axis === 0 ? e.i : e.j
+  const rooms = e.axis === 0 ? b.x_rooms : b.y_rooms
+  const n = Math.trunc((rooms + 1) / 2) % 2
+  let tex: FangTexKey = 'xl'
+  if (span < 1.8 * dkScale) tex = 's'
+  else if (span < 2.8 * dkScale) tex = 'm'
+  else if (span < 5 * dkScale) tex = 'l'
+  return { tex, alt: roomIndex % 2 === n }
+}
+
 export interface FangItem {
   type: EfangKind
   location: [number, number, number]
@@ -68,6 +104,8 @@ export interface FangItem {
   fangID: string
   pillarHeight: number
   fangLength: number
+  /** 彩画档位（`youedianban` 用公母草，固定档，字段不用） */
+  slot?: FangSlot
 }
 
 /**
@@ -183,6 +221,7 @@ export function getEfangData(b: BData, netX: number[], netY: number[]): FangItem
       fangID: e.id,
       pillarHeight: top,
       fangLength: span,
+      slot: fangSlotOf(b, e, span),
     })
     if (!b.use_smallfang) continue
     // 由额垫板：location 是**相对额枋中心**的偏移（golden 语义）
@@ -204,6 +243,7 @@ export function getEfangData(b: BData, netX: number[], netY: number[]): FangItem
       fangID: e.id,
       pillarHeight: top,
       fangLength: span,
+      slot: fangSlotOf(b, e, span),
     })
   }
   return out

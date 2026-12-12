@@ -6,11 +6,12 @@
  *   · 柱网柱 / 柱顶 / 预留柱 ← getPillarData（59/59，docs/22）
  *   · 檩条实体 / 椽架实体    ← getPurlinPos / getRafterData（docs/40）
  *
- * 檩 / 椽 / 飞椽 / 枋 已走 Blender 资产（彩绘贴图，docs/41）；梁架仍程序化；瓦作尚未覆盖。
+ * 檩 / 椽 / 飞椽 已走 Blender 资产（彩绘贴图，docs/41）；额枋 / 小额枋走程序化六棱柱 +
+ * Blender 导出的 8 档彩画贴图（docs/55）；梁架仍程序化；瓦作尚未覆盖。
  */
 import { memo, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Grid, Line, OrbitControls, useGLTF } from '@react-three/drei'
+import { Grid, Line, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import {
   Box3,
@@ -26,6 +27,7 @@ import {
   Matrix4,
   Shape,
   RepeatWrapping,
+  SRGBColorSpace,
   type Group,
   type Material,
   type Texture,
@@ -50,6 +52,8 @@ import {
   layoutGap,
   getBeamData,
   getEfangData,
+  DEFAULT_DK,
+  type FangSlot,
   getJinfangData,
   getBawangquanData,
   getQuetiData,
@@ -813,12 +817,13 @@ for (const u of new Set(Object.values(SOLID_URLS))) useGLTF.preload(u)
 
 /**
  * 长轴横幅彩画贴图的 UV 平铺（docs/42）。
- * 根因：ACA 源码把檩/枋按开间切段、每段 UV 铺满一间，龙纹密度恒定；
+ * 根因：ACA 源码把长构件按灯具/开间切段、每段 UV 铺满，龙纹密度恒定；
  * 资产化后一根 GLB 被 scale 到整栋长度，一张图被横向拉伸 N 倍。
- * 修法：识别「宽高比>3 的横幅贴图」（Paint.Fang.XL/M、Pingban-Fang.Dragon），
+ * 修法：识别「宽高比>3 的横幅贴图」（Paint.Purlin 等），
  * 按实例长度/资产基准长度设置 repeat.x，纹理改 RepeatWrapping；
  * 端面坐龙（≈1:1）与椽头彩画不在此列，保持原样。
- * 只 clone 需要平铺的材质/贴图（数量少：檩+枋几十件），避免全局污染。
+ * 额枋 / 小额枋**不走这里**：源码是「一根枋一幅完整彩画」（docs/55）。
+ * 只 clone 需要平铺的材质/贴图（数量少），避免全局污染。
  */
 const LONG_BANNER_RATIO = 3
 function tileLongAxisTexture(obj: Object3D, repeatX: number) {
@@ -1516,6 +1521,248 @@ function Ties({ items, ext }: { items: TieItem[]; ext: number }) {
   )
 }
 
+/* ============================================================================
+ * 额枋 / 小额枋：六棱柱几何 + 一根一幅彩画（docs/55）
+ *
+ * 源码不是用 `Paint.Fang.Big` 那个长方体素材摆的，而是 `utils.drawHexagon`
+ * 现拼一根六棱柱（utils.py:893）：
+ *   截面是六边形 —— 两端各沿长轴内缩 `offset = 厚 / tan60°`，收成尖棱插进柱子；
+ *   再 `addModifierBevel(width=0.04 × DK/0.08, segments=3)` 把所有棱倒圆。
+ * 彩画走 `texture.__setFangMat`：按开间长度选 XL/L/M/S 四档图、按明间/次间选
+ * 正色/异色，然后 `UvUnwrap(CUBE, scaleToBounds=True)` —— **一根枋铺满一整幅**，
+ * 不是按长度重复平铺（图里自带左右箍头）。
+ * ==========================================================================*/
+
+/** 倒角宽 `const.BEVEL_EXHIGH`（米），源码再按 `DK / DEFAULT_DK` 缩放 */
+const FANG_BEVEL = 0.04
+
+/** 逐角圆角（直线分段近似圆弧，段数与源码 bevel segments 一致） */
+function roundedPolygon(pts: Array<[number, number]>, r: number, seg: number): Array<[number, number]> {
+  const out: Array<[number, number]> = []
+  const n = pts.length
+  for (let i = 0; i < n; i++) {
+    const P = pts[i]
+    const A = pts[(i - 1 + n) % n]
+    const B = pts[(i + 1) % n]
+    const ux = A[0] - P[0]
+    const uy = A[1] - P[1]
+    const vx = B[0] - P[0]
+    const vy = B[1] - P[1]
+    const lu = Math.hypot(ux, uy)
+    const lv = Math.hypot(vx, vy)
+    if (lu < 1e-9 || lv < 1e-9) {
+      out.push(P)
+      continue
+    }
+    const ax = ux / lu
+    const ay = uy / lu
+    const bx = vx / lv
+    const by = vy / lv
+    const cosT = Math.max(-1, Math.min(1, ax * bx + ay * by))
+    const half = Math.acos(cosT) / 2
+    const t = r / Math.tan(half)
+    // 切线长超过邻边一半时退化为尖角（极短跨、极小截面时）
+    if (!isFinite(t) || t > lu * 0.45 || t > lv * 0.45) {
+      out.push(P)
+      continue
+    }
+    const p0: [number, number] = [P[0] + ax * t, P[1] + ay * t]
+    const p1: [number, number] = [P[0] + bx * t, P[1] + by * t]
+    const mx = ax + bx
+    const my = ay + by
+    const lm = Math.hypot(mx, my)
+    if (lm < 1e-9) {
+      out.push(P)
+      continue
+    }
+    const cx = P[0] + (mx / lm) * (r / Math.sin(half))
+    const cy = P[1] + (my / lm) * (r / Math.sin(half))
+    const a0 = Math.atan2(p0[1] - cy, p0[0] - cx)
+    const a1 = Math.atan2(p1[1] - cy, p1[0] - cx)
+    let da = a1 - a0
+    while (da > Math.PI) da -= 2 * Math.PI
+    while (da < -Math.PI) da += 2 * Math.PI
+    for (let k = 0; k <= seg; k++) {
+      const a = a0 + (da * k) / seg
+      const q: [number, number] = [cx + Math.cos(a) * r, cy + Math.sin(a) * r]
+      const prev = out[out.length - 1]
+      if (prev && Math.hypot(prev[0] - q[0], prev[1] - q[1]) < 1e-7) continue
+      out.push(q)
+    }
+  }
+  return out
+}
+
+/**
+ * 额枋几何：六边形截面（两端削尖）+ 倒圆，长轴 = three X、高 = Y、厚 = Z。
+ * `L / T / H` 是 golden 的 dimensions（长、厚、高）。
+ */
+function fangBeamGeometry(L: number, T: number, H: number, bevel: number): BufferGeometry {
+  const off = T / Math.tan(Math.PI / 3) // 源码 offset（沿长轴内缩量）
+  const hl = L / 2
+  const ht = T / 2
+  // ACA 坐标（x 长 / y 厚），截面顺序与 drawHexagon 一致
+  const poly: Array<[number, number]> = [
+    [-hl, 0],
+    [-hl + off, ht],
+    [hl - off, ht],
+    [hl, 0],
+    [hl - off, -ht],
+    [-hl + off, -ht],
+  ]
+  const r = Math.min(bevel, T / 3, H / 3, off / 2)
+  const pts = roundedPolygon(poly, r, 3)
+  const shape = new Shape()
+  shape.moveTo(pts[0][0], pts[0][1])
+  for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i][0], pts[i][1])
+  shape.closePath()
+  const geo = new ExtrudeGeometry(shape, {
+    depth: H,
+    bevelEnabled: false,
+    steps: 1,
+    curveSegments: 1,
+  })
+  geo.translate(0, 0, -H / 2)
+  // ACA(x,y,z) → three(x,z,−y)：交换 y/z 是镜像，绕 X 转 −90° 保持绕序/法线
+  geo.rotateX(-Math.PI / 2)
+
+  // 立方体投影 UV（源码 `UvUnwrap(uvType.CUBE, scaleToBounds=True)`）：
+  //   正面（±Z，厚面）u 沿长、v 沿高 —— 整幅铺满，箍头正好落在两端柱头；
+  //   端头斜面（±X）u 沿厚、v 沿高；顶底面（±Y）u 沿长、v 沿厚。
+  const pos = geo.getAttribute('position')
+  const nor = geo.getAttribute('normal')
+  const uv = new Float32Array(pos.count * 2)
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i)
+    const y = pos.getY(i)
+    const z = pos.getZ(i)
+    const nx = Math.abs(nor.getX(i))
+    const ny = Math.abs(nor.getY(i))
+    const nz = Math.abs(nor.getZ(i))
+    let u: number
+    let v: number
+    if (nz >= nx && nz >= ny) {
+      u = (x + hl) / L
+      v = (y + H / 2) / H
+    } else if (ny >= nx) {
+      u = (x + hl) / L
+      v = (z + T / 2) / T
+    } else {
+      u = (z + T / 2) / T
+      v = (y + H / 2) / H
+    }
+    uv[i * 2] = u
+    uv[i * 2 + 1] = v
+  }
+  geo.setAttribute('uv', new Float32BufferAttribute(uv, 2))
+  geo.computeBoundingSphere()
+  return geo
+}
+
+/** 几何缓存（同跨同断面的枋共用一个 geometry） */
+const fangGeoCache = new Map<string, BufferGeometry>()
+function fangBeamGeometryCached(L: number, T: number, H: number, bevel: number): BufferGeometry {
+  const key = `${L.toFixed(4)}|${T.toFixed(4)}|${H.toFixed(4)}|${bevel.toFixed(4)}`
+  let g = fangGeoCache.get(key)
+  if (!g) {
+    g = fangBeamGeometry(L, T, H, bevel)
+    fangGeoCache.set(key, g)
+  }
+  return g
+}
+
+/**
+ * 8 张额枋彩画（`Paint.Fang.XL/L/M/S` + 异色四档），从 acaAssets.blend 原图导出：
+ * scripts/blender/dump-fang-textures.py → public/textures/fang/。
+ * 一张图的高度方向就是枋高（v 0..1 铺满），长度方向整幅（u 0..1 铺满一根）。
+ */
+const FANG_TEX_KEYS = ['xl', 'l', 'm', 's'] as const
+const FANG_TEX_URLS = FANG_TEX_KEYS.flatMap((k) => [
+  `/textures/fang/fang_${k}.png`,
+  `/textures/fang/fang_${k}_alt.png`,
+])
+
+function useFangTextures(): Record<string, Texture> {
+  const list = useTexture(FANG_TEX_URLS) as Texture[]
+  return useMemo(() => {
+    const map: Record<string, Texture> = {}
+    list.forEach((t, i) => {
+      t.colorSpace = SRGBColorSpace
+      t.anisotropy = 8
+      t.needsUpdate = true
+      map[`${FANG_TEX_KEYS[Math.floor(i / 2)]}${i % 2 ? '_alt' : ''}`] = t
+    })
+    return map
+  }, [list])
+}
+
+/** 材质基座（含皮革法线贴图）取自导出的 fang_big / fang_small glb，只换 map */
+function useFangMaterial(kind: 'efang' | 'efang_small'): (slot: FangSlot) => Material | null {
+  const { scene } = useGLTF(kind === 'efang' ? SOLID_URLS.fang_big : SOLID_URLS.fang_small)
+  const texs = useFangTextures()
+  return useMemo(() => {
+    let base: Material | undefined
+    scene.traverse((o) => {
+      const m = o as unknown as Mesh
+      if (base || !m.isMesh) return
+      base = Array.isArray(m.material) ? m.material[0] : m.material
+    })
+    if (!base) return () => null
+    const cache = new Map<string, Material>()
+    const src = base
+    return (slot: FangSlot) => {
+      const key = `${slot.tex}${slot.alt ? '_alt' : ''}`
+      let mat = cache.get(key)
+      if (!mat) {
+        mat = src.clone()
+        const t = texs[key]
+        if (t) (mat as unknown as { map: Texture }).map = t
+        mat.needsUpdate = true
+        cache.set(key, mat)
+      }
+      return mat
+    }
+  }, [scene, texs])
+}
+
+/** 额枋 / 小额枋 mesh（dim = [长, 厚, 高]，与 golden 一致；几何内部换轴） */
+function FangBeamMesh({
+  matOf,
+  dim,
+  location,
+  rotation,
+  bevel,
+  name,
+  slot,
+}: {
+  matOf: (slot: FangSlot) => Material | null
+  dim: [number, number, number]
+  location: [number, number, number]
+  rotation: [number, number, number]
+  bevel: number
+  name?: string
+  slot: FangSlot
+}) {
+  const geo = fangBeamGeometryCached(dim[0], dim[1], dim[2], bevel)
+  const mat = matOf(slot)
+  const quat = useMemo(
+    () => instanceQuaternion(rotation),
+    [rotation[0], rotation[1], rotation[2]],
+  )
+  if (!mat) return null
+  return (
+    <mesh
+      name={name}
+      geometry={geo}
+      material={mat}
+      position={up(location[0], location[1], location[2])}
+      quaternion={quat}
+      castShadow
+      receiveShadow
+    />
+  )
+}
+
 /**
  * 柱间额枋族（`getEfangData`，docs/46）
  *
@@ -1525,7 +1772,8 @@ function Ties({ items, ext }: { items: TieItem[]; ext: number }) {
  *     x/y 恒为 0），朝向也是相对父对象的 —— 必须从父额枋取 x/y 与 rotation。
  *   早期把相对值当绝对值用，垫板/小额枋会全部堆到建筑原点（表现为「没放」）。
  *
- * 额枋 / 小额枋用单元件彩画资产（`SolidAsset`，长轴 X），由额垫板仍是素木盒体。
+ * 额枋 / 小额枋：六棱柱几何（两端削尖）+ 一根一幅彩画（见上文 `fangBeamGeometry`）；
+ * 由额垫板源码本就是 `addCube`（方盒），继续走资产。
  */
 const Fangs = memo(
   function Fangs({ b }: { b: BData }) {
@@ -1536,6 +1784,10 @@ const Fangs = memo(
       SPEC_DEPS.getEfangData,
       [g.netX, g.netY],
     )
+    const matOfBig = useFangMaterial('efang')
+    const matOfSmall = useFangMaterial('efang_small')
+    /** 倒角宽随斗口缩放（源码 `addModifierBevel` 内 `width × DK/DEFAULT_DK`） */
+    const bevel = FANG_BEVEL * (b.DK / DEFAULT_DK)
     /** fangID → 额枋（垫板/小额枋的定位与朝向母本） */
     const parent = useMemo(() => {
       const m = new Map<string, FangItem>()
@@ -1554,19 +1806,31 @@ const Fangs = memo(
               : [p.location[0], p.location[1], p.location[2] + it.location[2]]
           const [span, depth, height] = it.dimensions
           const rot = it.type === 'efang' ? it.rotation : (p?.rotation ?? it.rotation)
-          // 三件都走资产（长轴 X、原点在中心）：
-          //   额枋 Paint.Fang.Big / 小额枋 Paint.Fang.Small / 由额垫板 Paint.BandPanel
-          // 资产断面 = [长, 高, 厚]（glTF y-up），数据是 [长, 厚, 高]
-          const assetKey =
-            it.type === 'efang' ? 'fang_big' : it.type === 'efang_small' ? 'fang_small' : 'youedianban'
+          // 由额垫板：源码 `addCube` 方盒 + 公母草贴图 → 资产 `Plate.Grass`
+          if (it.type === 'youedianban') {
+            return (
+              <SolidAsset
+                key={`${it.type}.${it.fangID}`}
+                assetKey="youedianban"
+                name={`fang.${it.type}.${it.fangID}`}
+                location={base}
+                dim={[span, height, depth]}
+                rotation={rot}
+              />
+            )
+          }
+          const slot = it.slot ?? { tex: 'xl' as const, alt: false }
           return (
-            <SolidAsset
+            <FangBeamMesh
               key={`${it.type}.${it.fangID}`}
-              assetKey={assetKey}
+              matOf={it.type === 'efang' ? matOfBig : matOfSmall}
               name={`fang.${it.type}.${it.fangID}`}
+              // 数据 [长, 厚, 高] → 几何内部把厚换到 three Z、高换到 Y
+              dim={[span, depth, height]}
               location={base}
-              dim={[span, height, depth]}
               rotation={rot}
+              bevel={bevel}
+              slot={slot}
             />
           )
         })}
