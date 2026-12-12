@@ -18,7 +18,8 @@
     "diff:queti": "tsx scripts/diff/verify-queti.ts",
     "diff:balcony": "tsx scripts/diff/verify-balcony.ts",
     "diff:wangban": "tsx scripts/diff/verify-wangban.ts --",
-    "check:wbgeo": "tsx scripts/diff/check-wangban-geo.ts"
+    "check:wbgeo": "tsx scripts/diff/check-wangban-geo.ts",
+    "diff:tile": "tsx scripts/diff/verify-tile.ts --"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",
