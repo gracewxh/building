@@ -75,6 +75,8 @@ export default function App() {
   const b = params
   /** 踏跺点选：已选柱位（最多 2 根）与操作提示 */
   const [picked, setPicked] = useState<string[]>([])
+  /** 白模（素色 + 关阴影）：纯显示开关，不进 BData，不影响任何 spec 计算 */
+  const [clay, setClay] = useState(false)
   const [tip, setTip] = useState('')
   const tipTimer = useRef<number | undefined>(undefined)
   const flashTip = useCallback((msg: string) => {
@@ -308,6 +310,7 @@ export default function App() {
           onPickPillar={pickPillar}
           picked={picked}
           onMissPick={() => setPicked([])}
+          clay={clay}
         />
         {/* 踏跺点选提示（对应 Blender：选 2 根柱子 → 添加踏跺） */}
         <div className={`pick-tip${tip ? ' warn' : ''}`}>
@@ -356,6 +359,21 @@ export default function App() {
             comboMode={!!preset}
           />
           <PresetPanel params={params} presetId={presetId} onLoad={loadPreset} />
+          <section className="sec">
+            <div className="sec-head">显示</div>
+            <div className="sec-body">
+              <label className="row toggle">
+                <span className="k">白模（性能模式）</span>
+                <input
+                  type="checkbox"
+                  checked={clay}
+                  onChange={(ev) => setClay(ev.target.checked)}
+                />
+                <span className="sw" />
+                <span className="note">统一素色材质 + 关阴影，快速看形体</span>
+              </label>
+            </div>
+          </section>
           <section className="sec">
             <div className="sec-head">数据层自检</div>
             <div className="sec-body">

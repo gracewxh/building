@@ -9,7 +9,7 @@
  * 檩 / 椽 / 飞椽 已走 Blender 资产（彩绘贴图，docs/41）；额枋 / 小额枋走程序化六棱柱 +
  * Blender 导出的 8 档彩画贴图（docs/55）；梁架仍程序化；瓦作尚未覆盖。
  */
-import { memo, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { memo, Suspense, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
@@ -20,6 +20,7 @@ import {
   Float32BufferAttribute,
   FrontSide,
   InstancedMesh,
+  MeshLambertMaterial,
   Object3D,
   Plane,
   Quaternion,
@@ -3351,12 +3352,117 @@ const RafterSkeleton = memo(
   (prev, next) => bEqual(prev.b, next.b, RAFT_DEPS),
 )
 
+/**
+ * 白模 / 素模（性能模式，docs/58）。
+ *
+ * 做的事只有两件，都是「改观感换速度」：
+ *   1. 场景里所有 mesh 的材质换成**同一个** Lambert 素色材质
+ *      → 着色程序从十几个塌成 1 个、47 张彩画贴图不再采样、
+ *        逐物体材质切换（217 种）全部消失；
+ *   2. 关掉阴影贴图 → 省掉「整场几何再画一遍」的深度 pass。
+ *
+ * 为什么不是改 `Canvas shadows` 属性：那个 prop 只在 renderer 创建时生效，
+ * 运行中改不会重新应用。这里直接操作 `gl.shadowMap`，并把原材质存起来
+ * 以便一键还原（不 dispose：那些材质归 `useGLTF` 缓存，销毁会连累别的实例）。
+ *
+ * 换材质而不是 `scene.overrideMaterial`：后者会把网格线 / 翼角定位线
+ * （Line / LineSegments）一起换成面材质，直接画不出来。
+ */
+const CLAY_COLOR = '#d9d6cf'
+
+/**
+ * 只替换**建筑构件**的材质。drei 的 `Grid` 用 ShaderMaterial、翼角定位线
+ * （`Line2` 继承自 Mesh）用 LineMaterial —— 它们同样是 `isMesh`，
+ * 一起换成面材质会让网格和定位线画不出来/画成灰面。
+ */
+const CLAY_REPLACEABLE = new Set([
+  'MeshStandardMaterial',
+  'MeshPhysicalMaterial',
+  'MeshPhongMaterial',
+  'MeshLambertMaterial',
+  'MeshBasicMaterial',
+])
+
+function isClayReplaceable(m: Material): boolean {
+  return CLAY_REPLACEABLE.has(m.type)
+}
+
+function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
+  const { scene, gl } = useThree()
+  const clay = useMemo(
+    () =>
+      new MeshLambertMaterial({
+        color: CLAY_COLOR,
+        // 挤出体（仔角梁 / 翼角飞椽）本来就是双面渲染，素模统一双面免得露洞
+        side: DoubleSide,
+      }),
+    [],
+  )
+  const saved = useRef(new Map<string, Material | Material[]>())
+  const lastSweep = useRef(0)
+
+  const apply = useCallback(() => {
+    clay.needsUpdate = true
+    scene.traverse((o) => {
+      const m = o as Mesh
+      if (!m.isMesh || !m.material) return
+      const cur = m.material
+      const list = Array.isArray(cur) ? cur : [cur]
+      // 网格 / 定位线 / 自定义着色器保持原样，只换建筑构件
+      if (!list.every(isClayReplaceable)) return
+      if (cur === clay) return
+      if (!saved.current.has(m.uuid)) saved.current.set(m.uuid, cur)
+      m.material = clay
+    })
+  }, [scene, clay])
+
+  const restore = useCallback(() => {
+    scene.traverse((o) => {
+      const m = o as Mesh
+      if (!m.isMesh) return
+      const prev = saved.current.get(m.uuid)
+      if (!prev) return
+      m.material = prev
+      for (const x of Array.isArray(prev) ? prev : [prev]) x.needsUpdate = true
+    })
+    saved.current.clear()
+  }, [scene])
+
+  useEffect(() => {
+    gl.shadowMap.enabled = !on
+    gl.shadowMap.needsUpdate = true
+    // rev 变了（参数改动 → 整栋重建）要重新扫一遍：新 mesh 带的是原材质
+    if (on) apply()
+    else restore()
+  }, [on, rev, apply, restore, gl])
+
+  /** 资产异步加载（Suspense 落地）后新出现的 mesh 会带原材质，定期补扫 */
+  useFrame(() => {
+    if (!on) return
+    const now = performance.now()
+    if (now - lastSweep.current < 500) return
+    lastSweep.current = now
+    apply()
+  })
+
+  // 卸载（切走场景）时恢复阴影，别把 renderer 留在半关闭状态
+  useEffect(
+    () => () => {
+      gl.shadowMap.enabled = true
+    },
+    [gl],
+  )
+
+  return null
+}
+
 export function Stage({
   b,
   instances,
   onPickPillar,
   picked,
   onMissPick,
+  clay = false,
 }: {
   b: BData
   instances?: BuildingInstance[]
@@ -3365,6 +3471,8 @@ export function Stage({
   picked?: string[]
   /** 点空白处（取消点选） */
   onMissPick?: () => void
+  /** 白模（素色 + 关阴影），性能优先 */
+  clay?: boolean
 }) {
   // 单栋实例：b 本身要传下去（构件按字段各自缓存），但 netX/netY 只在柱网字段变化时重算
   const grid = useFieldMemo(b, getFloorGrid, SPEC_DEPS.getFloorGrid)
@@ -3434,6 +3542,7 @@ export function Stage({
       onPointerMissed={() => onMissPick?.()}
     >
       <color attach="background" args={['#cfd8de']} />
+      <ClayMode on={clay} rev={b} />
       <hemisphereLight args={['#ffffff', '#8d8375', 1.1]} />
       <directionalLight position={[9, 14, 7]} intensity={2.1} castShadow />
       <directionalLight position={[-8, 6, -9]} intensity={0.5} />
