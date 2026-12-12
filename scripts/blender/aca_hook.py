@@ -31,6 +31,9 @@ MODULES = [
     "dataPurlin", "dataRafter", "dataRafterCorner", "dataTile", "dataRidge",
     "dataPlatform", "dataDougong", "dataBeam", "dataPillar", "dataDoor",
     "dataWall", "dataBalcony", "dataFang", "dataBuilding",
+    # 望板 / 雀替：望板是瓦面的基层（buildRoof「三、生成望板及山墙/象眼板/博缝板」），
+    # 雀替在墙体装修里，原先都没进 hook 名单，补上才能拿到黄金值。
+    "dataWangban", "dataQueti",
 ]
 
 
@@ -204,6 +207,7 @@ def stack_sig(limit=6):
 SNAP_FNS = {
     "getPurlinPos", "getRafterPos", "getRafterData", "getGridData",
     "getRidgeData", "getPurlinData", "getDougongData", "getBeamData",
+    "getWangbanData",
 }
 
 _BDATA_KEYS = None

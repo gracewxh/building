@@ -1,0 +1,4350 @@
+{
+ "template": "楼阁示例-A",
+ "ok": true,
+ "error": null,
+ "elapsed_s": 152.13,
+ "bdata": {
+  "aca_type": "building",
+  "DK": 0.068,
+  "pillar_diameter": 0.408,
+  "combo_type": "combo_main",
+  "pillar_height": 3.876,
+  "platform_height": 0.78,
+  "platform_extend": 1.14,
+  "x_rooms": 5,
+  "x_1": 5.236,
+  "x_2": 4.488,
+  "x_3": 4.488,
+  "x_4": 1.76,
+  "y_rooms": 3,
+  "y_1": 6.732,
+  "y_2": 1.496,
+  "y_3": 1.76,
+  "template_name": "楼阁示例A",
+  "combo_floor_height": 0.0,
+  "is_showPlatform": true,
+  "is_showPillars": true,
+  "is_showWalls": true,
+  "is_showDougong": true,
+  "is_showBeam": true,
+  "is_showRafter": true,
+  "is_showTiles": true,
+  "is_showBalcony": true,
+  "use_terrace": true,
+  "step_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F888>>"
+  ],
+  "pillar_net": "0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,4/0,4/1,4/2,4/3,5/0,5/1,5/2,5/3,",
+  "use_smallfang": false,
+  "pillar_insert": 0.0,
+  "railing_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476088>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476118>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B04761A8>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476238>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B04762C8>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476358>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B04763E8>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476478>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476508>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476598>>"
+  ],
+  "wall_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0475608>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0475698>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0475728>>"
+  ],
+  "window_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F608>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F698>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F728>>",
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F7B8>>"
+  ],
+  "geshan_list": [
+   "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F388>>"
+  ],
+  "paint_style": 0,
+  "use_balcony_railing": false,
+  "use_dg": true,
+  "use_pingbanfang": true,
+  "dg_style": 1,
+  "dg_extend": 0.204,
+  "dg_height": 0.5576,
+  "dk_scale": 1.0,
+  "dg_gap": 0.748,
+  "dg_withbeam": true,
+  "roof_style": 9,
+  "use_double_eave": false,
+  "use_hallway": false,
+  "rafter_count": 8,
+  "use_flyrafter": true,
+  "use_wangban": true,
+  "qiqiao": 4.0,
+  "chong": 3.0,
+  "use_pie": true,
+  "shengqi": 1,
+  "liangtou": 0.5,
+  "tuishan": 0.9,
+  "shoushan": 0.544,
+  "luding_rafterspan": 3.0,
+  "juzhe": 0,
+  "roof_height": 3.0,
+  "tile_scale": 1.0,
+  "tile_color": 0,
+  "tile_alt_color": 0,
+  "tile_width": 0.329,
+  "tile_length": 0.425,
+  "paoshou_count": 6,
+  "is_4_sides": true,
+  "yard_width": 10.0,
+  "yard_depth": 10.0,
+  "yardwall_height": 3.0,
+  "yardwall_depth": 1.0,
+  "yardwall_angle": 30.0,
+  "dg_scale": [
+   0.85,
+   0.85,
+   0.85
+  ],
+  "hidden_ids": ""
+ },
+ "buildings": {
+  "楼阁示例A": {
+   "aca_id": "ac5670af-978d-11f0-9a21-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_main",
+    "pillar_height": 3.876,
+    "platform_height": 0.78,
+    "platform_extend": 1.14,
+    "x_rooms": 5,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 1.76,
+    "y_rooms": 3,
+    "y_1": 6.732,
+    "y_2": 1.496,
+    "y_3": 1.76,
+    "template_name": "楼阁示例A",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": true,
+    "step_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F888>>"
+    ],
+    "pillar_net": "0/0,0/1,0/2,0/3,1/0,1/1,1/2,1/3,2/0,2/1,2/2,2/3,3/0,3/1,3/2,3/3,4/0,4/1,4/2,4/3,5/0,5/1,5/2,5/3,",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476088>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476118>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B04761A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476238>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B04762C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476358>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B04763E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476478>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476508>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0476598>>"
+    ],
+    "wall_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0475608>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0475698>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B0475728>>"
+    ],
+    "window_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F608>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F698>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F728>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F7B8>>"
+    ],
+    "geshan_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A\", name=\"\", address=0x000001F6B048F388>>"
+    ],
+    "paint_style": 0,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 1,
+    "dg_extend": 0.204,
+    "dg_height": 0.5576,
+    "dk_scale": 1.0,
+    "dg_gap": 0.748,
+    "dg_withbeam": true,
+    "roof_style": 9,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 8,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "tile_width": 0.329,
+    "tile_length": 0.425,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "dg_scale": [
+     0.85,
+     0.85,
+     0.85
+    ],
+    "hidden_ids": ""
+   }
+  },
+  "楼阁示例A.月台": {
+   "aca_id": "7c38733d-9796-11f0-81b0-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_terrace",
+    "pillar_height": 3.876,
+    "platform_height": 0.62,
+    "platform_extend": 0.82,
+    "x_rooms": 5,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 4.488,
+    "x_4": 1.76,
+    "y_rooms": 3,
+    "y_1": 6.732,
+    "y_2": 1.496,
+    "y_3": 1.76,
+    "template_name": "楼阁示例A.月台",
+    "combo_parent": "ac5670af-978d-11f0-9a21-a841f4d3e2cf",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": true,
+    "is_showPillars": true,
+    "is_showWalls": false,
+    "is_showDougong": false,
+    "is_showBeam": false,
+    "is_showRafter": false,
+    "is_showTiles": false,
+    "is_showBalcony": false,
+    "use_terrace": true,
+    "step_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.月台\", name=\"\", address=0x000001F672408188>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.月台\", name=\"\", address=0x000001F672408218>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.月台\", name=\"\", address=0x000001F6724082A8>>"
+    ],
+    "pillar_net": "pillar_hide",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "paint_style": 0,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 1,
+    "dg_extend": 0.204,
+    "dg_height": 0.558,
+    "dk_scale": 1.0,
+    "dg_gap": 0.748,
+    "dg_withbeam": true,
+    "roof_style": 9,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 8,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "tile_width": 0.329,
+    "tile_length": 0.425,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "hidden_ids": ""
+   }
+  },
+  "楼阁示例A.重楼": {
+   "aca_id": "6fbc4339-978e-11f0-b48a-a841f4d3e2cf",
+   "bdata": {
+    "aca_type": "building",
+    "DK": 0.068,
+    "pillar_diameter": 0.408,
+    "combo_type": "combo_multi_floor",
+    "pillar_height": 3.74,
+    "platform_height": 0.0,
+    "platform_extend": 1.14,
+    "x_rooms": 7,
+    "x_1": 5.236,
+    "x_2": 4.488,
+    "x_3": 2.992,
+    "x_4": 1.496,
+    "y_rooms": 5,
+    "y_1": 2.224,
+    "y_2": 2.224,
+    "y_3": 1.496,
+    "template_name": "楼阁示例A.重楼",
+    "combo_parent": "ac5670af-978d-11f0-9a21-a841f4d3e2cf",
+    "combo_floor_height": 0.0,
+    "is_showPlatform": false,
+    "is_showPillars": true,
+    "is_showWalls": true,
+    "is_showDougong": true,
+    "is_showBeam": true,
+    "is_showRafter": true,
+    "is_showTiles": true,
+    "is_showBalcony": true,
+    "use_terrace": false,
+    "pillar_net": "0/0,0/1,0/2,0/3,0/4,0/5,1/0,1/1,1/2,1/3,1/4,1/5,2/0,2/1,2/4,2/5,3/0,3/1,3/4,3/5,4/0,4/1,4/4,4/5,5/0,5/1,5/4,5/5,6/0,6/1,6/2,6/3,6/4,6/5,7/0,7/1,7/2,7/3,7/4,7/5,",
+    "use_smallfang": false,
+    "pillar_insert": 0.0,
+    "railing_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26088>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26118>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D261A8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26238>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D262C8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26358>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D263E8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26478>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26508>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26598>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26628>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D266B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26748>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D267D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26868>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D268F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26988>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26A18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26AA8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26B38>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26BC8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26C58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26CE8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F679D26D78>>"
+    ],
+    "wall_list": [],
+    "window_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D608>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D698>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D728>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D7B8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D848>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D8D8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D968>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77D9F8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DA88>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DB18>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DBA8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DC38>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DCC8>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DD58>>",
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6AB77DDE8>>"
+    ],
+    "geshan_list": [
+     "<IDPropertyGroup <bpy id prop: owner=\"OB楼阁示例A.重楼\", name=\"\", address=0x000001F6964A8E08>>"
+    ],
+    "paint_style": 0,
+    "use_balcony_railing": false,
+    "use_dg": true,
+    "use_pingbanfang": true,
+    "dg_style": 1,
+    "dg_extend": 0.204,
+    "dg_height": 0.4896,
+    "dk_scale": 1.0,
+    "dg_gap": 0.748,
+    "dg_withbeam": true,
+    "roof_style": 2,
+    "use_double_eave": false,
+    "use_hallway": false,
+    "rafter_count": 8,
+    "use_flyrafter": true,
+    "use_wangban": true,
+    "qiqiao": 4.0,
+    "chong": 3.0,
+    "use_pie": true,
+    "shengqi": 1,
+    "liangtou": 0.5,
+    "tuishan": 0.9,
+    "shoushan": 0.544,
+    "luding_rafterspan": 3.0,
+    "juzhe": 0,
+    "roof_height": 3.0,
+    "tile_scale": 1.0,
+    "tile_color": 0,
+    "tile_alt_color": 0,
+    "tile_width": 0.329271,
+    "tile_length": 0.424994,
+    "paoshou_count": 6,
+    "is_4_sides": true,
+    "yard_width": 10.0,
+    "yard_depth": 10.0,
+    "yardwall_height": 3.0,
+    "yardwall_depth": 1.0,
+    "yardwall_angle": 30.0,
+    "dg_scale": [
+     0.85,
+     0.85,
+     0.85
+    ],
+    "roof_qiao_point": [
+     13.558396,
+     6.796396,
+     0.357
+    ],
+    "tile_width_real": 0.336538,
+    "hidden_ids": ""
+   }
+  }
+ },
+ "calls": {
+  "dataWangban.getWangbanData": {
+   "count": 1,
+   "records": [
+    {
+     "seq": 13,
+     "dur_ms": 43.91,
+     "stack": [
+      "__buildRafterFrame:2111#楼阁示例A.重楼",
+      "buildRoof:75#楼阁示例A.重楼",
+      "wrapper:23",
+      "buildFloor:786#楼阁示例A.重楼"
+     ],
+     "bdata": {
+      "DK": 0.06800000369548798,
+      "aca_type": "building",
+      "chong": 3.0,
+      "combo_floor_height": 0.0,
+      "combo_type": "combo_multi_floor",
+      "dg_extend": 0.20400001108646393,
+      "dg_gap": 0.7480000257492065,
+      "dg_height": 0.4896000027656555,
+      "dg_scale": [
+       0.8500000238418579,
+       0.8500000238418579,
+       0.8500000238418579
+      ],
+      "dg_style": "1",
+      "dg_withbeam": true,
+      "dk_scale": 1.0,
+      "is_4_sides": true,
+      "is_showBalcony": true,
+      "is_showBeam": true,
+      "is_showDougong": true,
+      "is_showPillars": true,
+      "is_showPlatform": false,
+      "is_showRafter": true,
+      "is_showTiles": true,
+      "is_showWalls": true,
+      "juzhe": "0",
+      "juzhe_var": 0.10000000149011612,
+      "liangtou": 0.5,
+      "luding_rafterspan": 3.0,
+      "paint_style": "0",
+      "paoshou_count": 6,
+      "pillar_diameter": 0.40799999237060547,
+      "pillar_height": 3.740000009536743,
+      "pillar_insert": 0.0,
+      "platform_extend": 1.1399999856948853,
+      "platform_height": 0.0,
+      "qiqiao": 4.0,
+      "rafter_count": 8,
+      "roof_height": 3.0,
+      "roof_style": "2",
+      "shengqi": 1,
+      "shoushan": 0.5440000295639038,
+      "template_name": "楼阁示例A.重楼",
+      "tile_alt_color": "0",
+      "tile_color": "0",
+      "tile_length": 0.42500001192092896,
+      "tile_scale": 1.0,
+      "tile_width": 0.32899999618530273,
+      "tile_width_real": 0.0,
+      "tuishan": 0.8999999761581421,
+      "use_balcony_railing": false,
+      "use_dg": true,
+      "use_double_eave": false,
+      "use_flyrafter": true,
+      "use_hallway": false,
+      "use_pie": true,
+      "use_pingbanfang": true,
+      "use_smallfang": false,
+      "use_terrace": false,
+      "use_wangban": true,
+      "x_1": 5.236000061035156,
+      "x_2": 4.48799991607666,
+      "x_3": 2.992000102996826,
+      "x_4": 1.496000051498413,
+      "x_rooms": 7,
+      "y_1": 2.2239999771118164,
+      "y_2": 2.2239999771118164,
+      "y_3": 1.496000051498413,
+      "y_rooms": 5,
+      "roof_qiao_point": [
+       13.558396339416504,
+       6.796395778656006,
+       0.3569999635219574
+      ]
+     },
+     "args": [
+      {
+       "__acaData__": "6fbc4339-978e-11f0-b48a-a841f4d3e2cf"
+      },
+      [
+       [
+        11.594,
+        4.832,
+        0.238
+       ],
+       [
+        10.386,
+        3.624,
+        0.842
+       ],
+       [
+        9.177999,
+        2.416,
+        1.6876
+       ],
+       [
+        9.842,
+        1.208,
+        2.654
+       ],
+       [
+        9.842,
+        0.0,
+        3.7412
+       ]
+      ],
+      [
+       {
+        "type": "rafter_yan",
+        "location": [
+         0.10386,
+         4.806,
+         0.438
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         2.643032,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 50,
+         "offset": [
+          0,
+          -0.20772,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.051,
+        "layer": 0,
+        "aca_type": "rafter_fb",
+        "yanRafterEnd": [
+         0.10386,
+         5.988,
+         -0.153
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         5.193,
+         5.974315,
+         -0.020714
+        ],
+        "rotation": [
+         -0.463648,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         10.386,
+         0.102,
+         0.1224
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         0.10386,
+         4.836013,
+         0.518026
+        ],
+        "rotation": [
+         -0.0,
+         0.386907,
+         1.570796
+        ],
+        "dimensions": [
+         1.819759,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 50,
+         "offset": [
+          0,
+          -0.20772,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_fb",
+        "layer": 0,
+        "vectors": [
+         [
+          1.326545,
+          0.0,
+          -0.102
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          1.326545,
+          0.0,
+          0.0
+         ],
+         [
+          1.819759,
+          0.0,
+          0.0
+         ],
+         [
+          1.81976,
+          0.0,
+          -0.102
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         5.193,
+         6.493622,
+         -0.047215
+        ],
+        "rotation": [
+         -0.386907,
+         0.0,
+         0.0
+        ],
+        "dimensions": [
+         10.386,
+         0.102,
+         0.204
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_fb",
+        "layer": 0
+       },
+       {
+        "type": "rafter_tympanum",
+        "location": [
+         0.10386,
+         4.806,
+         0.438
+        ],
+        "rotation": [
+         0.0,
+         0.463648,
+         1.570796
+        ],
+        "dimensions": [
+         2.643032,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 47,
+         "offset": [
+          0,
+          -0.20772,
+          0
+         ]
+        },
+        "bisect": {
+         "pStart": [
+          11.594,
+          4.832,
+          0.238
+         ],
+         "pEnd": [
+          10.386,
+          3.624,
+          0.842
+         ],
+         "pCut": [
+          11.696,
+          4.832,
+          0.238
+         ],
+         "clear_outer": false,
+         "clear_inner": true
+        },
+        "radius": 0.051,
+        "layer": 0
+       },
+       {
+        "type": "rafter_hua",
+        "location": [
+         0.10386,
+         3.02,
+         1.4518
+        ],
+        "rotation": [
+         0.0,
+         0.610726,
+         1.570796
+        ],
+        "dimensions": [
+         1.474552,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 50,
+         "offset": [
+          0,
+          -0.20772,
+          0
+         ]
+        },
+        "bisect": {
+         "pStart": [
+          10.386,
+          3.624,
+          0.842
+         ],
+         "pEnd": [
+          9.177999,
+          2.416,
+          1.6876
+         ],
+         "pCut": [
+          10.283999,
+          3.624,
+          0.842
+         ],
+         "clear_outer": true,
+         "clear_inner": false
+        },
+        "side": "FB",
+        "radius": 0.051,
+        "layer": 1
+       },
+       {
+        "type": "rafter_hua",
+        "location": [
+         0.10386,
+         1.812,
+         2.3578
+        ],
+        "rotation": [
+         0.0,
+         0.674741,
+         1.570796
+        ],
+        "dimensions": [
+         1.546995,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 47,
+         "offset": [
+          0,
+          -0.20772,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.051,
+        "layer": 2
+       },
+       {
+        "type": "rafter_ji",
+        "location": [
+         0.10386,
+         0.604,
+         3.3846
+        ],
+        "rotation": [
+         0.0,
+         0.732815,
+         1.570796
+        ],
+        "dimensions": [
+         1.625198,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 47,
+         "offset": [
+          0,
+          -0.20772,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "FB",
+        "radius": 0.051,
+        "layer": 3
+       },
+       {
+        "type": "rafter_yan",
+        "location": [
+         11.568,
+         0.106588,
+         0.438
+        ],
+        "rotation": [
+         0.0,
+         0.463647,
+         0.0
+        ],
+        "dimensions": [
+         2.643033,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 17,
+         "offset": [
+          0,
+          0.213176,
+          0
+         ]
+        },
+        "bisect": null,
+        "side": "LR",
+        "radius": 0.051,
+        "layer": 0,
+        "aca_type": "rafter_lr",
+        "yanRafterEnd": [
+         12.75,
+         0.106588,
+         -0.153
+        ]
+       },
+       {
+        "type": "lkm",
+        "location": [
+         12.736315,
+         1.812,
+         -0.020714
+        ],
+        "rotation": [
+         0.463647,
+         0.0,
+         1.570796
+        ],
+        "dimensions": [
+         3.624,
+         0.102,
+         0.1224
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_lkm_lr",
+        "layer": 0
+       },
+       {
+        "type": "rafter_fly",
+        "location": [
+         11.598013,
+         0.106588,
+         0.518026
+        ],
+        "rotation": [
+         0.0,
+         0.386907,
+         0.0
+        ],
+        "dimensions": [
+         1.81976,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 17,
+         "offset": [
+          0,
+          0.213176,
+          0
+         ]
+        },
+        "bisect": null,
+        "aca_type": "flyrafter_lr",
+        "layer": 0,
+        "vectors": [
+         [
+          1.326545,
+          0.0,
+          -0.102
+         ],
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          1.326545,
+          0.0,
+          -0.0
+         ],
+         [
+          1.81976,
+          0.0,
+          -0.0
+         ],
+         [
+          1.81976,
+          0.0,
+          -0.102
+         ]
+        ]
+       },
+       {
+        "type": "dly",
+        "location": [
+         13.255622,
+         1.812,
+         -0.047215
+        ],
+        "rotation": [
+         0.386907,
+         0.0,
+         1.570796
+        ],
+        "dimensions": [
+         3.624,
+         0.102,
+         0.204
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "rafter_dly_lr",
+        "layer": 0
+       },
+       {
+        "type": "rafter_hua",
+        "location": [
+         9.782,
+         0.106588,
+         1.4518
+        ],
+        "rotation": [
+         0.0,
+         0.610726,
+         0.0
+        ],
+        "dimensions": [
+         1.474552,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": {
+         "count": 17,
+         "offset": [
+          0,
+          0.213176,
+          0
+         ]
+        },
+        "bisect": {
+         "pStart": [
+          10.386,
+          3.624,
+          0.842
+         ],
+         "pEnd": [
+          9.177999,
+          2.416,
+          1.6876
+         ],
+         "pCut": [
+          10.386,
+          3.522,
+          0.842
+         ],
+         "clear_outer": false,
+         "clear_inner": true
+        },
+        "side": "LR",
+        "radius": 0.051,
+        "layer": 1
+       },
+       {
+        "type": "jiaoliang",
+        "location": [
+         11.67,
+         4.908,
+         0.323671
+        ],
+        "rotation": [
+         0.0,
+         0.278052,
+         0.785398
+        ],
+        "dimensions": [
+         3.776759,
+         0.204,
+         0.272
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "corner_beam",
+        "layer": 0,
+        "pStart": [
+         12.954,
+         6.191999,
+         -0.194657
+        ],
+        "pEnd": [
+         10.386,
+         3.624,
+         0.842
+        ],
+        "ex_length": 1.70013
+       },
+       {
+        "type": "jiaoliang_child",
+        "location": [
+         10.390707,
+         3.628709,
+         1.122964
+        ],
+        "rotation": [
+         -0.0,
+         -0.167267,
+         0.785398
+        ],
+        "dimensions": [
+         0.828985,
+         0.204,
+         0.272
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "aca_type": "corner_beam_child",
+        "layer": 0,
+        "vectors": [
+         [
+          3.413662,
+          -1e-06,
+          -1.780021
+         ],
+         [
+          -0.058581,
+          -0.0,
+          -0.122736
+         ],
+         [
+          0.058582,
+          -0.0,
+          0.122736
+         ],
+         [
+          3.460756,
+          -1e-06,
+          -1.501105
+         ],
+         [
+          4.289741,
+          -1e-06,
+          -1.501105
+         ],
+         [
+          4.289742,
+          -1e-06,
+          -1.773105
+         ]
+        ],
+        "qiao_point": [
+         13.558396,
+         6.796396,
+         0.357
+        ]
+       },
+       {
+        "type": "youqiang",
+        "location": [
+         9.782,
+         3.02,
+         1.5368
+        ],
+        "rotation": [
+         0.0,
+         0.459619,
+         0.785398
+        ],
+        "dimensions": [
+         1.906192,
+         0.204,
+         0.272
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "mirror_bisect": [
+         false,
+         false,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "layer": 0,
+        "aca_type": "corner_beam_youqiang"
+       }
+      ],
+      [
+       {
+        "type": "corner_rafter_curve",
+        "curve_points": [
+         [
+          10.386,
+          5.992561,
+          -0.098261
+         ],
+         [
+          10.386,
+          5.992561,
+          -0.098261
+         ],
+         [
+          11.633938,
+          5.992561,
+          -0.098261
+         ],
+         [
+          12.881875,
+          6.192,
+          -0.063881
+         ]
+        ],
+        "tilt": -0.463648,
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "aca_type": "corner_rafter_curve",
+        "offset": [
+         0.051,
+         0.0612,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         10.443138,
+         4.806648,
+         0.438095
+        ],
+        "rotation": [
+         0.0,
+         0.462898,
+         1.522519
+        ],
+        "dimensions": [
+         2.646576,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.386,
+         3.624,
+         1.029
+        ],
+        "end_point": [
+         10.500278,
+         5.989296,
+         -0.152811
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         10.597462,
+         4.855399,
+         0.419862
+        ],
+        "rotation": [
+         0.0,
+         0.46312,
+         1.466699
+        ],
+        "dimensions": [
+         2.559902,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.478473,
+         3.716473,
+         0.99167
+        ],
+        "end_point": [
+         10.716452,
+         5.994324,
+         -0.151945
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         10.751831,
+         4.905566,
+         0.40186
+        ],
+        "rotation": [
+         0.0,
+         0.461314,
+         1.40732
+        ],
+        "dimensions": [
+         2.482362,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.570946,
+         3.808946,
+         0.954341
+        ],
+        "end_point": [
+         10.932716,
+         6.002186,
+         -0.150621
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         10.906282,
+         4.957026,
+         0.384063
+        ],
+        "rotation": [
+         0.0,
+         0.457242,
+         1.344661
+        ],
+        "dimensions": [
+         2.414394,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.663419,
+         3.901419,
+         0.917011
+        ],
+        "end_point": [
+         11.149147,
+         6.012635,
+         -0.148885
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.060617,
+         5.009737,
+         0.366466
+        ],
+        "rotation": [
+         0.0,
+         0.45069,
+         1.279365
+        ],
+        "dimensions": [
+         2.356429,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.755892,
+         3.993892,
+         0.879681
+        ],
+        "end_point": [
+         11.365343,
+         6.025583,
+         -0.146749
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.215132,
+         5.063729,
+         0.349075
+        ],
+        "rotation": [
+         0.0,
+         0.441428,
+         1.211797
+        ],
+        "dimensions": [
+         2.309183,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.848365,
+         4.086365,
+         0.842351
+        ],
+        "end_point": [
+         11.581898,
+         6.041094,
+         -0.144202
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.369606,
+         5.119022,
+         0.331895
+        ],
+        "rotation": [
+         0.0,
+         0.429373,
+         1.142925
+        ],
+        "dimensions": [
+         2.273005,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         10.940838,
+         4.178838,
+         0.805022
+        ],
+        "end_point": [
+         11.798374,
+         6.059206,
+         -0.141232
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.524195,
+         5.175675,
+         0.314941
+        ],
+        "rotation": [
+         0.0,
+         0.414499,
+         1.073502
+        ],
+        "dimensions": [
+         2.248401,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         11.03331,
+         4.27131,
+         0.767692
+        ],
+        "end_point": [
+         12.015079,
+         6.08004,
+         -0.137809
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.67883,
+         5.233752,
+         0.298232
+        ],
+        "rotation": [
+         0.0,
+         0.396937,
+         1.004533
+        ],
+        "dimensions": [
+         2.23557,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         11.125783,
+         4.363783,
+         0.730362
+        ],
+        "end_point": [
+         12.231877,
+         6.10372,
+         -0.133899
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.833603,
+         5.29335,
+         0.281789
+        ],
+        "rotation": [
+         0.0,
+         0.376909,
+         0.9369
+        ],
+        "dimensions": [
+         2.234725,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         11.218256,
+         4.456256,
+         0.693033
+        ],
+        "end_point": [
+         12.44895,
+         6.130444,
+         -0.129454
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_rafter",
+        "location": [
+         11.988459,
+         5.354578,
+         0.26564
+        ],
+        "rotation": [
+         0.0,
+         0.354773,
+         0.871543
+        ],
+        "dimensions": [
+         2.245759,
+         0.102,
+         0.102
+        ],
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "array": null,
+        "bisect": null,
+        "radius": 0.051,
+        "layer": 0,
+        "start_point": [
+         11.310729,
+         4.548729,
+         0.655703
+        ],
+        "end_point": [
+         12.666188,
+         6.160426,
+         -0.124423
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter_curve",
+        "curve_points": [
+         [
+          10.386,
+          6.502365,
+          -0.160919
+         ],
+         [
+          10.386,
+          6.502365,
+          -0.160919
+         ],
+         [
+          11.922937,
+          6.502365,
+          -0.160919
+         ],
+         [
+          13.459875,
+          6.778743,
+          0.247081
+         ]
+        ],
+        "tilt": -0.386907,
+        "mirror_axis": [
+         true,
+         true,
+         false
+        ],
+        "aca_type": "corner_flyrafter_curve",
+        "offset": [
+         0.051,
+         0.102,
+         0.0
+        ],
+        "head_cut_dir": [
+         1.0,
+         -1.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 0,
+        "cfr_head": [
+         10.525139,
+         6.503953,
+         -0.158573
+        ],
+        "cfr_head_pre": [
+         10.386,
+         6.502365,
+         -0.160919
+        ],
+        "cr_head": [
+         10.500278,
+         5.989296,
+         -0.152811
+        ],
+        "cr_head_pre": [
+         0.10386,
+         5.988,
+         -0.153
+        ],
+        "cr_rotation": [
+         0.0,
+         0.462898,
+         1.522519
+        ],
+        "location": [
+         10.50211,
+         6.027208,
+         -0.076756
+        ],
+        "rotation": [
+         0.0,
+         0.462898,
+         1.522519
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.47185,
+          4e-06,
+          0.038263
+         ],
+         [
+          0.463606,
+          4e-06,
+          0.139929
+         ],
+         [
+          -0.004129,
+          0.0,
+          0.102
+         ],
+         [
+          -1.329963,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.00442,
+        "twist_offset_z": 0.001804,
+        "head_rotation_matrix": [
+         [
+          0.999995,
+          0.003056,
+          5.7e-05,
+          0.0
+         ],
+         [
+          -0.003056,
+          0.999285,
+          0.037685,
+          0.0
+         ],
+         [
+          5.8e-05,
+          -0.037685,
+          0.99929,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.463606,
+         4e-06,
+         0.139929
+        ],
+        "head_extend_offset": [
+         0.023371,
+         0.0,
+         0.001895
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.329963,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 1,
+        "cfr_head": [
+         10.77035,
+         6.510175,
+         -0.149389
+        ],
+        "cfr_head_pre": [
+         10.525139,
+         6.503953,
+         -0.158573
+        ],
+        "cr_head": [
+         10.716452,
+         5.994324,
+         -0.151945
+        ],
+        "cr_head_pre": [
+         10.500278,
+         5.989296,
+         -0.152811
+        ],
+        "cr_rotation": [
+         0.0,
+         0.46312,
+         1.466699
+        ],
+        "location": [
+         10.720397,
+         6.032092,
+         -0.075899
+        ],
+        "rotation": [
+         0.0,
+         0.46312,
+         1.466699
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.473074,
+          -6e-06,
+          0.047505
+         ],
+         [
+          0.462883,
+          -6e-06,
+          0.148994
+         ],
+         [
+          -0.005108,
+          0.0,
+          0.102
+         ],
+         [
+          -1.33011,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.011501,
+        "twist_offset_z": 0.005081,
+        "head_rotation_matrix": [
+         [
+          0.999967,
+          0.008131,
+          0.000331,
+          0.0
+         ],
+         [
+          -0.008131,
+          0.996683,
+          0.08097,
+          0.0
+         ],
+         [
+          0.000329,
+          -0.08097,
+          0.996716,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.462883,
+         -6e-06,
+         0.148994
+        ],
+        "head_extend_offset": [
+         0.026905,
+         0.0,
+         0.002702
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.33011,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 2,
+        "cfr_head": [
+         11.018069,
+         6.519726,
+         -0.135289
+        ],
+        "cfr_head_pre": [
+         10.77035,
+         6.510175,
+         -0.149389
+        ],
+        "cr_head": [
+         10.932716,
+         6.002186,
+         -0.150621
+        ],
+        "cr_head_pre": [
+         10.716452,
+         5.994324,
+         -0.151945
+        ],
+        "cr_rotation": [
+         0.0,
+         0.461314,
+         1.40732
+        ],
+        "location": [
+         10.938874,
+         6.039517,
+         -0.074507
+        ],
+        "rotation": [
+         0.0,
+         0.461314,
+         1.40732
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.475854,
+          1.4e-05,
+          0.06104
+         ],
+         [
+          0.462876,
+          1.4e-05,
+          0.162211
+         ],
+         [
+          -0.006515,
+          0.0,
+          0.102
+         ],
+         [
+          -1.328914,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.018214,
+        "twist_offset_z": 0.008034,
+        "head_rotation_matrix": [
+         [
+          0.999881,
+          0.015372,
+          0.000921,
+          0.0
+         ],
+         [
+          -0.015371,
+          0.992675,
+          0.119833,
+          0.0
+         ],
+         [
+          0.000928,
+          -0.119832,
+          0.992794,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.462876,
+         1.4e-05,
+         0.162211
+        ],
+        "head_extend_offset": [
+         0.030594,
+         0.0,
+         0.003925
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.328914,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 3,
+        "cfr_head": [
+         11.268713,
+         6.532384,
+         -0.116603
+        ],
+        "cfr_head_pre": [
+         11.018069,
+         6.519726,
+         -0.135289
+        ],
+        "cr_head": [
+         11.149147,
+         6.012635,
+         -0.148885
+        ],
+        "cr_head_pre": [
+         10.932716,
+         6.002186,
+         -0.150621
+        ],
+        "cr_rotation": [
+         0.0,
+         0.457242,
+         1.344661
+        ],
+        "location": [
+         11.15756,
+         6.049205,
+         -0.072616
+        ],
+        "rotation": [
+         0.0,
+         0.457242,
+         1.344661
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.480776,
+          1.2e-05,
+          0.078757
+         ],
+         [
+          0.464287,
+          1.2e-05,
+          0.179416
+         ],
+         [
+          -0.008299,
+          0.0,
+          0.102
+         ],
+         [
+          -1.32624,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.025386,
+        "twist_offset_z": 0.01113,
+        "head_rotation_matrix": [
+         [
+          0.999686,
+          0.02498,
+          0.001912,
+          0.0
+         ],
+         [
+          -0.024979,
+          0.98799,
+          0.152488,
+          0.0
+         ],
+         [
+          0.00192,
+          -0.152488,
+          0.988304,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.464287,
+         1.2e-05,
+         0.179416
+        ],
+        "head_extend_offset": [
+         0.034419,
+         0.0,
+         0.005638
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.32624,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 4,
+        "cfr_head": [
+         11.522101,
+         6.548145,
+         -0.093336
+        ],
+        "cfr_head_pre": [
+         11.268713,
+         6.532384,
+         -0.116603
+        ],
+        "cr_head": [
+         11.365343,
+         6.025583,
+         -0.146749
+        ],
+        "cr_head_pre": [
+         11.149147,
+         6.012635,
+         -0.148885
+        ],
+        "cr_rotation": [
+         0.0,
+         0.45069,
+         1.279365
+        ],
+        "location": [
+         11.375981,
+         6.061047,
+         -0.070236
+        ],
+        "rotation": [
+         0.0,
+         0.45069,
+         1.279365
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.488445,
+          -4e-06,
+          0.100828
+         ],
+         [
+          0.467824,
+          -4e-06,
+          0.200722
+         ],
+         [
+          -0.010418,
+          0.0,
+          0.102
+         ],
+         [
+          -1.322007,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.033179,
+        "twist_offset_z": 0.014414,
+        "head_rotation_matrix": [
+         [
+          0.999318,
+          0.036783,
+          0.003306,
+          0.0
+         ],
+         [
+          -0.036784,
+          0.983308,
+          0.178193,
+          0.0
+         ],
+         [
+          0.003303,
+          -0.178193,
+          0.98399,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.467824,
+         -4e-06,
+         0.200722
+        ],
+        "head_extend_offset": [
+         0.038412,
+         0.0,
+         0.007929
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.322007,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 5,
+        "cfr_head": [
+         11.779339,
+         6.567205,
+         -0.065197
+        ],
+        "cfr_head_pre": [
+         11.522101,
+         6.548145,
+         -0.093336
+        ],
+        "cr_head": [
+         11.581898,
+         6.041094,
+         -0.144202
+        ],
+        "cr_head_pre": [
+         11.365343,
+         6.025583,
+         -0.146749
+        ],
+        "cr_rotation": [
+         0.0,
+         0.441428,
+         1.211797
+        ],
+        "location": [
+         11.594656,
+         6.075093,
+         -0.06735
+        ],
+        "rotation": [
+         0.0,
+         0.441428,
+         1.211797
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.499579,
+          -1.2e-05,
+          0.127686
+         ],
+         [
+          0.474321,
+          -1.2e-05,
+          0.22651
+         ],
+         [
+          -0.012829,
+          0.0,
+          0.102
+         ],
+         [
+          -1.316164,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.041789,
+        "twist_offset_z": 0.017923,
+        "head_rotation_matrix": [
+         [
+          0.99874,
+          0.049942,
+          0.004935,
+          0.0
+         ],
+         [
+          -0.049943,
+          0.97945,
+          0.195404,
+          0.0
+         ],
+         [
+          0.004926,
+          -0.195404,
+          0.980711,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.474321,
+         -1.2e-05,
+         0.22651
+        ],
+        "head_extend_offset": [
+         0.042603,
+         0.0,
+         0.010889
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.316164,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 6,
+        "cfr_head": [
+         12.040307,
+         6.58978,
+         -0.031873
+        ],
+        "cfr_head_pre": [
+         11.779339,
+         6.567205,
+         -0.065197
+        ],
+        "cr_head": [
+         11.798374,
+         6.059206,
+         -0.141232
+        ],
+        "cr_head_pre": [
+         11.581898,
+         6.041094,
+         -0.144202
+        ],
+        "cr_rotation": [
+         0.0,
+         0.429373,
+         1.142925
+        ],
+        "location": [
+         11.813057,
+         6.091402,
+         -0.063948
+        ],
+        "rotation": [
+         0.0,
+         0.429373,
+         1.142925
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.514899,
+          3.1e-05,
+          0.159772
+         ],
+         [
+          0.48467,
+          3.1e-05,
+          0.25719
+         ],
+         [
+          -0.015462,
+          0.0,
+          0.102
+         ],
+         [
+          -1.308804,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.051374,
+        "twist_offset_z": 0.021661,
+        "head_rotation_matrix": [
+         [
+          0.998001,
+          0.062872,
+          0.006431,
+          0.0
+         ],
+         [
+          -0.06287,
+          0.977238,
+          0.202616,
+          0.0
+         ],
+         [
+          0.006455,
+          -0.202615,
+          0.979237,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.48467,
+         3.1e-05,
+         0.25719
+        ],
+        "head_extend_offset": [
+         0.046996,
+         0.0,
+         0.014583
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.308804,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 7,
+        "cfr_head": [
+         12.306162,
+         6.616278,
+         0.007245
+        ],
+        "cfr_head_pre": [
+         12.040307,
+         6.58978,
+         -0.031873
+        ],
+        "cr_head": [
+         12.015079,
+         6.08004,
+         -0.137809
+        ],
+        "cr_head_pre": [
+         11.798374,
+         6.059206,
+         -0.141232
+        ],
+        "cr_rotation": [
+         0.0,
+         0.414499,
+         1.073502
+        ],
+        "location": [
+         12.031409,
+         6.110126,
+         -0.060007
+        ],
+        "rotation": [
+         0.0,
+         0.414499,
+         1.073502
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.535412,
+          -1.4e-05,
+          0.197818
+         ],
+         [
+          0.500061,
+          -1.4e-05,
+          0.293496
+         ],
+         [
+          -0.01824,
+          0.0,
+          0.102
+         ],
+         [
+          -1.300094,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.062158,
+        "twist_offset_z": 0.025633,
+        "head_rotation_matrix": [
+         [
+          0.997247,
+          0.073776,
+          0.007457,
+          0.0
+         ],
+         [
+          -0.073777,
+          0.977079,
+          0.199684,
+          0.0
+         ],
+         [
+          0.007446,
+          -0.199684,
+          0.979832,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.500061,
+         -1.4e-05,
+         0.293496
+        ],
+        "head_extend_offset": [
+         0.051629,
+         0.0,
+         0.019075
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.300094,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 8,
+        "cfr_head": [
+         12.577412,
+         6.647177,
+         0.052858
+        ],
+        "cfr_head_pre": [
+         12.306162,
+         6.616278,
+         0.007245
+        ],
+        "cr_head": [
+         12.231877,
+         6.10372,
+         -0.133899
+        ],
+        "cr_head_pre": [
+         12.015079,
+         6.08004,
+         -0.137809
+        ],
+        "cr_rotation": [
+         0.0,
+         0.396937,
+         1.004533
+        ],
+        "location": [
+         12.249506,
+         6.131452,
+         -0.055508
+        ],
+        "rotation": [
+         0.0,
+         0.396937,
+         1.004533
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.562141,
+          -4.6e-05,
+          0.242551
+         ],
+         [
+          0.521732,
+          -4.6e-05,
+          0.336205
+         ],
+         [
+          -0.021067,
+          0.0,
+          0.102
+         ],
+         [
+          -1.290323,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.074399,
+        "twist_offset_z": 0.029833,
+        "head_rotation_matrix": [
+         [
+          0.996754,
+          0.080151,
+          0.007538,
+          0.0
+         ],
+         [
+          -0.080154,
+          0.97932,
+          0.185763,
+          0.0
+         ],
+         [
+          0.007507,
+          -0.185764,
+          0.982566,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.521732,
+         -4.6e-05,
+         0.336205
+        ],
+        "head_extend_offset": [
+         0.056574,
+         0.0,
+         0.02441
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.290323,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 9,
+        "cfr_head": [
+         12.855249,
+         6.683172,
+         0.105997
+        ],
+        "cfr_head_pre": [
+         12.577412,
+         6.647177,
+         0.052858
+        ],
+        "cr_head": [
+         12.44895,
+         6.130444,
+         -0.129454
+        ],
+        "cr_head_pre": [
+         12.231877,
+         6.10372,
+         -0.133899
+        ],
+        "cr_rotation": [
+         0.0,
+         0.376909,
+         0.9369
+        ],
+        "location": [
+         12.467479,
+         6.155651,
+         -0.050421
+        ],
+        "rotation": [
+         0.0,
+         0.376909,
+         0.9369
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.596404,
+          8e-06,
+          0.294974
+         ],
+         [
+          0.551184,
+          8e-06,
+          0.386403
+         ],
+         [
+          -0.023845,
+          0.0,
+          0.102
+         ],
+         [
+          -1.279836,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.088443,
+        "twist_offset_z": 0.03426,
+        "head_rotation_matrix": [
+         [
+          0.996797,
+          0.079713,
+          0.006474,
+          0.0
+         ],
+         [
+          -0.079713,
+          0.983702,
+          0.16117,
+          0.0
+         ],
+         [
+          0.006479,
+          -0.16117,
+          0.986905,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.551184,
+         8e-06,
+         0.386403
+        ],
+        "head_extend_offset": [
+         0.061973,
+         0.0,
+         0.030651
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.279836,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       },
+       {
+        "type": "corner_flyrafter",
+        "cr_index": 10,
+        "cfr_head": [
+         13.141253,
+         6.725236,
+         0.168092
+        ],
+        "cfr_head_pre": [
+         12.855249,
+         6.683172,
+         0.105997
+        ],
+        "cr_head": [
+         12.666188,
+         6.160426,
+         -0.124423
+        ],
+        "cr_head_pre": [
+         12.44895,
+         6.130444,
+         -0.129454
+        ],
+        "cr_rotation": [
+         0.0,
+         0.354773,
+         0.871543
+        ],
+        "location": [
+         12.685193,
+         6.183024,
+         -0.044717
+        ],
+        "rotation": [
+         0.0,
+         0.354773,
+         0.871543
+        ],
+        "vectors": [
+         [
+          0.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.640099,
+          -4e-05,
+          0.356568
+         ],
+         [
+          0.590461,
+          -4e-05,
+          0.445676
+         ],
+         [
+          -0.026493,
+          0.0,
+          0.102
+         ],
+         [
+          -1.269028,
+          0.0,
+          0.0
+         ]
+        ],
+        "twist_offset_x": 0.104726,
+        "twist_offset_z": 0.038917,
+        "head_rotation_matrix": [
+         [
+          0.997459,
+          0.07109,
+          0.004569,
+          0.0
+         ],
+         [
+          -0.071091,
+          0.989272,
+          0.127619,
+          0.0
+         ],
+         [
+          0.004553,
+          -0.12762,
+          0.991813,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        ],
+        "head_center": [
+         0.590461,
+         -4e-05,
+         0.445676
+        ],
+        "head_extend_offset": [
+         0.068058,
+         0.0,
+         0.037912
+        ],
+        "use_pie": true,
+        "v5_local": [
+         -1.269028,
+         0.0,
+         0.0
+        ],
+        "diagonal_axis": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_bisect": [
+         false,
+         true,
+         false
+        ],
+        "diagonal_rotation": 0.785398,
+        "diagonal_location": [
+         11.594,
+         4.832,
+         0.0
+        ]
+       }
+      ]
+     ],
+     "ret": [
+      {
+       "type": "wangban_fb",
+       "location": [
+        5.193,
+        4.262703,
+        0.785264
+       ],
+       "rotation": [
+        0.0,
+        -0.4631,
+        -1.570797
+       ],
+       "dimensions": [
+        1.34062,
+        10.386,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": null,
+       "extend_hyp": 1.169694,
+       "origin_offset": [
+        0.67031,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_tympanum",
+       "location": [
+        4.921,
+        4.262703,
+        0.785264
+       ],
+       "rotation": [
+        0.0,
+        -0.4631,
+        -1.570797
+       ],
+       "dimensions": [
+        1.34062,
+        9.842,
+        0.034
+       ],
+       "mirror_axis": [
+        false,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": false,
+       "bisect": {
+        "pStart": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "pEnd": [
+         -1.0,
+         -1.0,
+         0.0
+        ],
+        "pCut": [
+         11.73825,
+         4.832,
+         0.238
+        ],
+        "clear_outer": false,
+        "clear_inner": true
+       },
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.67031,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_fb",
+       "location": [
+        5.193,
+        3.060737,
+        1.506203
+       ],
+       "rotation": [
+        0.0,
+        -0.610631,
+        -1.570797
+       ],
+       "dimensions": [
+        1.470202,
+        10.386,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": {
+        "pStart": [
+         10.386,
+         3.624,
+         0.842
+        ],
+        "pEnd": [
+         9.177999,
+         2.416,
+         1.6876
+        ],
+        "pCut": [
+         10.283999,
+         3.624,
+         0.842
+        ],
+        "clear_outer": true,
+        "clear_inner": false
+       },
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.735101,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_fb",
+       "location": [
+        4.921,
+        1.855984,
+        2.409621
+       ],
+       "rotation": [
+        0.0,
+        -0.674667,
+        -1.570796
+       ],
+       "dimensions": [
+        1.543048,
+        9.842,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": null,
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.771524,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_fb",
+       "location": [
+        4.921,
+        0.626745,
+        3.455614
+       ],
+       "rotation": [
+        0.0,
+        -0.732815,
+        -1.570797
+       ],
+       "dimensions": [
+        1.686398,
+        9.842,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": null,
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.843199,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_flywang",
+       "location": [
+        5.193,
+        5.628373,
+        0.213541
+       ],
+       "rotation": [
+        -0.0,
+        0.386907,
+        1.570796
+       ],
+       "dimensions": [
+        1.697359,
+        10.386,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "mirror_merge": false,
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_lr",
+       "location": [
+        11.024703,
+        1.812,
+        0.785264
+       ],
+       "rotation": [
+        0.0,
+        -0.4631,
+        3.141593
+       ],
+       "dimensions": [
+        1.34062,
+        3.624,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": {
+        "pStart": [
+         11.594,
+         4.832,
+         0.238
+        ],
+        "pEnd": [
+         10.386,
+         3.624,
+         0.842
+        ],
+        "pCut": [
+         11.696,
+         4.832,
+         0.238
+        ],
+        "clear_outer": false,
+        "clear_inner": true
+       },
+       "extend_hyp": 1.169694,
+       "origin_offset": [
+        0.67031,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_lr",
+       "location": [
+        9.822737,
+        1.812,
+        1.506203
+       ],
+       "rotation": [
+        0.0,
+        -0.610631,
+        -3.141593
+       ],
+       "dimensions": [
+        1.470202,
+        3.624,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "mirror_merge": true,
+       "bisect": {
+        "pStart": [
+         10.386,
+         3.624,
+         0.842
+        ],
+        "pEnd": [
+         9.177999,
+         2.416,
+         1.6876
+        ],
+        "pCut": [
+         10.488,
+         3.624,
+         0.842
+        ],
+        "clear_outer": false,
+        "clear_inner": true
+       },
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.735101,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_flywang",
+       "location": [
+        12.390373,
+        1.812,
+        0.213541
+       ],
+       "rotation": [
+        0.0,
+        0.386907,
+        0.0
+       ],
+       "dimensions": [
+        1.69736,
+        3.624,
+        0.034
+       ],
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "array": null,
+       "bisect": null,
+       "mirror_merge": false,
+       "extend_hyp": 0,
+       "origin_offset": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_corner_rafter",
+       "location": [
+        10.386,
+        3.624,
+        1.029
+       ],
+       "origin": [
+        10.386,
+        3.624,
+        1.029
+       ],
+       "cr_ends": [
+        [
+         10.386,
+         5.992561,
+         -0.098261
+        ],
+        [
+         10.594021,
+         5.995505,
+         -0.097749
+        ],
+        [
+         10.802054,
+         6.001455,
+         -0.096723
+        ],
+        [
+         11.009985,
+         6.009769,
+         -0.09529
+        ],
+        [
+         11.218019,
+         6.020303,
+         -0.093474
+        ],
+        [
+         11.426008,
+         6.03303,
+         -0.09128
+        ],
+        [
+         11.633896,
+         6.047986,
+         -0.088701
+        ],
+        [
+         11.84179,
+         6.065258,
+         -0.085724
+        ],
+        [
+         12.050072,
+         6.085001,
+         -0.082321
+        ],
+        [
+         12.257742,
+         6.107275,
+         -0.078481
+        ],
+        [
+         12.465901,
+         6.132393,
+         -0.074151
+        ],
+        [
+         12.673717,
+         6.160495,
+         -0.069306
+        ],
+        [
+         12.881875,
+         6.192,
+         -0.063881
+        ]
+       ],
+       "cr_start_points": [
+        [
+         10.386,
+         3.624,
+         1.029
+        ],
+        [
+         10.478473,
+         3.716473,
+         0.99167
+        ],
+        [
+         10.570946,
+         3.808946,
+         0.954341
+        ],
+        [
+         10.663419,
+         3.901419,
+         0.917011
+        ],
+        [
+         10.755892,
+         3.993892,
+         0.879681
+        ],
+        [
+         10.848365,
+         4.086365,
+         0.842351
+        ],
+        [
+         10.940838,
+         4.178838,
+         0.805022
+        ],
+        [
+         11.03331,
+         4.27131,
+         0.767692
+        ],
+        [
+         11.125783,
+         4.363783,
+         0.730362
+        ],
+        [
+         11.218256,
+         4.456256,
+         0.693033
+        ],
+        [
+         11.310729,
+         4.548729,
+         0.655703
+        ]
+       ],
+       "cr_rotations": [
+        [
+         0.0,
+         0.462898,
+         1.522519
+        ],
+        [
+         0.0,
+         0.46312,
+         1.466699
+        ],
+        [
+         0.0,
+         0.461314,
+         1.40732
+        ],
+        [
+         0.0,
+         0.457242,
+         1.344661
+        ],
+        [
+         0.0,
+         0.45069,
+         1.279365
+        ],
+        [
+         0.0,
+         0.441428,
+         1.211797
+        ],
+        [
+         0.0,
+         0.429373,
+         1.142925
+        ],
+        [
+         0.0,
+         0.414499,
+         1.073502
+        ],
+        [
+         0.0,
+         0.396937,
+         1.004533
+        ],
+        [
+         0.0,
+         0.376909,
+         0.9369
+        ],
+        [
+         0.0,
+         0.354773,
+         0.871543
+        ]
+       ],
+       "yan_rotation": [
+        0.0,
+        0.463648,
+        1.570796
+       ],
+       "bisect": {
+        "pStart": [
+         11.594,
+         4.832,
+         0.238
+        ],
+        "pEnd": [
+         10.386,
+         3.624,
+         0.842
+        ],
+        "pCut": [
+         11.44975,
+         4.832,
+         0.238
+        ],
+        "clear_outer": true,
+        "clear_inner": false
+       },
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "diagonal_axis": [
+        false,
+        true,
+        false
+       ],
+       "diagonal_bisect": [
+        false,
+        true,
+        false
+       ],
+       "diagonal_flip": [
+        false,
+        false,
+        false
+       ],
+       "diagonal_rotation": 0.785398,
+       "diagonal_location": [
+        11.594,
+        4.832,
+        0.0
+       ]
+      },
+      {
+       "type": "wangban_corner_flyrafter",
+       "location": [
+        10.386,
+        3.624,
+        0.842
+       ],
+       "origin": [
+        10.386,
+        3.624,
+        0.842
+       ],
+       "cfr_heads": [
+        [
+         10.386,
+         6.502365,
+         -0.160919
+        ],
+        [
+         10.642201,
+         6.506451,
+         -0.154843
+        ],
+        [
+         10.898432,
+         6.514709,
+         -0.14266
+        ],
+        [
+         11.154531,
+         6.526226,
+         -0.125656
+        ],
+        [
+         11.410758,
+         6.540821,
+         -0.104105
+        ],
+        [
+         11.666942,
+         6.55846,
+         -0.078066
+        ],
+        [
+         11.922994,
+         6.579184,
+         -0.047472
+        ],
+        [
+         12.17906,
+         6.603116,
+         -0.012142
+        ],
+        [
+         12.435212,
+         6.63043,
+         0.028181
+        ],
+        [
+         12.691399,
+         6.661341,
+         0.073814
+        ],
+        [
+         12.947393,
+         6.696089,
+         0.125111
+        ],
+        [
+         13.203765,
+         6.735092,
+         0.182689
+        ],
+        [
+         13.459875,
+         6.778743,
+         0.247081
+        ]
+       ],
+       "cfr_locations": [
+        [
+         10.444682,
+         4.838595,
+         0.51713
+        ],
+        [
+         10.596745,
+         4.848534,
+         0.518317
+        ],
+        [
+         10.745203,
+         4.865383,
+         0.517026
+        ],
+        [
+         10.890747,
+         4.889502,
+         0.512886
+        ],
+        [
+         11.034066,
+         4.921225,
+         0.505613
+        ],
+        [
+         11.176564,
+         4.960957,
+         0.494956
+        ],
+        [
+         11.319284,
+         5.008679,
+         0.480908
+        ],
+        [
+         11.46372,
+         5.064263,
+         0.463581
+        ],
+        [
+         11.611092,
+         5.127197,
+         0.443325
+        ],
+        [
+         11.762655,
+         5.196836,
+         0.420621
+        ],
+        [
+         11.919253,
+         5.27229,
+         0.396115
+        ]
+       ],
+       "cfr_rotations": [
+        [
+         0.0,
+         0.462898,
+         1.522519
+        ],
+        [
+         0.0,
+         0.46312,
+         1.466699
+        ],
+        [
+         0.0,
+         0.461314,
+         1.40732
+        ],
+        [
+         0.0,
+         0.457242,
+         1.344661
+        ],
+        [
+         0.0,
+         0.45069,
+         1.279365
+        ],
+        [
+         0.0,
+         0.441428,
+         1.211797
+        ],
+        [
+         0.0,
+         0.429373,
+         1.142925
+        ],
+        [
+         0.0,
+         0.414499,
+         1.073502
+        ],
+        [
+         0.0,
+         0.396937,
+         1.004533
+        ],
+        [
+         0.0,
+         0.376909,
+         0.9369
+        ],
+        [
+         0.0,
+         0.354773,
+         0.871543
+        ]
+       ],
+       "bisect": {
+        "pStart": [
+         11.594,
+         4.832,
+         0.238
+        ],
+        "pEnd": [
+         10.386,
+         3.624,
+         0.842
+        ],
+        "pCut": [
+         11.44975,
+         4.832,
+         0.238
+        ],
+        "clear_outer": true,
+        "clear_inner": false
+       },
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "mirror_bisect": [
+        false,
+        false,
+        false
+       ],
+       "diagonal_axis": [
+        false,
+        true,
+        false
+       ],
+       "diagonal_bisect": [
+        false,
+        true,
+        false
+       ],
+       "diagonal_flip": [
+        false,
+        false,
+        false
+       ],
+       "diagonal_rotation": 0.785398,
+       "diagonal_location": [
+        11.594,
+        4.832,
+        0.0
+       ]
+      },
+      {
+       "type": "bofeng",
+       "ridgeCurveVerts": [
+        [
+         9.842,
+         6.532109,
+         0.047245
+        ],
+        [
+         9.842,
+         5.029668,
+         0.633337
+        ],
+        [
+         9.842,
+         3.87747,
+         1.2041
+        ],
+        [
+         9.842,
+         2.692115,
+         2.032744
+        ],
+        [
+         9.842,
+         1.503682,
+         2.982536
+        ],
+        [
+         9.842,
+         0.0,
+         4.33585
+        ]
+       ],
+       "bofengHeight": 0.578,
+       "bofengExt": 0.408,
+       "bofengWidth": 0.0816,
+       "pCut": [
+        6.906228,
+        0.0,
+        0.0
+       ],
+       "cutdir": [
+        1.0,
+        1.0,
+        0.0
+       ],
+       "cutPoint": [
+        10.386,
+        3.624,
+        1.4948
+       ],
+       "cornerBeamRafter": 1,
+       "useNails": true,
+       "bofengMat": "Paint",
+       "mirror_axis": [
+        true,
+        true,
+        false
+       ],
+       "position": "R"
+      }
+     ],
+     "ret_type": "list",
+     "ret_len": 12,
+     "ret_ref": "o13"
+    }
+   ]
+  }
+ }
+}
