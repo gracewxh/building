@@ -9,7 +9,7 @@
  * 檩 / 椽 / 飞椽 已走 Blender 资产（彩绘贴图，docs/41）；额枋 / 小额枋走程序化六棱柱 +
  * Blender 导出的 8 档彩画贴图（docs/55）；梁架仍程序化；瓦作尚未覆盖。
  */
-import { memo, Suspense, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { memo, Profiler, Suspense, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
@@ -87,6 +87,25 @@ import {
 
 /** Blender Z-up → three Y-up */
 const up = (x: number, y: number, z: number): [number, number, number] => [x, z, y]
+
+/**
+ * React Profiler 回调（诊断用）：累计场景子树每次 commit 的耗时到 `window.__prof`。
+ *
+ * 为什么需要它：R3F 的渲染循环不走 React，但**参数变更走**—— 滑块每动一下就是一次
+ * setState，整棵场景子树 reconcile 一遍。只看 `renderer.info` 看不出这部分开销，
+ * 拖参数时的 p90 帧耗时能反映出来，但要和「静止」区分开就必须有 commit 侧的计时。
+ * 生产构建里 Profiler 也有少量开销，故只挂在场景子树一层，且回调里只做加法。
+ */
+const profOnRender = (_id: string, phase: string, actualDuration: number) => {
+  const w = window as unknown as {
+    __prof?: { n: number; total: number; max: number; phase: Record<string, number> }
+  }
+  const o = (w.__prof ??= { n: 0, total: 0, max: 0, phase: {} })
+  o.n++
+  o.total += actualDuration
+  o.max = Math.max(o.max, actualDuration)
+  o.phase[phase] = (o.phase[phase] ?? 0) + 1
+}
 
 /**
  * 细粒度派生缓存：只在 `deps` 字段值变化时重算。
@@ -3648,17 +3667,24 @@ export function Stage({
         infiniteGrid
         position={[0, -0.13, 0]}
       />
-      {list.map((inst, i) => (
-        <BuildingInstanceView
-          key={inst.id}
-          inst={inst}
-          cut={cuts[i] ?? null}
-          order={i}
-          // 组合建筑有多套柱网，柱位 ID 无法跨实例消歧 → 只在单体下开放点选
-          onPickPillar={list.length === 1 && i === 0 ? onPickPillar : undefined}
-          picked={list.length === 1 && i === 0 ? picked : undefined}
-        />
-      ))}
+      {/*
+        诊断出口：`window.__prof` 累计场景子树每次 commit 的耗时（React Profiler）。
+        只为量化「参数一变整棵树重渲多久」，不参与渲染逻辑，开销只有一次回调。
+        用时：`node scripts/analyze/diag-perf.mjs`；也可在控制台读 `__prof`。
+      */}
+      <Profiler id="scene" onRender={profOnRender}>
+        {list.map((inst, i) => (
+          <BuildingInstanceView
+            key={inst.id}
+            inst={inst}
+            cut={cuts[i] ?? null}
+            order={i}
+            // 组合建筑有多套柱网，柱位 ID 无法跨实例消歧 → 只在单体下开放点选
+            onPickPillar={list.length === 1 && i === 0 ? onPickPillar : undefined}
+            picked={list.length === 1 && i === 0 ? picked : undefined}
+          />
+        ))}
+      </Profiler>
       <OrbitControls makeDefault target={view.target} maxPolarAngle={Math.PI / 2.05} />
     </Canvas>
   )
