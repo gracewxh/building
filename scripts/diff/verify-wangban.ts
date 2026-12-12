@@ -17,25 +17,52 @@ import { normalizeBData, type BData } from '../../src/core/spec/bdata'
 import { getWangbanData, type WangbanItem, type WangbanType } from '../../src/core/spec/wangban'
 
 const DIR = process.env.GOLDEN_DIR ?? 'docs/data/golden-wangban'
-const COVERED: WangbanType[] = ['wangban_fb', 'wangban_lr', 'wangban_tympanum', 'wangban_flywang']
+const COVERED: WangbanType[] = [
+  'wangban_fb',
+  'wangban_lr',
+  'wangban_tympanum',
+  'wangban_flywang',
+  'wangban_corner_rafter',
+  'wangban_corner_flyrafter',
+]
+/** 翼角两类是点列，没有 rotation/dimensions；单独比点列 */
+const CORNER: string[] = ['wangban_corner_rafter', 'wangban_corner_flyrafter']
 const STRICT = 1e-5
 const GEOM_POS = 0.05
 const GEOM_ROT = 0.01
 
+interface GoldenBisect {
+  pStart?: number[]
+  pCut?: number[]
+  pEnd?: number[]
+  clear_outer?: boolean
+  clear_inner?: boolean
+}
+
 interface GoldenItem {
   type: string
   location: number[]
+  origin?: number[]
+  cr_ends?: number[][]
+  cr_start_points?: number[][]
+  cr_rotations?: number[][]
+  cfr_heads?: number[][]
+  cfr_locations?: number[][]
+  cfr_rotations?: number[][]
+  yan_rotation?: number[]
   rotation?: number[]
   dimensions?: number[]
   extend_hyp?: number
   origin_offset?: number[]
   mirror_axis?: boolean[]
+  mirror_bisect?: boolean[]
   mirror_merge?: boolean
+  bisect?: GoldenBisect | null
 }
 
 interface Rec {
   bdata: Record<string, unknown>
-  args: [unknown, Array<[number, number, number]>, unknown[]]
+  args: [unknown, Array<[number, number, number]>, unknown[], unknown[]?]
   ret: GoldenItem[]
 }
 
@@ -43,6 +70,33 @@ interface Sample {
   template: string
   bdata: Record<string, unknown>
   calls?: Record<string, { count: number; records: Rec[] }>
+}
+
+/** golden 的翼角快照是 snake_case，转成数据层的 camelCase 字段 */
+function normCorner(list: unknown[]) {
+  return list.map((raw) => {
+    const x = raw as Record<string, unknown>
+    const arr = (v: unknown, fb: unknown) => (Array.isArray(v) ? v : fb)
+    return {
+      type: x.type as string,
+      location: x.location as number[],
+      rotation: (x.rotation as number[]) ?? [0, 0, 0],
+      dimensions: (x.dimensions as number[]) ?? [0, 0, 0],
+      mirror_axis: arr(x.mirror_axis, [false, false, false]),
+      mirror_bisect: arr(x.mirror_bisect, [false, false, false]),
+      array: null,
+      bisect: null,
+      layer: 0,
+      startPoint: x.start_point,
+      endPoint: x.end_point,
+      vectors: x.vectors,
+      curve_points: x.curve_points,
+      diagonal_axis: x.diagonal_axis,
+      diagonal_bisect: x.diagonal_bisect,
+      diagonal_rotation: x.diagonal_rotation,
+      diagonal_location: x.diagonal_location,
+    }
+  })
 }
 
 const pad = (s: string | number, w: number, left = false) =>
@@ -83,7 +137,12 @@ function pairByType(gold: GoldenItem[], mine: WangbanItem[], type: string) {
 function main() {
   const files = readdirSync(join(DIR, 'samples')).filter((f) => f.endsWith('.json'))
   const typeStat = new Map<string, [number, number]>()
+  /** bisect：件数命中 / 三点最大偏差 / clear 标志命中 */
+  const bisectStat = { both: 0, hasMineOnly: 0, hasGoldOnly: 0, noBoth: 0, worst: 0, worstName: '', clearBad: 0, clearBadName: '' }
+  const mirrorBad: string[] = []
   const fieldStat = new Map<string, number[]>()
+  /** 翼角点列残差：最大偏差（m） */
+  const ptStat: Record<string, number> = {}
   const missingStat = new Map<string, number>()
   const rows: Array<{ template: string; where: string; err: number; rotErr: number }> = []
   const worst: Array<{ name: string; loc: number; dim: number; ext: number }> = []
@@ -96,7 +155,7 @@ function main() {
       const b: BData = normalizeBData(rec.bdata ?? s.bdata)
       // 黄金记录里剖面是 [x,y,z] 数组，转成 Vec3
       const prof = (rec.args[1] ?? []).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
-      const mine = getWangbanData(b, prof, rec.args[2] as never)
+      const mine = getWangbanData(b, prof, rec.args[2] as never, normCorner(rec.args[3] ?? []) as never)
       const where = `${s.template}#${ri}`
 
       // 未实现类型只统计件数
@@ -136,6 +195,71 @@ function main() {
             arr.push(v)
             fieldStat.set(k, arr)
           }
+          // ---- bisect / mirror 字段 ----
+          const gb = gi.bisect
+          const mb = mi.bisect
+          if (gb && mb) {
+            bisectStat.both++
+            const dB = Math.max(
+              dist(gb.pStart ?? [0, 0, 0], mb.pStart as unknown as number[]),
+              dist(gb.pCut ?? [0, 0, 0], mb.pCut as unknown as number[]),
+              dist(gb.pEnd ?? [0, 0, 0], mb.pEnd as unknown as number[]),
+            )
+            if (dB > bisectStat.worst) {
+              bisectStat.worst = dB
+              bisectStat.worstName = `${where} ${t}`
+            }
+            if ((gb.clear_outer ?? false) !== mb.clearOuter || (gb.clear_inner ?? false) !== mb.clearInner) {
+              bisectStat.clearBad++
+              bisectStat.clearBadName = `${where} ${t}`
+            }
+          } else if (gb && !mb) {
+            bisectStat.hasGoldOnly++
+          } else if (!gb && mb) {
+            bisectStat.hasMineOnly++
+          } else {
+            bisectStat.noBoth++
+          }
+          const gma = gi.mirror_axis ?? []
+          const gmb = gi.mirror_bisect ?? []
+          if (gma.length === 3 && gma.some((v, k) => v !== mi.mirrorAxis[k])) mirrorBad.push(`${where} ${t} axis`)
+          if (gmb.length === 3 && gmb.some((v, k) => v !== mi.mirrorBisect[k])) mirrorBad.push(`${where} ${t} bisectAxis`)
+          if (gi.mirror_merge !== undefined && gi.mirror_merge !== null && gi.mirror_merge !== mi.mirrorMerge)
+            mirrorBad.push(`${where} ${t} merge`)
+
+          if (CORNER.includes(t as string)) {
+            const ptMax = (g?: number[][], m?: number[][]) => {
+              if (!g || !m || g.length !== m.length) return g?.length === m?.length ? 0 : Infinity
+              let mx = 0
+              for (let i = 0; i < g.length; i++)
+                for (let k = 0; k < 3; k++) mx = Math.max(mx, Math.abs(g[i][k] - m[i][k]))
+              return mx
+            }
+            const pairs2: Array<[string, number[][], number[][]]> = [
+              ['cr_ends', gi.cr_ends ?? [], mi.crEnds ?? []],
+              ['cr_start_points', gi.cr_start_points ?? [], mi.crStartPoints ?? []],
+              ['cr_rotations', gi.cr_rotations ?? [], mi.crRotations ?? []],
+              ['cfr_heads', gi.cfr_heads ?? [], mi.cfrHeads ?? []],
+              ['cfr_locations', gi.cfr_locations ?? [], mi.cfrLocations ?? []],
+              ['cfr_rotations', gi.cfr_rotations ?? [], mi.cfrRotations ?? []],
+            ]
+            for (const [k, g2, m2] of pairs2) {
+              if (!g2.length && !m2.length) continue
+              const key = `${t}.${k}`
+              const e2 = ptMax(g2, m2)
+              if (e2 > (ptStat[key] ?? 0)) {
+                ptStat[key] = e2
+                ptStat[`${key}@`] = `${where} (mine ${m2.length} / gold ${g2.length})` as unknown as number
+              }
+            }
+            const dOrigin = gi.origin ? dist(gi.origin, (mi.origin ?? mi.location) as unknown as number[]) : 0
+            const dYan = gi.yan_rotation ? dist(gi.yan_rotation, (mi.yanRotation ?? [0, 0, 0]) as unknown as number[]) : 0
+            if (dLoc > GEOM_POS || dOrigin > GEOM_POS || dYan > 1e-3) {
+              rows.push({ template: where, where: `${t} 点列`, err: Math.max(dLoc, dOrigin, dYan), rotErr: 0 })
+            }
+            continue
+          }
+
           const err = Math.max(dLoc, dDim, dExt, dOo)
           if (err > GEOM_POS || dRot > GEOM_ROT) {
             rows.push({ template: where, where: `${t}`, err, rotErr: dRot })
@@ -180,6 +304,25 @@ function main() {
   for (const w of worst.sort((a, b) => Math.max(b.loc, b.dim) - Math.max(a.loc, a.dim)).slice(0, 6)) {
     console.log(`  ${pad(w.name.slice(0, 44), 44)} loc ${w.loc.toFixed(4)}  dim ${w.dim.toFixed(4)}  ext ${w.ext.toFixed(4)}`)
   }
+
+  console.log('')
+  console.log('--- 翼角点列（最大偏差 m）---')
+  for (const [k, v] of Object.entries(ptStat).sort()) {
+    if (k.endsWith('@')) continue
+    const at = ptStat[`${k}@`]
+    console.log(`  ${pad(k, 38)} ${v.toExponential(2)}  ${at ? String(at) : ''}`)
+  }
+
+  console.log('')
+  console.log('--- bisect（45° 剪裁）---')
+  console.log(
+    `  两边都有 ${bisectStat.both} | 只有黄金 ${bisectStat.hasGoldOnly} | 只有 TS ${bisectStat.hasMineOnly} | 两边都无 ${bisectStat.noBoth}`,
+  )
+  console.log(
+    `  三点最大偏差 ${bisectStat.worst.toFixed(4)} m ${bisectStat.worst ? '(' + bisectStat.worstName + ')' : ''}`,
+  )
+  console.log(`  clear 标志不符 ${bisectStat.clearBad} ${bisectStat.clearBad ? '(' + bisectStat.clearBadName + ')' : ''}`)
+  console.log(`  镜像字段不符 ${mirrorBad.length}${mirrorBad.length ? '  ' + mirrorBad.slice(0, 4).join(' / ') : ''}`)
 
   const geomOk = rows.filter((r) => !Number.isNaN(r.err))
   console.log('')

@@ -85,7 +85,8 @@ const targets: [string, (b: BData) => unknown][] = [
     const base = getRafterData(b, pts)
     // 望板的第 2 入参是 rafterPos：有挑檐桁时去掉第 1 点
     const rafterPos = resolveDougong(b).extend > 1e-9 ? pts.slice(1) : pts
-    return getWangbanData(b, rafterPos, base)
+    const corner = getCornerRafterData(b, pts, base)
+    return getWangbanData(b, rafterPos, base, corner)
   }],
   ['getCornerRafterData', (b) => {
     const pts = getPurlinPos(b)

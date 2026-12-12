@@ -72,6 +72,8 @@ export type WangbanType =
   | 'wangban_lr'
   | 'wangban_tympanum'
   | 'wangban_flywang'
+  | 'wangban_corner_rafter'
+  | 'wangban_corner_flyrafter'
 
 export interface WangbanItem {
   type: WangbanType
@@ -85,6 +87,42 @@ export interface WangbanItem {
   mirrorAxis: [boolean, boolean, boolean]
   mirrorBisect: [boolean, boolean, boolean]
   mirrorMerge: boolean
+  /** 45° 山面剪裁（`utils.addBisect`，direction='Z'）：半空间，保留 `clearOuter ? 负侧 : 正侧` */
+  bisect?: Bisect
+  /** 翼角两类用：bmesh 的原始点列（绝对坐标），盒体的 loc/rot/dim 对它们无意义 */
+  origin?: Triple
+  /** 翼角椽望板：檐口线（大连檐）15 点，`cr_rotations` 比它少 2 个 */
+  crEnds?: Triple[]
+  crStartPoints?: Triple[]
+  crRotations?: Triple[]
+  /** 翘飞椽望板：檐口线 15 点 + 翘飞椽尾 13 点 */
+  cfrHeads?: Triple[]
+  cfrLocations?: Triple[]
+  cfrRotations?: Triple[]
+  /** 望板挤出厚度方向用的「檐椽姿态」= 正身檐椽 FB 的 rotation */
+  yanRotation?: Triple
+  diagonalAxis?: [boolean, boolean, boolean]
+  diagonalBisect?: [boolean, boolean, boolean]
+  diagonalRotation?: number
+  diagonalLocation?: Triple
+}
+
+/**
+ * 剪裁半空间。几何层照 `utils.addBisect` 的 `direction='Z'` 分支复原：
+ * ```
+ *   normal = rot90z(pEnd.xy − pStart.xy)          // (x,y) → (−y,x)，再归一化
+ *   plane_co = pCut
+ *   clear_outer → 删 normal·(p−pCut) > 0 的一侧
+ * ```
+ * 注意 `pStart/pEnd` 只用来定**法向**，切面位置完全由 `pCut` 决定 —— 所以
+ * tympanum 那条固定 `[0,0,0] → [−1,−1,0]` 的对角法向是合法的。
+ */
+export interface Bisect {
+  pStart: Triple
+  pCut: Triple
+  pEnd: Triple
+  clearOuter: boolean
+  clearInner: boolean
 }
 
 /** 望板厚 = 0.5·DK（162/162 记录 `dimensions.z` 逐位相等） */
@@ -100,6 +138,9 @@ const MITER_DK = 0.75
 /** 压飞望板：比飞椽短 1.8·DK，中面比飞椽轴心高 0.25·DK */
 const FLY_CUT_DK = 1.8
 const FLY_OFF_DK = 0.25
+/** 45° 剪裁面沿 x 的内移：前后檐朝外 1.5·DK、两山朝内 1.5·DK、山花补齐 2.125·DK */
+const BISECT_DK = 1.5
+const BISECT_TYMPANUM_DK = 2.125
 const EPS = 1e-9
 
 interface Bay {
@@ -136,16 +177,51 @@ function localX(rotation: Triple): Triple {
 }
 
 /**
+ * 三次 Bezier 按 **x 等距** 采 n 点（翼角檐口线的取点方式）。
+ *
+ * 翼角定位线的控制点形状是 `[c0, c0, c2, c3]`（首控制点与起点重合，等价二次），
+ * x 在 t∈[0,1] 上严格单调 → 二分反解。实测 74 件翼角望板：
+ * `cr_ends` 残差 ≤0.21 mm、`cfr_heads` ≤0.30 mm（`docs/62`）。
+ * 残差来自 pyd 内部对曲线做过 `interpolate_bezier` 采样（与翼角椽头同一量化源）。
+ */
+function sampleBezierByX(cp: readonly Triple[], n: number): Triple[] {
+  if (cp.length < 4 || n < 2) return []
+  const [p0, , p2, p3] = cp
+  const at = (t: number): Triple => {
+    const u = 1 - t
+    const w0 = u * u * u + 3 * u * u * t
+    const w2 = 3 * u * t * t
+    const w3 = t * t * t
+    return [w0 * p0[0] + w2 * p2[0] + w3 * p3[0], w0 * p0[1] + w2 * p2[1] + w3 * p3[1], w0 * p0[2] + w2 * p2[2] + w3 * p3[2]]
+  }
+  const out: Triple[] = []
+  for (let k = 0; k < n; k++) {
+    const px = p0[0] + (p3[0] - p0[0]) * (k / (n - 1))
+    let lo = 0
+    let hi = 1
+    for (let i = 0; i < 80; i++) {
+      const mid = (lo + hi) / 2
+      if (at(mid)[0] < px) lo = mid
+      else hi = mid
+    }
+    out.push(at((lo + hi) / 2))
+  }
+  return out
+}
+
+/**
  * `dataWangban.getWangbanData` 的复刻
  *
  * @param b         参数快照
  * @param rafterPos 椽位剖面（`getPurlinPos` 去掉挑檐桁，**檐口在前**）
  * @param rafter    椽件数组（`getRafterData` 的输出，压飞尾望板要用飞椽）
+ * @param cornerRafter 翼角椽数组（`getCornerRafterData` 的输出，翼角望板要用）
  */
 export function getWangbanData(
   b: BData,
   rafterPos: readonly { x: number; y: number; z: number }[],
   rafter: readonly RafterItem[],
+  cornerRafter: readonly RafterItem[] = [],
 ): WangbanItem[] {
   const items: WangbanItem[] = []
   const pts = rafterPos
@@ -160,6 +236,29 @@ export function getWangbanData(
   const noBisect: [boolean, boolean, boolean] = [false, false, false]
   /** 脊架：剖面末点落在脊线（y≈0）；卷棚末点 y>0 不算 */
   const hasRidge = Math.abs(pts[pts.length - 1].y) < 1e-6
+
+  // ------------------------------------------------------- 45° 剪裁判据
+  //
+  // 31 条记录里 `wangban_fb` 的 bisect 分布为：单架 13 / 檐口架 5 / 中间架 10 /
+  // 末架 5，其余 59 件没有。用「合成剖面扫描」定死（probe-wangban-bisect.py）：
+  //  · 庑殿（roof_style=1）**无条件全切** —— x 全相等时也切（三间庑殿 all_equal
+  //    扫描得到 BBB），所以判据不是几何而是屋顶形式：庑殿的戗脊贯穿全高；
+  //  · 单架（nb=1，腰檐/单坡）恒切；
+  //  · 重檐/楼阁（roof_style=5）当**整条剖面严格递减**时全切（亭子-重檐、楼阁塔
+  //    顶层）；否则不切；
+  //  · 歇山（roof_style=2）**只切中间的递减架**（i>0 且 i<nb−1）：檐口架与末架
+  //    都不切 —— 五间歇山扫描里任何 x 序列都得到 `..`，而七间重檐歇山 #1 的架 1
+  //    切了。
+  const retract = (i: number) => pts[i + 1].x < pts[i].x - 1e-6
+  let allRetract = nb > 0
+  for (let i = 0; i < nb; i++) if (!retract(i)) allRetract = false
+  const rs = b.roof_style
+  const fbBisect = (i: number): boolean => {
+    if (nb === 1) return true
+    if (rs === 1) return true
+    if (rs === 5 && allRetract) return true
+    return i > 0 && i < nb - 1 && retract(i)
+  }
 
   // -------------------------------------------------------------- 前后檐 fb
   const first: WangbanItem[] = []
@@ -193,6 +292,16 @@ export function getWangbanData(
       mirrorBisect: noBisect,
       mirrorMerge: true,
     }
+    // 前后檐的剪裁面朝「外侧」：切面在 pStart 处再内移 1.5·DK，保留负侧
+    if (fbBisect(i)) {
+      item.bisect = {
+        pStart: [A.x, A.y, A.z],
+        pCut: [A.x - BISECT_DK * dk, A.y, A.z],
+        pEnd: [B.x, B.y, B.z],
+        clearOuter: true,
+        clearInner: false,
+      }
+    }
     items.push(item)
     if (i === 0) first.push(item)
   }
@@ -214,6 +323,15 @@ export function getWangbanData(
       // pyd 对山花补齐只镜 Y，不镜 X —— 照抄（docs/62 已知偏差）
       mirrorAxis: [false, true, false],
       mirrorMerge: false,
+      // 山花补齐用**固定 45° 对角法向**（pStart/pEnd 恒为 [0,0,0] → [−1,−1,0]），
+      // 切面位置 = 檐口 x + 2.125·DK（16/16 记录逐位相等），只清内侧
+      bisect: {
+        pStart: [0, 0, 0],
+        pCut: [pts[0].x + BISECT_TYMPANUM_DK * dk, pts[0].y, pts[0].z],
+        pEnd: [-1, -1, 0],
+        clearOuter: false,
+        clearInner: true,
+      },
     })
   }
 
@@ -289,7 +407,102 @@ export function getWangbanData(
       mirrorAxis: mirrorXY,
       mirrorBisect: noBisect,
       mirrorMerge: true,
+      // 两山恒切（49/49 记录都带）：切面朝「内侧」（clear_inner），
+      // 位置在 pStart 处**外移** 1.5·DK —— 与前后檐正好相反
+      bisect: {
+        pStart: [A.x, A.y, A.z],
+        pCut: [A.x + BISECT_DK * dk, A.y, A.z],
+        pEnd: [B.x, B.y, B.z],
+        clearOuter: false,
+        clearInner: true,
+      },
     })
+  }
+
+  // ------------------------------------------------- 翼角两类（bmesh 点列）
+  //
+  // 这两类**不是盒体**：pyd 只给点列，几何在 buildRoof.py 的
+  // `__drawCrWangbanByData` / `__drawCfrWangbanByData` 里用 bmesh 挤出。
+  // 数据层只需复刻点列（`cr_ends` / `cfr_heads` 由檐口线定，椽头/椽尾由翼角椽定）。
+  //
+  // 74 件翼角望板逐字段实测（docs/62）：
+  //  · `cr_start_points` = 每根 `corner_rafter.start_point`（0 残差）
+  //  · `cr_rotations`    = 每根 `corner_rafter.rotation`     （0 残差）
+  //  · `cfr_rotations`   = 每根 `corner_flyrafter.rotation`   （0 残差）
+  //  · `cfr_locations`   = 翘飞椽件 + 局部 X · `vectors[last].x`（≤2 µm）
+  //    —— vectors 的末点是「椽尾轮廓」，`−1.56 DK` 那一段
+  //  · `cr_ends` / `cfr_heads` = 檐口线按 x 等距采 `根数+2` 点（≤0.3 mm）
+  //  · `location`/`origin`：椽望板 = `本地 1 号檩 + 2.75DK`，翘飞望板 = 该檩本身
+  //  · `bisect`：同前后檐方向（clear_outer），但内移 2.125DK（与山花补齐同值）
+  const crCurve = cornerRafter.find((r) => r.type === 'corner_rafter_curve' && r.curve_points?.length)
+  const cfrCurve = cornerRafter.find((r) => r.type === 'corner_flyrafter_curve' && r.curve_points?.length)
+  const crList = cornerRafter.filter((r) => r.type === 'corner_rafter')
+  const cfrList = cornerRafter.filter((r) => r.type === 'corner_flyrafter')
+  const yanFb = rafter.find((r) => r.type === 'rafter_yan' && r.side === 'FB')
+  if (crCurve && crList.length) {
+    const base: Triple = [pts[1].x, pts[1].y, pts[1].z]
+    const cornerBisect = (): Bisect => ({
+      pStart: [pts[0].x, pts[0].y, pts[0].z],
+      pCut: [pts[0].x - BISECT_TYMPANUM_DK * dk, pts[0].y, pts[0].z],
+      pEnd: [pts[1].x, pts[1].y, pts[1].z],
+      clearOuter: true,
+      clearInner: false,
+    })
+    const diagOf = (c: typeof crCurve) => ({
+      diagonalAxis: c.diagonal_axis ?? ([false, true, false] as [boolean, boolean, boolean]),
+      diagonalBisect: c.diagonal_bisect ?? ([false, true, false] as [boolean, boolean, boolean]),
+      diagonalRotation: c.diagonal_rotation ?? Math.PI / 4,
+      diagonalLocation: c.diagonal_location ?? [pts[1].x, pts[1].y, 0],
+    })
+    const crLoc: Triple = [base[0], base[1], base[2] + SEAT_DK * dk]
+    items.push({
+      type: 'wangban_corner_rafter',
+      location: crLoc,
+      origin: crLoc,
+      rotation: [0, 0, 0],
+      dimensions: [0, 0, 0],
+      extendHyp: 0,
+      originOffset: [0, 0, 0],
+      mirrorAxis: mirrorXY,
+      mirrorBisect: noBisect,
+      mirrorMerge: false,
+      crEnds: sampleBezierByX(crCurve.curve_points!, crList.length + 2),
+      crStartPoints: crList.map((r) => r.startPoint ?? ([0, 0, 0] as Triple)),
+      crRotations: crList.map((r) => r.rotation),
+      yanRotation: yanFb?.rotation ?? [0, 0, 0],
+      bisect: cornerBisect(),
+      ...diagOf(crCurve),
+    })
+    if (cfrCurve && cfrList.length) {
+      const cfLoc: Triple = [base[0], base[1], base[2]]
+      items.push({
+        type: 'wangban_corner_flyrafter',
+        location: cfLoc,
+        origin: cfLoc,
+        rotation: [0, 0, 0],
+        dimensions: [0, 0, 0],
+        extendHyp: 0,
+        originOffset: [0, 0, 0],
+        mirrorAxis: mirrorXY,
+        mirrorBisect: noBisect,
+        mirrorMerge: false,
+        cfrHeads: sampleBezierByX(cfrCurve.curve_points!, cfrList.length + 2),
+        // 椽尾 = 件中心 + 局部 X · vectors 末点的 x（vectors 是件局部坐标下的轮廓）
+        cfrLocations: cfrList.map((r) => {
+          const u = localX(r.rotation)
+          const tx = r.vectors?.length ? r.vectors[r.vectors.length - 1][0] : 0
+          return [
+            r.location[0] + u[0] * tx,
+            r.location[1] + u[1] * tx,
+            r.location[2] + u[2] * tx,
+          ] as Triple
+        }),
+        cfrRotations: cfrList.map((r) => r.rotation),
+        yanRotation: yanFb?.rotation ?? [0, 0, 0],
+        bisect: cornerBisect(),
+        ...diagOf(cfrCurve),
+      })
+    }
   }
 
   return items
