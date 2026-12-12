@@ -5,6 +5,7 @@
  *   · 台明盒体              ← getTaimingData（40/40，docs/21）
  *   · 柱网柱 / 柱顶 / 预留柱 ← getPillarData（59/59，docs/22）
  *   · 檩条实体 / 椽架实体    ← getPurlinPos / getRafterData（docs/40）
+ *   · 望板层（十类/盒体+点列+轮廓，docs/62 §9）← getWangbanData
  *
  * 檩 / 椽 / 飞椽 已走 Blender 资产（彩绘贴图，docs/41）；额枋 / 小额枋走程序化六棱柱 +
  * Blender 导出的 8 档彩画贴图（docs/55）；梁架仍程序化；瓦作尚未覆盖。
@@ -24,6 +25,8 @@ import {
   Object3D,
   Plane,
   Quaternion,
+  ShapeUtils,
+  Vector2,
   Vector3,
   ExtrudeGeometry,
   Matrix4,
@@ -83,12 +86,14 @@ import {
   type FrameBoxItem,
   type TieItem,
   roofOrigin,
+  getWangbanData,
+  type WangbanItem,
   type BData,
 } from '../core/spec'
+import { up, diagMirrorPoint, diagSpec, type Triple3 } from './geom'
+import { WB_COLOR, wbGeometries } from './wangban-geo'
 
 /** Blender Z-up → three Y-up */
-const up = (x: number, y: number, z: number): [number, number, number] => [x, z, y]
-
 /**
  * React Profiler 回调（诊断用）：累计场景子树每次 commit 的耗时到 `window.__prof`。
  *
@@ -237,6 +242,8 @@ function BuildingInstanceView({
               <>
                 {showRafter && <PurlinSolid b={inst.b} />}
                 {showRafter && <RafterSkeleton b={inst.b} />}
+                {/* 望板：椽望层的板，压住椽子当瓦面基层（docs/62）。`use_wangban` 是它的开关 */}
+                {showRafter && inst.b.use_wangban && <WangbanLayer b={inst.b} />}
                 {showBeam && <UpperFrame b={inst.b} />}
                 {showBeam && <Beams b={inst.b} />}
               </>
@@ -2637,43 +2644,6 @@ const RAFTER_STYLE: Record<string, { color: string; w: number }> = {
   corner_flyrafter: { color: '#c98a3a', w: 2.0 },
 }
 
-type Triple3 = [number, number, number]
-
-/**
- * 翼角件的对角镜像（pyd 的 `diagonal_rotation / diagonal_axis / diagonal_location`）。
- *
- * golden 的 `corner_rafter` 每个转角只给 **半边**（13 根，rz 49°~87.5°），
- * 另一半（rz 0°~45°）不是数据里的实体件，而是 Blender 端按 `diagonal_*`
- * 做的一次「绕角点、绕 Z 转 −φ → 沿镜轴翻面 → 转回 +φ」镜像生成的。
- * 验证（diag_probe.py）：φ=45°、C=[14.52,5.72] 时 rz 49~87.5 → 2.5~41，
- * 恰补上另外 45°。此前渲染层只做 X/Y 轴镜像、漏了这一步，每个角就只剩一半。
- *
- * `diagonal_axis=[0,1,0]` 表示翻面轴是 Y：在 XY 平面上把（转后）y 取反。
- */
-function diagMirrorPoint(p: Triple3, c: Triple3, phi: number): Triple3 {
-  const dx = p[0] - c[0]
-  const dy = p[1] - c[1]
-  const cos = Math.cos(phi)
-  const sin = Math.sin(phi)
-  // 转 −φ
-  const x1 = cos * dx + sin * dy
-  const y1 = -sin * dx + cos * dy
-  // 沿 Y 翻面
-  const y2 = -y1
-  // 转回 +φ
-  const x3 = cos * x1 - sin * y2
-  const y3 = sin * x1 + cos * y2
-  return [x3 + c[0], y3 + c[1], p[2]]
-}
-
-/** 翼角件的对角镜像规格；无 `diagonal_rotation` 时返回 null */
-function diagSpec(it: { diagonal_rotation?: number; diagonal_location?: Triple3 }):
-  | { c: Triple3; phi: number }
-  | null {
-  if (it.diagonal_rotation == null || !it.diagonal_location) return null
-  return { c: it.diagonal_location, phi: it.diagonal_rotation }
-}
-
 // 椽件组件涉及檩位 + 檐椽 + 翼角三段依赖的并集
 const RAFT_DEPS = mergeDeps(SPEC_DEPS.getPurlinPos, SPEC_DEPS.getRafterData, SPEC_DEPS.getCornerRafterData)
 
@@ -3461,6 +3431,48 @@ const RafterSkeleton = memo(
     )
   },
   (prev, next) => bEqual(prev.b, next.b, RAFT_DEPS),
+)
+
+const WB_DEPS = mergeDeps(
+  SPEC_DEPS.getPurlinPos,
+  SPEC_DEPS.getRafterData,
+  SPEC_DEPS.getCornerRafterData,
+  SPEC_DEPS.getWangbanData,
+)
+
+const WangbanLayer = memo(
+  function WangbanLayer({ b }: { b: BData }) {
+    const pts = useFieldMemo(b, getPurlinPos, SPEC_DEPS.getPurlinPos)
+    const raft = useFieldMemo(b, (bb) => getRafterData(bb, pts), SPEC_DEPS.getRafterData, [pts])
+    const items = useFieldMemo(
+      b,
+      (bb) => {
+        // 有斗栱时挑檐桁不进椽望（`dataRafter.getRafterPos` 内部剔除，实测 30/30）
+        const dg = resolveDougong(bb)
+        const rp = dg.extend > 1e-9 ? pts.slice(1) : pts
+        return getWangbanData(bb, rp, raft, getCornerRafterData(bb, pts, raft))
+      },
+      SPEC_DEPS.getWangbanData,
+      [pts, raft],
+    )
+    const geos = useMemo(() => wbGeometries(items, b.DK), [items, b.DK])
+    if (!geos.length) return null
+    return (
+      <group>
+        {geos.map(([type, g]) => (
+          <mesh key={type} name={`wangban.${type}`} geometry={g} castShadow receiveShadow>
+            <meshStandardMaterial
+              color={WB_COLOR[type] ?? '#c0ae8b'}
+              roughness={0.82}
+              metalness={0}
+              side={DoubleSide}
+            />
+          </mesh>
+        ))}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, WB_DEPS),
 )
 
 /**

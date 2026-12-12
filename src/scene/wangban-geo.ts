@@ -1,0 +1,443 @@
+/**
+ * 望板几何（`getWangbanData` → 三角形）
+ * ---------------------------------------------------------------------------
+ * 纯几何、不碰 React，可在 Node 里直接跑（`scripts/diff/check-wangban-geo.ts`）。
+ * 图层挂载见 `Stage.tsx` 的 `WangbanLayer`。
+ */
+import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2 } from 'three'
+import type { WangbanItem } from '../core/spec/wangban'
+import { up, diagMirrorPoint, diagSpec, type Triple3 } from './geom'
+
+/* ==========================================================================
+ * 望板层（椽望层的板 —— 瓦面的基层）
+ * ==========================================================================
+ *
+ * 数据层 `getWangbanData` 已与 pyd 十类 334 件对齐（docs/62），这里只负责
+ * 把「pyd 描述的几何」画出来。十类分三种建模方式，全部按源码复原：
+ *
+ *   · 盒体四类 `fb / lr / tympanum / flywang`（`utils.addCube`）
+ *       中心 `location`、局部 ±dim/2、欧拉 XYZ；`setOrigin(originOffset)` 后
+ *       `dimensions.x += extendHyp` 是**以 +X 端为不动点**的拉长（檐口那一架），
+ *       故中心沿局部 X 反向移 `extendHyp/2`。
+ *   · 点列三类 `corner_rafter / corner_flyrafter / bofeng`
+ *       源码走 bmesh / 曲线拟合，本层按「两条边线 + 厚度方向」铺面成实体。
+ *   · 轮廓三类 `juanpeng`（曲线+矩形截面挤出）/ `xiangyanban` / `shanwall`（多边形挤出）。
+ *
+ * 三件与「镜像 / 裁切」相关的口径（`__mirrorByData` + `utils.addBisect`）：
+ *   ① `mirrorAxis` 是绕 x=0 / y=0 平面的镜像（参考对象在建筑中心线），
+ *      对角镜像（`diagonal_*`）先做、X/Y 后做 —— 翼角那一半扇形就靠它补全；
+ *   ② `bisect` 是**半空间裁切**，`pStart/pEnd` 只定法向（XY 投影 rot90）、
+ *      位置完全由 `pCut` 决定；裁完不补切口面（切口只有 0.5·DK 厚的一条缝，
+ *      且镜像后由对侧盖住）；
+ *   ③ 三角面统一双面渲染：翼角铺面 / 挤出体的朝向在镜像后会翻，
+ *      单面会漏洞（源码 `shaderSmooth` + recalc_face_normals 也是双面安全）。
+ *
+ * 与源码已知的两处偏差（`docs/62` §7）：
+ *   · 博缝板本应用 `bofeng_source` 资产 + Curve 变形，本层用曲线带自建板
+ *     （无瓦当纹样、未扣 `tileHeight`）；
+ *   · 歇山博缝板少了 `direction='V'` 那道「只做到椽架」的水平裁剪。
+ */
+export const WB_COLOR: Record<string, string> = {
+  wangban_fb: '#c6b28c',
+  wangban_lr: '#c6b28c',
+  wangban_tympanum: '#b8a480',
+  wangban_flywang: '#b8a480',
+  wangban_corner_rafter: '#c6b28c',
+  wangban_corner_flyrafter: '#b8a480',
+  wangban_juanpeng: '#c6b28c',
+  // 博缝板源码 `bofengMat='Paint'`（彩画红），山花板同理
+  bofeng: '#8f4a33',
+  // 象眼板悬山刷石材（M_XIANGYAN）、山墙刷砖（M_BRICK_WALL）
+  xiangyanban: '#9b9891',
+  shanwall: '#aaa59b',
+}
+
+type WbTri = [Triple3, Triple3, Triple3]
+
+/** 欧拉 XYZ（Blender：R = Rz·Ry·Rx）的三根局部轴 */
+function wbAxes(rot: Triple3): [Triple3, Triple3, Triple3] {
+  const [rx, ry, rz] = rot
+  const cx = Math.cos(rx)
+  const sx = Math.sin(rx)
+  const cy = Math.cos(ry)
+  const sy = Math.sin(ry)
+  const cz = Math.cos(rz)
+  const sz = Math.sin(rz)
+  return [
+    [cz * cy, sz * cy, -sy],
+    [cz * sy * sx - sz * cx, sz * sy * sx + cz * cx, cy * sx],
+    [cz * sy * cx + sz * sx, sz * sy * cx - cz * sx, cy * cx],
+  ]
+}
+
+/** 闭合三次/二次 B 样条（对齐 `utils.addCurveByPoints` 的 NURBS + use_endpoint_u） */
+function wbDeBoor(ctrl: Triple3[], knots: number[], p: number, t: number): Triple3 {
+  let k = p
+  while (k < ctrl.length - 1 && t >= knots[k + 1]) k++
+  const d: Triple3[] = []
+  for (let j = 0; j <= p; j++) d[j] = [ctrl[k - p + j][0], ctrl[k - p + j][1], ctrl[k - p + j][2]]
+  for (let r = 1; r <= p; r++) {
+    for (let j = p; j >= r; j--) {
+      const i = k - p + j
+      const den = knots[i + p - r + 1] - knots[i]
+      const a = den > 1e-12 ? (t - knots[i]) / den : 0
+      const prev = d[j - 1]
+      const cur = d[j]
+      d[j] = [prev[0] + (cur[0] - prev[0]) * a, prev[1] + (cur[1] - prev[1]) * a, prev[2] + (cur[2] - prev[2]) * a]
+    }
+  }
+  return d[p]
+}
+
+function wbSpline(ctrl: Triple3[], degree: number, perSeg: number): Triple3[] {
+  const n = ctrl.length
+  if (n < 2) return ctrl.slice()
+  const p = Math.min(degree, n - 1)
+  const inner = n - p - 1
+  const knots: number[] = []
+  for (let i = 0; i <= p; i++) knots.push(0)
+  for (let i = 1; i <= inner; i++) knots.push(i / (inner + 1))
+  for (let i = 0; i <= p; i++) knots.push(1)
+  const total = Math.max(1, (n - 1) * perSeg)
+  const out: Triple3[] = []
+  for (let s = 0; s <= total; s++) {
+    if (s === total) {
+      out.push([ctrl[n - 1][0], ctrl[n - 1][1], ctrl[n - 1][2]])
+      break
+    }
+    out.push(wbDeBoor(ctrl, knots, p, s / total))
+  }
+  return out
+}
+
+/** 多边形按带符号距离裁切（Sutherland–Hodgman） */
+function wbClipPoly(poly: Triple3[], s: (p: Triple3) => number, keep: (v: number) => boolean): Triple3[] {
+  const out: Triple3[] = []
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i]
+    const b = poly[(i + 1) % poly.length]
+    const da = s(a)
+    const db = s(b)
+    const ka = keep(da)
+    if (ka) out.push(a)
+    if (ka !== keep(db)) {
+      const t = da / (da - db)
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t])
+    }
+  }
+  return out
+}
+
+/** 半空间裁三角形（`utils.addBisect(direction='Z')`：rotZ90(pEnd−pStart)、过 pCut） */
+export function wbClipTris(tris: WbTri[], bis: NonNullable<WangbanItem['bisect']>): WbTri[] {
+  const dx = bis.pEnd[0] - bis.pStart[0]
+  const dy = bis.pEnd[1] - bis.pStart[1]
+  const nl = Math.hypot(dx, dy)
+  if (nl < 1e-12) return tris
+  const nx = -dy / nl
+  const ny = dx / nl
+  const s = (p: Triple3) => (p[0] - bis.pCut[0]) * nx + (p[1] - bis.pCut[1]) * ny
+  const keep = (v: number) => (bis.clearOuter ? v <= 1e-9 : bis.clearInner ? v >= -1e-9 : true)
+  const out: WbTri[] = []
+  for (const t of tris) {
+    const poly = wbClipPoly(t, s, keep)
+    for (let i = 1; i + 1 < poly.length; i++) out.push([poly[0], poly[i], poly[i + 1]])
+  }
+  return out
+}
+
+/** `addCube` + `setOrigin` + `dimensions.x += extendHyp` 的盒体 */
+function wbBoxTris(it: WangbanItem): WbTri[] {
+  const [X, Y, Z] = wbAxes(it.rotation)
+  const L = it.dimensions[0] + it.extendHyp
+  const hx = L / 2
+  const hy = it.dimensions[1] / 2
+  const hz = it.dimensions[2] / 2
+  // 原点在 +X 端（originOffset.x = dimensions.x/2），拉长朝 −X
+  const back = it.extendHyp / 2
+  const c: Triple3 = [
+    it.location[0] - X[0] * back,
+    it.location[1] - X[1] * back,
+    it.location[2] - X[2] * back,
+  ]
+  const P = (i: number, j: number, k: number): Triple3 => {
+    const a = i ? hx : -hx
+    const b = j ? hy : -hy
+    const d = k ? hz : -hz
+    return [
+      c[0] + a * X[0] + b * Y[0] + d * Z[0],
+      c[1] + a * X[1] + b * Y[1] + d * Z[1],
+      c[2] + a * X[2] + b * Y[2] + d * Z[2],
+    ]
+  }
+  const v: Triple3[] = []
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) v[(i << 2) | (j << 1) | k] = P(i, j, k)
+  const F: number[][] = [
+    [4, 6, 7, 5], // +X
+    [0, 1, 3, 2], // −X
+    [2, 3, 7, 6], // +Y
+    [0, 4, 5, 1], // −Y
+    [1, 5, 7, 3], // +Z
+    [0, 2, 6, 4], // −Z
+  ]
+  const out: WbTri[] = []
+  for (const [a, b, c2, d] of F) {
+    out.push([v[a], v[b], v[c2]], [v[a], v[c2], v[d]])
+  }
+  return out
+}
+
+/**
+ * 两条等长边线之间铺面，再沿 `offs` 挤出厚度成实体（既用于翼角望板，
+ * 也用于卷棚 / 博缝板的曲面板）。`offs` 可以是逐点向量。
+ */
+function wbStripTris(railA: Triple3[], railB: Triple3[], offs: Triple3[] | Triple3): WbTri[] {
+  const n = Math.min(railA.length, railB.length)
+  if (n < 2) return []
+  const off = (i: number): Triple3 =>
+    Array.isArray(offs) && Array.isArray((offs as Triple3[])[0])
+      ? ((offs as Triple3[])[i] ?? (offs as Triple3[])[n - 1])
+      : (offs as Triple3)
+  const A: Triple3[] = railA.slice(0, n)
+  const B: Triple3[] = railB.slice(0, n)
+  const A2 = A.map((p, i) => [p[0] + off(i)[0], p[1] + off(i)[1], p[2] + off(i)[2]] as Triple3)
+  const B2 = B.map((p, i) => [p[0] + off(i)[0], p[1] + off(i)[1], p[2] + off(i)[2]] as Triple3)
+  const out: WbTri[] = []
+  for (let i = 0; i + 1 < n; i++) {
+    // 上表面 / 下表面
+    out.push([A[i], A[i + 1], B[i + 1]], [A[i], B[i + 1], B[i]])
+    out.push([A2[i], A2[i + 1], B2[i + 1]], [A2[i], B2[i + 1], B2[i]])
+    // 两侧
+    out.push([A[i], A[i + 1], A2[i + 1]], [A[i], A2[i + 1], A2[i]])
+    out.push([B[i], B[i + 1], B2[i + 1]], [B[i], B2[i + 1], B2[i]])
+  }
+  // 两个端面
+  out.push([A[0], B[0], B2[0]], [A[0], B2[0], A2[0]])
+  const e = n - 1
+  out.push([A[e], B[e], B2[e]], [A[e], B2[e], A2[e]])
+  return out
+}
+
+/** 平面多边形沿 `(w,0,0)` 挤出（象眼板 / 山墙）。`centered` 用于象眼板居中 */
+function wbPrismTris(poly: Triple3[], w: number, centered: boolean): WbTri[] {
+  if (poly.length < 3 || w <= 1e-9) return []
+  const x0 = centered ? -w / 2 : 0
+  const shift = (p: Triple3, dx: number): Triple3 => [p[0] + x0 + dx, p[1], p[2]]
+  // 轮廓在 (y,z) 平面内 → 用 Earcut 三角化（凹多边形不能扇形切）
+  const contour = poly.map((p) => new Vector2(p[1], p[2]))
+  const faces = ShapeUtils.triangulateShape(contour, [])
+  const out: WbTri[] = []
+  for (const [a, b, c] of faces) {
+    out.push([shift(poly[a], 0), shift(poly[b], 0), shift(poly[c], 0)])
+    out.push([shift(poly[a], w), shift(poly[b], w), shift(poly[c], w)])
+  }
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]
+    const q = poly[(i + 1) % poly.length]
+    out.push([shift(p, 0), shift(q, 0), shift(q, w)], [shift(p, 0), shift(q, w), shift(p, w)])
+  }
+  return out
+}
+
+/** 翼角两类：bmesh 四条循环里拼出的「边线对」+ 沿檐椽姿态挤 0.5·DK */
+function wbCornerTris(it: WangbanItem, dk: number, fly: boolean): WbTri[] {
+  const ox = (it.origin ?? it.location)[0]
+  const rots = (fly ? it.cfrRotations : it.crRotations) ?? []
+  const rotAt = (i: number): Triple3 => rots[Math.min(i, rots.length - 1)] ?? [0, 0, 0]
+  const side: Triple3[] = []
+  const crease: Triple3[] = []
+  if (fly) {
+    // 前侧 = 檐口线（`cfr_heads`）：沿大连檐厚 −1.5·DK 退进，首点归到金交点 x
+    const heads = it.cfrHeads ?? []
+    for (let n = 0; n < heads.length; n++) {
+      const m = n === 0 ? 0 : n === heads.length - 1 ? n - 2 : n - 1
+      const ax = wbAxes(rotAt(Math.max(0, m)))[0]
+      const d = -1.5 * dk // con.DALIANYAN_Y
+      const p = heads[n]
+      side.push([(n === 0 ? ox : p[0]) + ax[0] * d, p[1] + ax[1] * d, p[2] + ax[2] * d])
+    }
+    side.reverse() // 源码 insert(0)
+    const locs = it.cfrLocations ?? []
+    for (let n = 0; n < locs.length; n++) {
+      const p = locs[n]
+      if (n === 0) crease.push([ox, p[1], p[2]])
+      crease.push([p[0], p[1], p[2]])
+      if (n === locs.length - 1) crease.push([p[0], p[1], p[2]])
+    }
+  } else {
+    // 前侧 = 檐口线（`cr_ends`）：沿里口木厚 −1.5·DK 退进，首点归到金交点 x
+    const ends = it.crEnds ?? []
+    for (let n = 0; n < ends.length; n++) {
+      const m = n === 0 ? 0 : n === ends.length - 1 ? n - 2 : n - 1
+      const ax = wbAxes(rotAt(Math.max(0, m)))[0]
+      const d = -1.5 * dk // con.LIKOUMU_Y = FLYRAFTER_H
+      const p = ends[n]
+      side.push([(n === 0 ? ox : p[0]) + ax[0] * d, p[1] + ax[1] * d, p[2] + ax[2] * d])
+    }
+    side.reverse()
+    // 后侧 = 翼角椽头（`cr_start_points`）抬 0.75·DK，首尾各补一个金交点 / 角梁侧点
+    const starts = it.crStartPoints ?? []
+    for (let n = 0; n < starts.length; n++) {
+      const z = wbAxes(rotAt(n))[2]
+      const d = 0.75 * dk // con.YUANCHUAN_D/2
+      const p = starts[n]
+      const h: Triple3 = [p[0] + z[0] * d, p[1] + z[1] * d, p[2] + z[2] * d]
+      if (n === 0) crease.push([ox, h[1], h[2]])
+      crease.push(h)
+      if (n === starts.length - 1) crease.push([h[0], h[1], h[2]])
+    }
+  }
+  crease.reverse()
+  // 厚度方向：翼角椽望板沿正身檐椽姿态、翘飞望板沿世界 +Z
+  const thick = fly
+    ? ([0, 0, 0.5 * dk] as Triple3)
+    : (wbAxes(it.yanRotation ?? [0, 0, 0])[2].map((c) => c * 0.5 * dk) as Triple3)
+  return wbStripTris(side, crease, thick)
+}
+
+/** 卷棚望板：圆脊曲线 + 矩形截面（宽 `curveWidth`、厚 `curveHeight`） */
+function wbJuanpengTris(it: WangbanItem): WbTri[] {
+  const ctrl = it.curvePoints ?? []
+  if (ctrl.length < 2) return []
+  // 源码 addCurveByPoints 未传 order_u → 默认 3 阶（二次）；采样加密到 8 段/架
+  const ptsS = wbSpline(ctrl, 2, 8)
+  const w = it.curveWidth ?? 0
+  const h = it.curveHeight ?? 0.1
+  const railA: Triple3[] = []
+  const railB: Triple3[] = []
+  const offs: Triple3[] = []
+  for (let i = 0; i < ptsS.length; i++) {
+    const p = ptsS[i]
+    const q = ptsS[Math.min(i + 1, ptsS.length - 1)]
+    const r = ptsS[Math.max(i - 1, 0)]
+    // 曲线在 (y,z) 平面 → 面内法向 (0, dz, −dy)
+    const ty = q[1] - r[1]
+    const tz = q[2] - r[2]
+    const tl = Math.hypot(ty, tz) || 1
+    const n: Triple3 = [0, tz / tl, -ty / tl]
+    railA.push([p[0] + n[0] * h * 0.5, p[1] + n[1] * h * 0.5, p[2] + n[2] * h * 0.5])
+    railB.push([p[0] + n[0] * h * 0.5 + w, p[1] + n[1] * h * 0.5, p[2] + n[2] * h * 0.5])
+    offs.push([-n[0] * h, -n[1] * h, -n[2] * h])
+  }
+  return wbStripTris(railA, railB, offs)
+}
+
+/** 博缝板：上沿曲线 + 竖直下垂 `bofengHeight + bofengExt`，厚 `bofengWidth` */
+function wbBofengTris(it: WangbanItem): WbTri[] {
+  const cv = it.ridgeCurveVerts ?? []
+  if (cv.length < 2) return []
+  // 源码 order_u=4 / resolution=16
+  const top = wbSpline(cv, 3, 8)
+  const h = (it.bofengHeight ?? 0) + (it.bofengExt ?? 0)
+  const w = it.bofengWidth ?? 0
+  const bot = top.map((p): Triple3 => [p[0], p[1], p[2] - h])
+  return wbStripTris(top, bot, [w, 0, 0])
+}
+
+/** 单件 → 三角形（已含山墙下碱盒体） */
+export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
+  switch (it.type) {
+    case 'wangban_fb':
+    case 'wangban_lr':
+    case 'wangban_tympanum':
+    case 'wangban_flywang':
+      return wbBoxTris(it)
+    case 'wangban_corner_rafter':
+      return wbCornerTris(it, dk, false)
+    case 'wangban_corner_flyrafter':
+      return wbCornerTris(it, dk, true)
+    case 'wangban_juanpeng':
+      return wbJuanpengTris(it)
+    case 'bofeng':
+      return wbBofengTris(it)
+    case 'xiangyanban':
+      return wbPrismTris(it.verts ?? [], it.xybWidth ?? 0, true)
+    case 'shanwall': {
+      const tris = wbPrismTris(it.verts ?? [], it.shanqiangWidth ?? 0, false)
+      // 下碱（源码 __drawShanqiang 的 addCube，dimension=(宽, 长, 高)）
+      const bot = it.bottom
+      if (bot) {
+        const bx = wbBoxTris({
+          ...it,
+          type: 'wangban_fb',
+          location: bot.location,
+          rotation: [0, 0, 0],
+          dimensions: [bot.width, bot.length, bot.height],
+          extendHyp: 0,
+        })
+        tris.push(...bx)
+      }
+      return tris
+    }
+  }
+  return []
+}
+
+/** 十类 → 每种一个 BufferGeometry（非索引，法向逐面 → 平板质感） */
+/**
+ * 单件的最终三角形：`wbItemTris` → `bisect` 半空间裁切 → 镜像（对角先、XY 后）。
+ *
+ * 单独导出是为了让 `scripts/diff/check-wangban-geo.ts` 能逐件核对，
+ * 不必从合并后的 BufferGeometry 里反解件号。
+ */
+export function wbItemFinalTris(it: WangbanItem, dk: number): WbTri[] {
+  let tris = wbItemTris(it, dk)
+  if (!tris.length) return []
+  if (it.bisect) tris = wbClipTris(tris, it.bisect)
+  if (!tris.length) return []
+  // 镜像：先对角（翼角），再 X/Y 轴平面
+  const dg = diagSpec({
+    diagonal_rotation: it.diagonalRotation,
+    diagonal_location: it.diagonalLocation,
+  })
+  const forms: Array<(p: Triple3) => Triple3> = []
+  const sxList = it.mirrorAxis?.[0] ? [1, -1] : [1]
+  // 象眼板 / 山墙的轮廓本身已经跨满 y（镜像只是把 +x 复制到 −x），
+  // 再按 y 翻一次会得到完全重叠的第二份（z-fighting）→ 只镜像 X
+  const syList = it.type === 'xiangyanban' ? [1] : it.mirrorAxis?.[1] ? [1, -1] : [1]
+  for (const d of dg ? [false, true] : [false]) {
+    for (const sx of sxList) {
+      for (const sy of syList) {
+        forms.push((p) => {
+          const q = d && dg ? diagMirrorPoint(p, dg.c, dg.phi) : p
+          return [q[0] * sx, q[1] * sy, q[2]]
+        })
+      }
+    }
+  }
+  const out: WbTri[] = []
+  for (const f of forms) for (const t of tris) out.push([f(t[0]), f(t[1]), f(t[2])])
+  return out
+}
+
+export function wbGeometries(items: readonly WangbanItem[], dk: number): Array<[string, BufferGeometry]> {
+  const byType = new Map<string, WbTri[]>()
+  for (const it of items) {
+    const tris = wbItemFinalTris(it, dk)
+    if (!tris.length) continue
+    const arr = byType.get(it.type) ?? []
+    for (const t of tris) arr.push(t)
+    byType.set(it.type, arr)
+  }
+
+  const out: Array<[string, BufferGeometry]> = []
+  for (const [type, tris] of byType) {
+    const pos = new Float32Array(tris.length * 9)
+    let o = 0
+    for (const t of tris) {
+      for (const p of t) {
+        const q = up(p[0], p[1], p[2])
+        pos[o++] = q[0]
+        pos[o++] = q[1]
+        pos[o++] = q[2]
+      }
+    }
+    const g = new BufferGeometry()
+    g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+    g.computeVertexNormals()
+    g.computeBoundingSphere()
+    out.push([type, g])
+  }
+  return out
+}
+

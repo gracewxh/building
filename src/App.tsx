@@ -372,6 +372,16 @@ export default function App() {
                 <span className="sw" />
                 <span className="note">统一素色材质 + 关阴影，快速看形体</span>
               </label>
+              <label className="row toggle">
+                <span className="k">显示望板</span>
+                <input
+                  type="checkbox"
+                  checked={b.use_wangban}
+                  onChange={(ev) => patchParams({ use_wangban: ev.target.checked })}
+                />
+                <span className="sw" />
+                <span className="note">椽望层的板（瓦面基层），关掉只剩椽架骨线</span>
+              </label>
             </div>
           </section>
           <section className="sec">
