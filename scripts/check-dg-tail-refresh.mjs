@@ -15,14 +15,27 @@ await new Promise(r=>setTimeout(r,10000))
 const setSel = (i,v) => p.evaluate(([i,v])=>{const s=document.querySelectorAll('select')[i];Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,String(v));s.dispatchEvent(new Event('change',{bubbles:true}))}, [i,v])
 const setChk = (i,v) => p.evaluate(([i,v])=>{const s=document.querySelectorAll('input[type=checkbox]')[i];if(s.checked!==v)s.click()},[i,v])
 await setSel(3,'all'); await new Promise(r=>setTimeout(r,1000))
+/**
+ * 梁系进深跨度（米）：按**变体**取所有 part 里最长的那个（挑尖梁跨整个进深）。
+ *
+ * 合批后每朵只有空锚点（`dg.<id>`，无 mesh），几何在 `dgbatch.pillar.<tail>.<part>`
+ * 的 InstancedMesh 上 —— 所以这里读批几何的 z 包围盒 × 实例缩放。
+ * 变体键就是 tail（`toFixed(4)`），直接体现「梁按哪根 tail 拉伸」。
+ */
 const depths = () => p.evaluate(() => {
-  const res={}
-  window.__aca.scene.traverse(o=>{
-    if(!o.name?.startsWith('dg.pillar'))return
-    o.updateWorldMatrix(true,true)
-    let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9]
-    o.traverse(m=>{if(!m.isMesh)return;const pos=m.geometry.attributes.position,e=m.matrixWorld.elements;for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);const wx=e[0]*x+e[4]*y+e[8]*z+e[12],wy=e[1]*x+e[5]*y+e[9]*z+e[13],wz=e[2]*x+e[6]*y+e[10]*z+e[14];mn=[Math.min(mn[0],wx),Math.min(mn[1],wy),Math.min(mn[2],wz)];mx=[Math.max(mx[0],wx),Math.max(mx[1],wy),Math.max(mx[2],wz)]}})
-    res[o.name]=[+(mx[0]-mn[0]).toFixed(3),+(mx[1]-mn[1]).toFixed(3),+(mx[2]-mn[2]).toFixed(3)]
+  const res = {}
+  window.__aca.scene.traverse((o) => {
+    if (!o.isInstancedMesh || !(o.name || '').startsWith('dgbatch.')) return
+    if (o.userData.kind !== 'pillar') return
+    const g = o.geometry
+    if (!g.boundingBox) g.computeBoundingBox()
+    const bb = g.boundingBox
+    const e = o.instanceMatrix.array
+    // 局部 z 轴的世界长度 = 矩阵第三列长度（等比缩放，三列同值）
+    const sz = Math.hypot(e[8], e[9], e[10])
+    const span = +((bb.max.z - bb.min.z) * sz).toFixed(3)
+    const key = `pillar.tail=${o.userData.variant}`
+    res[key] = Math.max(res[key] ?? -1, span)
   })
   return res
 })
@@ -32,10 +45,11 @@ for (const rs of ['1','2','3','4','6']) {
   const d=await p.evaluate(()=>document.querySelectorAll('input[type=checkbox]')[3].checked)
   await setChk(3,!d); await new Promise(r=>setTimeout(r,1200)); await setChk(3,d); await new Promise(r=>setTimeout(r,2200))
   const c=await depths()
-  const ok = JSON.stringify(a) === JSON.stringify(c)
+  const keys = Object.keys(a)
+  // 读不到任何批 ⇒ 判据失效，必须报错而不是「两边都是空所以 OK」
+  const ok = keys.length > 0 && JSON.stringify(a) === JSON.stringify(c)
   if (!ok) bad++
-  const first = Object.keys(a)[0]
-  console.log(`rs=${rs} 直接=${a[first]} 切dg后=${c[first]} ${ok ? 'OK' : '**DIFF**'}`)
+  console.log(`rs=${rs} ${JSON.stringify(a)} | 切dg后 ${JSON.stringify(c)} ${ok ? 'OK' : '**DIFF**'}`)
 }
 await b.close()
 if (bad) {

@@ -1308,7 +1308,60 @@ function stretchTiaojian(root: Object3D, tail: number, s: number) {
   }
 }
 
-/** 同一种斗栱摆 N 朵：克隆池按数量复用，位置全在外层 group 上 */
+/**
+ * 斗栱朝向一律**按位置重算**，不用 placement 的 rz。
+ *
+ * 依据：资产在 `rz = 0` 时昂嘴朝 **−y**（源码柱头科就摆在 `net_y[0]` 且 rz=0，
+ * 而 `net_y[0] < 0`，两者对得上）。据此每个面只有一个正确角度：
+ *   · 前后檐（rz ≡ 0 mod π）：y < 0 → 0，y > 0 → π
+ *   · 两山（rz ≡ π/2 mod π）：x > 0 → π/2，x < 0 → −π/2
+ *
+ * 之前照抄 placement 的 rz 会有一整排反掉：平身科两侧都是 π（−y 那侧反），
+ * 柱头科两侧都是 0（+y 那侧反）。源码靠 Mirror modifier 解决，我们按位置算。
+ *
+ * 角科单独处理：资产建模朝向比源码的 `n·90°` 少一格，补 +90°（俯视逆时针）。
+ *
+ * 提成模块级纯函数：合批要把它放进 useMemo 依赖，写在组件里每次渲染都是新引用。
+ */
+function dgYaw(kind: DgAssetKind, it: DgPlacement): number {
+  if (kind === 'corner') return -it.rz + Math.PI / 2
+  const frontBack = Math.abs(Math.sin(it.rz)) < 1e-6
+  if (frontBack) return it.y < 0 ? Math.PI : 0
+  return it.x > 0 ? Math.PI / 2 : -Math.PI / 2
+}
+
+/**
+ * 斗栱模板拆成「part 列表」：GLTFLoader 把多 primitive 的 mesh 拆成多个 Mesh，
+ * 于是每个 part = 一份几何 + 一种彩画材质（实测柱头科 6 个、平身科 5 个、角科 5 个）。
+ * 合批按 part 一一对应建 InstancedMesh，几何/材质按引用取用，不 clone。
+ */
+type DgPart = { geometry: BufferGeometry; material: Material | Material[]; name: string }
+
+function dgParts(root: Object3D): DgPart[] {
+  const out: DgPart[] = []
+  root.traverse((o) => {
+    const m = o as Mesh
+    if (!m.isMesh || !m.geometry || !m.material) return
+    out.push({ geometry: m.geometry, material: m.material, name: m.name || `part${out.length}` })
+  })
+  return out
+}
+
+/**
+ * 同一种斗栱摆 N 朵：按 (变体, part) 合批成 InstancedMesh（性能，docs/58）。
+ *
+ * 为什么要合：每朵斗栱的几何与彩画材质本来就**完全共享**（同一份 `*-<style>.glb`，
+ * 由 `useGLTF` 缓存），却因为「每朵 clone 一份 Object3D」而每朵发 5~6 次绘制调用 ——
+ * 3 间悬山实测 208 次（柱头科 8×6 + 平身科 32×5），每朵只有 1 万个三角形。
+ * 瓶颈同椽子一样在驱动层提交，不在算力。
+ *
+ * 变体维度只有柱头科需要：挑尖梁长度随建筑变（`tail`），`stretchTiaojian` 改的是
+ * 顶点位置而非刚体变换，所以 tail 不同的朵不能共用几何。按 `tail.toFixed(4)` 分组，
+ * 实测 3 间悬山 8 朵 tail 全同（通檐 y_total/2）→ 只有 1 个变体，不碎。
+ *
+ * 每朵仍留一个**空 group 锚点**（无 mesh、零绘制调用），name 保持 `dg.<id>`，
+ * 位置/旋转/缩放与实例矩阵逐位相同 —— 校验脚本与调试定位靠它，不用全改成读 instanceMatrix。
+ */
 function DgKindLayer({
   kind,
   style,
@@ -1328,50 +1381,88 @@ function DgKindLayer({
 }) {
   const tpl = useDgTemplate(kind, style, balcony)
   const s = scale[0] // dg_scale 是等比缩放（源码 copyObject(scale=dg_scale)）
-  const clones = useMemo(
-    () =>
-      items.map((it) => {
-        const o = tpl.clone(true)
-        // 柱头科的挑尖梁长度随建筑变：按每朵的 tail 拉梁尾（其余营照旧）
-        if (kind === 'pillar' && !balcony) stretchTiaojian(o, it.tail, s)
-        return o
-      }),
-    // ⚠️ 不能只依赖 items.length：切屋顶形式时柱头科支数可能不变，
-    // 但朝向 / tail（廊间 vs 通檐、前后檐 vs 两山）会变（如 悬山→庑殿 多出两山柱头科），
-    // 挑尖梁要按新的 tail 重新拉伸，所以必须依赖 items 本身。
-    [tpl, items, kind, s, balcony],
+
+  /** 变体键：只有柱头科的挑尖梁长度随朵变化，其余全部共用一个变体 */
+  const variantOf = useCallback(
+    (it: DgPlacement) => (kind === 'pillar' && !balcony ? it.tail.toFixed(4) : 'static'),
+    [kind, balcony],
   )
-  /**
-   * 朝向一律**按位置重算**，不用 placement 的 rz。
-   *
-   * 依据：资产在 `rz = 0` 时昂嘴朝 **−y**（源码柱头科就摆在 `net_y[0]` 且 rz=0，
-   * 而 `net_y[0] < 0`，两者对得上）。据此每个面只有一个正确角度：
-   *   · 前后檐（rz ≡ 0 mod π）：y < 0 → 0，y > 0 → π
-   *   · 两山（rz ≡ π/2 mod π）：x > 0 → π/2，x < 0 → −π/2
-   *
-   * 之前照抄 placement 的 rz 会有一整排反掉：平身科两侧都是 π（−y 那侧反），
-   * 柱头科两侧都是 0（+y 那侧反）。源码靠 Mirror modifier 解决，我们按位置算。
-   *
-   * 角科单独处理：资产建模朝向比源码的 `n·90°` 少一格，补 +90°（俯视逆时针）。
-   */
-  const rzOf = (it: DgPlacement) => {
-    if (kind === 'corner') return -it.rz + Math.PI / 2
-    const frontBack = Math.abs(Math.sin(it.rz)) < 1e-6
-    if (frontBack) return it.y < 0 ? Math.PI : 0
-    return it.x > 0 ? Math.PI / 2 : -Math.PI / 2
-  }
+
+  const batches = useMemo(() => {
+    // ① 变体 → parts。同一 tail 的朵共用一套几何（柱头科梁尾拉伸的结果）
+    const variants = new Map<string, DgPart[]>()
+    for (const it of items) {
+      const k = variantOf(it)
+      if (variants.has(k)) continue
+      if (k === 'static') {
+        variants.set(k, dgParts(tpl))
+      } else {
+        // stretchTiaojian 内部是 `geometry.clone()` 后再替换，不会污染 tpl 的共享几何
+        const c = tpl.clone(true)
+        stretchTiaojian(c, it.tail, s)
+        variants.set(k, dgParts(c))
+      }
+    }
+
+    // ② 每 (变体, part) 一个 InstancedMesh
+    const out: InstancedMesh[] = []
+    const pos = new Vector3()
+    const quat = new Quaternion()
+    const axisY = new Vector3(0, 1, 0)
+    const scl = new Vector3(scale[0], scale[1], scale[2])
+    const m = new Matrix4()
+    for (const [vk, parts] of variants) {
+      const insts = items.filter((it) => variantOf(it) === vk)
+      for (const p of parts) {
+        const inst = new InstancedMesh(p.geometry, p.material, insts.length)
+        insts.forEach((it, i) => {
+          const [px, py, pz] = up(it.x, it.y, 0)
+          m.compose(pos.set(px, py, pz), quat.setFromAxisAngle(axisY, dgYaw(kind, it)), scl)
+          inst.setMatrixAt(i, m)
+        })
+        inst.instanceMatrix.needsUpdate = true
+        inst.castShadow = true
+        inst.receiveShadow = true
+        // 整批覆盖整栋（同 RafterBatch）：逐批视锥剔除反而多一次计算
+        inst.frustumCulled = false
+        inst.name = `dgbatch.${kind}.${vk}.${p.name}`
+        inst.userData = { kind, variant: vk, part: p.name, count: insts.length, balcony }
+        inst.computeBoundingSphere()
+        out.push(inst)
+      }
+    }
+    return out
+    // ⚠️ 不能只依赖 items.length：切屋顶形式时柱头科支数可能不变，但 tail
+    // （廊间 vs 通檐、前后檐 vs 两山）会变，挑尖梁要按新 tail 重建几何。
+  }, [tpl, items, kind, s, balcony, variantOf, scale[0], scale[1], scale[2]])
+
+  useEffect(
+    () => () => {
+      // 只释放实例缓冲；几何/材质归 useGLTF 缓存，不能在这里 dispose
+      for (const m of batches) m.dispose()
+    },
+    [batches],
+  )
+
   return (
     <group position={[0, baseZ, 0]}>
-      {items.map((it, i) => (
+      {batches.map((m) => (
+        <primitive key={m.uuid} object={m} />
+      ))}
+      {/*
+        每朵一个空锚点：name 仍是 `dg.<id>`，变换与实例矩阵逐位相同。
+        没有 mesh ⇒ 零绘制调用，但校验脚本（`check-dg-tail-refresh.mjs`）与调试
+        定位仍能按名字找到每一朵。
+      */}
+      {items.map((it) => (
         <group
           key={it.id}
           name={`dg.${it.id}`}
+          userData={{ anchor: true, kind, variant: variantOf(it), id: it.id }}
           position={up(it.x, it.y, 0)}
-          rotation={[0, rzOf(it), 0]}
+          rotation={[0, dgYaw(kind, it), 0]}
           scale={scale}
-        >
-          <primitive object={clones[i]} />
-        </group>
+        />
       ))}
     </group>
   )
