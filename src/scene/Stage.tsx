@@ -105,7 +105,15 @@ import {
 } from '../core/spec'
 import { up, diagMirrorPoint, diagSpec, type Triple3 } from './geom'
 import { WB_COLOR, wbGeometries } from './wangban-geo'
-import { TILE_ASSET_URL, TILE_NODE, TILE_COLORS, tileMatrices, tileAssetOf } from './tile-geo'
+import {
+  TILE_ASSET_URL,
+  TILE_NODE,
+  TILE_COLORS,
+  tileMatrices,
+  tileAssetOf,
+  splitByHandedness,
+  mirrorGeometryX,
+} from './tile-geo'
 import { buildRidgePieces, cornerCurveFrom } from './ridge-geo'
 
 /** Blender Z-up → three Y-up */
@@ -3731,8 +3739,31 @@ function AssetLoader({
     m.side = DoubleSide
     return m
   }, [asset, colorIndex])
-  if (!asset || !material || !matrices.length) return null
-  return <TileBatch geometry={asset.geometry} material={material} matrices={matrices} />
+  /**
+   * 按手性拆批：负行列式的实例换成「镜像几何 + 正行列式矩阵」。
+   *
+   * 镜像件（`diag(-1)` 的那几片）如果把负行列式直接交给 `InstancedMesh`，
+   * three 只按物体矩阵判断手性，实例级不管 —— 这些瓦的绕向被当成背面，
+   * `DoubleSide` 再把法线翻一次，于是镜像的那几片按「朝内」着色（发暗、高光错位）。
+   * 把镜像烘进几何后所有实例都是正行列式，法线与绕向重新自洽。
+   */
+  const split = useMemo(() => splitByHandedness(matrices), [matrices])
+  const needMirror = split.mirrored.length > 0
+  const mirroredGeo = useMemo(
+    () => (asset && needMirror ? mirrorGeometryX(asset.geometry) : null),
+    [asset, needMirror],
+  )
+  if (!asset || !material) return null
+  return (
+    <>
+      {split.proper.length > 0 && (
+        <TileBatch geometry={asset.geometry} material={material} matrices={split.proper} />
+      )}
+      {mirroredGeo && split.mirrored.length > 0 && (
+        <TileBatch geometry={mirroredGeo} material={material} matrices={split.mirrored} />
+      )}
+    </>
+  )
 }
 
 /**

@@ -21,8 +21,20 @@
  *
  * `tile.ts` 输出的网格只有 1/4 片（`mirrorAxis = [true, true, false]`）。
  * 镜像用 `diag(sign)` 左乘：位置逐轴取反、三个基向量也逐轴取反。
- * 负行列式会让面朝向翻转，材质因此统一 `DoubleSide`
- * （源码 `utils.shaderSmooth` 之后也是双面安全）。
+ *
+ * 但**不能把负行列式的矩阵直接塞进 `InstancedMesh`**。原因有两层：
+ *
+ * 1. `up(x,y,z) = [x,z,y]` 本身是一次坐标对换（行列式 −1），所以 Blender 里
+ *    右手系的标架换到 three 之后行列式全为负；再叠上 `diag(-1)` 的镜像，
+ *    一个批次里恰好一半实例是负的。
+ * 2. three 只按**物体**的世界矩阵判断手性（`frontFaceCW = matrixWorld.determinant() < 0`），
+ *    实例级不看。于是绕向被镜像的那些实例一律被当成背面：`DoubleSide` 的
+ *    `normal *= faceDirection` 再把法线翻一次，可见的那一面反而按「朝内」着色 ——
+ *    镜像的那几片瓦发暗、高光落在背面。
+ *
+ * 所以镜像要**烘进几何**（`mirrorGeometryX`）：顶点与法线的 x 取反、三角形绕向倒过来，
+ * 得到一份「天生就是镜像件」的几何；矩阵右乘 `G = diag(-1,1,1)` 后行列式转正
+ * （`M' = M·G`，`M'·(G·v) = M·v`，位置与法线都不变）。见 `Stage.tsx` 的 `splitByHandedness`。
  */
 import { Matrix4, Vector3, type BufferGeometry, type Material } from 'three'
 import type { TilePiece, TileKind } from '../core/spec/tile-array'
@@ -139,4 +151,53 @@ export function tileMatrices(
     for (const pc of pieces) out[pc.kind].push(tileMatrix(pc, sign, scale))
   }
   return out
+}
+
+/**
+ * 把镜像烘进几何：X 取反 + 反转三角形绕向。
+ *
+ * 这样得到的几何「天生就是镜像件」—— 顶点位置、顶点法线、面朝向三者自洽，
+ * 配一个**正行列式**的实例矩阵就能画出原来的位置（`M'·(G·v) = M·v`），
+ * 而且不需要依赖 `DoubleSide` 去兜绕向（那会把法线也翻掉，见文件头）。
+ *
+ * 只动 position / normal 的 x 分量：UV 不变，贴图方向与源件一致。
+ */
+export function mirrorGeometryX(geo: BufferGeometry): BufferGeometry {
+  const out = geo.clone()
+  for (const name of ['position', 'normal']) {
+    const attr = out.getAttribute(name)
+    if (!attr) continue
+    for (let i = 0; i < attr.count; i++) attr.setX(i, -attr.getX(i))
+    attr.needsUpdate = true
+  }
+  const idx = geo.getIndex()
+  const total = idx ? idx.count : (geo.getAttribute('position')?.count ?? 0)
+  const order: number[] = new Array(total)
+  for (let i = 0; i + 2 < total; i += 3) {
+    // 第 1、2 个顶点互换 = 反向绕向
+    order[i] = idx ? idx.getX(i) : i
+    order[i + 1] = idx ? idx.getX(i + 2) : i + 2
+    order[i + 2] = idx ? idx.getX(i + 1) : i + 1
+  }
+  out.setIndex(order)
+  out.computeBoundingBox()
+  out.computeBoundingSphere()
+  return out
+}
+
+/** 一批实例矩阵按手性拆开：`mirrored` 的已经右乘了 `G`，配合 `mirrorGeometryX` 使用 */
+export interface Handedness {
+  proper: Matrix4[]
+  mirrored: Matrix4[]
+}
+
+export function splitByHandedness(matrices: readonly Matrix4[]): Handedness {
+  const proper: Matrix4[] = []
+  const mirrored: Matrix4[] = []
+  const flip = new Matrix4().makeScale(-1, 1, 1)
+  for (const m of matrices) {
+    if (m.determinant() >= 0) proper.push(m)
+    else mirrored.push(m.clone().multiply(flip))
+  }
+  return { proper, mirrored }
 }
