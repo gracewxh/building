@@ -1,0 +1,204 @@
+# HANDOFF — 当前进度交接单
+
+> 新会话开场：**读本文件 + `docs/63-瓦作-屋脊.md`，然后继续。** 不要重读整个对话历史。
+
+## 0. 项目
+
+`D:/桌面/building-main` — ACA 筑韵古建 Web 版。
+React + Three.js 0.169 + TypeScript + Vite，`npm run dev` 起在 `localhost:5178`。
+Blender 参考源码：`D:/桌面/ACA建筑古韵文件/ACA Builder`。
+唯一模型来源：`D:/Acablinder/acaAssets.blend` → `public/models/tile/tile-assets.glb`（24 mesh，约 19 MB）。
+
+**工作目录必须开在 `D:/桌面/building-main`**，否则项目内 `.workbuddy/memory/` 读不到。
+
+## 1. 当前状态（2026-12-13）
+
+- 分支 `main`，工作区干净。
+- 最近提交：
+  - `78cd386` 修瓦面镜像后的法线：负行列式实例改走「镜像几何」
+  - `6b382b2` 瓦作接入渲染：瓦面 + 屋脊 + 跑兽，全部用 acaAssets.blend 资产
+  - `742de01` 屋脊：正脊 z 精确解 + 瓦口段 + 跑兽公式归口到 bData（类型序列 50/50）
+
+瓦作（瓦面 + 屋脊 + 跑兽 + 翼角互裁）**已接入渲染层并通过差分**。当前正在处理的是瓦作收尾，
+不是一个新模块。
+
+**本轮已闭合（2026-12-13）：悬山/硬山/歇山山尖「两条垂脊脊筒在吻兽座下交叉成菱形网格」。**
+根因是垂脊曲线末点越过中轴 `−12.5·DK`，镜像后越轴件与原件在 y=0 各叠两件；源码用
+`mirror_bisect` 沿 y=0 切齐，web 端整件实例化做不了布尔。`arrayAlong` 加 `stopAtCenter`：
+原件中心越过 y=0 即停，两坡平口对接、留 ~4cm 缝由螭吻座盖住。`buildFront` 兽后段启用。
+纯文本验证：`npm run build` 过；`check-ridge-geo.ts` 9 模板正常，悬山/硬山脊筒 y 下限从
+−3.184 收敛到 −0.02（仅剩瓦当出水），卷棚/歇山/庑殿/亭子不变。详见 docs/63 §11。
+
+**本轮已闭合（2026-12-13）：卷棚（罗锅脊）弧顶脊筒方口朝天、左右断开。**
+根因是兽后段用直筒刚体实例，末件停在 y≈±0.4、端口朝天；源码 `ARRAY+CURVE` 是真弯。
+`bent-ridge.ts` 把 `ridge_back` 真模型顶点沿曲线重映射（长轴→弧长、截面→切向标架），
+`buildFront` 对卷棚（`isRoundRidge`：末点 y≈0 且切向水平）跳过刚体兽后段，改由
+`BentRidge` 普通 mesh 渲染（变形后几何各异，不能实例化）。实测卷棚刚体件 20→0，
+悬山/硬山/歇山刚体件数不变（40/28/64）。详见 docs/63 §11。
+
+**本轮已闭合（2026-12-13）：卷棚脊「断在半路」——只有瓦、脊筒铺不到弧顶。**
+上一版 `bent-ridge.ts` 只把**一件**脊筒的长轴 vx∈[0,0.5] 映射到 `start+vx·scale`，
+硬山卷棚 `start=2.63`、`scale=1`，实际只覆盖弧长 2.63→3.13，而弧顶在 4.685，
+中间约 1.55 弧长没铺到（用户图中吻兽之后断开）。旧 `check-bent-ridge.ts` 自己把
+末件起点假设成 `len−0.5` 才算出「到 y=0」，是假通过。修法：按源码 `ARRAY+CURVE`
+口径沿整段兽后段 `[start, path.len]` 阵列多件——件数 `ceil(totalArc/(ASSET_X·scale))`、
+均分 `stepArc`，末件精确落在弧顶（不再 clamp 堆端面）。硬山卷棚现 5 件铺满。
+自检改真实口径：首件贴 `start`、末件末端 y=0、弧顶 ty=−1。用户画面确认「现在对了」。
+`npm run build` 通过。悬山/硬山/歇山刚体件数不变。
+
+**本轮已闭合（2026-12-13）：山尖吻兽座下「最顶一块垂脊没伸进座子」——补真弯筒。**
+根因：`stopAtCenter` 按脊件**起点**判越轴、整件砍，最后保留件起点 y≈0.18、末端已到 y≈−0.22，
+两坡镜像后在中轴附近各叠一件成菱形交叉，看着像断在座外。曾试「截短末件末端落中轴」——
+方向理解反了（用户要接长、不是截短），已撤回。正解按用户提议「像卷棚那样补一块弧形」：
+`capArcRange` 求中轴弧长，取中轴前**一整件长** `[mid−0.5·scale, mid]` 作为补段；
+`arrayAlong` 加 `stopArc` 让直筒铺到补段起点止（不再有越轴件），`bent-ridge.ts` 把
+卷棚弯筒生成泛化为 `buildBentSegmentGeometry(it,asset,dim,start,end)`，`buildCapBentGeometry`
+用真模型顶点沿补段弧长重映射，末端精确落 y=0、两半平口对接由吻兽座盖缝。`Stage.tsx`
+复用 `BentRidge` 组件加 `build` 参数分别渲染卷棚整段 / 山尖补段。自检 `check-cap-ridge.ts`
+走真实数据层 `getRidgeData`（非 golden snake_case——那是假通过坑）。
+
+**修正（同日，用户画面反馈「端面露在吻兽座外、没接上」「就是这个位置没与吻兽相接」）**：
+「中轴前一整件长」补段只有 0.3~0.5 m，整段被吻兽座（宽 0.66 m）盖住看不见；直筒停在补段
+起点又露出朝天方口。正解按用户「布尔裁剪」思路（脊筒伸进座子、超出部分被盖住）：取消
+直筒+短补筒的拆分，`capArcRange` 返回**整段兽后弧** `[ridgeAfterOffsetX, 中轴弧长]`，
+整段一气真弯铺到 y=0 平面切齐——没有中间停点端面，末端正是吻兽座所在、被座子盖住。
+关于布尔：通用 CSG 做不了（无库/实例/薄壳 UV），但**平面 bisect 在顶点层就能做**（长轴→
+弧长重映射、末端截在平面），之前说「不能布尔」是把两者搞混了。自检口径同步改为整段弯脊：
+13 个尖顶族起点误差 0、末端 y=0、不越轴，件数按屋顶尺度 1.7~20 自适应；4 个卷棚仍走
+整段 BentRidge。`npm run build`、卷棚/戗脊自检回归通过。
+
+**修正二（同日，用户「还是这个样子的」「应该是没出现弯筒」）**：弯筒本身**已渲染**
+（运行时读到 `bent.cap.0`，26704 顶点、x 跨 ±7.55、y 到 9.88、进深 ±3.53），问题在**端面形态**：
+弧长截断只让顶点「停」在 y=0 附近，端面仍垂直于曲线切向（斜切面），两半镜像后各斜一个方向、
+只沿一条线相切，正视就是一个三角形透空洞，吻兽座盖不住。正解 = 真做平面 bisect：
+`bent-ridge.ts` 改为 **① 先在未镜像的单份上按 `y·side = 0` 裁三角形**（Sutherland–Hodgman，
+越轴部分连同三角形一起丢弃、跨界点沿边插值落到平面上）→ **② 再镜像展开**（顺序颠倒会把
+镜像份切光，只剩单坡——这是中途踩的坑）→ **③ 统一 Blender Z-up → three Y-up**。
+卷棚（`end=null`）不裁，弧顶整流段收口不变。自检三个全过：`check-cap-ridge`（13 个尖顶族）、
+`check-bent-ridge`（卷棚 5 件、末点误差 0）、`check-corner`（戗脊）。近景确认：两半端面在
+y=0 平面平口咬合（俯视锯齿互补、无透光），末端被吻兽座遮住、不再露斜切亮面。**待用户画面确认。**
+
+**本轮已闭合（2026-12-13）：歇山戗脊未画 + 瓦面裁剪界线不对。**
+求交本身早已修好（`cornerCurveFrom` 的「整行前坡高于两山即停」门槛，`check-corner.ts` 8/8），
+卡在渲染层 `Stage.tsx` 的 `!cornerItem.isXieshan` 把歇山排除：戗脊拿不到求交线 → 不画；
+裁剪退化到假界线「收山面竖直到博脊端、再斜到檐角」→ 瓦直接怼在一起。
+诊断确认口径一致：现算檩位（`getPurlinPos`/`getRafterData`/`resolveDougong`）与 golden 檩位的
+求交线**逐点相同**（9 个歇山样本 9~12 点、`|x|` 互异、末点贴博脊 ≤1.08），早先「歇山求交退化到
+垂脊线（所有行同 x）」是旧实现实测、已过期。改法一处：去掉 `isXieshan` 跳过，戗脊摆件与
+两片瓦面裁剪共用同一条真求交线（`else if (isXieshan)` 降为求交失败兜底）。
+验证（纯文本）：歇山戗脊件 60~84 件（`ridge_end`/`ridge_front`/`paoshou_*`/`ridge_back`/
+`ridge_chuishou` 齐全），**不传求交线时 0 件**；`hipBoundary(curve)` 取值单调有限；
+`npm run build`、`check-corner`/`check-ridge-geo`/`check-cap-ridge` 回归通过。
+
+**本轮已闭合（2026-12-13）：翼角瓦面接缝「切不干净、留阶梯锯齿」。**
+用户给了戗脊两侧瓦片整块伸出的图，要求照 Blender 的做法。**源码口径**（已核对
+`buildRooftile.py` / `utils.py`）：
+· `buildRooftile.py:108-112` 注释明确「260823 瓦面接缝已改在 `__arrayTileGrid` 内逐瓦裁剪
+  （不破坏单片瓦水密），此处 boolean 直接作用于水密网格」——`__mergeTileObj` 的
+  DIFFERENCE/INTERSECT 只是对合并网格的补充，真正接缝来自逐瓦 bisect；
+· `buildRooftile.py:978-994 / 1041`：铺瓦时对**跨界那一列**的每片瓦单独调 `addBisect`；
+· `utils.py:1938 addBisect` = `bpy.ops.mesh.bisect`：平面**竖直**（法向 = 戗脊线水平投影
+  旋转 90°）、`plane_co` 取该行山腰裁剪点、`clear_outer/inner` 选保留侧、`use_fill` 补端面。
+我们的旧实现（`clipPiecesByHip`）按**瓦心**与界线比大小、整块留/丢，中心在内侧而瓦身越过
+界线的瓦整块留着 → 瓦端露在戗脊外，就是用户看到的锯齿。
+**改法**：新增 `src/scene/tile-clip.ts`（`hipCutPlane` 由求交线求竖直切割平面 +
+`clipGeometryByPlane` 半空间裁三角形、属性插值）；`tile-array.ts` 新增
+`splitPiecesByHip` 三分类（内 / 外 / 跨界）；`Stage.tsx` 把跨界瓦摘出实例批次、按镜像展开
+求平面，交给新组件 `CutTiles`（逐片裁、按「材质 + 属性集」合并成少数 mesh，双面渲染）。
+验证（纯文本）：`check-tile-clip.ts` 用 glb **真实顶点**核对——18 个有戗脊样本全部
+「越界 0 片、误切空 0 片」，跨界瓦合计 1144 片（单栋 20~120 片）；被判空的都是整片本来
+就在丢弃侧（`halfSpan` 保守多摘，裁完为空＝正确丢弃）；`check-cut-scene.mjs` 运行时读到
+庑殿 2 个裁剪 mesh / 49500 顶点、十字歇山 4 个，默认预设是悬山（无翼角互裁，故为 0）。
+`npm run build` 与 `check-corner`/`check-ridge-geo`/`check-cap-ridge` 回归通过。**待用户画面确认。**
+
+**本轮已闭合（2026-12-13）：把「一刀切」统一到源码口径 `addBisect`，吻兽/垂脊接缝也跟着做。**
+用户在逐瓦裁剪之后要求「就按 blender 里面的方法来做，包括吻兽和垂脊相接的位置都这样做」。
+于是把裁切抽成一个通用件 `src/scene/bisect.ts`（= `utils.py:1938 addBisect`）：
+半空间裁三角形 + **`use_fill` 封口**（切面边界环 → 耳切三角化补断面）。
+- 瓦面：`tile-clip.ts` 的 `clipGeometryByPlane` 改为转调，`fill=true` —— 之前切完断面是
+  张开的薄壳，从侧面能看进瓦腔；现在补出**壳厚那圈窄断面**（耳切，不是一张大平板）。
+- 吻兽 ↔ 垂脊：症结不在「切不切」，而在**先收边再切**。弧长停在 y=0 时端面仍垂直于
+  切向（斜切），切平面只能削掉越轴那一半，近侧仍是斜口，两半镜像后正面是个三角透空洞。
+  改为**先沿末端切向越过中轴延伸**（延伸量 = 截面进深最大偏移 ÷ 末端切向进深分量，
+  即「脊筒伸进吻兽座」），再按 y=0 平面整切（`bisectArrays`，`fill=false`：镜像的另一半
+  就在同一平面上，补了反而多一道藏在座子里的隔墙）。`pieces` 只追加延伸所需的件数，
+  `stepArc` 不变，脊筒节数外观不变。
+- 顶点复用：`bisectArrays` 里「整片在保留侧」的三角形复用源顶点（`remap`），
+  否则整块几何退化成非索引网格、顶点数翻三倍（弯筒首版 101776 → 49260）。
+自检：新增 `check-cap-seam.ts` —— 13 个尖顶族垂脊，**跨面三角形 0、开口边 0、
+切口边 278~354、面上顶点 1200+**（跨面 0 是「真的整切」的判据；没切的话末端斜口会
+留下跨面三角形）。`check-tile-clip.ts` 增加「补封口」统计（抽样 48 片里 32~44 片补出
+封口环，其余是整片在丢弃侧应丢的）。`check-cut-scene.mjs` 增加 `bent.*` 统计：七间重檐
+歇山 `bent.cap.0` 49260 顶点、面上顶点 1200、z∈[−7.05,7.05]（两半对称）。
+`check-cap-ridge` / `check-bent-ridge` / `check-corner` / `check-ridge-geo` 回归全过，
+`npm run build` 通过。**待用户画面确认。**
+
+## 2. 未闭合（按优先级，从第 1 项开始）
+
+1. **山花板 / 博风板未画**（木作，非瓦作）。歇山山面是能看进去的洞。博风板目前用曲线带自建，
+   无 `bofeng_source` 资产、未扣 `tileHeight`，板略高；歇山少 `direction='V'` 的水平裁剪。
+2. **套兽 `taoshou_location` 为 null**（数据层未解），故 `buildPaoshou` 不画套兽。
+   歇山放开戗脊后同样没有套兽（摆件统计里无 `ridge_taoshou`）。
+3. **庑殿/歇山瓦面互裁是整块瓦粒度**，边缘留一格锯齿，靠戗脊（宽 0.5 m）盖住；
+   源码是真布尔。要干净必须做逐瓦布尔裁切。
+
+## 3. 关键文件
+
+| 文件 | 职责 |
+|---|---|
+| `src/core/spec/curve.ts` | NURBS/贝塞尔 → 弧长参数化，`sampleCurve` 等价 Blender `Resample Curve` |
+| `src/core/spec/tile-array.ts` | `buildTileMesh` / `buildTileFaces` / `buildTilePieces` / `tileWidthReal` / `clipPiecesByHip` |
+| `src/core/spec/surface.ts` | `MeshSurface.z(x,y)` / `meshSurface` / `hipBoundary`；越端点钳制到端点，不返回 null |
+| `src/core/spec/tile.ts` | `roof_qiao_point` 为空时回退 `jiaoliang_child.qiao_point` |
+| `src/scene/tile-geo.ts` | 资产 URL / `tileMatrix` / `mirrorSigns` / `mirrorGeometryX` / `splitByHandedness` |
+| `src/scene/ridge-geo.ts` | `buildRidgePieces` + `buildTop/Front/SideTile/Corner/Side/Surround/Paoshou`；`cornerCurveFrom`；导出 `makePath/at/frameAt/isRoundRidge`；`arrayAlong` 的 `stopArc`；`capArcRange` 求山尖补段 |
+| `src/scene/bent-ridge.ts` | 真弯筒顶点重映射：`buildBentSegmentGeometry(it,asset,dim,start,end)`（未镜像单份 → 山尖按 y=0 平面裁三角形 → 再镜像 → up）+ `buildBentRidgeGeometry`(卷棚整段) / `buildCapBentGeometry`(山尖补段) + `clipByCenterPlane` |
+| `src/scene/bisect.ts` | 通用平面 bisect = 源码 `utils.addBisect`：半空间裁三角形（属性插值）+ `use_fill` 封口（切面边界环 → 耳切）；`bisectGeometry(Stats)` 带矩阵进世界系 |
+| `src/scene/tile-clip.ts` | 翼角接缝逐瓦裁剪：`hipCutPlane`（求交线 → 竖直切割平面）+ `clipGeometryByPlane`(= bisect, `fill=true`) / `clipTileWithStats` |
+| `src/scene/Stage.tsx` | `TileLayer` 数据源链；`AssetLoader` 按手性拆两批实例；`BentRidge` 弯筒 mesh（传 `build` 区分卷棚/山尖） |
+| `scripts/blender/export-tile-assets.py` | 导出 glb，含 `paoshou_0..10` |
+| `scripts/analyze/check-tile-geo.ts` | ⑤ 项打印「镜像件 N / 拆分后仍为负 0」 |
+| `scripts/analyze/check-ridge-geo.ts` | 按 Stage 口径接线 |
+| `docs/63-瓦作-屋脊.md` | 瓦作完整推导（385 行），§14 是手性修复 |
+
+## 4. 常用命令（纯文本验证，不截图）
+
+```bash
+cd D:/桌面/building-main
+npm run build                                    # tsc --noEmit && vite build
+npm run diff:tile -- GOLDEN=D:/tmp/golden-tile-full/samples
+npm run diff:ridge -- GOLDEN=D:/tmp/golden-tile-full/samples
+npx tsx scripts/analyze/check-tile-geo.ts
+npx tsx scripts/analyze/check-ridge-geo.ts
+npx tsx scripts/analyze/check-corner.ts          # 歇山戗脊线打点核对（gold 口径，纯文本）
+npx tsx scripts/analyze/check-bent-ridge.ts      # 卷棚罗锅脊真弯：末点闭合/弧顶水平核对
+npx tsx scripts/analyze/check-cap-ridge.ts       # 山尖吻兽座补筒：起止/末端y=0/不越轴/卷棚排除
+npx tsx scripts/analyze/check-tile-clip.ts       # 翼角逐瓦裁剪：跨界瓦拆分/顶点不越界/不误切空/补封口（glb 真顶点）
+npx tsx scripts/analyze/check-cap-seam.ts        # 吻兽↔垂脊接缝：跨面三角形 0/开口边 0/切口边≥20（glb 真顶点）
+node scripts/analyze/check-cut-scene.mjs         # 运行时读场景：tile.cut 网格数/顶点/包围盒，不截图
+node scripts/analyze/check-wangban-scene.mjs     # puppeteer 读场景状态，不截图
+```
+
+黄金样本在 `D:/tmp/golden-tile-full/samples`，必须显式给 `GOLDEN=` 环境变量。
+回归基线：瓦面差分 38/50；屋脊差分类型序列不变（正脊 50/50，垂脊 38/38）。
+
+## 5. 口径与踩坑（别重新踩）
+
+- Blender → three 的 `up(x,y,z)=[x,z,y]` 是**反射**（det=−1），不是绕 X 转 −90°。
+  所以实例矩阵恰好一半为负；three 的 `WebGLRenderer` 只看 `object.matrixWorld.determinant()`，
+  **不看实例级**。负行列式实例被当背面 → `DoubleSide` 再翻法线 → 整坡发暗。
+  解法：`mirrorGeometryX` 烘进几何 + `splitByHandedness` 把矩阵转正（draw call 1→2）。
+- 前坡行沿 y，两山行沿 x；`surfZ` 别把行轴/列轴搞混。
+- 翼角起翘会让前坡檐口 y 超出两山范围 → 求交时钳制端点，不要返回 null。
+- 正脊从 `-step/2` 铺满再镜像，避免脊心叠层。
+- 跑兽高度沿标架 `ez` 抬（世界上向在法平面的投影），不要沿世界 Z，否则陡坡段沉进脊筒。
+- 贴瓦/脊件**必须来自 `.blend` 真实顶点/面数据内嵌到代码**，不许 `BoxGeometry`/`LatheGeometry`
+  按「比例、近似」凭空画；运行时不读外部模型/图片文件。
+
+## 6. 用户约定（务必遵守）
+
+- **动手前先复述对需求的理解，等用户确认再执行。**
+- 「按照 / 参考 / 像 X 一样」要问清是复制还是只参考形状；「不要 / 没有 / 不对」要确认是删除还是换位/变形。
+- 外观类需求**一次只改一个点**，用文字描述或 A/B 让用户指认；不攒一堆改动，不自行补全意图。
+- **一律不用截图验证，也不生成截图文件。** 用构建、单元测试、读取 DOM/状态文本等纯文本方式确认。
+- 现有柱顶石（方座 + 鼓镜程序化重建）是不符合 `.blend` 来源规则的遗留实现；是否返工必须先问用户。

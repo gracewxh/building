@@ -10,10 +10,11 @@
  * 檩 / 椽 / 飞椽 已走 Blender 资产（彩绘贴图，docs/41）；额枋 / 小额枋走程序化六棱柱 +
  * Blender 导出的 8 档彩画贴图（docs/55）；梁架仍程序化；瓦作尚未覆盖。
  */
-import { memo, Profiler, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
+import { Fragment, memo, Profiler, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {
   Box3,
   BufferGeometry,
@@ -94,8 +95,8 @@ import {
   buildTileMesh,
   buildTileFaces,
   buildTilePieces,
-  clipPiecesByHip,
   tileWidthReal,
+  splitPiecesByHip,
   type TileKind,
   getRidgeData,
   hipBoundary,
@@ -110,11 +111,22 @@ import {
   TILE_NODE,
   TILE_COLORS,
   tileMatrices,
-  tileAssetOf,
+  tileAssetParts,
+  mirrorSigns,
+  tileMatrix,
   splitByHandedness,
   mirrorGeometryX,
 } from './tile-geo'
+import { hipCutPlane, clipGeometryByPlane, type CutPlane } from './tile-clip'
 import { buildRidgePieces, cornerCurveFrom } from './ridge-geo'
+import {
+  buildBentRidgeGeometry,
+  buildCapBentGeometry,
+  roundRidgeFronts,
+  capRidgeFronts,
+  bentRidgeMaterial,
+  bentRidgeGeometryAsset,
+} from './bent-ridge'
 
 /** Blender Z-up → three Y-up */
 /**
@@ -3513,6 +3525,15 @@ const TILE_DEPS = mergeDeps(
   SPEC_DEPS.getRidgeData,
 )
 
+/** 一片跨在戗脊线上的瓦：世界矩阵 + 该处的竖直切割平面 */
+interface CutTile {
+  kind: TileKind
+  matrix: Matrix4
+  plane: CutPlane
+  /** 保留 `no·(p−co) ≤ 0` 一侧（前坡）还是 `≥ 0`（两山） */
+  keepInside: boolean
+}
+
 /** 一类瓦的实例批（`InstancedMesh`：同几何 + 每实例一个矩阵） */
 function TileBatch({
   geometry,
@@ -3593,15 +3614,19 @@ const TileLayer = memo(
       const narrow = wReal < dim.tileLength * 0.6
       const ridgeWidth = narrow && b.tile_width_real > 1e-6 ? b.tile_width_real : wReal
       const all: Record<string, Matrix4[]> = {}
+      /** 跨界瓦：需要逐瓦切齐，不能用实例批次渲染 */
+      const cut: CutTile[] = []
       const push = (node: string, m: Matrix4) => {
         ;(all[node] ??= []).push(m)
       }
       // 戗脊线：前后坡瓦面与两山瓦面求交（源码 `__buildCornerRidgeCurve2`）。
-      // 歇山的两山瓦面只是一小片撇山，求交会退化到垂脊线上（实测所有行同 x），
-      // 比不画更糟，故歇山暂不出戗脊 —— 见 docs/63 的未闭合项。
+      // 歇山与庑殿同走这一条求交线：`cornerCurveFrom` 的「整行前坡高于两山即停」
+      // 门槛修好后，歇山自然止于山花下沿、末点贴博脊，不再有 |x| 塌到 0 的假点。
+      // 早先「歇山求交退化到垂脊线（所有行同 x）」是旧实现的实测，已过期 —— 见
+      // docs/63 §12 / §11。这条线同时用于 ① 戗脊摆件、② 两片瓦面裁剪界线。
       let cornerCurve: [number, number, number][] | undefined
       const cornerItem = ridge.find((r) => r.type === 'ridge_corner')
-      if (cornerItem && !cornerItem.isXieshan) {
+      if (cornerItem) {
         const yi = grids.findIndex((g) => g.direction === 'Y')
         if (yi >= 0) {
           cornerCurve = cornerCurveFrom(
@@ -3617,8 +3642,8 @@ const TileLayer = memo(
        *
        * 两片瓦面各自都是完整矩形，不裁的话翼角会多出一大片「凭空伸出去的瓦」。
        * 界线取戗脊本身：
-       *   · 庑殿 —— 求交曲线（就是脊线）；
-       *   · 歇山 —— 收山面（博脊所在 x）竖直到博脊端，再斜到檐角；
+       *   · 庑殿 / 歇山 —— 求交曲线（就是脊线）；
+       *   · 歇山兜底（求交少于 2 点时）—— 收山面（博脊所在 x）竖直到博脊端，再斜到檐角；
        *   前 / 后坡裁 `|x| ≤ 界线`，两山裁 `|x| ≥ 界线`。
        */
       let hipInner: ((absY: number) => number | null) | null = null
@@ -3651,17 +3676,38 @@ const TileLayer = memo(
       grids.forEach((g, i) => {
         const mesh = meshes[i]
         const faces = buildTileFaces(mesh, g.flipNormal)
-        let pieces = buildTilePieces(faces, mesh.cols, dim, wReal, g.flipNormal, g.isSimple)
+        const pieces = buildTilePieces(faces, mesh.cols, dim, wReal, g.flipNormal, g.isSimple)
         const isSideGrid = i === grids.findIndex((x) => x.direction === 'Y')
-        if (isSideGrid && hipOuter) {
-          // 多留半格：两山与戗脊之间不能露缝，多出来的压在脊下
-          pieces = clipPiecesByHip(pieces, hipOuter, 'outer', dim.tileLength * 0.5)
-        } else if (!isSideGrid && hipInner) {
-          pieces = clipPiecesByHip(pieces, hipInner, 'inner', 0)
+        const bound = isSideGrid ? hipOuter : hipInner
+        let kept = pieces
+        let cross: typeof pieces = []
+        if (bound) {
+          // 逐瓦裁剪（源码 `buildRooftile.py:978-994` 的 `addBisect` 口径）：
+          // 瓦身跨在界线上的那批摘出来切齐，其余按侧别留 / 丢。
+          // 旧实现只按瓦心判、整块留，瓦端露在戗脊外，形成阶梯锯齿。
+          const split = splitPiecesByHip(
+            pieces,
+            bound,
+            isSideGrid ? 'outer' : 'inner',
+            dim.tileLength * 0.5,
+          )
+          kept = split.keep
+          cross = split.cross
         }
-        const mats = tileMatrices(pieces, g.mirrorAxis, dim.tileScale)
+        const mats = tileMatrices(kept, g.mirrorAxis, dim.tileScale)
         for (const k of ['flat', 'circular', 'eave', 'drip'] as TileKind[]) {
           for (const m of mats[k]) push(TILE_NODE[k], m)
+        }
+        if (!cross.length || !cornerCurve) return
+        // 跨界瓦按镜像展开成世界矩阵，再按所在地求竖直切割平面（法向取该处戗脊切向）
+        for (const sign of mirrorSigns(g.mirrorAxis)) {
+          for (const pc of cross) {
+            const m = tileMatrix(pc, sign, dim.tileScale)
+            // 世界系水平两轴是 (x, z)（`up(x,y,z) = [x, z, y]`），高度在 y
+            const plane = hipCutPlane(cornerCurve, m.elements[12], m.elements[14])
+            if (!plane) continue
+            cut.push({ kind: pc.kind, matrix: m, plane, keepInside: !isSideGrid })
+          }
         }
       })
       /**
@@ -3675,7 +3721,7 @@ const TileLayer = memo(
       })) {
         push(pc.node, pc.matrix)
       }
-      return all
+      return { all, cut }
     }, [grids, ridge, b.DK, b.tile_scale])
 
     if (!batches) return null
@@ -3683,9 +3729,15 @@ const TileLayer = memo(
     // 剪边色：源码 `setGlazeStyle` 里脊件 / 跑兽 / 螭吻 / 滴水勾头吃 `tile_alt_color`，
     // 只有板瓦筒瓦吃 `tile_color`
     const alt = Math.min(Math.max(b.tile_alt_color | 0, 0), TILE_COLORS.length - 1)
+    // 卷棚罗锅脊 + 山尖补筒：都从脊件里筛出需真弯的垂脊，沿曲线重映射真模型顶点。
+    // 卷棚整段兽后弯到弧顶；山尖尖顶族只在中轴前一整件长处补一段弯到吻兽座。
+    const fronts = ridge.filter((r) => r.type === 'ridge_front') as ReturnType<typeof roundRidgeFronts>
+    const roundFronts = roundRidgeFronts(fronts)
+    const dim = getTileDim(b)
+    const capFronts = capRidgeFronts(fronts, dim.tileScale)
     return (
       <group>
-        {Object.entries(batches).map(([node, mats]) => (
+        {Object.entries(batches.all).map(([node, mats]) => (
           <AssetLoader
             key={node}
             node={node}
@@ -3693,6 +3745,13 @@ const TileLayer = memo(
             colorIndex={RIDGE_PIECE.test(node) ? alt : idx}
           />
         ))}
+        {batches.cut.length > 0 && <CutTiles tiles={batches.cut} colorIndex={idx} />}
+        {roundFronts.length > 0 && (
+          <BentRidge name="bent.round" fronts={roundFronts} dim={dim} colorIndex={alt} build={buildBentRidgeGeometry} />
+        )}
+        {capFronts.length > 0 && (
+          <BentRidge name="bent.cap" fronts={capFronts} dim={dim} colorIndex={alt} build={buildCapBentGeometry} />
+        )}
       </group>
     )
   },
@@ -3727,18 +3786,10 @@ function AssetLoader({
   colorIndex: number
 }) {
   const { scene } = useGLTF(TILE_ASSET_URL)
-  const asset = useMemo(() => tileAssetOf(scene, node), [scene, node])
-  const material = useMemo(() => {
-    if (!asset) return null
-    const glaze =
-      (asset.material.name?.startsWith('Glaze') ?? false) ||
-      (asset.material.name?.startsWith('RidgeBeast') ?? false)
-    if (colorIndex <= 0 || !glaze) return asset.material
-    const m = asset.material.clone() as Material & { color?: { set: (c: string) => void } }
-    m.color?.set(TILE_COLORS[colorIndex] ?? TILE_COLORS[0])
-    m.side = DoubleSide
-    return m
-  }, [asset, colorIndex])
+  // 端头瓦（圆瓦当 tile_eave / 滴水 tile_drip / 端头盘子 ridge_end）有两个部件：
+  // 槽 0 釉面 + 槽 1 的 tile_end 龙纹贴图。每个部件各建一批、共享同一批实例矩阵 ——
+  // 只取第一个部件就会丢掉龙纹（这正是瓦当/滴水没龙纹的根因）。
+  const parts = useMemo(() => tileAssetParts(scene, node), [scene, node])
   /**
    * 按手性拆批：负行列式的实例换成「镜像几何 + 正行列式矩阵」。
    *
@@ -3748,20 +3799,145 @@ function AssetLoader({
    * 把镜像烘进几何后所有实例都是正行列式，法线与绕向重新自洽。
    */
   const split = useMemo(() => splitByHandedness(matrices), [matrices])
-  const needMirror = split.mirrored.length > 0
-  const mirroredGeo = useMemo(
-    () => (asset && needMirror ? mirrorGeometryX(asset.geometry) : null),
-    [asset, needMirror],
+  // 每个部件的材质 / 镜像几何在顶层一次性算好（hooks 不能在循环里调用）
+  const rendered = useMemo(
+    () =>
+      parts.map((part) => {
+        // 只有 Glaze/RidgeBeast 吃瓦色；EndTile（龙纹）保持贴图本色，不随色号切
+        const glaze =
+          part.material.name?.startsWith('Glaze') ||
+          part.material.name?.startsWith('RidgeBeast')
+        let material: Material = part.material
+        if (colorIndex > 0 && glaze) {
+          const cloned = part.material.clone() as Material & { color?: { set: (c: string) => void } }
+          cloned.color?.set(TILE_COLORS[colorIndex] ?? TILE_COLORS[0])
+          cloned.side = DoubleSide
+          material = cloned
+        }
+        const mirroredGeo = split.mirrored.length ? mirrorGeometryX(part.geometry) : null
+        return { geometry: part.geometry, material, mirroredGeo }
+      }),
+    [parts, colorIndex, split.mirrored.length],
   )
-  if (!asset || !material) return null
+  if (!rendered.length) return null
   return (
     <>
-      {split.proper.length > 0 && (
-        <TileBatch geometry={asset.geometry} material={material} matrices={split.proper} />
-      )}
-      {mirroredGeo && split.mirrored.length > 0 && (
-        <TileBatch geometry={mirroredGeo} material={material} matrices={split.mirrored} />
-      )}
+      {rendered.map((r, pi) => (
+        <Fragment key={`${node}-${pi}`}>
+          {split.proper.length > 0 && (
+            <TileBatch geometry={r.geometry} material={r.material} matrices={split.proper} />
+          )}
+          {r.mirroredGeo && split.mirrored.length > 0 && (
+            <TileBatch geometry={r.mirroredGeo} material={r.material} matrices={split.mirrored} />
+          )}
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
+/**
+ * 翼角跨界瓦：逐瓦切齐后渲染。
+ *
+ * 源码 `buildRooftile.py:978-994` 在铺瓦时对跨过戗脊线的瓦逐个 `addBisect`（竖直面切齐、
+ * `use_fill` 补端面），瓦端因此平齐在戗脊线下、由脊筒盖住。这里照同一口径：
+ * 每片几何被切过的结果都不一样，不能进 `InstancedMesh`，所以把裁好的几何按
+ * 「资产部件 + 材质」合并成少数几个 mesh（否则每栋楼几百个 draw call）。
+ */
+function CutTiles({ tiles, colorIndex }: { tiles: CutTile[]; colorIndex: number }) {
+  const { scene } = useGLTF(TILE_ASSET_URL)
+  const rendered = useMemo(() => {
+    const buckets = new Map<string, { parts: BufferGeometry[]; material: Material }>()
+    for (const t of tiles) {
+      for (const part of tileAssetParts(scene, TILE_NODE[t.kind])) {
+        const g = clipGeometryByPlane(part.geometry, t.matrix, t.plane, t.keepInside)
+        if (!g) continue
+        const key = `${part.material.uuid}|${g.getAttribute('uv') ? 'uv' : 'nouv'}|${g.getAttribute('normal') ? 'n' : 'nn'}`
+        let bucket = buckets.get(key)
+        if (!bucket) {
+          bucket = { parts: [], material: part.material }
+          buckets.set(key, bucket)
+        }
+        bucket.parts.push(g)
+      }
+    }
+    const out: { geometry: BufferGeometry; material: Material }[] = []
+    for (const bucket of buckets.values()) {
+      const geometry =
+        bucket.parts.length === 1 ? bucket.parts[0] : mergeGeometries(bucket.parts, false)
+      if (!geometry) continue
+      const base = bucket.material
+      const glaze = base.name?.startsWith('Glaze') || base.name?.startsWith('RidgeBeast')
+      const material = base.clone() as Material & { color?: { set: (c: string) => void } }
+      if (glaze && colorIndex > 0) material.color?.set(TILE_COLORS[colorIndex] ?? TILE_COLORS[0])
+      // 切开处是薄壳的开放边，双面渲染免得从断面看穿
+      material.side = DoubleSide
+      out.push({ geometry, material })
+    }
+    return out
+  }, [tiles, scene, colorIndex])
+  if (!rendered.length) return null
+  return (
+    <>
+      {rendered.map((r, i) => (
+        <mesh
+          key={i}
+          name="tile.cut"
+          geometry={r.geometry}
+          material={r.material}
+          castShadow
+          receiveShadow
+        />
+      ))}
+    </>
+  )
+}
+
+/**
+ * 卷棚罗锅脊（兽后段）真弯渲染。
+ *
+ * 这段脊筒在源码里经 CURVE 修改器沿罗锅脊弯成弧、连续跨过弧顶；刚体实例会在
+ * 弧顶露出朝天的方口。这里把 `ridge_back` 真模型顶点沿曲线重映射成连续弯筒
+ * （见 bent-ridge.ts）。用普通 mesh 而非 InstancedMesh —— 变形后每片几何不同。
+ */
+function BentRidge({
+  fronts,
+  dim,
+  colorIndex,
+  build,
+  name,
+}: {
+  fronts: ReturnType<typeof roundRidgeFronts>
+  dim: ReturnType<typeof getTileDim>
+  colorIndex: number
+  build: typeof buildBentRidgeGeometry
+  name: string
+}) {
+  const { scene } = useGLTF(TILE_ASSET_URL)
+  const geos = useMemo(() => {
+    const asset = bentRidgeGeometryAsset(scene)
+    if (!asset) return []
+    return fronts
+      .map((it) => build(it, asset, dim))
+      .filter((g): g is BufferGeometry => g !== null)
+  }, [scene, fronts, dim, build])
+  const material = useMemo(() => {
+    const base = bentRidgeMaterial(scene)
+    if (!base) return null
+    const glaze =
+      base.name?.startsWith('Glaze') || base.name?.startsWith('RidgeBeast')
+    if (colorIndex <= 0 || !glaze) return base
+    const m = base.clone() as Material & { color?: { set: (c: string) => void } }
+    m.color?.set(TILE_COLORS[colorIndex] ?? TILE_COLORS[0])
+    m.side = DoubleSide
+    return m
+  }, [scene, colorIndex])
+  if (!material) return null
+  return (
+    <>
+      {geos.map((g, i) => (
+        <mesh key={i} name={`${name}.${i}`} geometry={g} material={material} />
+      ))}
     </>
   )
 }

@@ -95,8 +95,31 @@ for key, obj_name in ASSETS:
     mesh = dup.data
     # 以资产原点为 (0,0,0)：`__setTile` 的矩阵位移 = 瓦的定位点
     mesh.transform(Matrix.Translation(-origin))
-    # 材质合成一个槽（每个资产一套 Glaze.*，多槽只会让实例多 draw call）
-    if len(mesh.materials) > 1:
+    # 材质槽：
+    #   普通资产合并成一个 Glaze.* 槽（多槽只会让实例多 draw call）；
+    #   端头瓦（WADANG/瓦当 Eave-Tile、滴水 Drip-Tile、端头盘子 Ridge-End）例外 ——
+    #   它们的端头面用第 2 个材质槽 EndTile.*，那张 tile_end_color/normal 贴图
+    #   才是团龙 / 双龙浮雕纹样的来源（源码 texture.py 的 glazeList2 双材质）。
+    #   合并成单槽会把龙纹换成 Glaze 石材贴图，檐口就变素面。必须保留双槽。
+    KEEP_ENDTILE = {"tile_eave", "tile_drip", "ridge_end"}
+    if key in KEEP_ENDTILE:
+        # 只留黄/绿/灰/蓝/紫 5 套里第一套的两槽（Glaze.Yellow + EndTile.Yellow）；
+        # 运行时按 tile_color 克隆改色，等价于源码 __replaceSlot 切色号。
+        keep = [m for m in mesh.materials if m and ".Yellow" in m.name][:2]
+        if len(keep) == 2:
+            # 必须先记下面→是否端头的标记：materials.clear() 会把面索引重置成 0
+            old_mats = list(mesh.materials)
+            is_end = [
+                old_mats[p.material_index].name.startswith("EndTile")
+                if p.material_index < len(old_mats) else False
+                for p in mesh.polygons
+            ]
+            mesh.materials.clear()
+            for m in keep:
+                mesh.materials.append(m)
+            for p, end in zip(mesh.polygons, is_end):
+                p.material_index = 1 if end else 0
+    elif len(mesh.materials) > 1:
         keep = mesh.materials[0]
         mesh.materials.clear()
         mesh.materials.append(keep)

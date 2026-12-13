@@ -67,30 +67,53 @@ export const TILE_COLORS = ['#c8912f', '#2f6b4f', '#6d6c68', '#2b4b7a', '#5a3c6b
 export const TILE_ALT_COLORS = TILE_COLORS
 
 /**
- * 按 node 名从瓦作资产里取一件（几何 + 材质）。
+ * 一件瓦资产的几何+材质部件。
  *
- * 材质来自 blend（`Glaze.Yellow` + 琉璃釉面贴图），运行时**克隆**后再按
- * `tile_color` 改色 —— 与源码 `mat.setGlazeStyle` 同一个思路：
- * 形状和釉面细节都归资产，只有色相跟着用户选。
+ * 端头瓦（`tile_eave` 圆瓦当 / `tile_drip` 滴水 / `ridge_end` 端头盘子）是**双材质**：
+ *   · 槽 0 `Glaze.Yellow`  —— 琉璃釉面石材
+ *   · 槽 1 `EndTile.Yellow` —— tile_end_color/normal 的团龙 / 双龙浮雕贴图
+ * glTF 里一个 node 有两个 primitive，`GLTFLoader` 会生成一个含多个 Mesh 的 Group，
+ * 每个 Mesh 各带自己的 geometry + 单材质。必须**全部**取出，否则只拿到槽 0 的素面，
+ * 龙纹（槽 1）丢失 —— 这就是「瓦当/滴水没龙纹」的根因。
  */
-export function tileAssetOf(
+export interface TileAssetPart {
+  geometry: BufferGeometry
+  material: Material
+}
+
+/**
+ * 按 node 名从瓦作资产里取一件的所有部件（端头瓦两个，其余一个）。
+ * 顺序：槽 0 在前、槽 1（龙纹）在后，与 blend 材质槽一致。
+ *
+ * 运行时**克隆** Glaze 材质再按 `tile_color` 改色；EndTile 保持龙纹贴图本色
+ * （对应源码 `texture.py` 里 EndTile 单独槽，不随瓦色切）。
+ */
+export function tileAssetParts(
   scene: { getObjectByName: (n: string) => unknown },
   key: string,
-): { geometry: BufferGeometry; material: Material } | null {
+): TileAssetPart[] {
   const root = scene.getObjectByName(key) as
     | { traverse: (cb: (o: unknown) => void) => void }
     | null
-  if (!root) return null
-  let geo: BufferGeometry | null = null
-  let mat: Material | null = null
+  if (!root) return []
+  const parts: TileAssetPart[] = []
   root.traverse((o) => {
-    const m = o as { geometry?: BufferGeometry; material?: Material; isMesh?: boolean }
-    if (geo === null && m.isMesh && m.geometry) {
-      geo = m.geometry
-      mat = m.material ?? null
+    const m = o as { geometry?: BufferGeometry; material?: Material | Material[]; isMesh?: boolean }
+    if (!m.isMesh || !m.geometry) return
+    const mats = Array.isArray(m.material) ? m.material : [m.material]
+    for (const mat of mats) {
+      if (mat) parts.push({ geometry: m.geometry, material: mat })
     }
   })
-  return geo && mat ? { geometry: geo, material: mat } : null
+  return parts
+}
+
+/** 兼容旧调用：只取第一个部件（单材质资产等价；端头瓦请用 tileAssetParts） */
+export function tileAssetOf(
+  scene: { getObjectByName: (n: string) => unknown },
+  key: string,
+): TileAssetPart | null {
+  return tileAssetParts(scene, key)[0] ?? null
 }
 
 /** 镜像展开符号（`mirrorAxis` 每一位为 true 就多一份负向） */

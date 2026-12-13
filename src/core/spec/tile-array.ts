@@ -309,3 +309,49 @@ export function clipPiecesByHip(
     return side === 'inner' ? ax <= bx + tol : ax >= bx - tol
   })
 }
+
+/** 按戗脊界线拆分的结果：`cross` 是**瓦身被界线穿过**、需要逐瓦切齐的那一批 */
+export interface HipPieceSplit {
+  /** 完全落在保留侧，原样交给实例批次 */
+  keep: TilePiece[]
+  /** 跨在界线两侧，交给 `clipGeometryByPlane` 逐瓦切齐 */
+  cross: TilePiece[]
+}
+
+/**
+ * 逐瓦裁剪版的界线拆分（源码 `buildRooftile.py:978-994` 的 `bisect` 判定）。
+ * ---------------------------------------------------------------------------
+ * `clipPiecesByHip` 只看瓦片中心在哪一侧、整块留/丢，因此中心在内侧而瓦身越过
+ * 界线的瓦会整块留着，瓦端露在戗脊外形成阶梯锯齿（用户反馈的就是这个）。
+ * 这里改成三分类：完全内侧 / 完全外侧 / **跨界**；跨界那批单独交给平面裁切。
+ *
+ * `halfSpan` 取瓦片半对角线（世界尺寸），只需略大于真实半宽即可 —— 判多了无非
+ * 是把本来无需裁的瓦也裁一遍（结果为原样），不会错。
+ */
+export function splitPiecesByHip(
+  pieces: readonly TilePiece[],
+  bound: (absY: number) => number | null,
+  side: 'inner' | 'outer',
+  halfSpan: number,
+): HipPieceSplit {
+  const keep: TilePiece[] = []
+  const cross: TilePiece[] = []
+  for (const p of pieces) {
+    const bx = bound(Math.abs(p.position[1]))
+    if (bx === null) {
+      keep.push(p)
+      continue
+    }
+    const ax = Math.abs(p.position[0])
+    if (ax + halfSpan <= bx) {
+      if (side === 'inner') keep.push(p)
+      continue
+    }
+    if (ax - halfSpan >= bx) {
+      if (side === 'outer') keep.push(p)
+      continue
+    }
+    cross.push(p)
+  }
+  return { keep, cross }
+}

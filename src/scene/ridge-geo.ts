@@ -123,10 +123,20 @@ const norm = (a: V3): V3 => {
 }
 
 /** 弧长参数化的折线（曲线先按 NURBS order=4 拍成密集折线，与 Blender 同口径） */
-interface Path {
+export interface Path {
   pts: V3[]
   acc: number[]
   len: number
+}
+
+/**
+ * 卷棚罗锅脊判定：曲线末点落在进深中轴 `y≈0`（尖顶族末点越过中轴到 y<0），
+ * 且末段切向水平（`|t_y|>0.9`，即沿进深走、不是朝上爬）。
+ * 只有卷棚兽后段需要「沿曲线真弯」——末件直筒会在弧顶露出朝天的方口。
+ */
+export function isRoundRidge(path: Path): boolean {
+  const tail = at(path, path.len)
+  return Math.abs(tail.p[1]) < 1e-6 && Math.abs(tail.t[1]) > 0.9
 }
 
 /**
@@ -136,7 +146,7 @@ interface Path {
  * NURBS，控制点**不被曲线穿过**；`spline='poly'` 对应戗脊线 —— 它是两片瓦面
  * 求交得到的 POLY 曲线（`__buildCornerRidgeCurve2`），本身就是折线。
  */
-function makePath(points: readonly V3[], spline: 'nurbs' | 'poly' = 'nurbs'): Path | null {
+export function makePath(points: readonly V3[], spline: 'nurbs' | 'poly' = 'nurbs'): Path | null {
   if (points.length < 2) return null
   const src = points.map((p) => [...p] as Triple)
   const pts = (
@@ -153,7 +163,7 @@ function makePath(points: readonly V3[], spline: 'nurbs' | 'poly' = 'nurbs'): Pa
 }
 
 /** 弧长 s 处的点与切向 */
-function at(path: Path, s: number): { p: V3; t: V3 } {
+export function at(path: Path, s: number): { p: V3; t: V3 } {
   const S = Math.min(Math.max(s, 0), path.len)
   let j = 0
   while (j < path.acc.length - 2 && path.acc[j + 1] < S) j++
@@ -172,7 +182,7 @@ const WORLD_UP: V3 = [0, 0, 1]
  * CURVE 修改器对平面曲线的取向。`tilt`（源码 `curve_tilt`，悬山/硬山垂脊
  * 0.2793 rad）绕切向滚转，用来矫正八字拐弯造成的倾斜。
  */
-function frameAt(t: V3, tilt = 0): { ex: V3; ey: V3; ez: V3 } {
+export function frameAt(t: V3, tilt = 0): { ex: V3; ey: V3; ez: V3 } {
   const ex = norm(t)
   const ref: V3 = Math.abs(ex[2]) > 0.98 ? [0, 1, 0] : WORLD_UP
   let ez = norm(sub(ref, mul(ex, dot(ref, ex))))
@@ -251,11 +261,23 @@ function arrayAlong(
     mirror?: Bool3
     /** 起铺点沿弧长再让出的量（源码 `location.x += offset`） */
     endTrim?: number
+    /**
+     * 到中轴即停（悬山 / 硬山 / 歇山的山尖）。
+     *
+     * 垂脊曲线末点越过 y=0（`FRONT_END_DK`，尖顶族 12.5·DK），镜像前那几件
+     * 的中心已在 y<0；镜像后它们与原件另一半在 y=0 附近**各叠两件**，侧看就是
+     * 吻兽座下两条斜脊互相穿插的菱形网格。源码用 `addModifierMirror` 的
+     * `use_bisect` 沿 y=0 平面切开避免重叠；web 端是整件实例化、做不了布尔，
+     * 改为不铺越轴件 —— 两坡各止于 y=0 平口对接，由固定在 y=0 的吻兽座盖缝。
+     */
+    stopAtCenter?: boolean
+    /** 截止弧长（含）：山尖补弯筒时直筒只铺到这里，默认铺到 path.len */
+    stopArc?: number
   },
 ): void {
   const { start, pieceLen, scale } = opts
   if (pieceLen <= 1e-6) return
-  const end = path.len - (opts.endTrim ?? 0)
+  const end = Math.min(path.len - (opts.endTrim ?? 0), opts.stopArc ?? Infinity)
   const remain = end - start
   if (remain <= 1e-6) return
   const n =
@@ -264,12 +286,47 @@ function arrayAlong(
       : Math.max(1, Math.min(MAX_COUNT, Math.round(remain / pieceLen)))
   // 固定件数时保持源码步距（1.001 的间隙照抄）；铺满时均分
   const step = opts.count && opts.count > 0 ? pieceLen : remain / n
+  // 中轴侧：起点在 y>0（前坡）时越轴件是 y<0，反之亦然
+  const centerSide = Math.sign(path.pts[0][1])
   for (let i = 0; i < n; i++) {
     const s = start + i * step
-    if (s > path.len + 1e-6) break
+    if (s > end + 1e-6) break
     const { p, t } = at(path, s)
+    if (opts.stopAtCenter && centerSide !== 0 && p[1] * centerSide < 0) break
     pushMirrored(out, node, p, frameAt(t, opts.tilt), scale, opts.mirror)
   }
+}
+
+/**
+ * 山尖（正脊端 / 硬山悬山歇山的吻兽座下）弯筒补段的弧长范围。
+ *
+ * 垂脊曲线末点越过中轴到 y<0，直筒整件实例化无法在中轴切齐：越轴件镜像后
+ * 两坡各叠两件成菱形交叉。源码用 `use_bisect` 沿 y=0 切开，web 端改为：
+ * 直筒铺到中轴前 `stopArc` 停，末段换成沿曲线真弯的补筒（bent-ridge.ts），
+ * 补筒末端精确落在中轴 y=0，两半平口对接由吻兽座盖住。
+ *
+ * - 只对越中轴的尖顶族返回（卷棚末点 y=0 是弧顶，整段交给 BentRidge，不补）；
+ * - `start` = 最后一件直筒的末端（覆盖到它，不留缝）；`end` = 中轴弧长。
+ */
+export function capArcRange(it: RidgeFront, scale: number): { start: number; end: number } | null {
+  if (!it.hasRidgeAfter || it.isSkip) return null
+  const path = makePath(it.curvePoints)
+  if (!path || isRoundRidge(path)) return null
+  const side = Math.sign(path.pts[0][1])
+  if (side === 0 || path.pts[path.pts.length - 1][1] * side >= 0) return null
+  let lo = 0, hi = path.len
+  for (let k = 0; k < 60; k++) {
+    const m = (lo + hi) / 2
+    if (at(path, m).p[1] * side > 0) lo = m
+    else hi = m
+  }
+  const centerArc = (lo + hi) / 2
+  // 整段兽后脊筒沿曲线真弯铺到中轴（像卷棚那样一气铺成），末端在 y=0 平面切齐
+  // （等价源码 use_bisect），两半平口对接由吻兽座盖缝。
+  // 不再拆成「直筒阵列 + 短补筒」——那样直筒末端会在吻兽座外露出朝天的方口。
+  const start = it.ridgeAfterOffsetX
+  if (centerArc - start <= 1e-6) return null
+  return { start, end: centerArc }
 }
 
 /** 沿直线（方向 `dir`）铺一段脊筒 —— 正脊 / 博脊 / 围脊用 */function arrayLine(
@@ -459,13 +516,20 @@ function buildFront(
     buildPaoshou(out, path, it, s, dim.ridgeFrontHeight, tilt)
   }
 
-  if (it.hasRidgeAfter) {
+  // 卷棚兽后段（罗锅脊）改由 BentRidge 沿曲线真弯渲染：直筒实例会在弧顶
+  // 露出朝天的方口、左右断开（见 docs/63）。其余屋顶照旧走刚体阵列。
+  if (it.hasRidgeAfter && !isRoundRidge(path)) {
+    // 尖顶族山尖：直筒在中轴前一整件长处停，末段交给真弯补筒接进吻兽座，
+    // 避免越轴件镜像后两坡在中轴叠成菱形交叉。无中轴交点者照旧铺满。
+    const cap = capArcRange(it, s)
     arrayAlong(out, path, RIDGE_NODE.back, {
       start: it.ridgeAfterOffsetX,
       pieceLen: it.ridgeBackLength * 1.001,
       scale: s,
       tilt,
       mirror: it.mirrorAxis,
+      stopAtCenter: true,
+      stopArc: cap?.start,
     })
   }
 
@@ -655,6 +719,14 @@ export function cornerCurveFrom(
   for (const row of rows) {
     // 行内从内（x 小）往外扫。两片瓦面的上下关系随行而变（檐口行外高内低、
     // 脊行内高外低），所以不假设翻转方向：先找变号点，找不到就取 |差| 最小处。
+    //
+    // 有效性门槛（歇山戗脊，见 docs/63 §12）：
+    //   真交点 = 两片瓦面在该行「变号」（一高一低）。找不到变号时有两种情况：
+    //     · 整行差值为负（前坡略低于两山，交于网格边界）——檐口行，有效，保留；
+    //     · 整行差值为正（前坡整行高于两山）——根本没有交点，戗脊到此为止。
+    //   歇山两山网格只到山花下沿，靠脊行前坡整行高于两山，旧实现取「最小差点」
+    //   硬凑，造出后 10 个 |x| 塌到 0 的假点。判据用符号而非阈值：全库扫描下
+    //   庑殿/盝顶/攒尖无「整行为正」的行，歇山首次出现即山花下沿、之后不复现。
     let prevD: number | null = null
     let prevI = -1
     let hitA = -1
@@ -681,6 +753,8 @@ export function cornerCurveFrom(
       prevD = d
       prevI = i
     }
+    // 无变号且整行前坡高于两山（bestD>0）：没有真交点，戗脊到此为止（歇山止于山花下沿）。
+    if (hitA < 0 && bestD > 0) break
     let a: V3 | null = null
     let b: V3 | null = null
     if (hitA >= 0) {
