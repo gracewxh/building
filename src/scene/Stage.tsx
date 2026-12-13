@@ -10,7 +10,7 @@
  * 檩 / 椽 / 飞椽 已走 Blender 资产（彩绘贴图，docs/41）；额枋 / 小额枋走程序化六棱柱 +
  * Blender 导出的 8 档彩画贴图（docs/55）；梁架仍程序化；瓦作尚未覆盖。
  */
-import { memo, Profiler, Suspense, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { memo, Profiler, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Grid, Line, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
@@ -88,10 +88,25 @@ import {
   roofOrigin,
   getWangbanData,
   type WangbanItem,
+  getGridData,
+  getTileDim,
+  type TileGridItem,
+  buildTileMesh,
+  buildTileFaces,
+  buildTilePieces,
+  clipPiecesByHip,
+  tileWidthReal,
+  type TileKind,
+  getRidgeData,
+  hipBoundary,
+  ROOF_STYLE,
+  type RidgeItem,
   type BData,
 } from '../core/spec'
 import { up, diagMirrorPoint, diagSpec, type Triple3 } from './geom'
 import { WB_COLOR, wbGeometries } from './wangban-geo'
+import { TILE_ASSET_URL, TILE_NODE, TILE_COLORS, tileMatrices, tileAssetOf } from './tile-geo'
+import { buildRidgePieces, cornerCurveFrom } from './ridge-geo'
 
 /** Blender Z-up → three Y-up */
 /**
@@ -244,6 +259,12 @@ function BuildingInstanceView({
                 {showRafter && <RafterSkeleton b={inst.b} />}
                 {/* 望板：椽望层的板，压住椽子当瓦面基层（docs/62）。`use_wangban` 是它的开关 */}
                 {showRafter && inst.b.use_wangban && <WangbanLayer b={inst.b} />}
+                {/* 瓦作：瓦面 + 屋脊（`is_showTiles` 开关，docs/63） */}
+                {showRafter && inst.b.is_showTiles && (
+                  <Suspense fallback={null}>
+                    <TileLayer b={inst.b} />
+                  </Suspense>
+                )}
                 {showBeam && <UpperFrame b={inst.b} />}
                 {showBeam && <Beams b={inst.b} />}
               </>
@@ -869,6 +890,8 @@ const SOLID_URLS: Record<string, string> = {
   guayanban: '/models/solid/guayanban.glb',
 }
 for (const u of new Set(Object.values(SOLID_URLS))) useGLTF.preload(u)
+// 瓦作资产（一个 glb，13 件）—— 首帧就要用，和檩椽一起预取
+useGLTF.preload(TILE_ASSET_URL)
 
 /**
  * 长轴横幅彩画贴图的 UV 平铺（docs/42）。
@@ -3475,6 +3498,243 @@ const WangbanLayer = memo(
   (a, b) => bEqual(a.b, b.b, WB_DEPS),
 )
 
+const TILE_DEPS = mergeDeps(
+  SPEC_DEPS.getPurlinPos,
+  SPEC_DEPS.getRafterData,
+  SPEC_DEPS.getGridData,
+  SPEC_DEPS.getRidgeData,
+)
+
+/** 一类瓦的实例批（`InstancedMesh`：同几何 + 每实例一个矩阵） */
+function TileBatch({
+  geometry,
+  material,
+  matrices,
+}: {
+  geometry: BufferGeometry
+  material: Material
+  matrices: Matrix4[]
+}) {
+  const ref = useRef<InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const m = ref.current
+    if (!m) return
+    for (let i = 0; i < matrices.length; i++) m.setMatrixAt(i, matrices[i])
+    m.instanceMatrix.needsUpdate = true
+    m.computeBoundingSphere()
+  }, [matrices])
+  if (!matrices.length) return null
+  return (
+    <instancedMesh
+      ref={ref}
+      name="tile.batch"
+      args={[geometry, material, matrices.length]}
+      castShadow
+      receiveShadow
+      // 实例跨度覆盖整片屋面，包围球由矩阵算（负行列式的镜像也要算进去）
+      frustumCulled={false}
+    />
+  )
+}
+
+/**
+ * 瓦作层：瓦面（板瓦 / 筒瓦 / 瓦当 / 滴水）+ 屋脊（正脊 / 垂脊 / 排山 / 戗脊 / 博脊 / 围脊）。
+ *
+ * 数据链与 Blender 一致：`getGridData` → 三条曲线 → 网格 → 逐面铺瓦；
+ * `getRidgeData` → 脊件曲线 / 长度 → 沿曲线阵列脊件。
+ * 网格本身不渲染（源码 `__drawTileGrid` 末尾 `hideObj(tileGrid)`），
+ * 它只是瓦的定位骨架；画面里看到的是资产实例。
+ *
+ * `is_showTiles` 是这层的开关（源码 `buildRoof.py:4163` 里它还会强制拉起椽望，
+ * 见 `BuildingInstanceView` 的 `showRafter`）。
+ */
+const TileLayer = memo(
+  function TileLayer({ b }: { b: BData }) {
+    const pts = useFieldMemo(b, getPurlinPos, SPEC_DEPS.getPurlinPos)
+    const raft = useFieldMemo(b, (bb) => getRafterData(bb, pts), SPEC_DEPS.getRafterData, [pts])
+    /** 有挑檐桁时檩位剖面去掉第 1 点（源码 `tile`/`ridge` 两条链同一口径） */
+    const rafterPosOf = (bb: BData) => (resolveDougong(bb).extend > 1e-9 ? pts.slice(1) : pts)
+    const grids = useFieldMemo(
+      b,
+      (bb) => getGridData(bb, raft, rafterPosOf(bb), getTileDim(bb)),
+      SPEC_DEPS.getGridData,
+      [pts, raft],
+    )
+    const ridge = useFieldMemo(
+      b,
+      (bb) => getRidgeData(bb, rafterPosOf(bb), pts, raft, getTileDim(bb)),
+      SPEC_DEPS.getRidgeData,
+      [pts, raft],
+    )
+
+    const batches = useMemo(() => {
+      if (!grids.length) return null
+      const dim = getTileDim(b)
+      const meshes = grids.map((g) => buildTileMesh(g))
+      // `bData.tile_width_real` 源码只在 X 向写一次，两山复用同一个值
+      const xi = grids.findIndex((g) => g.direction === 'X')
+      const wReal = tileWidthReal(meshes[xi >= 0 ? xi : 0])
+      /**
+       * 正脊脊筒的长度按「一个瓦垄宽」定。
+       *
+       * 翼角族（庑殿/歇山/腰檐）的瓦面网格依赖 `bData.roof_qiao_point`，而这个值
+       * 只在预设/黄金样本里带着（web 端还没有算它的 spec 函数）。缺它时网格会退化
+       * 成一列（`wReal` ≈ 0.1 m），照这个宽铺脊筒会铺成 50 多节 10 cm 的小段 ——
+       * 此时回退到 `bData.tile_width_real`。
+       */
+      const narrow = wReal < dim.tileLength * 0.6
+      const ridgeWidth = narrow && b.tile_width_real > 1e-6 ? b.tile_width_real : wReal
+      const all: Record<string, Matrix4[]> = {}
+      const push = (node: string, m: Matrix4) => {
+        ;(all[node] ??= []).push(m)
+      }
+      // 戗脊线：前后坡瓦面与两山瓦面求交（源码 `__buildCornerRidgeCurve2`）。
+      // 歇山的两山瓦面只是一小片撇山，求交会退化到垂脊线上（实测所有行同 x），
+      // 比不画更糟，故歇山暂不出戗脊 —— 见 docs/63 的未闭合项。
+      let cornerCurve: [number, number, number][] | undefined
+      const cornerItem = ridge.find((r) => r.type === 'ridge_corner')
+      if (cornerItem && !cornerItem.isXieshan) {
+        const yi = grids.findIndex((g) => g.direction === 'Y')
+        if (yi >= 0) {
+          cornerCurve = cornerCurveFrom(
+            meshes[xi >= 0 ? xi : 0],
+            meshes[yi],
+            b.DK,
+            dim.tileHeight,
+          )
+        }
+      }
+      /**
+       * 翼角处两片瓦面互裁（源码 `__mergeTileObj` 的 DIFFERENCE / INTERSECT）。
+       *
+       * 两片瓦面各自都是完整矩形，不裁的话翼角会多出一大片「凭空伸出去的瓦」。
+       * 界线取戗脊本身：
+       *   · 庑殿 —— 求交曲线（就是脊线）；
+       *   · 歇山 —— 收山面（博脊所在 x）竖直到博脊端，再斜到檐角；
+       *   前 / 后坡裁 `|x| ≤ 界线`，两山裁 `|x| ≥ 界线`。
+       */
+      let hipInner: ((absY: number) => number | null) | null = null
+      let hipOuter: ((absY: number) => number | null) | null = null
+      const eaveRow = meshes[xi >= 0 ? xi : 0]?.verts[0] ?? []
+      let ax = 0
+      let ay = 0
+      for (const p of eaveRow) {
+        ax = Math.max(ax, Math.abs(p[0]))
+        ay = Math.max(ay, Math.abs(p[1]))
+      }
+      if (cornerCurve && cornerCurve.length >= 2) {
+        const bnd = hipBoundary(cornerCurve)
+        hipInner = bnd
+        hipOuter = bnd
+      } else if (cornerItem?.isXieshan) {
+        const bs = ridge.find((r) => r.type === 'ridge_side')
+        const pts = bs && bs.type === 'ridge_side' ? bs.curvePoints : []
+        if (pts.length) {
+          const xg = Math.min(...pts.map((p) => Math.abs(p[0])))
+          const yg = Math.max(...pts.map((p) => Math.abs(p[1])))
+          hipInner = hipBoundary([
+            [xg, 0, 0],
+            [xg, yg, 0],
+            [ax, ay, 0],
+          ])
+          hipOuter = () => xg
+        }
+      }
+      grids.forEach((g, i) => {
+        const mesh = meshes[i]
+        const faces = buildTileFaces(mesh, g.flipNormal)
+        let pieces = buildTilePieces(faces, mesh.cols, dim, wReal, g.flipNormal, g.isSimple)
+        const isSideGrid = i === grids.findIndex((x) => x.direction === 'Y')
+        if (isSideGrid && hipOuter) {
+          // 多留半格：两山与戗脊之间不能露缝，多出来的压在脊下
+          pieces = clipPiecesByHip(pieces, hipOuter, 'outer', dim.tileLength * 0.5)
+        } else if (!isSideGrid && hipInner) {
+          pieces = clipPiecesByHip(pieces, hipInner, 'inner', 0)
+        }
+        const mats = tileMatrices(pieces, g.mirrorAxis, dim.tileScale)
+        for (const k of ['flat', 'circular', 'eave', 'drip'] as TileKind[]) {
+          for (const m of mats[k]) push(TILE_NODE[k], m)
+        }
+      })
+      /**
+       * 前后檐垂脊上是否摆跑兽：源码 `paoshou_count > 0` 且屋顶不是歇山系
+       * （歇山的垂脊止于山花下沿，兽前段属于戗脊，见 `__buildFrontRidge:1633`）。
+       */
+      const paoshouFront =
+        b.roof_style !== ROOF_STYLE.XIESHAN && b.roof_style !== ROOF_STYLE.XIESHAN_JUANPENG
+      for (const pc of buildRidgePieces(ridge as RidgeItem[], dim, ridgeWidth, cornerCurve, {
+        paoshouFront,
+      })) {
+        push(pc.node, pc.matrix)
+      }
+      return all
+    }, [grids, ridge, b.DK, b.tile_scale])
+
+    if (!batches) return null
+    const idx = Math.min(Math.max(b.tile_color | 0, 0), TILE_COLORS.length - 1)
+    // 剪边色：源码 `setGlazeStyle` 里脊件 / 跑兽 / 螭吻 / 滴水勾头吃 `tile_alt_color`，
+    // 只有板瓦筒瓦吃 `tile_color`
+    const alt = Math.min(Math.max(b.tile_alt_color | 0, 0), TILE_COLORS.length - 1)
+    return (
+      <group>
+        {Object.entries(batches).map(([node, mats]) => (
+          <AssetLoader
+            key={node}
+            node={node}
+            matrices={mats}
+            colorIndex={RIDGE_PIECE.test(node) ? alt : idx}
+          />
+        ))}
+      </group>
+    )
+  },
+  (a, b) => bEqual(a.b, b.b, [...TILE_DEPS, 'tile_color', 'tile_alt_color']),
+)
+
+/**
+ * 「脊件」节点名：正脊 / 垂脊 / 戗脊 / 博脊 / 围脊 / 排山 + 跑兽。
+ *
+ * 只是用来分流**颜色**（源码 `setGlazeStyle` 给脊件用 `tile_alt_color`、
+ * 给瓦面用 `tile_color`），不影响几何与材质来源。
+ */
+const RIDGE_PIECE = /^(ridge_|paoshou_)/
+
+/**
+ * 单个资产批：等 glb 就绪后才挂 InstancedMesh。
+ *
+ * 材质是资产里那份 `Glaze.*` 的**克隆**，只改 color —— 形状（筒瓦的圆弧、
+ * 瓦当的纹样、螭吻的鳞甲）与釉面贴图全部来自 `acaAssets.blend`。
+ * `tile_color = 0`（黄琉璃）时连颜色都不动，直接用资产原色。
+ *
+ * 螭吻 / 套兽在 blend 里用的是各自的材质（`Chiwen.*` / `CornerDrainBeast.*`），
+ * 不跟着瓦色走，否则会丢掉那几张贴图。
+ */
+function AssetLoader({
+  node,
+  matrices,
+  colorIndex,
+}: {
+  node: string
+  matrices: Matrix4[]
+  colorIndex: number
+}) {
+  const { scene } = useGLTF(TILE_ASSET_URL)
+  const asset = useMemo(() => tileAssetOf(scene, node), [scene, node])
+  const material = useMemo(() => {
+    if (!asset) return null
+    const glaze =
+      (asset.material.name?.startsWith('Glaze') ?? false) ||
+      (asset.material.name?.startsWith('RidgeBeast') ?? false)
+    if (colorIndex <= 0 || !glaze) return asset.material
+    const m = asset.material.clone() as Material & { color?: { set: (c: string) => void } }
+    m.color?.set(TILE_COLORS[colorIndex] ?? TILE_COLORS[0])
+    m.side = DoubleSide
+    return m
+  }, [asset, colorIndex])
+  if (!asset || !material || !matrices.length) return null
+  return <TileBatch geometry={asset.geometry} material={material} matrices={matrices} />
+}
+
 /**
  * 白模 / 素模（性能模式，docs/58）。
  *
@@ -3833,6 +4093,10 @@ export function Stage({
     <Canvas
       shadows
       camera={{ position: view.camera, fov: 34 }}
+      /* 诊断出口：控制台/无头脚本可以遍历 `window.__scene` 核对象数与材质 */
+      onCreated={({ scene }) => {
+        ;(window as unknown as { __scene: unknown }).__scene = scene
+      }}
       dpr={[1, 2]}
       onPointerMissed={() => onMissPick?.()}
     >

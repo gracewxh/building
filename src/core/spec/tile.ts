@@ -405,7 +405,17 @@ export function getGridData(
   const twoSides = b.roof_style === 1 || b.roof_style === 2 || b.roof_style === 5
   /** 有无翼角（檐角起翘） */
   const hasCorner = twoSides
-  const qp = (b.roof_qiao_point ?? [0, 0, 0]) as unknown as number[]
+  /**
+   * 翼角起翘点。
+   *
+   * 源码是 `buildRoof.py:296` 把**仔角梁**的 `qiao_point` 抄进 `bData.roof_qiao_point`，
+   * 再给瓦面算列数 / 侧边线。预设与黄金样本里这个字段是硬编码的，单体建筑则是
+   * 现场算的 —— 所以这里回退去 `getRafterData` 的 `jiaoliang_child` 里取同一个点
+   * （`rafter.ts` 已按 `getCornerRafterData` 的解析式算出，82/82 对得上）。
+   * 不回退的话，庑殿 / 歇山单体的瓦面会退化成 1 列（见 docs/63 §13）。
+   */
+  const qiaoFromRafter = rafterData.find((r) => r.type === 'jiaoliang_child')?.qiao_point
+  const qp = (b.roof_qiao_point ?? (qiaoFromRafter as unknown as number[]) ?? [0, 0, 0]) as number[]
   const tw = b.tile_width
 
   // 大连檐正身段长度（檐口线第 2 个控制点的位置）

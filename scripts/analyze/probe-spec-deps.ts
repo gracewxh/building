@@ -26,6 +26,9 @@ import {
   getJinfangData,
   getQuetiData,
   getWangbanData,
+  getGridData,
+  getRidgeData,
+  getTileDim,
   roofOrigin,
   resolveDougong,
   purlinStepCount,
@@ -92,6 +95,18 @@ const targets: [string, (b: BData) => unknown][] = [
     const pts = getPurlinPos(b)
     const base = getRafterData(b, pts)
     return getCornerRafterData(b, pts, base)
+  }],
+  ['getGridData', (b) => {
+    const pts = getPurlinPos(b)
+    const base = getRafterData(b, pts)
+    const rafterPos = resolveDougong(b).extend > 1e-9 ? pts.slice(1) : pts
+    return getGridData(b, base, rafterPos, getTileDim(b))
+  }],
+  ['getRidgeData', (b) => {
+    const pts = getPurlinPos(b)
+    const base = getRafterData(b, pts)
+    const rafterPos = resolveDougong(b).extend > 1e-9 ? pts.slice(1) : pts
+    return getRidgeData(b, rafterPos, pts, base, getTileDim(b))
   }],
 ]
 
