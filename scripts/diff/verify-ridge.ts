@@ -19,6 +19,19 @@ import { getTileDim } from '../../src/core/spec/tile'
 const DIR = process.env.GOLDEN ?? 'D:/tmp/golden-tile-full/samples'
 const only = process.argv[2]
 
+/** 大数组入参会被折叠成 `{"__ref__":"o9126"}`，指向另一次调用的 `ret` */
+function refTable(sample: any): Map<string, unknown> {
+  const m = new Map<string, unknown>()
+  for (const c of Object.values(sample.calls ?? {}) as any[]) {
+    for (const r of c.records ?? []) if (r.ret_ref) m.set(r.ret_ref, r.ret)
+  }
+  return m
+}
+const deref = (v: any, m: Map<string, unknown>, depth = 0): any =>
+  v && typeof v === 'object' && '__ref__' in v && m.has(v.__ref__) && depth < 3
+    ? deref(m.get(v.__ref__), m, depth + 1)
+    : v
+
 const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 /** 每类脊件的字段统计：字段名 → 命中/总数/最大绝对误差 */
@@ -83,12 +96,13 @@ for (const f of readdirSync(DIR).sort()) {
   const call = s.calls?.['dataRidge.getRidgeData']
   if (!call) continue
   const tpl = f.replace('.json', '')
+  const byRef = refTable(s)
   for (const [ri, rec] of call.records.entries()) {
     const b = normalizeBData(rec.bdata ?? s.bdata)
     // args: [bData, rafterPos, purlinPos, rafterData, tileDim]
-    const rafterPos = (rec.args[1] as number[][]).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
-    const purlinPos = (rec.args[2] as number[][]).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
-    const rafterData = rec.args[3] as any[]
+    const rafterPos = (deref(rec.args[1], byRef) as number[][]).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
+    const purlinPos = (deref(rec.args[2], byRef) as number[][]).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
+    const rafterData = deref(rec.args[3], byRef) as any[]
     const dimArg = rec.args[4] as Record<string, number> | undefined
     const tileDim = { ...getTileDim(b), ...(dimArg ? normalizeDim(dimArg) : {}) } as any
     const mine = getRidgeData(b, rafterPos, purlinPos, rafterData, tileDim)

@@ -13,6 +13,22 @@ import { getGridData, getTileDim, type TileGridItem } from '../../src/core/spec/
 const DIR = process.env.GOLDEN ?? 'docs/data/golden-tile/samples'
 const only = process.argv[2]
 
+/**
+ * 记录里的入参/返回可能被折叠成 `{"__ref__":"o9126"}`（大数组只存一份，
+ * 在别的调用的 `ret_ref` 上）。不展开就会拿到对象而不是点列。
+ */
+function refTable(sample: any): Map<string, unknown> {
+  const m = new Map<string, unknown>()
+  for (const c of Object.values(sample.calls ?? {}) as any[]) {
+    for (const r of c.records ?? []) if (r.ret_ref) m.set(r.ret_ref, r.ret)
+  }
+  return m
+}
+const deref = (v: any, m: Map<string, unknown>, depth = 0): any =>
+  v && typeof v === 'object' && '__ref__' in v && m.has(v.__ref__) && depth < 3
+    ? deref(m.get(v.__ref__), m, depth + 1)
+    : v
+
 const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 interface Stat {
@@ -73,12 +89,14 @@ for (const f of readdirSync(DIR).sort()) {
   const call = s.calls?.['dataTile.getGridData']
   if (!call) continue
   const tpl = f.replace('.json', '')
+  // 大记录里入参可能被折叠成 `{"__ref__":"o9126"}`，指向任意一次调用的 `ret`
+  const byRef = refTable(s)
   for (const [ri, rec] of call.records.entries()) {
     const b = normalizeBData(rec.bdata ?? s.bdata)
     const dim = rec.args[3] as Record<string, number>
     const tileDim = { ...getTileDim(b), ...normalizeDim(dim) }
-    const rafter = rec.args[1] as any[]
-    const prof = (rec.args[2] as number[][]).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
+    const rafter = deref(rec.args[1], byRef) as any[]
+    const prof = (deref(rec.args[2], byRef) as number[][]).map((a) => ({ x: a[0], y: a[1], z: a[2] }))
     const mine = getGridData(b, rafter, prof, tileDim)
     const gold = rec.ret as any[]
     tplAll++

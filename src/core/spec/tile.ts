@@ -406,11 +406,16 @@ export function getGridData(
   /**
    * 有无两山坡面（Y 向网格）
    *
-   * ⚠ 实测 gold 对 `rs=8`（歇山卷棚，三卷勾连搭）也会出 Y 向网格，
-   * 但它的 Y 向剖面走「收山 + 圆脊」，本实现尚未复刻，先维持只出 X 一张网
-   * （宁可少一张网，也不要交一张曲线错到 2.7 m 的网）。见 docs/63 §7。
+   * 庑殿(1)/歇山(2)/盝顶(5)/歇山卷棚(8) 都出第二张网 —— 8 是歇山族，
+   * 两山同样有撒头瓦面（此前漏掉，用户实测「歇山卷棚顶侧面没有瓦面」）。
+   *
+   * ⚠ 与 gold 的已知差异（仅 rs=8）：gold 的 Y 向剖面在收山点之后还有一段
+   * **z 恒定的水平尾巴**（一直平推到 x≈2.77，全部藏在山花板背后、被两片瓦面
+   * 互裁剪掉），本实现按 rs=2 的口径在收山点截断。两者可见部分一致，
+   * 差异只在「行数」（gold 把隐藏段也算进弧长）。见 docs/63 §7、docs/69。
    */
-  const twoSides = b.roof_style === 1 || b.roof_style === 2 || b.roof_style === 5
+  const twoSides =
+    b.roof_style === 1 || b.roof_style === 2 || b.roof_style === 5 || b.roof_style === 8
   /** 有无翼角（檐角起翘） */
   const hasCorner = twoSides
   /**
@@ -452,7 +457,9 @@ export function getGridData(
       dk,
       tip,
       prof.length === rafterPos.length,
-      isJuanpeng(b.roof_style),
+      // 圆脊翻脊只发生在**剖面方向**（卷棚的罗锅脊沿面阔），两山那张网的
+      // 末点不能也翻一遍 —— 卷棚歇山(8) 的 Y 向网格要的是平截的撒头。
+      isJuanpeng(b.roof_style) && d === 'X',
     )
 
     // 侧边横向坐标：无翼角 = 檩端外一档（悬山出梢 / 硬山山墙外皮）；
