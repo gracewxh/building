@@ -101,6 +101,8 @@ export interface TileDim {
   ridgeFrontLength: number
   ridgeFrontHeight: number
   ridgeBackLength: number
+  /** 围脊脊筒高（`ridgeBack_source.dimensions.z × tileScale`，盝顶盖板要用） */
+  ridgeBackHeight: number
   ridgeEndLength: number
   ridgeEndHeight: number
   chiwenLength: number
@@ -169,6 +171,7 @@ export function getTileDim(b: BData): TileDim {
     ridgeFrontLength: ASSET.ridgeFront.x * s,
     ridgeFrontHeight: ASSET.ridgeFront.z * s,
     ridgeBackLength: ASSET.ridgeBack.x * s,
+    ridgeBackHeight: ASSET.ridgeBack.z * s,
     ridgeEndLength: ASSET.ridgeEnd.x * s,
     ridgeEndHeight: ASSET.ridgeEnd.z * s,
     chiwenLength: ASSET.chiwen.x * s,

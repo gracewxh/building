@@ -37,7 +37,7 @@
  * 脊件的「坐点」就是曲线的点本身（源码把曲线沿法向外推 6.5·DK，`ridge.ts`
  * 已经算进 `curvePoints`），而资产的原点就在脊件底面上，所以直接放在曲线上。
  */
-import { Matrix4, Vector3 } from 'three'
+import { Matrix4, Quaternion, Vector3 } from 'three'
 import { sampleCurve } from '../core/spec/curve'
 import { meshSurface } from '../core/spec/surface'
 import type {
@@ -93,9 +93,17 @@ export const PAOSHOU_NODE = [
 
 export type RidgeNode = (typeof RIDGE_NODE)[keyof typeof RIDGE_NODE] | (typeof PAOSHOU_NODE)[number]
 
+/**
+ * 程序化板件（无资产）：单位立方体 + 世界矩阵，矩阵基向量长度即尺寸。
+ *
+ * 目前只有盝顶盖板（源码 `__addLudingBorad` 用 `utils.addCube` 造的素板，
+ * 进资产库反而要烘一份 4 块拼的几何，不如直接用盒子）。
+ */
+export const BOARD_NODE = 'board.box' as const
+
 /** 一件脊件：资产名 + 世界矩阵 */
 export interface RidgePiece {
-  node: RidgeNode
+  node: RidgeNode | typeof BOARD_NODE
   matrix: Matrix4
 }
 
@@ -693,6 +701,67 @@ function buildSurround(
     scale: s,
     mirror: [false, true, false],
   })
+
+  // 盖板：沿 X 一整块 + 沿 Y 一整块（四角重叠），高与围脊筒顶齐
+  const bd = it.ludingBoard
+  pushBoard(out, [0, cy, bd.z], 2 * cx, bd.thickness, bd.height, 0)
+  pushBoard(out, [cx, 0, bd.z], 2 * cy, bd.thickness, bd.height, Math.PI / 2)
+
+  // 合角吻（源码 `hejiaowen_source` → 资产 `CornerChiwen`）：
+  //   · 初始那件 rot z = 180°，再以 45° 斜轴镜像出第二件（朝另一条脊）
+  //   · 最后以 tileRoot 的 X / Y 轴各镜像一次 → 四角共 8 件
+  // 两件同放在角点，各自占角的一条边，拼成「L」。
+  //
+  // ⚠ frame 必须按**世界系**给（绕世界 z 转），`pushPiece` 内部还会做一次
+  //   `up(x,y,z)=[x,z,y]`；若在这里直接用 three 的 R_y，高度会被转到水平（吻躺倒）。
+  const yaw = (th: number): { ex: V3; ey: V3; ez: V3 } => ({
+    ex: [Math.cos(th), Math.sin(th), 0],
+    ey: [-Math.sin(th), Math.cos(th), 0],
+    ez: [0, 0, 1],
+  })
+  for (const sx of [1, -1]) {
+    for (const sy of [1, -1]) {
+      // 吻头朝各自那条脊的外侧：资产吻头在本地 −X，转到 (sx,0) / (0,sy)
+      pushPiece(
+        out,
+        RIDGE_NODE.cornerChiwen,
+        [sx * cx, sy * cy, cz],
+        yaw(sx > 0 ? Math.PI : 0),
+        s,
+        s,
+        s,
+        [1, 1, 1],
+      )
+      pushPiece(
+        out,
+        RIDGE_NODE.cornerChiwen,
+        [sx * cx, sy * cy, cz],
+        yaw(sy > 0 ? -Math.PI / 2 : Math.PI / 2),
+        s,
+        s,
+        s,
+        [1, 1, 1],
+      )
+    }
+  }
+}
+
+/** 单位立方体 + `T·R·S` 世界矩阵（尺寸写进缩放，渲染端用 1×1×1 的盒子） */
+function pushBoard(
+  out: RidgePiece[],
+  p: V3,
+  len: number,
+  thick: number,
+  height: number,
+  rotY: number,
+): void {
+  // `up(x,y,z) = [x, z, y]`：世界高度 z → 渲染 y，世界厚度 y → 渲染 z
+  const m = new Matrix4().compose(
+    new Vector3(...up(p[0], p[1], p[2])),
+    new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), rotY),
+    new Vector3(len, height, thick),
+  )
+  out.push({ node: BOARD_NODE, matrix: m })
 }
 
 /* ────────────────────────── 戗脊线：两片瓦面求交 ────────────────────────── */

@@ -17,6 +17,7 @@ import { useThree } from '@react-three/fiber'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {
   Box3,
+  BoxGeometry,
   BufferGeometry,
   DoubleSide,
   Float32BufferAttribute,
@@ -119,7 +120,7 @@ import {
   mirrorGeometryX,
 } from './tile-geo'
 import { hipCutPlane, clipGeometryByPlane, type CutPlane } from './tile-clip'
-import { buildRidgePieces, cornerCurveFrom } from './ridge-geo'
+import { buildRidgePieces, cornerCurveFrom, BOARD_NODE } from './ridge-geo'
 import { buildCornerEaveGeometry } from './corner-eave'
 import {
   buildBentRidgeGeometry,
@@ -3702,8 +3703,11 @@ const TileLayer = memo(
       const all: Record<string, Matrix4[]> = {}
       /** 跨界瓦：需要逐瓦切齐，不能用实例批次渲染 */
       const cut: CutTile[] = []
+      /** 程序化板件（盝顶盖板）：无资产，单独用盒子渲染 */
+      const boards: Matrix4[] = []
       const push = (node: string, m: Matrix4) => {
-        ;(all[node] ??= []).push(m)
+        if (node === BOARD_NODE) boards.push(m)
+        else (all[node] ??= []).push(m)
       }
       // 戗脊线：前后坡瓦面与两山瓦面求交（源码 `__buildCornerRidgeCurve2`）。
       // 歇山与庑殿同走这一条求交线：`cornerCurveFrom` 的「整行前坡高于两山即停」
@@ -3807,7 +3811,7 @@ const TileLayer = memo(
       })) {
         push(pc.node, pc.matrix)
       }
-      return { all, cut }
+      return { all, cut, boards }
     }, [grids, ridge, b.DK, b.tile_scale])
 
     if (!batches) return null
@@ -3838,11 +3842,45 @@ const TileLayer = memo(
         {capFronts.length > 0 && (
           <BentRidge name="bent.cap" fronts={capFronts} dim={dim} colorIndex={alt} build={buildCapBentGeometry} />
         )}
+        {batches.boards.length > 0 && <LudingBoards matrices={batches.boards} />}
       </group>
     )
   },
   (a, b) => bEqual(a.b, b.b, [...TILE_DEPS, 'tile_color', 'tile_alt_color']),
 )
+
+/**
+ * 盝顶盖板（源码 `__addLudingBorad`）：无资产的素色板件，单位盒 + 世界矩阵，
+ * 矩阵的基向量长度就是板的三边尺寸。
+ *
+ * 颜色按 `M_PAINT` 红漆取 `RAILING_RED` 同值（源码 `mat.paint(board, M_PAINT)`，
+ * 与额枋/雀替同为红漆，不跟瓦色）。
+ */
+const BOARD_BOX = new BoxGeometry(1, 1, 1)
+
+const LudingBoards = memo(function LudingBoards({ matrices }: { matrices: Matrix4[] }) {
+  return (
+    <group>
+      {matrices.map((m, i) => (
+        <mesh
+          key={i}
+          name="ridge.luding_board"
+          geometry={BOARD_BOX}
+          matrixAutoUpdate={false}
+          ref={(o) => {
+            if (!o) return
+            o.matrix.copy(m)
+            o.matrixWorldNeedsUpdate = true
+          }}
+          castShadow
+          receiveShadow
+        >
+          <meshStandardMaterial color={RAILING_RED} roughness={0.82} />
+        </mesh>
+      ))}
+    </group>
+  )
+})
 
 /**
  * 「脊件」节点名：正脊 / 垂脊 / 戗脊 / 博脊 / 围脊 / 排山 + 跑兽。

@@ -194,6 +194,13 @@ export interface RidgeSurround {
   ridgeCross: [number, number, number]
   zhengjiLengthX: number
   zhengjiLengthY: number
+  /**
+   * 盝顶盖板（源码 `__addLudingBorad`，`buildBeam.py:1729`）
+   *
+   * 平顶四周一圈**竖板**，高与围脊筒顶齐，遮住暴露的椽架与围脊内侧；
+   * 沿 X / Y 各两块拼成「井」，四角重叠。位置与尺寸都随围脊交点走。
+   */
+  ludingBoard: { height: number; thickness: number; z: number }
   mirrorAxis: Bool3
   mirrorBisect: Bool3
 }
@@ -256,8 +263,30 @@ const ARRAY_TRIM_DK = 0.4077
 
 /** 博脊（山花下沿）相对脊檩的抬升（DK） */
 const SIDE_RIDGE_LIFT_DK = 3.1
-/** 围脊横向内收（DK） */
-const SURROUND_IN_DK = 6
+/**
+ * 围脊抬高（DK）—— 相对最后一根椽位（`__buildSurroundRidge`）
+ *
+ * 源码写 `HENG_COMMON_D/2 + YUANCHUAN_D + WANGBAN_H + ROOFMUD_H − RIDGE_SURR_OFFSET`
+ * = 2 + 1.5 + 0.5 + 3.5 − 1.3 = 6.2，但 5 个不同 DK 的 gold 全恒为 **5.2**（±0.0002），
+ * 那 1·DK 的差是源码「桁中线竖直上量」与数据层口径的差。按实测取。
+ */
+const SURROUND_LIFT_DK = 5.2
+
+/**
+ * 盝顶盖板（DK）
+ *
+ * `buildBeam.__addLudingBorad`：
+ * ```
+ *   boardHeight = 椽 1.5 + 望板 0.5 + 灰泥 3.5 − 围脊微调 1.3 − (大额枋 6 − 桁径 4)/2
+ *                 = 3.2·DK，再加围脊筒高（`ridgeBack_source.dimensions.z × tileScale`）
+ *   板厚        = const.BOARD_HENG_Y = 1.5·DK
+ *   板中心 z    = 围脊交点 z + 大额枋高/2·DK + 板高/2   （承椽枋半高在板下）
+ * ```
+ */
+const BOARD_H_DK = 3.2
+const BOARD_THICK_DK = 1.5
+/** 板中心相对围脊交点的竖向偏移（DK）—— 源码口径折算，见 `ludingBoard.z` 注释 */
+const BOARD_BASE_DK = 2.2
 
 /**
  * 悬山 / 硬山 / 卷棚 垂脊起头的「瓦口段」偏移（DK，相对檐口檩位与正脊半长 L）
@@ -465,15 +494,27 @@ export function getRidgeData(
   }
 
   // ── 6. 围脊 ────────────────────────────────────────────────────────
-  if (rs === 5 && purl.length) {
-    const p0 = purl[0]
-    const cx = p0[0] - SURROUND_IN_DK * dk
-    const cy = p0[1] - SURROUND_IN_DK * dk
+  // 源码 `__buildSurroundRidge:1569`：ridgeCross = rafter_pos[-1] + (柱径/2, 柱径/2, 抬升)
+  // 注意是**最后一根椽位**（多步架的盝顶做到末桁），不是檐口檩、也不是剖面首点。
+  if (rs === 5 && rafterPos.length) {
+    const half = b.pillar_diameter / 2
+    const cx = profEnd.x + half
+    const cy = profEnd.y + half
+    const cz = profEnd.z + SURROUND_LIFT_DK * dk
+    const boardH = BOARD_H_DK * dk + dim.ridgeBackHeight
     out.push({
       type: 'ridge_surround',
-      ridgeCross: [cx, cy, sampleProfile(purl, cy)],
+      ridgeCross: [cx, cy, cz],
       zhengjiLengthX: cx,
       zhengjiLengthY: cy,
+      // 源码 `__addLudingBorad` 用**承椽枋**中线 pCross.z 量：`pCross.z + 3DK + h/2`。
+      // 本数据层的 `ridgeCross` 是围脊口径，比承椽枋中线高 3.2DK（源码 6.2DK − 数据 3DK 的
+      // 承椽枋半高），折算到本口径 = `− 2.2DK + h/2`；板顶因此高出脊顶 ≈ 0.27 m（Blender 实测）。
+      ludingBoard: {
+        height: boardH,
+        thickness: BOARD_THICK_DK * dk,
+        z: cz - BOARD_BASE_DK * dk + boardH / 2,
+      },
       mirrorAxis: mBoth,
       mirrorBisect: mBoth,
     })
