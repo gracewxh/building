@@ -119,6 +119,7 @@ import {
 } from './tile-geo'
 import { hipCutPlane, clipGeometryByPlane, type CutPlane } from './tile-clip'
 import { buildRidgePieces, cornerCurveFrom } from './ridge-geo'
+import { buildCornerEaveGeometry } from './corner-eave'
 import {
   buildBentRidgeGeometry,
   buildCapBentGeometry,
@@ -2995,6 +2996,31 @@ const RafterSolidMesh = memo(function RafterSolidMesh({ s }: { s: RafterSolid })
 })
 
 /**
+ * 翼角小连檐 —— 源码 `buildRoof.__buildCornerRafterEave`。
+ *
+ * 它**不是资产件**：一件 1.5DK × 1.8DK 的矩形截面（与里口木同断面）沿翼角参考线
+ * 扫掠，贴在翼角椽头下皮，把四角的椽头连起来。golden 里也不作为实体返回
+ * （`getCornerRafterData` 只给那条 `corner_rafter_curve`），所以几何必须现算 ——
+ * 扫掠口径（截面朝向 / tilt 参与 / 四角怎么镜像）见 `corner-eave.ts` 的注释，
+ * 那边有对着 Blender 真网格的误差数据（≤0.3 mm）。
+ */
+const CornerEave = memo(function CornerEave({ it, dk }: { it: RafterItem; dk: number }) {
+  const geo = useMemo(() => buildCornerEaveGeometry(it, dk), [it, dk])
+  // 几何随 dk / 曲线变，旧的要释放；材质由 R3F 管，不在这里 dispose
+  useEffect(() => () => geo?.dispose(), [geo])
+  if (!geo) return null
+  return (
+    <mesh name="corner.eave" geometry={geo} castShadow receiveShadow>
+      <meshStandardMaterial
+        color={RAFTER_STYLE.lkm.color}
+        roughness={0.85}
+        side={DoubleSide}
+      />
+    </mesh>
+  )
+})
+
+/**
  * 一根椽件的折线 → 若干「资产段」（位置 / 方向 / 长度）。
  *
  * 合批与单件渲染共用这一份拆分，避免两条路径各写一遍而慢慢走样。
@@ -3173,6 +3199,8 @@ const RafterSkeleton = memo(
     const built = useMemo(() => {
       const solids: RafterSolid[] = []
       const guides: RafterGuide[] = []
+      /** 翼角小连檐：数据层没有独立实体件，是「里口木截面 × 翼角参考线」扫掠出来的 */
+      const eaves: RafterItem[] = []
 
       for (const it of items) {
         const st = RAFTER_STYLE[it.type] ?? { color: '#8a8171', w: 1.2 }
@@ -3200,6 +3228,8 @@ const RafterSkeleton = memo(
               }
             }
           }
+          // 同一条曲线也是小连檐的扫掠轴（源码二者共用 `crCurve`）
+          eaves.push(it)
           continue
         }
 
@@ -3443,7 +3473,7 @@ const RafterSkeleton = memo(
           }
         }
       }
-      return { solids, guides }
+      return { solids, guides, eaves }
     }, [items])
 
     /**
@@ -3466,6 +3496,9 @@ const RafterSkeleton = memo(
         <RafterBatch solids={batching.batch} />
         {batching.single.map((s, i) => (
           <RafterSolidMesh key={i} s={s} />
+        ))}
+        {built.eaves.map((it, i) => (
+          <CornerEave key={`e${i}`} it={it} dk={b.DK} />
         ))}
         {built.guides.map((g, i) => (
           <Line key={`g${i}`} points={g.pts} color={g.color} lineWidth={g.w} />

@@ -6,12 +6,28 @@
 
 `D:/桌面/building-main` — ACA 筑韵古建 Web 版。
 React + Three.js 0.169 + TypeScript + Vite，`npm run dev` 起在 `localhost:5178`。
-Blender 参考源码：`D:/桌面/ACA建筑古韵文件/ACA Builder`。
-唯一模型来源：`D:/Acablinder/acaAssets.blend` → `public/models/tile/tile-assets.glb`（24 mesh，约 19 MB）。
+Blender 参考源码：`D:/桌面/ACA建筑古韵/ACA-Builder-main`（插件本体装在 Blender 5.3 用户目录）。
+Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 才认 `ACA Builder` 插件）。
+唯一模型来源：`D:/Acablender/acaAssets.blend`（另有 141 MB 副本在 `ACA建筑古韵/`）
+→ `public/models/tile/tile-assets.glb`（24 mesh，约 20 MB）。
 
 **工作目录必须开在 `D:/桌面/building-main`**，否则项目内 `.workbuddy/memory/` 读不到。
 
-## 1. 当前状态（2026-12-13）
+## 1. 当前状态（2026-12-14）
+
+**本轮已闭合（2026-12-14）：翼角椽没有小连檐。**
+小连檐不是资产，是 `1.5DK × 1.8DK` 矩形截面沿翼角参考线（`corner_rafter_curve`）扫掠；
+新增 `src/scene/corner-eave.ts`（扫掠 17 环 + 对角裁 + 8 件四角铺装 + 逐面法线），
+`Stage.tsx` 的 `corner_rafter_curve` 分支接线（网格名 `corner.eave`）。
+口径用 `scripts/blender/probe-corner-eave.py` 从 Blender 拦下真网格反推（68 顶点拟合
+残差 0.30 mm）。自检：`check-corner-eave.ts` 18 栋全过 + `check-corner-eave-scene.mjs`
+运行时 3264 顶点/1088 三角/四象限对称。详见 `docs/64-翼角小连檐.md`。
+
+> 本机环境补记：golden 样本已重新生成到 `D:/tmp/golden-tile-full/samples`（25 栋），
+> 瓦作那几个差分（check-tile-clip / check-cap-seam / check-ridge-geo / check-corner）
+> 在本机可以跑了 —— 之前记录「跑不了」是因为样本目录不存在。
+
+## 1b. 上一轮状态（2026-12-13）
 
 - 分支 `main`，工作区干净。
 - 最近提交：
@@ -155,13 +171,26 @@ y=0 平面平口咬合（俯视锯齿互补、无透光），末端被吻兽座�
 | `src/scene/bent-ridge.ts` | 真弯筒顶点重映射：`buildBentSegmentGeometry(it,asset,dim,start,end)`（未镜像单份 → 山尖按 y=0 平面裁三角形 → 再镜像 → up）+ `buildBentRidgeGeometry`(卷棚整段) / `buildCapBentGeometry`(山尖补段) + `clipByCenterPlane` |
 | `src/scene/bisect.ts` | 通用平面 bisect = 源码 `utils.addBisect`：半空间裁三角形（属性插值）+ `use_fill` 封口（切面边界环 → 耳切）；`bisectGeometry(Stats)` 带矩阵进世界系 |
 | `src/scene/tile-clip.ts` | 翼角接缝逐瓦裁剪：`hipCutPlane`（求交线 → 竖直切割平面）+ `clipGeometryByPlane`(= bisect, `fill=true`) / `clipTileWithStats` |
-| `src/scene/Stage.tsx` | `TileLayer` 数据源链；`AssetLoader` 按手性拆两批实例；`BentRidge` 弯筒 mesh（传 `build` 区分卷棚/山尖） |
+| `src/scene/corner-eave.ts` | 翼角小连檐：`cornerEaveRings`(17 环) / `cornerEaveForms`(8 件) / `buildCornerEaveGeometry`（对角裁 = `bisectArrays` + 径向法线修正） |
+| `src/scene/Stage.tsx` | `TileLayer` 数据源链；`AssetLoader` 按手性拆两批实例；`BentRidge` 弯筒 mesh（传 `build` 区分卷棚/山尖）；`CornerEave`(网格名 `corner.eave`) |
 | `scripts/blender/export-tile-assets.py` | 导出 glb，含 `paoshou_0..10` |
 | `scripts/analyze/check-tile-geo.ts` | ⑤ 项打印「镜像件 N / 拆分后仍为负 0」 |
+| `scripts/blender/probe-corner-eave.py` | 拦在 `joinObjects` 之前抓小连檐真网格 + `crCurveData`（`-- <模板> <输出 json>`） |
+| `scripts/analyze/check-corner-eave.ts` | 小连檐纯几何：截面/端点/铺装/法线/与 Blender 真值比对 |
+| `scripts/analyze/check-corner-eave-scene.mjs` | 运行时核 `corner.eave` 网格（顶点数、NaN、四象限对称） |
 | `scripts/analyze/check-ridge-geo.ts` | 按 Stage 口径接线 |
 | `docs/63-瓦作-屋脊.md` | 瓦作完整推导（385 行），§14 是手性修复 |
 
 ## 4. 常用命令（纯文本验证，不截图）
+
+> golden 样本（本机重生成，25 栋 × `getGridData,getRidgeData`）：
+> ```bash
+> "/d/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b \
+>   --python scripts/blender/aca_golden.py -- \
+>   --out "D:/tmp/golden-tile-full" --fn getGridData,getRidgeData
+> ```
+> 注意两点：**不要加 `--factory-startup`**（否则插件没启用，0 调用 FAIL）；
+> `--out` 给**父目录**，脚本自己拼 `samples/`。
 
 ```bash
 cd D:/桌面/building-main
@@ -175,6 +204,8 @@ npx tsx scripts/analyze/check-bent-ridge.ts      # 卷棚罗锅脊真弯：末�
 npx tsx scripts/analyze/check-cap-ridge.ts       # 山尖吻兽座补筒：起止/末端y=0/不越轴/卷棚排除
 npx tsx scripts/analyze/check-tile-clip.ts       # 翼角逐瓦裁剪：跨界瓦拆分/顶点不越界/不误切空/补封口（glb 真顶点）
 npx tsx scripts/analyze/check-cap-seam.ts        # 吻兽↔垂脊接缝：跨面三角形 0/开口边 0/切口边≥20（glb 真顶点）
+npx tsx scripts/analyze/check-corner-eave.ts     # 翼角小连檐：截面/端点/8 件铺装/法线/与 Blender 真值（需 probe json）
+node scripts/analyze/check-corner-eave-scene.mjs # 运行时：corner.eave 存在、顶点/NaN/四象限对称
 node scripts/analyze/check-cut-scene.mjs         # 运行时读场景：tile.cut 网格数/顶点/包围盒，不截图
 node scripts/analyze/check-wangban-scene.mjs     # puppeteer 读场景状态，不截图
 ```
