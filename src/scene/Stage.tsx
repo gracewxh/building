@@ -120,15 +120,8 @@ import {
   mirrorGeometryX,
 } from './tile-geo'
 import { hipCutPlane, clipGeometryByPlane, type CutPlane } from './tile-clip'
-import { bisectGeometryStats } from './bisect'
-import {
-  buildRidgePieces,
-  cornerCurveFrom,
-  ridgeJunctionDeep,
-  BOARD_NODE,
-  trimXieshanFront,
-  type RidgePiece,
-} from './ridge-geo'
+import { bisectGeometryStats, fixWindingByNormals } from './bisect'
+import { buildRidgePieces, cornerCurveFrom, BOARD_NODE, type RidgePiece } from './ridge-geo'
 import { buildCornerEaveGeometry } from './corner-eave'
 import {
   buildBentRidgeGeometry,
@@ -3823,7 +3816,7 @@ const TileLayer = memo(
         if (pc.clips?.length) cutRidge.push(pc)
         else push(pc.node, pc.matrix)
       }
-      return { all, cut, boards, cutRidge, junctionY: ridgeJunctionDeep(ridge as RidgeItem[], cornerCurve, dim.tileScale) }
+      return { all, cut, boards, cutRidge }
     }, [grids, ridge, b.DK, b.tile_scale])
 
     if (!batches) return null
@@ -3834,18 +3827,7 @@ const TileLayer = memo(
     // 卷棚罗锅脊 + 山尖补筒：都从脊件里筛出需真弯的垂脊，沿曲线重映射真模型顶点。
     // 卷棚整段兽后弯到弧顶；山尖尖顶族只在中轴前一整件长处补一段弯到吻兽座。
     //
-    // 歇山（rs=2/8）：垂脊曲线是整条檩位剖面（檐口→脊），但垂脊本体只从**山花下角**
-    // 起铺 —— 下面那段属戗脊。数据层不能改 curvePoints（diff:ridge 按 gold 对账），
-    // 所以渲染层把弧长起点挪到山花下角的进深上，垂兽随之坐到接头。
-    // `buildRidgePieces` 内部调同一个 `ridgeJunctionDeep`，两处口径一致。
-    const cutY = batches.junctionY
-    const fronts = ridge
-      .filter((r) => r.type === 'ridge_front')
-      .map((r) =>
-        cutY !== undefined && r.type === 'ridge_front' && r.curveTilt === null
-          ? trimXieshanFront(r, cutY)
-          : r,
-      ) as ReturnType<typeof roundRidgeFronts>
+    const fronts = ridge.filter((r) => r.type === 'ridge_front') as ReturnType<typeof roundRidgeFronts>
     const roundFronts = roundRidgeFronts(fronts)
     const dim = getTileDim(b)
     const capFronts = capRidgeFronts(fronts, dim.tileScale)
@@ -3928,6 +3910,8 @@ function CutRidge({ pieces, colorIndex }: { pieces: RidgePiece[]; colorIndex: nu
       const geometry =
         bucket.parts.length === 1 ? bucket.parts[0] : mergeGeometries(bucket.parts, false)
       if (!geometry) continue
+      // 切出来的面里绕向与法线反向的那一撮：以法线为准翻回来（见 `fixWindingByNormals`）
+      fixWindingByNormals(geometry)
       const base = bucket.material
       const glaze = base.name?.startsWith('Glaze') || base.name?.startsWith('RidgeBeast')
       const material = base.clone() as Material & { color?: { set: (c: string) => void } }

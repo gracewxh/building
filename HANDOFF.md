@@ -25,11 +25,18 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 
 **本轮已闭合（2026-12-14）：三脊交汇处的剪切关系。**
 垂脊 + 戗脊 + 博脊（歇山 rs=2/8）与两条围脊 + 戗脊（盝顶/腰檐 rs=5）在角上原来各铺各的：
-围脊在角上叠成方块并露朝天方口、戗脊端头悬空、歇山垂脊从檐口一路铺过山花下沿把戗脊
-那一段也铺了、垂兽被 clamp 到檐口。改为「交汇处一刀切」：新增 `RidgeJunction`
-（`ridge-geo.ts` 的 `junctionOf`）+ 渲染侧 `CutRidge` 合批（带切割面的 8~12 件单独切齐，
-其余仍 `InstancedMesh`）。歇山的交点是**山花下角**（博脊第 2 点、进深 4.266），
-不是戗脊曲线末点（进深 3.684，比它高 0.58）—— 取错会让垂兽吊在半坡。
+围脊在角上叠成方块并露朝天方口、戗脊端头悬空、歇山垂脊/戗脊互相穿出。改为「交汇处一刀切」：
+新增 `RidgeJunction`（`ridge-geo.ts` 的 `junctionOf`）+ 渲染侧 `CutRidge` 合批（带切割面的
+8~12 件单独切齐，其余仍 `InstancedMesh`）。最终口径（经用户逐条验收）：
+- 歇山交点是**山花下角**（博脊第 2 点、进深 4.266），不是戗脊曲线末点（进深 3.684）；
+  **垂脊不截**（恢复原长，`trimXieshanFront`/`arcAtY` 等截断逻辑已删）；博脊铺到 `deep`
+  截断并进深竖面封口。
+- **戗脊端头一刀**：垂直于戗脊水平轴线的竖面，过轴线上 `x = 垂脊中线`（11.885）的点，
+  `keepPositive:false`；不再补第二刀（会从封口片穿过切出碎三角）。端头完全埋在垂脊体内。
+- 切割面挂给切面前 1.6 件（`clipFrom` / `clipTail`），博脊铺到 `cutArc + 0.85 件` 保证
+  末件跨面补出封口；交汇段 `count = ceil(...)` 定步距（不再均分铺满拉宽缝）。
+- 切口法线：`fillCut` 跳过空心管的共面内环，`bisect.ts` 新增 `fixWindingByNormals` 在
+  `CutRidge` 合并后纠正绕向；`scripts/analyze/audit-ridge-cut.mjs` 审计 `flip=0`。
 详见 `docs/63 §16`、`docs/70 §6`。
 
 > 本机环境补记：golden 样本已重新生成到 `D:/tmp/golden-tile-full/samples`（25 栋），
@@ -183,7 +190,7 @@ y=0 平面平口咬合（俯视锯齿互补、无透光），末端被吻兽座�
 | `src/scene/tile-geo.ts` | 资产 URL / `tileMatrix` / `mirrorSigns` / `mirrorGeometryX` / `splitByHandedness` |
 | `src/scene/ridge-geo.ts` | `buildRidgePieces` + `buildTop/Front/SideTile/Corner/Side/Surround/Paoshou`；`cornerCurveFrom`；导出 `makePath/at/frameAt/isRoundRidge`；`arrayAlong` 的 `stopArc`；`capArcRange` 求山尖补段 |
 | `src/scene/bent-ridge.ts` | 真弯筒顶点重映射：`buildBentSegmentGeometry(it,asset,dim,start,end)`（未镜像单份 → 山尖按 y=0 平面裁三角形 → 再镜像 → up）+ `buildBentRidgeGeometry`(卷棚整段) / `buildCapBentGeometry`(山尖补段) + `clipByCenterPlane` |
-| `src/scene/bisect.ts` | 通用平面 bisect = 源码 `utils.addBisect`：半空间裁三角形（属性插值）+ `use_fill` 封口（切面边界环 → 耳切）；`bisectGeometry(Stats)` 带矩阵进世界系 |
+| `src/scene/bisect.ts` | 通用平面 bisect = 源码 `utils.addBisect`：半空间裁三角形（属性插值）+ `use_fill` 封口（切面边界环 → 耳切，跳过被包住的内环）；`fixWindingByNormals`；`bisectGeometry(Stats)` 带矩阵进世界系 |
 | `src/scene/tile-clip.ts` | 翼角接缝逐瓦裁剪：`hipCutPlane`（求交线 → 竖直切割平面）+ `clipGeometryByPlane`(= bisect, `fill=true`) / `clipTileWithStats` |
 | `src/scene/corner-eave.ts` | 翼角小连檐：`cornerEaveRings`(17 环) / `cornerEaveForms`(8 件) / `buildCornerEaveGeometry`（对角裁 = `bisectArrays` + 径向法线修正） |
 | `src/scene/Stage.tsx` | `TileLayer` 数据源链；`AssetLoader` 按手性拆两批实例；`BentRidge` 弯筒 mesh（传 `build` 区分卷棚/山尖）；`CornerEave`(网格名 `corner.eave`) |
@@ -224,6 +231,7 @@ node scripts/analyze/check-taoshou-scene.mjs     # 运行时：ridge_taoshou 四
 npx tsx scripts/analyze/probe-taoshou.ts         # 套兽探针：逐栋打 gold 的 loc/rot 与我的戗脊端点
 npx tsx scripts/analyze/probe-tile-cols.ts       # 瓦面行列数探针：gold 值 vs 取整前比值
 node scripts/analyze/check-cut-scene.mjs         # 运行时读场景：tile.cut 网格数/顶点/包围盒，不截图
+node scripts/analyze/audit-ridge-cut.mjs 七间重檐歇山  # ridge.cut 逐三角绕向审计，要求 flip=0
 node scripts/analyze/check-wangban-scene.mjs     # puppeteer 读场景状态，不截图
 ```
 

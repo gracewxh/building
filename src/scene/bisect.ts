@@ -300,7 +300,53 @@ function fillCut(
   const outU: number[] = []
   const outI: number[] = []
   let loopsDone = 0
-  for (const chain of loops) {
+  /**
+   * 只补「外环」的盘，**跳过套在里面的环**（脊筒是空心管，切口边界是外皮环 +
+   * 内皮环两条独立闭环）。
+   *
+   * 逐环各补一张盘的话，内皮那张盘和外皮那张盘**共面重叠**：z-fighting 出锯齿，
+   * 加上内外环朝向相反、`earClip` 各自归一化后有一半三角形绕向与法线相反，
+   * DoubleSide 下法线被翻两次发暗（用户：戗脊切口的地方有的法线方向不对）。
+   * 外环的盘本来就把内环整个盖住（断面多填了管腔，封口仍水密），内环不必再补。
+   */
+  const loop2d = loops.map((chain) =>
+    chain.map((k) => {
+      const id = idOfKey.get(k)!
+      const x = pos[id * 3]
+      const y = pos[id * 3 + 1]
+      const z = pos[id * 3 + 2]
+      return [x * U[0] + y * U[1] + z * U[2], x * V[0] + y * V[1] + z * V[2]] as [number, number]
+    }),
+  )
+  const areaOf = (p: readonly [number, number][]) => {
+    let a = 0
+    for (let i = 0; i < p.length; i++) {
+      const q = p[(i + 1) % p.length]
+      a += p[i][0] * q[1] - q[0] * p[i][1]
+    }
+    return Math.abs(a) * 0.5
+  }
+  const areas = loop2d.map(areaOf)
+  const inside = (p: [number, number], poly: readonly [number, number][]) => {
+    let hit = false
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i]
+      const b = poly[j]
+      if (a[1] > p[1] !== b[1] > p[1] && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) hit = !hit
+    }
+    return hit
+  }
+  for (let li = 0; li < loops.length; li++) {
+    const chain = loops[li]
+    // 被别的（更大的）环包住 → 内环，跳过
+    let nested = false
+    for (let k = 0; k < loops.length; k++) {
+      if (k !== li && areas[k] > areas[li] && inside(loop2d[li][0], loop2d[k])) {
+        nested = true
+        break
+      }
+    }
+    if (nested) continue
     const pts2: [number, number][] = chain.map((k) => {
       const id = idOfKey.get(k)!
       const x = pos[id * 3]
@@ -401,6 +447,43 @@ function earClip(pts: readonly [number, number][]): [number, number, number][] {
     for (let i = 1; i + 1 < n; i++) out.push([0, i, i + 1])
   }
   return out
+}
+
+/**
+ * 三角形绕向按顶点法线校正：`(v1−v0)×(v2−v0)` 与三顶点平均法线反向就换 b/c。
+ *
+ * 切口邻近的三角形（切出来的壁面 + 耳切封口）实测有一小撮绕向与法线相反
+ * （`audit-ridge-cut.mjs`：`ridge.cut` 241/8173、260/3098 反向；未切的资产 0）。
+ * `DoubleSide` 下 three 会按 `gl_FrontFacing` 再翻一次法线 —— 反向面被翻两次
+ * 就发暗，切口看着像有黑块 / 有的法线不对（用户原话）。
+ * 绕向对不上法线时以**法线为准**（法线是逐顶点插值/封口给的，方向可靠）。
+ */
+export function fixWindingByNormals(geo: BufferGeometry): void {
+  const pos = geo.getAttribute('position')
+  const nrm = geo.getAttribute('normal')
+  if (!pos || !nrm) return
+  const idx = geo.getIndex()
+  if (!idx) return
+  const a = idx.array as unknown as { [i: number]: number; length: number }
+  for (let t = 0; t + 2 < a.length; t += 3) {
+    const i0 = a[t]
+    const i1 = a[t + 1]
+    const i2 = a[t + 2]
+    const ax = pos.getX(i0), ay = pos.getY(i0), az = pos.getZ(i0)
+    const bx = pos.getX(i1) - ax, by = pos.getY(i1) - ay, bz = pos.getZ(i1) - az
+    const cx = pos.getX(i2) - ax, cy = pos.getY(i2) - ay, cz = pos.getZ(i2) - az
+    const gx = by * cz - bz * cy
+    const gy = bz * cx - bx * cz
+    const gz = bx * cy - by * cx
+    const nx = nrm.getX(i0) + nrm.getX(i1) + nrm.getX(i2)
+    const ny = nrm.getY(i0) + nrm.getY(i1) + nrm.getY(i2)
+    const nz = nrm.getZ(i0) + nrm.getZ(i1) + nrm.getZ(i2)
+    if (gx * nx + gy * ny + gz * nz < 0) {
+      a[t + 1] = i2
+      a[t + 2] = i1
+    }
+  }
+  idx.needsUpdate = true
 }
 
 /**

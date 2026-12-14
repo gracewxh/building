@@ -311,13 +311,15 @@ function arrayAlong(
     stopAtCenter?: boolean
     /** 截止弧长（含）：山尖补弯筒时直筒只铺到这里，默认铺到 path.len */
     stopArc?: number
+    /** 切割面所在的弧长（给定时从这里往前推 1.6 件挂 `clipTail`，不按终点估） */
+    clipFrom?: number
     /**
      * 末端接缝切割面：只挂在末尾约一件半的脊件上（交汇处才逐件裁）。
      *
      * 曲线在这里通常已经**外延过切割面**，所以必须裁；不裁就会伸进相邻脊或
      * 露出方口。其余脊件仍走 InstancedMesh，不付逐件裁切的代价。
      */
-    clipTail?: RidgeClip
+    clipTail?: RidgeClip | RidgeClip[]
   },
 ): void {
   const { start, pieceLen, scale } = opts
@@ -334,13 +336,14 @@ function arrayAlong(
   // 中轴侧：起点在 y>0（前坡）时越轴件是 y<0，反之亦然
   const centerSide = Math.sign(path.pts[0][1])
   /** 末尾要裁的那几件（从「离终点一件半」起算，宁多勿漏） */
-  const tailFrom = end - Math.max(step, pieceLen) * 1.25
+  const tailFrom = opts.clipFrom ?? end - Math.max(step, pieceLen) * 1.25
+  const tailClips = opts.clipTail ? (Array.isArray(opts.clipTail) ? opts.clipTail : [opts.clipTail]) : undefined
   for (let i = 0; i < n; i++) {
     const s = start + i * step
     if (s > end + 1e-6) break
     const { p, t } = at(path, s)
     if (opts.stopAtCenter && centerSide !== 0 && p[1] * centerSide < 0) break
-    const clips = opts.clipTail && s >= tailFrom ? [opts.clipTail] : undefined
+    const clips = tailClips && s >= tailFrom ? tailClips : undefined
     pushMirrored(out, node, p, frameAt(t, opts.tilt), scale, opts.mirror, scale, clips)
   }
 }
@@ -390,7 +393,7 @@ export function capArcRange(it: RidgeFront, scale: number): { start: number; end
     mirror?: Bool3
     tilt?: number
     /** 末端（交汇角）切割面：只挂最后两件 */
-    clipTail?: RidgeClip
+    clipTail?: RidgeClip | RidgeClip[]
   },
 ): void {
   const d = norm(dir)
@@ -400,7 +403,8 @@ export function capArcRange(it: RidgeFront, scale: number): { start: number; end
   for (let i = 0; i < n; i++) {
     const p = add(origin, mul(d, opts.start + i * step))
     // 角部两条围脊的端头叠在一个方格里：最后两件挂 45° 切割面，拼成斜接
-    const clips = opts.clipTail && i >= n - 2 ? [opts.clipTail] : undefined
+    const tail = opts.clipTail ? (Array.isArray(opts.clipTail) ? opts.clipTail : [opts.clipTail]) : undefined
+    const clips = tail && i >= n - 2 ? tail : undefined
     pushMirrored(out, node, p, f, opts.scale, opts.mirror, opts.scale, clips)
   }
 }
@@ -454,23 +458,25 @@ function buildPaoshou(
  *     三者：两条围脊各切出 45° 斜接面，戗脊顶端切平，三者端面共面，合角吻正好
  *     坐在这个三角接头上。
  *   · 歇山/歇山卷棚（rs=2/8）—— 交点是**山花下角**：博脊末端所在的进深
- *     （其数据末点是在山花外多延长的一件脊筒，见 `buildSide`）。垂脊截到这里
- *     （垂兽随之坐上来），博脊在同一进深的竖面切平；戗脊本来只爬到山花面
- *     `x = xs`，就在那个竖面上切、留外侧，端面与垂脊外皮齐平。
- *     三者端面收在同一个角上，但**不是同一个平面**（垂脊/博脊切进深面，
- *     戗脊切山花面）—— 这正是现场三个方向脊筒互相让开的样子。
+ *     （其数据末点是在山花外多延长的一件脊筒，见 `buildSide`）。博脊铺到
+ *     这个进深切平（端面封口）；戗脊本来只爬到山花面 `x = xs`，就在那个竖面
+ *     上切、留外侧，端面与垂脊外皮齐平。
+ *     **垂脊不截**：它沿山花斜边整条铺（用户：垂脊短了不行），交汇处是
+ *     戗脊/博脊顶到垂脊的侧面，垂脊自身保持原长、不断开。
  */
 interface RidgeJunction {
   /** 交点（数据层坐标） */
   point: V3
-  /** 戗脊顶端自己那一刀（垂直于脊线水平走向，留在内侧） */
-  cornerClip: RidgeClip
+  /**
+   * 戗脊顶端的切口（一刀）：垂直于戗脊**水平轴线**的竖面，过轴线上 `x = 垂脊中线`
+   * 的点，留轴线外侧（`keepPositive: false`）。端头沿轴线收在垂脊体内，不穿出。
+   * 退化（末段几乎竖直）时退回 `x = 垂脊中线` 竖面、`keepPositive: true`。
+   */
+  cornerClips: RidgeClip[]
   /** 两条围脊的 45° 斜接面：X 向留 x−y ≥ cx−cy，Y 向留 x−y ≤ cx−cy */
   miterX?: RidgeClip
   miterY?: RidgeClip
-  /** 歇山：垂脊要从这个进深 y 起铺（山花下沿），垂兽也坐这里 */
-  frontStartY?: number
-  /** 歇山：博脊铺到这个 y 为止 */
+  /** 歇山：博脊铺到这个进深为止（山花下角） */
   sideEndY?: number
 }
 
@@ -495,11 +501,13 @@ function junctionOf(
     return {
       point: [cx, cy, cz],
       // 戗脊沿角线爬升：在两条围脊**外皮交点**处切平（切口埋进围脊角里）
-      cornerClip: {
-        co: [cx + half, cy + half, 0],
-        no: norm([1, 1, 0]),
-        keepPositive: false,
-      },
+      cornerClips: [
+        {
+          co: [cx + half, cy + half, 0],
+          no: norm([1, 1, 0]),
+          keepPositive: false,
+        },
+      ],
       // 两条围脊的斜接面过角心、沿「内角→外角」的对角线：
       // X 向留 x−y ≥ cx−cy，Y 向留相反侧；两块 45° 端面共面拼成 L
       miterX: { co: [cx, cy, 0], no: miterNo, keepPositive: true },
@@ -521,6 +529,7 @@ function junctionOf(
      * 博脊顶 1.99 上；三者才真的收到一点。
      */
     const sPts = side?.curvePoints ?? []
+    const fPts = (items.find((i) => i.type === 'ridge_front') as RidgeFront | undefined)?.curvePoints ?? []
     /**
      * 博脊数据为了给直线定方向，末点在山花外又多延长一件脊筒
      * （`y + ridgeFrontLength`，见 `buildSide` 注释），不是真终点 —— 有 3 点以上时
@@ -528,71 +537,49 @@ function junctionOf(
      */
     const deep =
       sPts.length >= 3 ? sPts[sPts.length - 2][1] : sPts.length ? sPts[sPts.length - 1][1] : corner[corner.length - 1][1]
-    const xs = sPts.length ? Math.abs(sPts[0][0]) : Math.abs(corner[corner.length - 1][0])
+    /**
+     * 戗脊的切割线取**垂脊中线** `x = 11.885`，不是山花面 12.08。
+     *
+     * 切在山花面时断面正好与垂脊外皮齐平 —— 两个曲面相切、断面暴露在外，
+     * 侧面看是一条竖着的硬边加半截封口片（用户：戗脊和垂脊相交的地方切得不好）。
+     * 退到垂脊中线，戗脊端头埋进垂脊脊筒体内 0.2 m，封口完全被垂脊盖住，
+     * 外皮看是戗脊斜着插进垂脊侧面。
+     */
+    const xs = fPts.length ? Math.abs(fPts[0][0]) : sPts.length ? Math.abs(sPts[0][0]) : Math.abs(corner[corner.length - 1][0])
+    /**
+     * 戗脊顶端的切法：**一刀**，垂直于戗脊**水平轴线**的竖面，过轴线上 x = xs 的点。
+     *
+     * 为什么不是 `x = xs` 竖直面：戗脊斜着（约 45°）插进去，纵面切掉的是 x < xs
+     * 的那半边，靠上/靠外的一侧仍沿自身轴线继续伸，端头能探过垂脊中线和内皮，
+     * 从垂脊另一侧穿出来（用户：戗脊伸到垂脊里面后又穿出去，没有被截断）。
+     * 垂直轴线的横切面让端头沿轴线正好收在 x = xs；截面横向 ±0.15 m 落在
+     * 垂脊 11.673~12.097 的体内，整块都埋住。
+     *
+     * 不要补第二刀 `x = xs` 竖面：第一刀 `use_fill` 已经补了封口，第二刀会从
+     * 封口片里穿过去，切出一堆锯齿碎三角（俯视能看到端头是破的）。
+     */
+    const E = corner[corner.length - 1]
+    const B = corner[corner.length - 2]
+    let ux = E[0] - B[0]
+    let ud = E[1] - B[1]
+    const ul = Math.hypot(ux, ud)
+    let cornerClips: RidgeClip[]
+    if (ul > 1e-6 && (E[0] - xs) * ux < 0) {
+      ux /= ul
+      ud /= ul
+      // 沿轴线从 E 往 x 减小的方向（−ux）走到 x = xs
+      const sCut = (E[0] - xs) / -ux
+      cornerClips = [{ co: [xs, E[1] + ud * sCut, 0], no: [ux, ud, 0], keepPositive: false }]
+    } else {
+      cornerClips = [{ co: [xs, 0, 0], no: [1, 0, 0], keepPositive: true }]
+    }
     return {
       point: [xs, deep, 0],
-      /**
-       * 戗脊切在**山花面**上，留外侧：断面与垂脊外皮（`11.885 + 0.212 ≈ 12.08`）
-       * 齐平，脊身一点不探进山花里。keepPositive 的语义是「留 no 正侧」，
-       * 戗脊在外侧，所以是 `true`（镜像实例由 `mirrorClip` 同步翻向）。
-       */
-      cornerClip: { co: [xs, 0, 0], no: [1, 0, 0], keepPositive: true },
-      frontStartY: deep,
+      cornerClips,
       sideEndY: deep,
     }
   }
   return null
-}
-
-/**
- * 交汇角所在的进深（歇山：山花下角）—— 渲染端铺卷棚/山尖补筒时要用同一口径。
- *
- * 不能拿戗脊曲线末点代替：见 `junctionOf` 的注释，两者差 0.58 进深。
- */
-export function ridgeJunctionDeep(
-  items: readonly RidgeItem[],
-  corner: readonly V3[] | undefined,
-  scale: number,
-): number | undefined {
-  return junctionOf(items, corner, scale)?.frontStartY
-}
-
-/** 垂脊曲线上 `y = cutY` 处的弧长（曲线从檐口 y>0 走向脊部 y≤0，只找第一次穿越） */
-function arcAtY(path: Path, cutY: number): number | null {
-  const side = Math.sign(path.pts[0][1])
-  if (side === 0) return null
-  const target = cutY * side
-  for (let i = 1; i < path.pts.length; i++) {
-    const a = path.pts[i - 1][1] * side
-    const b = path.pts[i][1] * side
-    if (a > target && b <= target) {
-      const w = (a - target) / (a - b || 1)
-      return path.acc[i - 1] + (path.acc[i] - path.acc[i - 1]) * w
-    }
-  }
-  return null
-}
-
-/**
- * 歇山垂脊按「山花下沿」截断（导出版，渲染端铺弯筒时也要用同一口径）。
- *
- * 只改 ARC 偏移，不动 `curvePoints` —— 数据层 `diff:ridge` 仍按 gold 原值对账。
- * 幂等：重复调用得到同一份偏移。
- */
-export function trimXieshanFront(it: RidgeFront, cutY: number): RidgeFront {
-  const path = makePath(it.curvePoints)
-  if (!path) return it
-  const sJ = arcAtY(path, cutY)
-  if (sJ === null) return it
-  return {
-    ...it,
-    hasRidgeBefore: false,
-    hasRidgeEnd: false,
-    chuishouOffsetX: sJ,
-    chuishouExtraOffsetX: 0,
-    // 兽后从垂兽后背一件脊筒长处起铺（与硬山/悬山同序：兽在接头、筒在兽后）
-    ridgeAfterOffsetX: sJ + it.ridgeBackLength,
-  }
 }
 
 /**
@@ -623,13 +610,7 @@ export function buildRidgePieces(
         buildTop(out, it, s, wReal)
         break
       case 'ridge_front':
-        buildFront(
-          out,
-          junction?.frontStartY !== undefined ? trimXieshanFront(it, junction.frontStartY) : it,
-          s,
-          dim,
-          opts?.paoshouFront ?? true,
-        )
+        buildFront(out, it, s, dim, opts?.paoshouFront ?? true)
         break
       case 'ridge_side_tile':
         buildSideTile(out, it, s, dim)
@@ -872,12 +853,43 @@ function buildCorner(
     if (it.paoshouCount > 0) {
       buildPaoshou(out, path, it, s, dim.ridgeFrontHeight, 0)
     }
+    const cStep = it.ridgeBackLength * 1.001
+    const cRemain = path.len - it.ridgeAfterOffset
+    /**
+     * 切割面在曲线上的弧长 —— 只按终点往前估「末一件半」是不够的。
+     *
+     * `buildCorner` 为了让脊筒越过切面，把曲线沿末端切向外延了
+     * `JUNCTION_EXT_SCALE·s`（1.2·s ≈ 1.5 m）；交汇面却落在**自然末点之前**
+     * （七间重檐歇山：切面在 x=11.885，比自然末点 12.135 还靠上 0.34 进深）。
+     * 若按终点算尾件，挂切割面的只有外延那几件，切面前面那一截没挂上、
+     * 整段留在垂脊里穿出去（用户：戗脊伸到垂脊里面后又穿出去）。
+     */
+    let clipFrom: number | undefined
+    const c0 = junction?.cornerClips?.[0]
+    if (c0) {
+      for (let i = 1; i < path.pts.length; i++) {
+        const a = path.pts[i - 1]
+        const b = path.pts[i]
+        const d0 = (a[0] - c0.co[0]) * c0.no[0] + (a[1] - c0.co[1]) * c0.no[1]
+        const d1 = (b[0] - c0.co[0]) * c0.no[0] + (b[1] - c0.co[1]) * c0.no[1]
+        if ((d0 > 0) !== (d1 > 0)) {
+          clipFrom = path.acc[i - 1] + (path.acc[i] - path.acc[i - 1]) * (d0 / (d0 - d1)) - cStep * 1.6
+          break
+        }
+      }
+    }
     arrayAlong(out, path, RIDGE_NODE.back, {
       start: it.ridgeAfterOffset,
-      pieceLen: it.ridgeBackLength * 1.001,
+      pieceLen: cStep,
       scale: s,
       mirror: it.mirrorAxis,
-      clipTail: junction?.cornerClip,
+      clipTail: junction?.cornerClips,
+      clipFrom,
+      /**
+       * 定步距：曲线在 `buildCorner` 里为切割外延了 `JUNCTION_EXT_SCALE`，
+       * 若走「均分铺满」会把整条戗脊的步距一起拉长 2~4%，一路都是缝。
+       */
+      count: junction ? Math.max(1, Math.ceil(cRemain / cStep)) : undefined,
     })
   }
   if (it.hasChuishou) {
@@ -924,7 +936,7 @@ function buildSide(out: RidgePiece[], it: RidgeSide, s: number, junction: RidgeJ
        * 被切出封口断面（`fill`）。正好铺到切面上时末件整件落在面外、被整件丢弃，
        * 端头剩脊筒原生的开口——从侧面能看进筒里。
        */
-      stopArc = cutArc + pieceLen * 0.7
+      stopArc = cutArc + pieceLen * 0.85
       clipTail = {
         co: [it.curvePoints[0][0], junction.sideEndY, 0],
         no: [0, 1, 0],
@@ -938,7 +950,15 @@ function buildSide(out: RidgePiece[], it: RidgeSide, s: number, junction: RidgeJ
     scale: s,
     mirror: it.mirrorAxis,
     stopArc,
-    clipTail,
+    clipTail: clipTail ? [clipTail] : undefined,
+    /**
+     * 定件数 = 步距恒为 `pieceLen`（资产长 0.5 × 1.001）。
+     *
+     * 不给 `count` 时 arrayAlong 走「均分铺满」：`n = round(remain/pieceLen)`，
+     * 步距 = remain/n 会比件长多出零点几毫米到 1~2 cm —— 脊筒之间的缝就是这么来的
+     * （用户：脊筒之间缝太大了）。这里按件长定步距，多铺的半件由 `clipTail` 切掉。
+     */
+    count: stopArc ? Math.ceil(stopArc / pieceLen) : undefined,
   })
 }
 
