@@ -133,6 +133,12 @@ export interface WangbanItem {
   /** 渲染用板高 = `bofengHeight − 勾滴瓦高 + bofengExt`（源码在 `__buildBofeng` 里现算） */
   bofengDrawH?: number
   bofengTileScale?: number
+  /**
+   * 檐口端是否做资产那圈**波浪形收头**（`BargeBoard` 正面轮廓）。
+   * 除歇山族外都做；歇山按用户口径保持原来的直切（端头埋在排山勾滴与角梁之间，
+   * 波浪看不出来，且会与 45° 裁切抢空间）。
+   */
+  bofengEndWave?: boolean
   cornerBeamRafter?: number
   useNails?: boolean
   bofengMat?: string
@@ -728,6 +734,8 @@ export function getWangbanData(
       // 渲染用板高：源码 `bofengHeight -= 排山勾滴瓦高; += bofengExt`
       bofengDrawH: (BOFENG_H_DK - (BOFENG_TILE_H_M / 0.08) * b.tile_scale) * dk + extDK * dk,
       bofengTileScale: b.tile_scale,
+      // 檐口端波浪收头：歇山族不做（保持直切，见字段注释）
+      bofengEndWave: !isXs,
       pCut,
       cutdir,
       cutPoint,

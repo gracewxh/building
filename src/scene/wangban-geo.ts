@@ -344,12 +344,53 @@ function wbJuanpengTris(it: WangbanItem): WbTri[] {
 }
 
 /**
+ * `BargeBoard` 资产正面的**檐口端轮廓** —— 局部 `(x, z)` 抄自 `acaAssets.blend`
+ * 的正面轮廓环（`x` 沿板长、自檐口端 0 起，`z` 自板顶 0 向下）。`z` 已取正
+ * 记作板高方向 `d`。造型是 3 个波浪（檐下端头收头），见 docs/66 §6。
+ */
+const BOFENG_END_PROFILE: ReadonlyArray<readonly [number, number]> = [
+  [0, 0],
+  [-0.06544, 0.12315],
+  [-0.019, 0.14213],
+  [0.0055, 0.18444],
+  [0.00522, 0.23313],
+  [-0.01442, 0.27415],
+  [-0.04697, 0.30273],
+  [-0.06769, 0.34813],
+  [-0.06782, 0.39306],
+  [-0.05092, 0.43457],
+  [-0.022, 0.46647],
+  [-0.07321, 0.50375],
+  [-0.11163, 0.55773],
+  [-0.12888, 0.61807],
+  [-0.12572, 0.68809],
+  [-0.10237, 0.75158],
+  [-0.05969, 0.79346],
+  [-0.0071, 0.82224],
+  [0.04444, 0.82971],
+  [0.03589, 0.88136],
+  [0.04633, 0.93048],
+  [0.07968, 0.9695],
+  [0.12242, 0.99341],
+  [0.1702, 1.00119],
+  [0.208, 1.02511],
+  [0.21901, 1.06748],
+  [0.20315, 1.10235],
+  [0.18567, 1.12587],
+]
+/** 资产的本体高（`dimensions.z`），端头轮廓按 `h / 这个` 等比缩放 */
+const BOFENG_ASSET_H = 1.12587
+
+/**
  * 博缝板：沿上沿曲线弯过来的板 —— 源码里是 `bofeng_source` 资产 + CURVE modifier，
  * 板的局部 X 贴曲线弧长、局部 Z 沿曲线**法向**、厚 `bofengWidth` 朝外（+X）。
  *
- * · 板面法向：在 (y,z) 平面内取 `(−tz, ty)/|t|`（沿曲线往脊走时朝下、朝脊）
- *   —— 所以两端是**垂直于曲线**的斜切，不是竖切；`h` 由 `bofengDrawH` 给
+ * · 脊端是**垂直于曲线**的斜切，不是竖切；`h` 由 `bofengDrawH` 给
  *   （`8.5·DK − 勾滴瓦高 + bofengExt`）。
+ * · 檐口端：除歇山族（`bofengEndWave=false`）外，照资产正面轮廓做成**波浪形
+ *   收头**（`BOFENG_END_PROFILE`，三处起伏），不是一刀直切 —— 资产是低模，
+ *   这里照抄它的折线，齿距跟着板高走。歇山保持原来的直切（端头埋在排山勾滴
+ *   与角梁之间，波浪看不出来，还会跟 45° 那道裁切抢空间）。
  * · 歇山族再切两刀（`__buildBofeng`）：45° 沿角梁（direction='Z'）+ 水平
  *   「仅做到椽架」（direction='V'）。两刀都在镜像**之前**。
  */
@@ -369,7 +410,38 @@ function wbBofengTris(it: WangbanItem): WbTri[] {
     const tl = Math.hypot(ty, tz) || 1
     return [p[0], p[1] - (tz / tl) * h, p[2] + (ty / tl) * h]
   })
-  let tris = wbStripTris(top, bot, [w, 0, 0])
+  let tris: WbTri[]
+  if (it.bofengEndWave === false) {
+    // 歇山族：原来的直切板（两条等长边线之间铺面 + 沿 +X 挤出），保持原样
+    tris = wbStripTris(top, bot, [w, 0, 0])
+  } else {
+    // 弧长表 + `(弧长 s, 板高方向 d) → 曲面点`；超出两端按端点段切线外推
+    const cum: number[] = [0]
+    for (let i = 1; i < n; i++)
+      cum.push(cum[i - 1] + Math.hypot(top[i][1] - top[i - 1][1], top[i][2] - top[i - 1][2]))
+    const at = (s: number, d: number): Triple3 => {
+      let i = 0
+      while (i + 2 < n && cum[i + 1] < s) i++
+      const a = top[i]
+      const b = top[i + 1]
+      const dy = b[1] - a[1]
+      const dz = b[2] - a[2]
+      const dl = Math.hypot(dy, dz) || 1
+      const u = (s - cum[i]) / (cum[i + 1] - cum[i] || 1e-9)
+      // 下法向 = (−dz, dy)/|t|
+      return [a[0], a[1] + dy * u - (dz / dl) * d, a[2] + dz * u + (dy / dl) * d]
+    }
+    // 闭合轮廓（(y,z) 平面）：上沿 → 脊端 → 下沿倒回 → 檐口端波浪回到上沿起点
+    const k = h / BOFENG_ASSET_H
+    const sEnd = BOFENG_END_PROFILE[BOFENG_END_PROFILE.length - 1][0] * k
+    const poly: Triple3[] = [...top, bot[n - 1]]
+    for (let i = n - 2; i >= 0; i--) if (cum[i] > sEnd) poly.push(bot[i])
+    for (let j = BOFENG_END_PROFILE.length - 1; j >= 1; j--) {
+      const [sx, d] = BOFENG_END_PROFILE[j]
+      poly.push(at(sx * k, d * k))
+    }
+    tris = wbPrismTris(poly, w, false)
+  }
   // 歇山两道裁切（数据层给 pCut/cutdir/cutPoint）
   if (it.pCut && it.cutdir) {
     // sortdirection='Z'：法向 = rotZ90(cutdir)，clear_outer → 留 n·(p−pCut) ≤ 0
