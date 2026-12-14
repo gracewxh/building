@@ -67,6 +67,7 @@ import type { BData } from './bdata'
 import { isJuanpeng } from './bdata'
 import { resolveDougong } from './dougong'
 import { getFloorGrid } from './floor'
+import { getLiftRatio, purlinStepCount, stepSpans } from './purlin'
 import type { RafterItem, Triple } from './rafter'
 
 export type WangbanType =
@@ -129,6 +130,9 @@ export interface WangbanItem {
   bofengHeight?: number
   bofengExt?: number
   bofengWidth?: number
+  /** 渲染用板高 = `bofengHeight − 勾滴瓦高 + bofengExt`（源码在 `__buildBofeng` 里现算） */
+  bofengDrawH?: number
+  bofengTileScale?: number
   cornerBeamRafter?: number
   useNails?: boolean
   bofengMat?: string
@@ -183,8 +187,19 @@ const BOFENG_EAVE_Z_DK = 0.695
 /** 博缝板高 = 8.5·DK；板厚 = 1.2·DK（`con.BOFENG_WIDTH`） */
 const BOFENG_H_DK = 8.5
 const BOFENG_W_DK = 1.2
-/** 博缝板下缘距桁下皮：歇山族 6·DK、硬山/悬山族 9·DK（`con.BOFENG_OFFSET_*`） */
+/**
+ * 排山勾滴的瓦高（资产单位，DK=0.08 下的米数；`Circular-Tile` 的 dimensions.z）。
+ * 源码 `__buildBofeng`：`bofengHeight -= circularTile.dimensions.z * DK/DEFAULT_DK * tile_scale`，
+ * 板子顶端因此比瓦面低一个瓦高，压在勾头下面。
+ */
+const BOFENG_TILE_H_M = 0.176
+/** 歇山 45° 裁切：`con.JIAOLIANG_Y·dk/2·√2` = 角梁厚一半的 45° 投影（DK） */
+const BOFENG_CUT_DX_DK = 2.121
+/** 歇山水平裁切抬高 = 望板 0.5 + 半桁径 2 + 椽径 1.5 = 4·DK（另加「收山·举架」） */
+const BOFENG_CUT_Z_DK = 4
+/** 博缝板下缘距桁下皮：歇山族 6·DK、歇山四架/仿宋 0、硬山/悬山族 9·DK */
 const BOFENG_EXT_XS_DK = 6
+const BOFENG_EXT_XSS_DK = 0
 const BOFENG_EXT_YS_DK = 9
 /** 卷棚博缝板：圆脊过渡点沿坡再出 4·DK，脊点再抬 4·DK */
 const BOFENG_JUANPENG_STEP_DK = 4
@@ -634,6 +649,15 @@ export function getWangbanData(
     // 歇山族贴收山后的山花线：剖面末点 x（= halfX − shoushan，实测逐位相等）
     const x0 = rs === 3 || rs === 6 ? halfX + 14 * dk : rs === 4 || rs === 7 ? halfX + 9 * dk : pts[nb].x
     const isXs = rs === 2 || rs === 8
+    // 板高下缘外放 `bofengExt`（源码 `__buildBofeng`）：
+    //   硬山/悬山族 → `BOFENG_OFFSET_YS`（9·DK）
+    //   歇山族     → 清式（paint_style 0）或八架（rafter_count 8）→ 6·DK；
+    //                其余（仿宋样式 1/3、四架歇山）→ `BOFENG_OFFSET_XSS` = 0
+    const extDK = !isXs
+      ? BOFENG_EXT_YS_DK
+      : b.paint_style === 0 || b.rafter_count === 8
+        ? BOFENG_EXT_XS_DK
+        : BOFENG_EXT_XSS_DK
     const lastTan = bayOf(pts[nb - 1].y, pts[nb].y, pts[nb - 1].z, pts[nb].z).tan
     const verts: Triple[] = [[x0, pts[0].y + dg.extend + BOFENG_EAVE_DK * dk, BOFENG_EAVE_Z_DK * dk]]
     for (let i = 0; i < nb; i++) {
@@ -656,6 +680,35 @@ export function getWangbanData(
       verts.push([x0, ty / 2, tz + BOFENG_JUANPENG_STEP_DK * dk])
       verts.push([x0, 0, tz + BOFENG_JUANPENG_STEP_DK * dk])
     }
+    // ── 歇山：两道裁切（`__buildBofeng` 只对 ROOF_XIESHAN 族做）──────────────
+    //
+    // ① 沿角梁 45°（`direction='Z'`，法向 = rotZ90(cutdir)，`clear_outer`）：
+    //    源码 `pCut = (x_total/2 − y_total/2 + JIAOLIANG_Y·dk/2·√2, 0, 0)`。
+    //    剖面首点就是 (halfX, halfY)，所以等价于 `pts[0].x − pts[0].y + 2.121·dk`
+    //    （31 条歇山记录逐位命中；`cutdir` 恒 (1,1,0)）。
+    // ② 水平（`direction='V'`，法向写死 (0,0,−1)，`clear_outer` → 留 z ≥ cutPoint.z）：
+    //    源码 `cutPoint = rafter_pos[i] + (0, 0, 收山·举架[i] + 望板 + 半桁 + 椽径)`，
+    //    `i = 1` 当 `rafter_count == 8`（八架歇山转两椽），否则 0。
+    //    ⇒ `cutPoint.z = pts[i].z + shoushan·lift[i] + 4·dk`（31 条残差 < 1e-6）。
+    let pCut: Triple | undefined
+    let cutdir: Triple | undefined
+    let cutPoint: Triple | undefined
+    let cornerBeamRafter = 0
+    if (isXs) {
+      const cbr = b.rafter_count === 8 ? 1 : 0
+      const nStep = purlinStepCount(b)
+      const lift = getLiftRatio(b, nStep, stepSpans(b, nStep))
+      const base = pts[Math.min(cbr, nb)]
+      cornerBeamRafter = cbr
+      pCut = [pts[0].x - pts[0].y + BOFENG_CUT_DX_DK * dk, 0, 0]
+      cutdir = [1, 1, 0]
+      cutPoint = [
+        base.x,
+        base.y,
+        base.z + b.shoushan * (lift[cbr] ?? lift[lift.length - 1] ?? 0) + BOFENG_CUT_Z_DK * dk,
+      ]
+    }
+
     items.push({
       type: 'bofeng',
       location: verts[0],
@@ -664,13 +717,21 @@ export function getWangbanData(
       extendHyp: 0,
       originOffset: [0, 0, 0],
       mirrorAxis: [true, true, false],
-      mirrorBisect: noBisect,
-      mirrorMerge: false,
+      // 镜像时在 y=0 合并（源码 `use_bisect=(False,True,False)` + `use_merge`）：
+      // 板子按**法向**下沿，底边会越过脊线，不裁就会左右互穿。
+      mirrorBisect: [false, true, false],
+      mirrorMerge: true,
       ridgeCurveVerts: verts,
       bofengHeight: BOFENG_H_DK * dk,
-      bofengExt: (isXs ? BOFENG_EXT_XS_DK : BOFENG_EXT_YS_DK) * dk,
+      bofengExt: extDK * dk,
       bofengWidth: BOFENG_W_DK * dk,
-      cornerBeamRafter: 0,
+      // 渲染用板高：源码 `bofengHeight -= 排山勾滴瓦高; += bofengExt`
+      bofengDrawH: (BOFENG_H_DK - (BOFENG_TILE_H_M / 0.08) * b.tile_scale) * dk + extDK * dk,
+      bofengTileScale: b.tile_scale,
+      pCut,
+      cutdir,
+      cutPoint,
+      cornerBeamRafter,
       useNails: true,
       bofengMat: 'Paint',
       position: 'R',

@@ -26,16 +26,17 @@ import { up, diagMirrorPoint, diagSpec, type Triple3 } from './geom'
  * 三件与「镜像 / 裁切」相关的口径（`__mirrorByData` + `utils.addBisect`）：
  *   ① `mirrorAxis` 是绕 x=0 / y=0 平面的镜像（参考对象在建筑中心线），
  *      对角镜像（`diagonal_*`）先做、X/Y 后做 —— 翼角那一半扇形就靠它补全；
+ *      `mirrorBisect` 对应镜像 modifier 的 `use_bisect`：**先**在镜像面上把原始件
+ *      切一半，再镜像补另一半（博缝板按法向下垂，底边会越过脊线，必须切）；
  *   ② `bisect` 是**半空间裁切**，`pStart/pEnd` 只定法向（XY 投影 rot90）、
  *      位置完全由 `pCut` 决定；裁完不补切口面（切口只有 0.5·DK 厚的一条缝，
  *      且镜像后由对侧盖住）；
  *   ③ 三角面统一双面渲染：翼角铺面 / 挤出体的朝向在镜像后会翻，
  *      单面会漏洞（源码 `shaderSmooth` + recalc_face_normals 也是双面安全）。
  *
- * 与源码已知的两处偏差（`docs/62` §7）：
+ * 与源码已知的偏差（`docs/62` §7、`docs/66`）：
  *   · 博缝板本应用 `bofeng_source` 资产 + Curve 变形，本层用曲线带自建板
- *     （无瓦当纹样、未扣 `tileHeight`）；
- *   · 歇山博缝板少了 `direction='V'` 那道「只做到椽架」的水平裁剪。
+ *     （无数控雕的排山勾滴纹样、无 0.02 倒角；板高已按源码扣掉勾滴瓦高）。
  */
 export const WB_COLOR: Record<string, string> = {
   wangban_fb: '#c6b28c',
@@ -138,6 +139,26 @@ export function wbClipTris(tris: WbTri[], bis: NonNullable<WangbanItem['bisect']
   const ny = dx / nl
   const s = (p: Triple3) => (p[0] - bis.pCut[0]) * nx + (p[1] - bis.pCut[1]) * ny
   const keep = (v: number) => (bis.clearOuter ? v <= 1e-9 : bis.clearInner ? v >= -1e-9 : true)
+  const out: WbTri[] = []
+  for (const t of tris) {
+    const poly = wbClipPoly(t, s, keep)
+    for (let i = 1; i + 1 < poly.length; i++) out.push([poly[0], poly[i], poly[i + 1]])
+  }
+  return out
+}
+
+/**
+ * 通用半空间裁切：保留 `n·(p − o) ≤ 0` 的一侧（等价 `addBisect(clear_outer=True)`）。
+ * `n` 不必归一化；用法见博缝板的 45° / 水平两刀与镜像前的 y=0 裁切。
+ */
+function wbClipHalf(tris: WbTri[], o: Triple3, nrm: Triple3): WbTri[] {
+  const nl = Math.hypot(nrm[0], nrm[1], nrm[2])
+  if (nl < 1e-12) return tris
+  const nx = nrm[0] / nl
+  const ny = nrm[1] / nl
+  const nz = nrm[2] / nl
+  const s = (p: Triple3) => (p[0] - o[0]) * nx + (p[1] - o[1]) * ny + (p[2] - o[2]) * nz
+  const keep = (v: number) => v <= 1e-9
   const out: WbTri[] = []
   for (const t of tris) {
     const poly = wbClipPoly(t, s, keep)
@@ -322,16 +343,45 @@ function wbJuanpengTris(it: WangbanItem): WbTri[] {
   return wbStripTris(railA, railB, offs)
 }
 
-/** 博缝板：上沿曲线 + 竖直下垂 `bofengHeight + bofengExt`，厚 `bofengWidth` */
+/**
+ * 博缝板：沿上沿曲线弯过来的板 —— 源码里是 `bofeng_source` 资产 + CURVE modifier，
+ * 板的局部 X 贴曲线弧长、局部 Z 沿曲线**法向**、厚 `bofengWidth` 朝外（+X）。
+ *
+ * · 板面法向：在 (y,z) 平面内取 `(−tz, ty)/|t|`（沿曲线往脊走时朝下、朝脊）
+ *   —— 所以两端是**垂直于曲线**的斜切，不是竖切；`h` 由 `bofengDrawH` 给
+ *   （`8.5·DK − 勾滴瓦高 + bofengExt`）。
+ * · 歇山族再切两刀（`__buildBofeng`）：45° 沿角梁（direction='Z'）+ 水平
+ *   「仅做到椽架」（direction='V'）。两刀都在镜像**之前**。
+ */
 function wbBofengTris(it: WangbanItem): WbTri[] {
   const cv = it.ridgeCurveVerts ?? []
   if (cv.length < 2) return []
-  // 源码 order_u=4 / resolution=16
+  // 源码 order_u=4 / resolution=16 → 这里 8 段/跨已足够密
   const top = wbSpline(cv, 3, 8)
-  const h = (it.bofengHeight ?? 0) + (it.bofengExt ?? 0)
+  const h = it.bofengDrawH ?? (it.bofengHeight ?? 0) + (it.bofengExt ?? 0)
   const w = it.bofengWidth ?? 0
-  const bot = top.map((p): Triple3 => [p[0], p[1], p[2] - h])
-  return wbStripTris(top, bot, [w, 0, 0])
+  const n = top.length
+  const bot = top.map((p, i): Triple3 => {
+    const a = top[Math.max(0, i - 1)]
+    const b = top[Math.min(n - 1, i + 1)]
+    const ty = b[1] - a[1]
+    const tz = b[2] - a[2]
+    const tl = Math.hypot(ty, tz) || 1
+    return [p[0], p[1] - (tz / tl) * h, p[2] + (ty / tl) * h]
+  })
+  let tris = wbStripTris(top, bot, [w, 0, 0])
+  // 歇山两道裁切（数据层给 pCut/cutdir/cutPoint）
+  if (it.pCut && it.cutdir) {
+    // sortdirection='Z'：法向 = rotZ90(cutdir)，clear_outer → 留 n·(p−pCut) ≤ 0
+    const [dx, dy] = it.cutdir
+    const nl = Math.hypot(dx, dy) || 1
+    tris = wbClipHalf(tris, it.pCut, [-dy / nl, dx / nl, 0])
+  }
+  if (it.cutPoint) {
+    // direction='V'：法向写死 (0,0,−1)，clear_outer → 留 z ≥ cutPoint.z
+    tris = wbClipHalf(tris, it.cutPoint, [0, 0, -1])
+  }
+  return tris
 }
 
 /** 单件 → 三角形（已含山墙下碱盒体） */
@@ -390,23 +440,33 @@ export function wbItemFinalTris(it: WangbanItem, dk: number): WbTri[] {
     diagonal_rotation: it.diagonalRotation,
     diagonal_location: it.diagonalLocation,
   })
-  const forms: Array<(p: Triple3) => Triple3> = []
   const sxList = it.mirrorAxis?.[0] ? [1, -1] : [1]
   // 象眼板 / 山墙的轮廓本身已经跨满 y（镜像只是把 +x 复制到 −x），
   // 再按 y 翻一次会得到完全重叠的第二份（z-fighting）→ 只镜像 X
   const syList = it.type === 'xiangyanban' ? [1] : it.mirrorAxis?.[1] ? [1, -1] : [1]
-  for (const d of dg ? [false, true] : [false]) {
-    for (const sx of sxList) {
-      for (const sy of syList) {
-        forms.push((p) => {
-          const q = d && dg ? diagMirrorPoint(p, dg.c, dg.phi) : p
-          return [q[0] * sx, q[1] * sy, q[2]]
-        })
-      }
+  // 源码 `use_bisect`：镜像**前**先在镜像面上把原始件切一刀（只留正侧），
+  // 之后镜像出来的另一半自然补齐（博缝板按法向下沿，底边会越过 y=0）
+  let base = tris
+  if (it.mirrorBisect) {
+    for (let ax = 0; ax < 3; ax++) {
+      if (!it.mirrorBisect[ax]) continue
+      const nrm: Triple3 = [0, 0, 0]
+      nrm[ax] = -1
+      base = wbClipHalf(base, [0, 0, 0], nrm)
     }
   }
   const out: WbTri[] = []
-  for (const f of forms) for (const t of tris) out.push([f(t[0]), f(t[1]), f(t[2])])
+  for (const d of dg ? [false, true] : [false]) {
+    for (const sx of sxList) {
+      for (const sy of syList) {
+        const f = (p: Triple3): Triple3 => {
+          const q = d && dg ? diagMirrorPoint(p, dg.c, dg.phi) : p
+          return [q[0] * sx, q[1] * sy, q[2]]
+        }
+        for (const t of base) out.push([f(t[0]), f(t[1]), f(t[2])])
+      }
+    }
+  }
   return out
 }
 
