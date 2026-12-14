@@ -153,9 +153,14 @@ y=0 平面平口咬合（俯视锯齿互补、无透光），末端被吻兽座�
 
 1. **山花板 / 博风板未画**（木作，非瓦作）。歇山山面是能看进去的洞。博风板目前用曲线带自建，
    无 `bofeng_source` 资产、未扣 `tileHeight`，板略高；歇山少 `direction='V'` 的水平裁剪。
-2. **套兽 `taoshou_location` 为 null**（数据层未解），故 `buildPaoshou` 不画套兽。
-   歇山放开戗脊后同样没有套兽（摆件统计里无 `ridge_taoshou`）。
-3. **庑殿/歇山瓦面互裁是整块瓦粒度**，边缘留一格锯齿，靠戗脊（宽 0.5 m）盖住；
+2. ~~**套兽 `taoshou_location` 为 null**~~ **已闭合**（`diff:ridge` 41/41、残差 0；
+   `ridge.ts` 的 `taoshou()` + `geom.eulerFrame()`，运行时 `npm run check:taoshou-scene`）。
+3. **侧边 / 檐口曲线残差**（`diff:tile`：side 0.073 / eave 0.062 mean，max 0.687）：
+   `side_curve` 的横移抬高写死成常数 4.5 / 6·DK，gold 随**起翘量**变（7.3~10.8·DK）。
+   这条决定**翼角互裁界线**的位置，是「瓦面互裁精度」的余项。
+4. **三卷勾连搭（rs=8）的两山瓦面未出**：gold 出 2 张网，本实现只出 X 一张
+   （山面末端是「卷棚圆脊 + 收山」的水平段）。`diff:tile` 剩下的 3 条就是它。
+5. **庑殿/歇山瓦面互裁是整块瓦粒度**，边缘留一格锯齿，靠戗脊（宽 0.5 m）盖住；
    源码是真布尔。要干净必须做逐瓦布尔裁切。
 
 ## 3. 关键文件
@@ -195,7 +200,7 @@ y=0 平面平口咬合（俯视锯齿互补、无透光），末端被吻兽座�
 ```bash
 cd D:/桌面/building-main
 npm run build                                    # tsc --noEmit && vite build
-npm run diff:tile -- GOLDEN=D:/tmp/golden-tile-full/samples
+GOLDEN=D:/tmp/golden-tile-full/samples npm run diff:tile    # 47/50（余 3 条 = rs=8 两山瓦面）
 npm run diff:ridge -- GOLDEN=D:/tmp/golden-tile-full/samples
 npx tsx scripts/analyze/check-tile-geo.ts
 npx tsx scripts/analyze/check-ridge-geo.ts
@@ -206,6 +211,9 @@ npx tsx scripts/analyze/check-tile-clip.ts       # 翼角逐瓦裁剪：跨界�
 npx tsx scripts/analyze/check-cap-seam.ts        # 吻兽↔垂脊接缝：跨面三角形 0/开口边 0/切口边≥20（glb 真顶点）
 npx tsx scripts/analyze/check-corner-eave.ts     # 翼角小连檐：截面/端点/8 件铺装/法线/与 Blender 真值（需 probe json）
 node scripts/analyze/check-corner-eave-scene.mjs # 运行时：corner.eave 存在、顶点/NaN/四象限对称
+node scripts/analyze/check-taoshou-scene.mjs     # 运行时：ridge_taoshou 四角各一只、四象限对称、倾角
+npx tsx scripts/analyze/probe-taoshou.ts         # 套兽探针：逐栋打 gold 的 loc/rot 与我的戗脊端点
+npx tsx scripts/analyze/probe-tile-cols.ts       # 瓦面行列数探针：gold 值 vs 取整前比值
 node scripts/analyze/check-cut-scene.mjs         # 运行时读场景：tile.cut 网格数/顶点/包围盒，不截图
 node scripts/analyze/check-wangban-scene.mjs     # puppeteer 读场景状态，不截图
 ```

@@ -53,7 +53,7 @@ import type { Bool3, TileDim } from '../core/spec/tile'
 import type { TileMesh } from '../core/spec/tile-array'
 import type { Triple } from '../core/spec/rafter'
 import { mirrorSigns } from './tile-geo'
-import { up, type Triple3 } from './geom'
+import { eulerFrame, up, type Triple3 } from './geom'
 
 /** 屋脊用到的资产 node 名（筛自 `tile-assets.glb` 的 13 个） */
 export const RIDGE_NODE = {
@@ -650,8 +650,9 @@ function buildCorner(
     pushMirrored(out, RIDGE_NODE.chuishou, p, frameAt(t), s, it.mirrorAxis)
   }
   if (it.taoshouLocation) {
-    // 套兽带自己的欧拉角（源码 `taoshou_rotation`），资产局部系同脊件
-    const f = frameAt([1, 0, 0])
+    // 源码 `taoshouObj.rotation_euler = ccbObj.rotation_euler`：套兽不吃戗脊切线，
+    // 直接吃子角梁的欧拉角 `[0, ry, π/4]`，位置是仔角梁头下皮（ridge.ts 已解）
+    const f = it.taoshouRotation ? eulerFrame(it.taoshouRotation as Triple3) : frameAt([1, 0, 0])
     pushMirrored(out, RIDGE_NODE.taoshou, it.taoshouLocation, f, s, it.mirrorAxis)
   }
 }

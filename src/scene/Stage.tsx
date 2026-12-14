@@ -3569,10 +3569,12 @@ interface CutTile {
 
 /** 一类瓦的实例批（`InstancedMesh`：同几何 + 每实例一个矩阵） */
 function TileBatch({
+  name,
   geometry,
   material,
   matrices,
 }: {
+  name?: string
   geometry: BufferGeometry
   material: Material
   matrices: Matrix4[]
@@ -3589,7 +3591,7 @@ function TileBatch({
   return (
     <instancedMesh
       ref={ref}
-      name="tile.batch"
+      name={name ?? 'tile.batch'}
       args={[geometry, material, matrices.length]}
       castShadow
       receiveShadow
@@ -3858,10 +3860,20 @@ function AssetLoader({
       {rendered.map((r, pi) => (
         <Fragment key={`${node}-${pi}`}>
           {split.proper.length > 0 && (
-            <TileBatch geometry={r.geometry} material={r.material} matrices={split.proper} />
+            <TileBatch
+              name={`${node}.batch`}
+              geometry={r.geometry}
+              material={r.material}
+              matrices={split.proper}
+            />
           )}
           {r.mirroredGeo && split.mirrored.length > 0 && (
-            <TileBatch geometry={r.mirroredGeo} material={r.material} matrices={split.mirrored} />
+            <TileBatch
+              name={`${node}.batch`}
+              geometry={r.mirroredGeo}
+              material={r.material}
+              matrices={split.mirrored}
+            />
           )}
         </Fragment>
       ))}

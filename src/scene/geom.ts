@@ -47,3 +47,28 @@ export function diagSpec(it: {
   if (it.diagonal_rotation == null || !it.diagonal_location) return null
   return { c: it.diagonal_location, phi: it.diagonal_rotation }
 }
+
+/**
+ * Blender 欧拉 XYZ（`R = Rz·Ry·Rx`）→ 三个基向量。
+ *
+ * 屋脊件的位置都是用切线标架摆的（`frameAt`），但**套兽不吃切线**：
+ * 源码直接给 `taoshouObj.rotation_euler = 子角梁的 rotation_euler`，
+ * 即 `[0, ry, π/4]` —— 转角恒 45°、倾角跟角梁。这组欧拉角转成基向量
+ * 之后才能喂给 `pushPiece`，否则套兽会歪在戗脊切线上。
+ */
+export function eulerFrame(e: Triple3): { ex: Triple3; ey: Triple3; ez: Triple3 } {
+  const [rx, ry, rz] = e
+  const [cx, sx, cy, sy, cz, sz] = [
+    Math.cos(rx),
+    Math.sin(rx),
+    Math.cos(ry),
+    Math.sin(ry),
+    Math.cos(rz),
+    Math.sin(rz),
+  ]
+  return {
+    ex: [cy * cz, cy * sz, -sy],
+    ey: [sx * sy * cz - cx * sz, sx * sy * sz + cx * cz, sx * cy],
+    ez: [cx * sy * cz + sx * sz, cx * sy * sz - sx * cz, cx * cy],
+  }
+}

@@ -52,6 +52,14 @@ import { resolveDougong } from './dougong'
 import type { RafterItem, Triple } from './rafter'
 
 export type Bool3 = [boolean, boolean, boolean]
+
+/**
+ * 列数取整偏置：`floor(|qiao_point| / tile_width + K)`。
+ *
+ * 实测边界见 `getGridData` 内注释 —— gold 的实际阈值在 0.5651~0.5921 之间，
+ * 不是 0.5，所以不能用 `Math.round`。
+ */
+const COLS_ROUND_K = 0.42
 export type TileDirection = 'X' | 'Y'
 
 /** 贝塞尔控制点组：`[co, handleLeft, handleRight]`（与 Blender 的 bezier_points 同序） */
@@ -236,6 +244,8 @@ function buildSlopeLine(
   usedAll: boolean,
   /** 是否卷棚屋顶（无正脊，末点要翻圆脊） */
   juanpeng: boolean,
+  /** 未截断的完整剖面（试验用） */
+  full?: readonly Triple[],
 ): Triple[] {
   const k = mainAxis(d)
   const tail0 = prof[prof.length - 1]
@@ -247,8 +257,12 @@ function buildSlopeLine(
     // 坡度方向：优先取「当前 → 下一点」；末点取「上一点 → 当前」（方向要统一成沿坡下行）
     const hasNext = i + 1 < prof.length
     const q = hasNext ? prof[i + 1] : prof[i - 1] ?? p
-    const du = hasNext ? q[k] - p[k] : p[k] - q[k]
-    const dv = hasNext ? q[2] - p[2] : p[2] - q[2]
+    // 试验：截断末点的坡度改用 3D 水平距离
+    const truncLast = !hasNext && i === prof.length - 1 && !!full && full.length > prof.length
+    const nextFull = truncLast && full ? full[i + 1] : null
+    const qq = nextFull ?? q
+    const du = truncLast ? qq[1] - p[1] : hasNext ? q[k] - p[k] : p[k] - q[k]
+    const dv = hasNext || truncLast ? qq[2] - p[2] : p[2] - q[2]
     const [nu, nv] = normal2(du, dv)
     const off = TILE_NORMAL_DK * dk
     const pt: Triple = [0, 0, 0]
@@ -437,7 +451,16 @@ export function getGridData(
     tip[k] = (d === 'X' ? puEave.y : puEave.x) + EAVE_OUT_DK * dk
     tip[2] = puEave.z - EAVE_DROP_DK * dk
 
-    const tile = buildSlopeLine(prof, d, 0, dk, tip, prof.length === rafterPos.length, isJuanpeng(b.roof_style))
+    const tile = buildSlopeLine(
+      prof,
+      d,
+      0,
+      dk,
+      tip,
+      prof.length === rafterPos.length,
+      isJuanpeng(b.roof_style),
+      rafterPos.map((p) => [p.x, p.y, p.z] as Triple),
+    )
 
     // 侧边横向坐标：无翼角 = 檩端外一档（悬山出梢 / 硬山山墙外皮）；
     // 有翼角 = 檐角落点（由起翘曲线定，这里先用起翘点的外侧一档近似）
@@ -459,8 +482,17 @@ export function getGridData(
     // 列数：`roof_qiao_point` 的 x 分量对应 X 向、y 分量对应 Y 向（与剖面主轴不是一回事）
     const q = Math.abs(qp[d === 'X' ? 0 : 1] ?? 0)
     const span = d === 'X' ? side[0][0] : side[0][1]
+    /**
+     * 列数取整不是 `round`，是 `floor(x + 0.42)`。
+     *
+     * 从 82 条 gold 记录反解：小数部分 ≤0.5651 的一律向下、≥0.5921 的一律向上，
+     * 两条边界之间是一段空档；取 k=0.42（阈值 0.58）时 82/82 全中，
+     * 而 k=0.45 起就开始错（楼阁-D#3/X 44.5651）、k=0.5（即 round）错 4 条。
+     * 差这 0.08 的现象集中在组合建筑（工字顶#2/Y 14.5345、楼阁-D#0/#2/Y 27.52、
+     * 楼阁-D#3/X 44.5651），round 会多铺一垄。
+     */
     const cols =
-      q > 1e-9 ? Math.round(q / tw) : Math.max(1, Math.floor(Math.abs(span) / tw))
+      q > 1e-9 ? Math.floor(q / tw + COLS_ROUND_K) : Math.max(1, Math.floor(Math.abs(span) / tw))
     // 行数
     const rows = Math.max(1, Math.floor(polylineLength(tile) / tileDim.tileLength))
 

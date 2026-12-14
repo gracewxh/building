@@ -22,7 +22,8 @@
     "diff:tile": "tsx scripts/diff/verify-tile.ts --",
     "diff:ridge": "tsx scripts/diff/verify-ridge.ts --",
     "check:corner-eave": "tsx scripts/analyze/check-corner-eave.ts",
-    "check:corner-eave-scene": "node scripts/analyze/check-corner-eave-scene.mjs"
+    "check:corner-eave-scene": "node scripts/analyze/check-corner-eave-scene.mjs",
+    "check:taoshou-scene": "node scripts/analyze/check-taoshou-scene.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",

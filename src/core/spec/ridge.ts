@@ -406,6 +406,7 @@ export function getRidgeData(
 
   // ── 4. 戗脊 / 垂脊（庑殿、歇山、腰檐）──────────────────────────────
   if (hasCorner(rs)) {
+    const ts = taoshou(rafterData, dk)
     const endLen = dim.ridgeEndLength
     // 与垂脊同一条跑兽公式：脊端封头 + 跑兽数 × 单件脊长
     const paoLen = endLen + b.paoshou_count * dim.ridgeFrontLength
@@ -435,9 +436,9 @@ export function getRidgeData(
       bisectCutPoint: cut,
       bisectClearOuter: true,
       bisectClearInner: false,
-      // 套兽位置依赖翼角椽数出的端点，尚未解出
-      taoshouLocation: null,
-      taoshouRotation: null,
+      // 套兽：挂在仔角梁头下皮，随梁同倾角（源码 __buildTaoshou）
+      taoshouLocation: ts.location,
+      taoshouRotation: ts.rotation,
       mirrorAxis: mBoth,
       mirrorBisect: mBoth,
       mirrorAxisBisect: mAxis,
@@ -601,6 +602,48 @@ function buildFrontCurve(
   }
   side.push([rx, 0, end[2] + end[1] * s])
   return { front: out, side }
+}
+
+/** 角梁高：源码 `const.JIAOLIANG_H=4.5`，golden 反解恒为 4.0，见 docs/20 */
+const JIAOLIANG_H_DK = 4
+
+/** Blender 欧拉 XYZ（R = Rz·Ry·Rx）作用到向量上 */
+function rotApply(e: readonly [number, number, number], v: readonly [number, number, number]) {
+  const [rx, ry, rz] = e
+  const [cx, sx, cy, sy, cz, sz] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz)]
+  const x1 = v[0]
+  const y1 = v[1] * cx - v[2] * sx
+  const z1 = v[1] * sx + v[2] * cx
+  const x2 = x1 * cy + z1 * sy
+  const z2 = -x1 * sy + z1 * cy
+  return [x2 * cz - y1 * sz, x2 * sz + y1 * cz, z2] as [number, number, number]
+}
+
+/**
+ * 套兽：源码 `buildRooftile.__buildTaoshou`
+ *
+ * ```
+ *   offset = (0,0, JIAOLIANG_H·DK).rotate(子角梁 rot)
+ *   loc    = roof_qiao_point − offset
+ *   rot    = 子角梁 rot
+ * ```
+ *
+ * 即套兽挂在仔角梁头下皮、随梁同样倾角。翘点与子角梁朝向在 `getRafterData`
+ * 里已逐条闭合（`qiao_point` 41/41、`jiaoliang_child.rotation` 82/82），直接取用。
+ */
+function taoshou(
+  rafterData: readonly RafterItem[],
+  dk: number,
+): { location: [number, number, number] | null; rotation: [number, number, number] | null } {
+  const ccb = rafterData.find((it) => it.type === 'jiaoliang_child')
+  const qp = ccb?.qiao_point
+  const rot = ccb?.rotation
+  if (!qp || !rot) return { location: null, rotation: null }
+  const off = rotApply(rot, [0, 0, JIAOLIANG_H_DK * dk])
+  return {
+    location: [qp[0] - off[0], qp[1] - off[1], qp[2] - off[2]],
+    rotation: [rot[0], rot[1], rot[2]],
+  }
 }
 
 /** 折线长度（米） */
