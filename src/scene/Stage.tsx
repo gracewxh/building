@@ -3539,8 +3539,8 @@ const WangbanLayer = memo(
           <mesh key={type} name={`wangban.${type}`} geometry={g} castShadow receiveShadow>
             <meshStandardMaterial
               color={WB_COLOR[type] ?? '#c0ae8b'}
-              roughness={0.82}
-              metalness={0}
+              roughness={type === 'bofeng_nail' ? 0.5 : 0.82}
+              metalness={type === 'bofeng_nail' ? 0.2 : 0}
               side={DoubleSide}
             />
           </mesh>

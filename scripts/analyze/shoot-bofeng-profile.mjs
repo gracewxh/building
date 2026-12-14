@@ -56,20 +56,29 @@ await wait(2500)
 const end = await page.evaluate(() => {
   const sc = window.__aca.scene
   sc.updateMatrixWorld(true)
-  let lo = [1e9, 1e9, -1e9] // x 占位 / 最低标高 / 最前进深
+  // 只看 +X 山面：取这块板的 bbox（板 + 钉子都在这里）
+  const lo = [1e9, 1e9, 1e9]
+  const hi = [-1e9, -1e9, -1e9]
   sc.traverse((o) => {
     if (!o.isMesh || !/wangban\.bofeng/.test(o.name)) return
     const pos = o.geometry.getAttribute('position')
     const v = new o.position.constructor()
     for (let i = 0; i < pos.count; i++) {
       v.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(o.matrixWorld)
-      if (v.x < 0) continue // 只看 +X 山面
-      lo = [lo[0], Math.min(lo[1], v.y), Math.max(lo[2], v.z)]
+      if (v.x < 0) continue
+      lo[0] = Math.min(lo[0], v.x); hi[0] = Math.max(hi[0], v.x)
+      lo[1] = Math.min(lo[1], v.y); hi[1] = Math.max(hi[1], v.y)
+      lo[2] = Math.min(lo[2], v.z); hi[2] = Math.max(hi[2], v.z)
     }
   })
-  return lo
+  return { lo, hi }
 })
-const tgt = [5.55, end[1] + 0.12, end[2] - 0.0]
+const tgt = [
+  (end.lo[0] + end.hi[0]) / 2,
+  (end.lo[1] + end.hi[1]) / 2,
+  (end.lo[2] + end.hi[2]) / 2,
+]
+console.log('bbox', end.lo.map((v) => +v.toFixed(2)), end.hi.map((v) => +v.toFixed(2)))
 console.log('tgt', tgt.map((v) => +v.toFixed(3)))
 
 await page.evaluate(

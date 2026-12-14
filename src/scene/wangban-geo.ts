@@ -48,6 +48,9 @@ export const WB_COLOR: Record<string, string> = {
   wangban_juanpeng: '#c6b28c',
   // 博缝板源码 `bofengMat='Paint'`（彩画红），山花板同理
   bofeng: '#8f4a33',
+  // 雪花钉源码 `mat.paint(nailsSet, con.M_GOLD)` → 资产 `Paint.Gold`：
+  // 线基色 (0.8689, 0.4635, 0.1567) 转 sRGB = (240, 175, 106)
+  bofeng_nail: '#f0af6a',
   // 象眼板悬山刷石材（M_XIANGYAN）、山墙刷砖（M_BRICK_WALL）
   xiangyanban: '#9b9891',
   shanwall: '#aaa59b',
@@ -256,6 +259,76 @@ function wbPrismTris(poly: Triple3[], w: number, centered: boolean): WbTri[] {
     const p = poly[i]
     const q = poly[(i + 1) % poly.length]
     out.push([shift(p, 0), shift(q, 0), shift(q, w)], [shift(p, 0), shift(q, w), shift(p, w)])
+  }
+  return out
+}
+
+/**
+ * UV 球（源码 `utils.addSphere(segments=10, ring_count=10)` 的低模版）→ 三角。
+ * 逐面按「面法向背离球心」纠正绕向：球面本应全朝外，写错一处就会发暗
+ * （同 docs/63 §14.4 那条负行列式翻绕向的坑）。
+ */
+function wbSphereTris(c: Triple3, r: number, seg = 10, rings = 6): WbTri[] {
+  const pt = (i: number, j: number): Triple3 => {
+    const th = (Math.PI * i) / rings
+    const ph = (2 * Math.PI * j) / seg
+    return [
+      c[0] + r * Math.sin(th) * Math.cos(ph),
+      c[1] + r * Math.cos(th),
+      c[2] + r * Math.sin(th) * Math.sin(ph),
+    ]
+  }
+  const out: WbTri[] = []
+  const push = (a: Triple3, b: Triple3, d: Triple3): void => {
+    const u: Triple3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
+    const v: Triple3 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]
+    const n: Triple3 = [
+      u[1] * v[2] - u[2] * v[1],
+      u[2] * v[0] - u[0] * v[2],
+      u[0] * v[1] - u[1] * v[0],
+    ]
+    const mx = (a[0] + b[0] + d[0]) / 3 - c[0]
+    const my = (a[1] + b[1] + d[1]) / 3 - c[1]
+    const mz = (a[2] + b[2] + d[2]) / 3 - c[2]
+    out.push(n[0] * mx + n[1] * my + n[2] * mz >= 0 ? [a, b, d] : [a, d, b])
+  }
+  for (let i = 0; i < rings; i++) {
+    for (let j = 0; j < seg; j++) {
+      const a = pt(i, j)
+      const b = pt(i + 1, j)
+      const d = pt(i + 1, j + 1)
+      const e = pt(i, j + 1)
+      // 两极退化成三角形，跳过零面积的另一边
+      if (i > 0) push(a, b, e)
+      if (i < rings - 1) push(b, d, e)
+    }
+  }
+  return out
+}
+
+/**
+ * 雪花钉（`__buildBofengNails`）：每个椽位一朵 = 1 颗中心球 + 6 颗环球。
+ * 全部球心在同一 x 平面（板外皮）上 —— 半颗凸出板面、半颗埋进板里；
+ * 环的 `offset = (0, span, 0)` 绕 X 轴每 60° 转一次（源码 `Euler((angle,0,0))`），
+ * 落在 (y,z) 平面内，正好是「雪花」的六瓣。
+ */
+function wbNailTris(it: WangbanItem): WbTri[] {
+  const cs = it.nailCenters ?? []
+  const r = it.nailR ?? 0
+  const span = it.nailSpan ?? 0
+  if (!cs.length || r <= 1e-9) return []
+  const out: WbTri[] = []
+  for (const c of cs) {
+    out.push(...wbSphereTris(c, r))
+    for (let k = 0; k < 6; k++) {
+      const a = (k * Math.PI) / 3
+      out.push(
+        ...wbSphereTris(
+          [c[0], c[1] + span * Math.cos(a), c[2] + span * Math.sin(a)],
+          r,
+        ),
+      )
+    }
   }
   return out
 }
@@ -472,6 +545,8 @@ export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
       return wbJuanpengTris(it)
     case 'bofeng':
       return wbBofengTris(it)
+    case 'bofeng_nail':
+      return wbNailTris(it)
     case 'xiangyanban':
       return wbPrismTris(it.verts ?? [], it.xybWidth ?? 0, true)
     case 'shanwall': {

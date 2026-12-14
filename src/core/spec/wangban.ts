@@ -79,6 +79,8 @@ export type WangbanType =
   | 'wangban_corner_flyrafter'
   | 'wangban_juanpeng'
   | 'bofeng'
+  /** 博缝板上的雪花钉（源码 `__buildBofengNails`，join 进板前单独刷金色） */
+  | 'bofeng_nail'
   | 'xiangyanban'
   | 'shanwall'
 
@@ -141,6 +143,11 @@ export interface WangbanItem {
   bofengEndWave?: boolean
   cornerBeamRafter?: number
   useNails?: boolean
+  /** 雪花钉：每朵的中心（板外皮 x + 檩位 y/z），`bofeng_nail` 专用 */
+  nailCenters?: Triple[]
+  /** 雪花钉球半径（0.6·DK）与 6 颗环的半径（2·DK） */
+  nailR?: number
+  nailSpan?: number
   bofengMat?: string
   position?: 'L' | 'R'
   pCut?: Triple
@@ -207,6 +214,13 @@ const BOFENG_CUT_Z_DK = 4
 const BOFENG_EXT_XS_DK = 6
 const BOFENG_EXT_XSS_DK = 0
 const BOFENG_EXT_YS_DK = 9
+/**
+ * 雪花钉（`buildRoof.__buildBofengNails`）：
+ * 球半径 `0.6·DK`，6 颗环的半径 `HENG_TIAOYAN_D·DK/2 = 4·DK/2 = 2·DK`
+ * （`con.HENG_TIAOYAN_D = 4`，挑檐桁径按斗口计）。
+ */
+const NAIL_R_DK = 0.6
+const NAIL_SPAN_DK = 2
 /** 卷棚博缝板：圆脊过渡点沿坡再出 4·DK，脊点再抬 4·DK */
 const BOFENG_JUANPENG_STEP_DK = 4
 /** 象眼板厚 = 0.8·DK（`con.XYB_WIDTH`，略退让避免与由额垫板打架） */
@@ -715,6 +729,20 @@ export function getWangbanData(
       ]
     }
 
+    // ── 雪花钉（`__buildBofengNails`）──────────────────────────────────────
+    // 每个椽位一朵 = 1 颗中心球 + 6 颗环；球心落在**板外皮** `x0 + 板厚`，
+    // y/z 取**未抬升**的檩位点（源码直接用 `rafter_pos`，不是博缝板曲线点）。
+    // 判据（同 `__buildBofeng` 的 `useNails`）：
+    //   · 硬山族（4/7）不做；
+    //   · 歇山族（2/8）仿宋（`paint_style` 1/3）不做；
+    //   · 歇山族「只做到下金桁以上」→ `for n ... if n < 1: continue`，跳过剖面首点。
+    const isYs = rs === 4 || rs === 7
+    const nailsOn =
+      !isYs && !(isXs && (b.paint_style === 1 || b.paint_style === 3))
+    const nailCenters: Triple[] = nailsOn
+      ? pts.slice(isXs ? 1 : 0).map((p) => [x0 + BOFENG_W_DK * dk, p.y, p.z])
+      : []
+
     items.push({
       type: 'bofeng',
       location: verts[0],
@@ -740,11 +768,30 @@ export function getWangbanData(
       cutdir,
       cutPoint,
       cornerBeamRafter,
-      useNails: true,
+      useNails: nailsOn,
       bofengMat: 'Paint',
       position: 'R',
       bisect: null as never,
     })
+
+    // 钉子单独一件（源码 join 进板但保留自己的金色材质槽）：同一套镜像参数 ——
+    // `use_axis=(T,T,F)` + `use_bisect=(F,T,F)` + `use_merge`，脊上那朵切开再合并。
+    if (nailCenters.length) {
+      items.push({
+        type: 'bofeng_nail',
+        location: nailCenters[0],
+        rotation: [0, 0, 0],
+        dimensions: [0, 0, 0],
+        extendHyp: 0,
+        originOffset: [0, 0, 0],
+        mirrorAxis: [true, true, false],
+        mirrorBisect: [false, true, false],
+        mirrorMerge: true,
+        nailCenters,
+        nailR: NAIL_R_DK * dk,
+        nailSpan: NAIL_SPAN_DK * dk,
+      })
+    }
   }
 
   // ------------------------------------------- 象眼板 xiangyanban
