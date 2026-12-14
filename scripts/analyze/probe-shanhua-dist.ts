@@ -75,7 +75,9 @@ const my = tris.flat()
 // 真值 → 项目轴（up(x,y,z)=[x,z,y] → 项目 = (gx, −gz, gy)）
 // glb 里若有主/抱两栋（`山花板` + `山花板.001`），用第 5 个参数按 y 过滤
 const keepY = process.argv[5] ? Number(process.argv[5]) : null
-const g0 = readGlbPositions(glb)
+// 板子导出时常带着对象原点（`setOrigin` 前后不同建筑不一样）→ 取**局部坐标**，
+// 再用 bbox 三个极值点对齐（形状对时三者一致）
+const g0 = readGlbPositions(glb, { local: true })
   .map((p): V3 => [p[0], -p[2], p[1]])
   .filter((p) => keepY === null || p[1] > keepY)
 const dmax = (arr: V3[], k: number) => Math.max(...arr.map((p) => (k === 1 ? Math.abs(p[1]) : p[k])))

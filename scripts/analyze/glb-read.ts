@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 
 export type V3 = [number, number, number]
 
-/** 极简 glb 读取：所有 primitive 的 POSITION，乘上节点累计矩阵 */
-export function readGlbPositions(file: string): V3[] {
+/** 极简 glb 读取：所有 primitive 的 POSITION，乘上节点累计矩阵（`local=true` 时不乘） */
+export function readGlbPositions(file: string, opts?: { local?: boolean }): V3[] {
   const buf = readFileSync(file)
   const jsonLen = buf.readUInt32LE(12)
   const json = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'))
@@ -47,9 +47,10 @@ export function readGlbPositions(file: string): V3[] {
   ]
 
   const out: V3[] = []
+  const local = opts?.local === true
   const walk = (idx: number, parent: number[]) => {
     const n = json.nodes[idx]
-    const m = mul(parent, nodeMatrix(n))
+    const m = local ? ident : mul(parent, nodeMatrix(n))
     if (n.mesh !== undefined) {
       for (const prim of json.meshes[n.mesh].primitives) {
         const acc = json.accessors[prim.attributes.POSITION]
