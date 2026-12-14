@@ -49,7 +49,8 @@ export const WB_COLOR: Record<string, string> = {
   // 博缝板源码 `bofengMat='Paint'`（彩画红），山花板同理
   bofeng: '#8f4a33',
   // 山花板刷 `Paint.GableBoard`（`shanhua_Diffuse.jpg`）：均色线性 (0.695,0.344,0.214)
-  // = sRGB #d99e80，按博缝板（Paint.Red 同口径）压暗后取 #a86445
+  // = sRGB #d99e80，按博缝板（Paint.Red 同口径）压暗后取 #a86445。
+  // 只用于**博脊以下**那一段（`shanhua_paint` 走贴图，见 docs/68 §4）。
   shanhua: '#a86445',
   // 雪花钉源码 `mat.paint(nailsSet, con.M_GOLD)` → 资产 `Paint.Gold`：
   // 线基色 (0.8689, 0.4635, 0.1567) 转 sRGB = (240, 175, 106)
@@ -545,7 +546,7 @@ function wbBofengTris(it: WangbanItem): WbTri[] {
  * ```
  * 裁切面用 `pts[0]`（不是博缝板那件的 `cornerBeamRafter`）—— 八架歇山两者差 0.96 m。
  */
-function wbShanhuaTris(it: WangbanItem): WbTri[] {
+function wbShanhuaTris(it: WangbanItem, part?: ShanhuaPart): WbTri[] {
   const cv = it.ridgeCurveVerts ?? []
   if (cv.length < 2) return []
   const top = wbSpline(cv, 3, 8)
@@ -565,14 +566,24 @@ function wbShanhuaTris(it: WangbanItem): WbTri[] {
   })
   // 轮廓：下沿 → 竖直落到裁切线以下倒回（超长板，靠 clip 收口）
   const zLow = Math.min(zCut, ...bot.map((p) => p[2])) - 1e-3
-  const poly: Triple3[] = [...bot, ...bot.map((p): Triple3 => [x, p[1], zLow]).reverse()]
+  let poly: Triple3[] = [...bot, ...bot.map((p): Triple3 => [x, p[1], zLow]).reverse()]
+  // 彩画分界（博脊上皮）先按轮廓切开，再各自挤出 —— 若先挤出再按三角拆，
+  // 板正面那几块大三角会跨线，整块被分到一边。
+  if (part && it.shanhuaPaintZ != null) {
+    const zP = it.shanhuaPaintZ
+    const s = (p: Triple3) => p[2] - zP
+    poly = wbClipPoly(poly, s, part === 'paint' ? (v) => v >= -1e-9 : (v) => v <= 1e-9)
+  }
   const tris = wbPrismTris(poly, w, false)
   // direction='V'：法向写死 (0,0,−1)，clear_outer → 留 z ≥ zCut
   return wbClipHalf(tris, [0, 0, zCut], [0, 0, -1])
 }
 
+/** 山花的两段：`body` 博脊以下（纯红漆）、`paint` 博脊以上（彩画贴图） */
+export type ShanhuaPart = 'body' | 'paint'
+
 /** 单件 → 三角形（已含山墙下碱盒体） */
-export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
+export function wbItemTris(it: WangbanItem, dk: number, part?: ShanhuaPart): WbTri[] {
   switch (it.type) {
     case 'wangban_fb':
     case 'wangban_lr':
@@ -590,7 +601,7 @@ export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
     case 'bofeng_nail':
       return wbNailTris(it)
     case 'shanhua':
-      return wbShanhuaTris(it)
+      return wbShanhuaTris(it, part)
     case 'xiangyanban':
       return wbPrismTris(it.verts ?? [], it.xybWidth ?? 0, true)
     case 'shanwall': {
@@ -621,8 +632,8 @@ export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
  * 单独导出是为了让 `scripts/diff/check-wangban-geo.ts` 能逐件核对，
  * 不必从合并后的 BufferGeometry 里反解件号。
  */
-export function wbItemFinalTris(it: WangbanItem, dk: number): WbTri[] {
-  let tris = wbItemTris(it, dk)
+export function wbItemFinalTris(it: WangbanItem, dk: number, part?: ShanhuaPart): WbTri[] {
+  let tris = wbItemTris(it, dk, part)
   if (!tris.length) return []
   if (it.bisect) tris = wbClipTris(tris, it.bisect)
   if (!tris.length) return []
@@ -661,14 +672,69 @@ export function wbItemFinalTris(it: WangbanItem, dk: number): WbTri[] {
   return out
 }
 
+/** 彩画段单独一个 type（几何按博脊上皮拆两件，源码 `__setShanhua` 同口径） */
+export const SHANHUA_PAINT_TYPE = 'shanhua_paint'
+
+/**
+ * 山花彩画 UV：**大面按 (进深 y, 高度 z) 包围盒满铺 0..1**。
+ *
+ * 对应源码 `__setShanhua`：
+ * ```
+ *   UvUnwrap(shanghuaTopObj, uvType.CUBE, scaleToBounds=True)
+ * ```
+ * `cubeProject_low` 对法线主导轴为 X 的面取 `u = y, v = z`（相对包围盒中心，除以
+ * `cube_size`），`scaleToBounds` 再把这段 UV 拉到 [0,1] —— 等价于按板面 (y,z)
+ * 包围盒归一化。`correct_aspect` 对 1024² 方图无影响。
+ *
+ * 侧面（厚度方向、切口）同样按盒投影落到图上，取到边缘的红底，不影响观感。
+ */
+function wbAddShanhuaUV(g: BufferGeometry, tris: WbTri[]): void {
+  let y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity
+  for (const t of tris) {
+    for (const p of t) {
+      if (p[1] < y0) y0 = p[1]
+      if (p[1] > y1) y1 = p[1]
+      if (p[2] < z0) z0 = p[2]
+      if (p[2] > z1) z1 = p[2]
+    }
+  }
+  const dy = y1 - y0 || 1
+  const dz = z1 - z0 || 1
+  const pos = g.getAttribute('position')
+  const uv = new Float32Array(pos.count * 2)
+  for (let i = 0; i < pos.count; i++) {
+    // 渲染坐标 = up(x,y,z) = [x,z,y]：y 是高度、z 是进深
+    uv[i * 2] = (pos.getZ(i) - y0) / dy
+    uv[i * 2 + 1] = (pos.getY(i) - z0) / dz
+  }
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2))
+}
+
 export function wbGeometries(items: readonly WangbanItem[], dk: number): Array<[string, BufferGeometry]> {
   const byType = new Map<string, WbTri[]>()
-  for (const it of items) {
-    const tris = wbItemFinalTris(it, dk)
-    if (!tris.length) continue
-    const arr = byType.get(it.type) ?? []
+  const paintRanges = new Map<string, WbTri[]>()
+  const add = (type: string, tris: WbTri[]) => {
+    if (!tris.length) return
+    const arr = byType.get(type) ?? []
     for (const t of tris) arr.push(t)
-    byType.set(it.type, arr)
+    byType.set(type, arr)
+  }
+  for (const it of items) {
+    // 山花按博脊上皮拆两段：以下红漆、以上彩画（贴图只上彩画段）
+    if (it.type === 'shanhua' && it.shanhuaPaintZ != null) {
+      const body = wbItemFinalTris(it, dk, 'body')
+      const paint = wbItemFinalTris(it, dk, 'paint')
+      add('shanhua', body)
+      add(SHANHUA_PAINT_TYPE, paint)
+      if (paint.length) {
+        // UV 包围盒取**整块板**（两段共用同一投影，接缝处纹样才对得上）
+        const all = paintRanges.get(SHANHUA_PAINT_TYPE) ?? []
+        all.push(...body, ...paint)
+        paintRanges.set(SHANHUA_PAINT_TYPE, all)
+      }
+      continue
+    }
+    add(it.type, wbItemFinalTris(it, dk))
   }
 
   const out: Array<[string, BufferGeometry]> = []
@@ -686,6 +752,8 @@ export function wbGeometries(items: readonly WangbanItem[], dk: number): Array<[
     const g = new BufferGeometry()
     g.setAttribute('position', new Float32BufferAttribute(pos, 3))
     g.computeVertexNormals()
+    const range = paintRanges.get(type)
+    if (range) wbAddShanhuaUV(g, range)
     g.computeBoundingSphere()
     out.push([type, g])
   }

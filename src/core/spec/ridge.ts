@@ -659,3 +659,22 @@ function polyline(pts: readonly [number, number, number][]): number {
 function sideY(purl: readonly [number, number, number][]): number {
   return purl.length ? purl[0][1] * 0.62 : 0
 }
+
+/**
+ * 博脊（`ridge_side`）**瓦顶**标高 —— 与第 5 段同一套口径：
+ * `sampleProfile(y = 0.62·檐口y) + 3.1·DK + 脊件高`。
+ *
+ * 给 `wangban` 的山花彩画分界做兜底：源码 `__setShanhua` 用
+ * `灰泥 3.5·DK + 博脊高 − 半板厚` 量分界，但这条公式在不同举架档上会
+ * 差半块脊瓦（实测三间歇山高 0.17 m、五间歇山反而低 0.10 m）。用户口径是
+ * 「下段红漆不能高于水平的围脊」，故取 `min(源码值, 本条) `。
+ */
+export function bojiTopZ(
+  purlinPos: readonly { x: number; y: number; z: number }[],
+  dk: number,
+  dim: TileDim,
+): number {
+  if (purlinPos.length < 2) return NaN
+  const purl = purlinPos.map((p) => [p.x, p.y, p.z] as [number, number, number])
+  return sampleProfile(purl, sideY(purl)) + SIDE_RIDGE_LIFT_DK * dk + dim.ridgeFrontHeight
+}

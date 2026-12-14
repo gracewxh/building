@@ -99,13 +99,14 @@ import {
   splitPiecesByHip,
   type TileKind,
   getRidgeData,
+  bojiTopZ,
   hipBoundary,
   ROOF_STYLE,
   type RidgeItem,
   type BData,
 } from '../core/spec'
 import { up, diagMirrorPoint, diagSpec, type Triple3 } from './geom'
-import { WB_COLOR, wbGeometries } from './wangban-geo'
+import { SHANHUA_PAINT_TYPE, WB_COLOR, wbGeometries } from './wangban-geo'
 import {
   TILE_ASSET_URL,
   TILE_NODE,
@@ -3516,8 +3517,39 @@ const WB_DEPS = mergeDeps(
   SPEC_DEPS.getWangbanData,
 )
 
+/**
+ * 山花彩画三张图 —— 从用户导出的 `D:/桌面/山花板.glb` 内嵌 `bufferView` 原样提出
+ * （材质 `Paint.GableBoard`：`shanhua_Diffuse.jpg` / `shanhua_Normal.png` /
+ * `shanhua_Metalness…Roughness`，各 1024²）。
+ * Diffuse 走 sRGB；法线、粗糙度保持线性（`SRGBColorSpace` 只给 map）。
+ * UV 由几何层 `wbAddShanhuaUV` 按板面 (进深, 高) 满铺 0..1，与源码
+ * `UvUnwrap(CUBE, scaleToBounds=True)` 同口径。
+ */
+const SHANHUA_TEX_URLS = [
+  '/textures/shanhua/shanhua_diffuse.jpg',
+  '/textures/shanhua/shanhua_normal.png',
+  '/textures/shanhua/shanhua_rough.png',
+]
+
+/** glb 里 normalTexture.scale = 8（Blender 强度 8）；three 直接当 xy 乘数会过强 */
+const SHANHUA_NORMAL_SCALE = new Vector2(1.4, 1.4)
+
+function useShanhuaTextures() {
+  const list = useTexture(SHANHUA_TEX_URLS) as Texture[]
+  return useMemo(() => {
+    const [map, normalMap, roughnessMap] = list
+    map.colorSpace = SRGBColorSpace
+    for (const t of list) {
+      t.anisotropy = 8
+      t.needsUpdate = true
+    }
+    return { map, normalMap, roughnessMap }
+  }, [list])
+}
+
 const WangbanLayer = memo(
   function WangbanLayer({ b }: { b: BData }) {
+    const shanhuaTex = useShanhuaTextures()
     const pts = useFieldMemo(b, getPurlinPos, SPEC_DEPS.getPurlinPos)
     const raft = useFieldMemo(b, (bb) => getRafterData(bb, pts), SPEC_DEPS.getRafterData, [pts])
     const items = useFieldMemo(
@@ -3526,7 +3558,14 @@ const WangbanLayer = memo(
         // 有斗栱时挑檐桁不进椽望（`dataRafter.getRafterPos` 内部剔除，实测 30/30）
         const dg = resolveDougong(bb)
         const rp = dg.extend > 1e-9 ? pts.slice(1) : pts
-        return getWangbanData(bb, rp, raft, getCornerRafterData(bb, pts, raft))
+        // 博脊顶用**全量**檩位算（有斗栱时 rp 少了挑檐桁那一点，自己算会高 0.16 m）
+        return getWangbanData(
+          bb,
+          rp,
+          raft,
+          getCornerRafterData(bb, pts, raft),
+          bojiTopZ(pts, bb.DK, getTileDim(bb)),
+        )
       },
       SPEC_DEPS.getWangbanData,
       [pts, raft],
@@ -3537,12 +3576,24 @@ const WangbanLayer = memo(
       <group>
         {geos.map(([type, g]) => (
           <mesh key={type} name={`wangban.${type}`} geometry={g} castShadow receiveShadow>
-            <meshStandardMaterial
-              color={WB_COLOR[type] ?? '#c0ae8b'}
-              roughness={type === 'bofeng_nail' ? 0.5 : 0.82}
-              metalness={type === 'bofeng_nail' ? 0.2 : 0}
-              side={DoubleSide}
-            />
+            {type === SHANHUA_PAINT_TYPE ? (
+              <meshStandardMaterial
+                map={shanhuaTex.map}
+                normalMap={shanhuaTex.normalMap}
+                normalScale={SHANHUA_NORMAL_SCALE}
+                roughnessMap={shanhuaTex.roughnessMap}
+                roughness={0.92}
+                metalness={0}
+                side={DoubleSide}
+              />
+            ) : (
+              <meshStandardMaterial
+                color={WB_COLOR[type] ?? '#c0ae8b'}
+                roughness={type === 'bofeng_nail' ? 0.5 : 0.82}
+                metalness={type === 'bofeng_nail' ? 0.2 : 0}
+                side={DoubleSide}
+              />
+            )}
           </mesh>
         ))}
       </group>

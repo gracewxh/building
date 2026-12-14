@@ -161,6 +161,21 @@ export interface WangbanItem {
   shanhuaWidth?: number
   /** 山花板**内皮** x（= 博缝板内皮退进 `(BOFENG_WIDTH+XYB_WIDTH)/2 = 1·DK`） */
   shanhuaX?: number
+  /**
+   * 山花板彩画的分界标高（绝对 z，= 博脊上皮）。
+   *
+   * 源码 `texture.__setShanhua` 把山花板**复制一份、在博脊上皮处裁开**：
+   * 以上那块（`shanghuaTopObj`）法线朝外的板面刷 slot1 彩画 `shanhua_Diffuse.jpg`，
+   * 以下留 slot0 红漆；两件再 join。所以本层按这条标高把山花拆成
+   * `shanhua`（下，红漆）+ `shanhua_paint`（上，彩画贴图）两段。
+   *
+   * ```
+   *   paintZ = 山花下沿(shanhuaZCut) + ROOFMUD_H·DK + 博脊高 − XYB_WIDTH·DK/2
+   * ```
+   * 博脊高取资产 `ridgeFront_source.dimensions.z × DK/DEFAULT_DK = 7.549·DK`
+   * （**不乘** `tile_scale` —— 源码 `scale = dk/con.DEFAULT_DK`）。
+   */
+  shanhuaPaintZ?: number
   bofengMat?: string
   position?: 'L' | 'R'
   pCut?: Triple
@@ -223,6 +238,13 @@ const BOFENG_TILE_H_M = 0.176
 const BOFENG_CUT_DX_DK = 2.121
 /** 歇山水平裁切抬高 = 望板 0.5 + 半桁径 2 + 椽径 1.5 = 4·DK（另加「收山·举架」） */
 const BOFENG_CUT_Z_DK = 4
+/** 灰背层高 = `con.ROOFMUD_H` 3.5·DK（`texture.__setShanhua` 算彩画分界用） */
+const ROOFMUD_H_DK = 3.5
+/**
+ * 博脊高 = 资产 `ridgeFront` 的 z 0.60393 m（DK=0.08 基准）+ `con.DEFAULT_DK`
+ * = 7.549·DK。源码只乘 `dk/DEFAULT_DK`，**不乘** `tile_scale`。
+ */
+const RIDGE_FRONT_H_DK = 0.60393 / 0.08
 /** 博缝板下缘距桁下皮：歇山族 6·DK、歇山四架/仿宋 0、硬山/悬山族 9·DK */
 const BOFENG_EXT_XS_DK = 6
 const BOFENG_EXT_XSS_DK = 0
@@ -330,6 +352,12 @@ export function getWangbanData(
   rafterPos: readonly { x: number; y: number; z: number }[],
   rafter: readonly RafterItem[],
   cornerRafter: readonly RafterItem[] = [],
+  /**
+   * 博脊（`ridge_side`）瓦顶标高，由调用方用**全量**檩位剖面算好传进来
+   * （`ridge.bojiTopZ`）。本层拿到的剖面可能已去掉挑檐桁（有斗栱时），
+   * 自己算会高 0.16 m，红漆就会露在围脊之上。
+   */
+  bojiZ?: number,
 ): WangbanItem[] {
   const items: WangbanItem[] = []
   const pts = rafterPos
@@ -805,6 +833,12 @@ export function getWangbanData(
     if (isXs && b.paint_style !== 1 && b.paint_style !== 3) {
       const nStepS = purlinStepCount(b)
       const liftS = getLiftRatio(b, nStepS, stepSpans(b, nStepS))
+      const zCut = pts[0].z + b.shoushan * (liftS[0] ?? 0) + BOFENG_CUT_Z_DK * dk
+      // 源码量到「博脊上皮 + 灰泥」，但那条公式与本地 `ridge_side` 的瓦顶有 ±0.1~0.2 m
+      // 的档位差；用户口径：下段红漆不得高于围脊，故取 min(源码值, 调用方给的博脊顶)。
+      const paintRaw = zCut + (ROOFMUD_H_DK + RIDGE_FRONT_H_DK - XYB_WIDTH_DK / 2) * dk
+      const paintZ =
+        bojiZ != null && Number.isFinite(bojiZ) && bojiZ > zCut ? Math.min(paintRaw, bojiZ) : paintRaw
       items.push({
         type: 'shanhua',
         location: verts[0],
@@ -817,7 +851,9 @@ export function getWangbanData(
         mirrorMerge: true,
         ridgeCurveVerts: verts,
         bofengDrawH: drawH,
-        shanhuaZCut: pts[0].z + b.shoushan * (liftS[0] ?? 0) + BOFENG_CUT_Z_DK * dk,
+        shanhuaZCut: zCut,
+        // 彩画分界 = min(山花下沿 + 灰泥 3.5·DK + 博脊高 7.549·DK − 半板厚, 博脊瓦顶)
+        shanhuaPaintZ: paintZ,
         shanhuaWidth: BOFENG_W_DK * dk,
         shanhuaX: x0 - ((BOFENG_W_DK + XYB_WIDTH_DK) / 2) * dk,
       })
