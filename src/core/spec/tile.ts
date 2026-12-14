@@ -244,8 +244,6 @@ function buildSlopeLine(
   usedAll: boolean,
   /** 是否卷棚屋顶（无正脊，末点要翻圆脊） */
   juanpeng: boolean,
-  /** 未截断的完整剖面（试验用） */
-  full?: readonly Triple[],
 ): Triple[] {
   const k = mainAxis(d)
   const tail0 = prof[prof.length - 1]
@@ -257,12 +255,8 @@ function buildSlopeLine(
     // 坡度方向：优先取「当前 → 下一点」；末点取「上一点 → 当前」（方向要统一成沿坡下行）
     const hasNext = i + 1 < prof.length
     const q = hasNext ? prof[i + 1] : prof[i - 1] ?? p
-    // 试验：截断末点的坡度改用 3D 水平距离
-    const truncLast = !hasNext && i === prof.length - 1 && !!full && full.length > prof.length
-    const nextFull = truncLast && full ? full[i + 1] : null
-    const qq = nextFull ?? q
-    const du = truncLast ? qq[1] - p[1] : hasNext ? q[k] - p[k] : p[k] - q[k]
-    const dv = hasNext || truncLast ? qq[2] - p[2] : p[2] - q[2]
+    const du = hasNext ? q[k] - p[k] : p[k] - q[k]
+    const dv = hasNext ? q[2] - p[2] : p[2] - q[2]
     const [nu, nv] = normal2(du, dv)
     const off = TILE_NORMAL_DK * dk
     const pt: Triple = [0, 0, 0]
@@ -459,7 +453,6 @@ export function getGridData(
       tip,
       prof.length === rafterPos.length,
       isJuanpeng(b.roof_style),
-      rafterPos.map((p) => [p.x, p.y, p.z] as Triple),
     )
 
     // 侧边横向坐标：无翼角 = 檩端外一档（悬山出梢 / 硬山山墙外皮）；
