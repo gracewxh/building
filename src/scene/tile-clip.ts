@@ -21,6 +21,7 @@
  */
 import { BufferGeometry, Matrix4 } from 'three'
 import { bisectGeometryStats } from './bisect'
+import { mirrorGeometryX } from './tile-geo'
 
 /**
  * 竖直切割平面（three 世界系 Y-up，法向水平、指向「|x| 增大」的外侧）。
@@ -95,6 +96,14 @@ export function hipCutPlane(
  * **`fill=true`（源码 `use_fill=True`）**：切完沿切口边界环补封口面。瓦是薄壳，
  * 不补的话断口是张开的、从侧面能看进瓦腔；源码逐瓦 bisect 的目的正是「不破坏
  * 单片瓦水密」，所以这里照做 —— 补出来的是壳厚那圈窄断面，不是一张大平板。
+ *
+ * **手性**：`tileMatrix` 走 `up(x,y,z)=[x,z,y]`（一次坐标对换，det = −1），所以
+ * **每一块**瓦的实例矩阵行列式都是负的。`bisectGeometryStats` 只把顶点 / 法线按
+ * 矩阵搬过去、三角形顺序原样保留 —— 负行列式会令绕向整体翻面：法线朝外、绕向
+ * 朝内。`CutTiles` 的材质是 `DoubleSide`，three 给背面再翻一次法线，于是切过的
+ * 瓦按「朝内」着色、发暗（`docs/63` §14 手性问题的瓦片版）。
+ * 这里与 `AssetLoader` 同口径：X 镜像烘进几何（`mirrorGeometryX`）、矩阵右乘
+ * `diag(−1,1,1)`，两者都转「正」，位置不变而绕向与法线重新自洽。
  */
 export function clipGeometryByPlane(
   geo: BufferGeometry,
@@ -115,9 +124,17 @@ export function clipTileWithStats(
   plane: CutPlane,
   keepInside: boolean,
 ): { geometry: BufferGeometry | null; capTris: number; capLoops: number } {
+  // 负行列式（镜像件，且瓦件矩阵恒为负）：先镜像几何，矩阵补 diag(−1,1,1) 转正，
+  // 保证切完的绕向与法线同向 —— 否则 `DoubleSide` 下逐面翻法线发暗。
+  let g = geo
+  let m = matrix
+  if (matrix.determinant() < 0) {
+    g = mirrorGeometryX(geo)
+    m = matrix.clone().multiply(new Matrix4().makeScale(-1, 1, 1))
+  }
   return bisectGeometryStats(
-    geo,
-    matrix,
+    g,
+    m,
     { co: [plane.co[0], 0, plane.co[1]], no: [plane.no[0], 0, plane.no[1]] },
     !keepInside,
     { fill: true },
