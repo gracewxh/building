@@ -155,9 +155,9 @@ y=0 平面平口咬合（俯视锯齿互补、无透光），末端被吻兽座�
    无 `bofeng_source` 资产、未扣 `tileHeight`，板略高；歇山少 `direction='V'` 的水平裁剪。
 2. ~~**套兽 `taoshou_location` 为 null**~~ **已闭合**（`diff:ridge` 41/41、残差 0；
    `ridge.ts` 的 `taoshou()` + `geom.eulerFrame()`，运行时 `npm run check:taoshou-scene`）。
-3. **侧边 / 檐口曲线残差**（`diff:tile`：side 0.073 / eave 0.062 mean，max 0.687）：
-   `side_curve` 的横移抬高写死成常数 4.5 / 6·DK，gold 随**起翘量**变（7.3~10.8·DK）。
-   这条决定**翼角互裁界线**的位置，是「瓦面互裁精度」的余项。
+3. **翼角侧的「瓦口点」标高**（`diff:tile` side mean 0.073 / eave 0.062，max 0.687）：
+   `side_curve` 的抬高从 i=1 起恒 6·DK（已对），只有 i=0 的点要取**起翘后的檐口标高**
+   （gold 7.10~10.76·DK）。这条决定翼角互裁界线的端点，见 docs/65 §4.2。
 4. **三卷勾连搭（rs=8）的两山瓦面未出**：gold 出 2 张网，本实现只出 X 一张
    （山面末端是「卷棚圆脊 + 收山」的水平段）。`diff:tile` 剩下的 3 条就是它。
 5. **庑殿/歇山瓦面互裁是整块瓦粒度**，边缘留一格锯齿，靠戗脊（宽 0.5 m）盖住；
