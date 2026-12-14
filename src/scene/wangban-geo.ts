@@ -48,6 +48,9 @@ export const WB_COLOR: Record<string, string> = {
   wangban_juanpeng: '#c6b28c',
   // 博缝板源码 `bofengMat='Paint'`（彩画红），山花板同理
   bofeng: '#8f4a33',
+  // 山花板刷 `Paint.GableBoard`（`shanhua_Diffuse.jpg`）：均色线性 (0.695,0.344,0.214)
+  // = sRGB #d99e80，按博缝板（Paint.Red 同口径）压暗后取 #a86445
+  shanhua: '#a86445',
   // 雪花钉源码 `mat.paint(nailsSet, con.M_GOLD)` → 资产 `Paint.Gold`：
   // 线基色 (0.8689, 0.4635, 0.1567) 转 sRGB = (240, 175, 106)
   bofeng_nail: '#f0af6a',
@@ -529,6 +532,45 @@ function wbBofengTris(it: WangbanItem): WbTri[] {
   return tris
 }
 
+/**
+ * 山花板（歇山）：源码第 2 段 `copyObject(aData.bofeng_source)` —— **同一块板**，
+ * 只是厚 1.2·DK、高 `y_total/2`（超长），内皮退进 1·DK，水平一刀切到椽架。
+ *
+ * 所以几何上它 = **博缝板下沿**那一圈再竖直往下挂，到 `shanhuaZCut` 切平：
+ * ```
+ *   上沿 = 博缝板下沿（曲线沿法向 −bofengDrawH）   ← 实测山花上缘到博缝板内表面 0.0002 m
+ *   下沿 = z = shanhuaZCut（水平，clear_outer）
+ *   两端 = 上沿自然穿过裁切面处收成尖（不做额外倒角）
+ *   厚   = 1.2·DK，内皮 x = 博缝板内皮 − 1·DK（与板重叠 0.2·DK 压缝）
+ * ```
+ * 裁切面用 `pts[0]`（不是博缝板那件的 `cornerBeamRafter`）—— 八架歇山两者差 0.96 m。
+ */
+function wbShanhuaTris(it: WangbanItem): WbTri[] {
+  const cv = it.ridgeCurveVerts ?? []
+  if (cv.length < 2) return []
+  const top = wbSpline(cv, 3, 8)
+  const h = it.bofengDrawH ?? (it.bofengHeight ?? 0) + (it.bofengExt ?? 0)
+  const n = top.length
+  const x = it.shanhuaX ?? cv[0][0]
+  const w = it.shanhuaWidth ?? 0
+  const zCut = it.shanhuaZCut ?? top[0][2]
+  // 下沿 = 上沿沿曲线法向 −h（与 wbBofengTris 的 bot 同一条线）
+  const bot = top.map((p, i): Triple3 => {
+    const a = top[Math.max(0, i - 1)]
+    const b = top[Math.min(n - 1, i + 1)]
+    const ty = b[1] - a[1]
+    const tz = b[2] - a[2]
+    const tl = Math.hypot(ty, tz) || 1
+    return [x, p[1] - (tz / tl) * h, p[2] + (ty / tl) * h]
+  })
+  // 轮廓：下沿 → 竖直落到裁切线以下倒回（超长板，靠 clip 收口）
+  const zLow = Math.min(zCut, ...bot.map((p) => p[2])) - 1e-3
+  const poly: Triple3[] = [...bot, ...bot.map((p): Triple3 => [x, p[1], zLow]).reverse()]
+  const tris = wbPrismTris(poly, w, false)
+  // direction='V'：法向写死 (0,0,−1)，clear_outer → 留 z ≥ zCut
+  return wbClipHalf(tris, [0, 0, zCut], [0, 0, -1])
+}
+
 /** 单件 → 三角形（已含山墙下碱盒体） */
 export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
   switch (it.type) {
@@ -547,6 +589,8 @@ export function wbItemTris(it: WangbanItem, dk: number): WbTri[] {
       return wbBofengTris(it)
     case 'bofeng_nail':
       return wbNailTris(it)
+    case 'shanhua':
+      return wbShanhuaTris(it)
     case 'xiangyanban':
       return wbPrismTris(it.verts ?? [], it.xybWidth ?? 0, true)
     case 'shanwall': {

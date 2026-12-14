@@ -81,6 +81,8 @@ export type WangbanType =
   | 'bofeng'
   /** 博缝板上的雪花钉（源码 `__buildBofengNails`，join 进板前单独刷金色） */
   | 'bofeng_nail'
+  /** 歇山山花板（`__buildBofeng` 第 2 段：复用同一块 `BargeBoard`，裁到椽架） */
+  | 'shanhua'
   | 'xiangyanban'
   | 'shanwall'
 
@@ -148,6 +150,17 @@ export interface WangbanItem {
   /** 雪花钉球半径（0.6·DK）与 6 颗环的半径（2·DK） */
   nailR?: number
   nailSpan?: number
+  /**
+   * 山花板（`__buildBofeng` 第 2 段）：**同一块 `BargeBoard`** 复制后
+   * + 高 `y_total/2`（超长，靠裁切收）→ 同一条曲线的 CURVE 变形 → 镜像 →
+   * 水平一刀「只做到与檐椽架的交点」。几何上 = 博缝板下沿那圈再往下挂，
+   * 到 `shanhuaZCut` 一刀切平，所以上沿直接复用 `bofengDrawH`。
+   */
+  shanhuaZCut?: number
+  /** 山花板厚 = 1.2·DK（源码同样用 `BOFENG_WIDTH`） */
+  shanhuaWidth?: number
+  /** 山花板**内皮** x（= 博缝板内皮退进 `(BOFENG_WIDTH+XYB_WIDTH)/2 = 1·DK`） */
+  shanhuaX?: number
   bofengMat?: string
   position?: 'L' | 'R'
   pCut?: Triple
@@ -742,6 +755,8 @@ export function getWangbanData(
     const nailCenters: Triple[] = nailsOn
       ? pts.slice(isXs ? 1 : 0).map((p) => [x0 + BOFENG_W_DK * dk, p.y, p.z])
       : []
+    /** 渲染板高 = `8.5·DK − 排山勾滴瓦高 + 外放`（博缝板与山花板共用同一块板） */
+    const drawH = (BOFENG_H_DK - (BOFENG_TILE_H_M / 0.08) * b.tile_scale) * dk + extDK * dk
 
     items.push({
       type: 'bofeng',
@@ -760,7 +775,7 @@ export function getWangbanData(
       bofengExt: extDK * dk,
       bofengWidth: BOFENG_W_DK * dk,
       // 渲染用板高：源码 `bofengHeight -= 排山勾滴瓦高; += bofengExt`
-      bofengDrawH: (BOFENG_H_DK - (BOFENG_TILE_H_M / 0.08) * b.tile_scale) * dk + extDK * dk,
+      bofengDrawH: drawH,
       bofengTileScale: b.tile_scale,
       // 檐口端波浪收头：歇山族不做（保持直切，见字段注释）
       bofengEndWave: !isXs,
@@ -773,6 +788,40 @@ export function getWangbanData(
       position: 'R',
       bisect: null as never,
     })
+
+    // ── 山花板（`__buildBofeng` 第 2 段）──────────────────────────────────
+    //
+    // 源码不是独立资产：`shanhuaObj = copyObject(aData.bofeng_source)` —— 就是同一
+    // 块 `BargeBoard`，只改尺寸（厚 `BOFENG_WIDTH·DK`、高 `y_total/2`，故意超长）+
+    // 同一个 `bofengCurve` 的 CURVE 变形 + 镜像 + 水平一刀。位置：
+    //   · x：`shanhuaLoc.x` 再沿对象局部 Y 偏 `(BOFENG_WIDTH+XYB_WIDTH)/2 = 1·DK`
+    //     → 内皮落在博缝板内皮退进 1·DK（实测 3 个模板逐位相等）；
+    //   · z：局部 Z 偏 `−bofengHeight`，而局部 Z 就是曲线**法向** → 上沿正好是
+    //     博缝板下沿（实测山花上缘顶点到博缝板内表面 0.0002 m）；
+    //   · 裁切：`cutPoint = rafter_pos[0] + (0,0, 收山·举架[0] + 望板0.5 + 半桁2 + 椽径1.5)`，
+    //     `clear_outer` → 留 z ≥ 裁切面。注意它**恒用 index 0**，与博缝板的
+    //     `cornerBeamRafter`（八架转两椽用 1）不同 —— 八架歇山两者差 0.96 m。
+    // 判据：歇山族（2/8）且非仿宋（paint_style 1/3）。
+    if (isXs && b.paint_style !== 1 && b.paint_style !== 3) {
+      const nStepS = purlinStepCount(b)
+      const liftS = getLiftRatio(b, nStepS, stepSpans(b, nStepS))
+      items.push({
+        type: 'shanhua',
+        location: verts[0],
+        rotation: [0, 0, 0],
+        dimensions: [0, 0, 0],
+        extendHyp: 0,
+        originOffset: [0, 0, 0],
+        mirrorAxis: [true, true, false],
+        mirrorBisect: [false, true, false],
+        mirrorMerge: true,
+        ridgeCurveVerts: verts,
+        bofengDrawH: drawH,
+        shanhuaZCut: pts[0].z + b.shoushan * (liftS[0] ?? 0) + BOFENG_CUT_Z_DK * dk,
+        shanhuaWidth: BOFENG_W_DK * dk,
+        shanhuaX: x0 - ((BOFENG_W_DK + XYB_WIDTH_DK) / 2) * dk,
+      })
+    }
 
     // 钉子单独一件（源码 join 进板但保留自己的金色材质槽）：同一套镜像参数 ——
     // `use_axis=(T,T,F)` + `use_bisect=(F,T,F)` + `use_merge`，脊上那朵切开再合并。
