@@ -23,6 +23,15 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 残差 0.30 mm）。自检：`check-corner-eave.ts` 18 栋全过 + `check-corner-eave-scene.mjs`
 运行时 3264 顶点/1088 三角/四象限对称。详见 `docs/64-翼角小连檐.md`。
 
+**本轮已闭合（2026-12-14）：三脊交汇处的剪切关系。**
+垂脊 + 戗脊 + 博脊（歇山 rs=2/8）与两条围脊 + 戗脊（盝顶/腰檐 rs=5）在角上原来各铺各的：
+围脊在角上叠成方块并露朝天方口、戗脊端头悬空、歇山垂脊从檐口一路铺过山花下沿把戗脊
+那一段也铺了、垂兽被 clamp 到檐口。改为「交汇处一刀切」：新增 `RidgeJunction`
+（`ridge-geo.ts` 的 `junctionOf`）+ 渲染侧 `CutRidge` 合批（带切割面的 8~12 件单独切齐，
+其余仍 `InstancedMesh`）。歇山的交点是**山花下角**（博脊第 2 点、进深 4.266），
+不是戗脊曲线末点（进深 3.684，比它高 0.58）—— 取错会让垂兽吊在半坡。
+详见 `docs/63 §16`、`docs/70 §6`。
+
 > 本机环境补记：golden 样本已重新生成到 `D:/tmp/golden-tile-full/samples`（25 栋），
 > 瓦作那几个差分（check-tile-clip / check-cap-seam / check-ridge-geo / check-corner）
 > 在本机可以跑了 —— 之前记录「跑不了」是因为样本目录不存在。

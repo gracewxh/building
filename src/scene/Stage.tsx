@@ -120,7 +120,15 @@ import {
   mirrorGeometryX,
 } from './tile-geo'
 import { hipCutPlane, clipGeometryByPlane, type CutPlane } from './tile-clip'
-import { buildRidgePieces, cornerCurveFrom, BOARD_NODE } from './ridge-geo'
+import { bisectGeometryStats } from './bisect'
+import {
+  buildRidgePieces,
+  cornerCurveFrom,
+  ridgeJunctionDeep,
+  BOARD_NODE,
+  trimXieshanFront,
+  type RidgePiece,
+} from './ridge-geo'
 import { buildCornerEaveGeometry } from './corner-eave'
 import {
   buildBentRidgeGeometry,
@@ -3703,6 +3711,8 @@ const TileLayer = memo(
       const all: Record<string, Matrix4[]> = {}
       /** 跨界瓦：需要逐瓦切齐，不能用实例批次渲染 */
       const cut: CutTile[] = []
+      /** 交汇处的脊件（垂脊/戗脊/围脊接头）：逐件切齐后单独合批渲染 */
+      const cutRidge: RidgePiece[] = []
       /** 程序化板件（盝顶盖板）：无资产，单独用盒子渲染 */
       const boards: Matrix4[] = []
       const push = (node: string, m: Matrix4) => {
@@ -3809,9 +3819,11 @@ const TileLayer = memo(
       for (const pc of buildRidgePieces(ridge as RidgeItem[], dim, ridgeWidth, cornerCurve, {
         paoshouFront,
       })) {
-        push(pc.node, pc.matrix)
+        // 交汇处的几件带切割面：不能进 InstancedMesh（每件切口不同），单独合批
+        if (pc.clips?.length) cutRidge.push(pc)
+        else push(pc.node, pc.matrix)
       }
-      return { all, cut, boards }
+      return { all, cut, boards, cutRidge, junctionY: ridgeJunctionDeep(ridge as RidgeItem[], cornerCurve, dim.tileScale) }
     }, [grids, ridge, b.DK, b.tile_scale])
 
     if (!batches) return null
@@ -3821,7 +3833,19 @@ const TileLayer = memo(
     const alt = Math.min(Math.max(b.tile_alt_color | 0, 0), TILE_COLORS.length - 1)
     // 卷棚罗锅脊 + 山尖补筒：都从脊件里筛出需真弯的垂脊，沿曲线重映射真模型顶点。
     // 卷棚整段兽后弯到弧顶；山尖尖顶族只在中轴前一整件长处补一段弯到吻兽座。
-    const fronts = ridge.filter((r) => r.type === 'ridge_front') as ReturnType<typeof roundRidgeFronts>
+    //
+    // 歇山（rs=2/8）：垂脊曲线是整条檩位剖面（檐口→脊），但垂脊本体只从**山花下角**
+    // 起铺 —— 下面那段属戗脊。数据层不能改 curvePoints（diff:ridge 按 gold 对账），
+    // 所以渲染层把弧长起点挪到山花下角的进深上，垂兽随之坐到接头。
+    // `buildRidgePieces` 内部调同一个 `ridgeJunctionDeep`，两处口径一致。
+    const cutY = batches.junctionY
+    const fronts = ridge
+      .filter((r) => r.type === 'ridge_front')
+      .map((r) =>
+        cutY !== undefined && r.type === 'ridge_front' && r.curveTilt === null
+          ? trimXieshanFront(r, cutY)
+          : r,
+      ) as ReturnType<typeof roundRidgeFronts>
     const roundFronts = roundRidgeFronts(fronts)
     const dim = getTileDim(b)
     const capFronts = capRidgeFronts(fronts, dim.tileScale)
@@ -3836,6 +3860,7 @@ const TileLayer = memo(
           />
         ))}
         {batches.cut.length > 0 && <CutTiles tiles={batches.cut} colorIndex={idx} />}
+        {batches.cutRidge.length > 0 && <CutRidge pieces={batches.cutRidge} colorIndex={alt} />}
         {roundFronts.length > 0 && (
           <BentRidge name="bent.round" fronts={roundFronts} dim={dim} colorIndex={alt} build={buildBentRidgeGeometry} />
         )}
@@ -3848,6 +3873,87 @@ const TileLayer = memo(
   },
   (a, b) => bEqual(a.b, b.b, [...TILE_DEPS, 'tile_color', 'tile_alt_color']),
 )
+
+/**
+ * 交汇处的脊件：按数据层给的竖直面逐件裁平后渲染。
+ *
+ * 与 `CutTiles` 同一套（`bisect.ts`）：`use_fill` 补断面，保证切开处不是张口的
+ * 薄壳；负行列式实例先把 X 镜像烘进几何（同 `AssetLoader` / `clipGeometryByPlane`），
+ * 否则切口与背面法线会发暗。
+ *
+ * 只有三条脊接头处的几件走这里（每栋 ≤ 十几个），其余脊件仍是 InstancedMesh。
+ */
+function CutRidge({ pieces, colorIndex }: { pieces: RidgePiece[]; colorIndex: number }) {
+  const { scene } = useGLTF(TILE_ASSET_URL)
+  const rendered = useMemo(() => {
+    const buckets = new Map<string, { parts: BufferGeometry[]; material: Material }>()
+    const ident = new Matrix4()
+    for (const pc of pieces) {
+      if (pc.node === BOARD_NODE) continue
+      for (const part of tileAssetParts(scene, pc.node)) {
+        let src = part.geometry
+        let mat = pc.matrix
+        if (mat.determinant() < 0) {
+          src = mirrorGeometryX(src)
+          mat = mat.clone().multiply(new Matrix4().makeScale(-1, 1, 1))
+        }
+        let g: BufferGeometry | null = null
+        for (const c of pc.clips ?? []) {
+          // 数据层 Z-up → three Y-up：`up(x,y,z) = [x, z, y]`（反射保号，半空间不变）
+          const r = bisectGeometryStats(
+            g ?? src,
+            g ? ident : mat,
+            { co: [c.co[0], c.co[2], c.co[1]], no: [c.no[0], c.no[2], c.no[1]] },
+            c.keepPositive,
+            { fill: true },
+          )
+          if (!r.geometry) {
+            g = null
+            break
+          }
+          g = r.geometry
+        }
+        if (!g) continue
+        const key = `${part.material.uuid}|${g.getAttribute('uv') ? 'uv' : 'nouv'}`
+        let bucket = buckets.get(key)
+        if (!bucket) {
+          bucket = { parts: [], material: part.material }
+          buckets.set(key, bucket)
+        }
+        bucket.parts.push(g)
+      }
+    }
+    const out: { geometry: BufferGeometry; material: Material }[] = []
+    for (const bucket of buckets.values()) {
+      const geometry =
+        bucket.parts.length === 1 ? bucket.parts[0] : mergeGeometries(bucket.parts, false)
+      if (!geometry) continue
+      const base = bucket.material
+      const glaze = base.name?.startsWith('Glaze') || base.name?.startsWith('RidgeBeast')
+      const material = base.clone() as Material & { color?: { set: (c: string) => void } }
+      if (glaze && colorIndex > 0) material.color?.set(TILE_COLORS[colorIndex] ?? TILE_COLORS[0])
+      // 切开的端面朝切割面法向，双面渲染免得从侧面看穿
+      material.side = DoubleSide
+      out.push({ geometry, material })
+    }
+    return out
+  }, [pieces, scene, colorIndex])
+  if (!rendered.length) return null
+  return (
+    <>
+      {rendered.map((r, i) => (
+        <mesh
+          key={i}
+          name="ridge.cut"
+          geometry={r.geometry}
+          material={r.material}
+          castShadow
+          receiveShadow
+        />
+      ))}
+    </>
+  )
+}
 
 /**
  * 盝顶盖板（源码 `__addLudingBorad`）：无资产的素色板件，单位盒 + 世界矩阵，
