@@ -44,10 +44,19 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
   再越过 `0.8·scale`。
 - `arrayLine` 长轴按步距缩放 `sx = step/0.5`（源码 `dimensions.x = tile_width_real`），
   围脊件长与步距匹配，不再叠 20%。
+- 围脊 45° 斜接面 `x − y = cx − cy` 的保留侧改正：X 向 `keepPositive: false`
+  （留 `x−y ≤ cx−cy`）、Y 向 `true`；此前两边写反，两臂保留三角互换，外棱被切掉
+  一大截（外角缺口、矩形不封闭，用户：还是不够长，应形成封闭矩形，顶点在吻兽下面）。
+- 盖板（源码 `__addLudingBorad`，红色竖板）改回**四面齐全**（`y=±pCross.y` 两块 +
+  `x=±pCross.x` 两块）且定在**桁正上方** `pCross = purlin_pos[-1]`（比 `ridgeCross`
+  靠内半柱径，围脊内侧），长 = 2·`pCross.x/.y`；`ridge.ts` 的 `ludingBoard` 新增 `x/.y`，
+  `buildSurround` 按 X/Y 各两块铺（`board.box:4`/栋）。此前只铺 +y/+x 两块、还铺在
+  围脊中线上（用户：前面和右面没有那个红色的板子；应该在桁正上方、围脊里面）。
 - `cornerCurveFrom` 平顶噪声归零（`DEPS=1e-7`、严格异号、`bestD > −DEPS` 停），
   消除 3 间盝顶戗脊曲线在平顶上的假点/立板。
-验证：`diff:ridge` 50/50 类型序列、`ridge_*` 14/14；`audit-ridge-cut` 五个 rs=5 预设 flip=0；
-截图 `docs/render/ridge-junction/`（楼阁示例-B / 亭子-重檐 / 三间盝顶 围脊角）。详见 `docs/70 §6`。
+验证：`diff:ridge` 50/50 类型序列、`ridge_*` 14/14；`check-ridge-geo` 五个 rs=5 样本
+`board.box:4`；`audit-ridge-cut` 五个 rs=5 预设 flip=0；截图 `docs/render/ridge-junction/`
+（楼阁示例-B / 亭子-重檐 / 三间盝顶 围脊角）。详见 `docs/70 §6`。
 
 **本轮已闭合（2026-12-14）：三脊交汇处的剪切关系。**
 垂脊 + 戗脊 + 博脊（歇山 rs=2/8）与两条围脊 + 戗脊（盝顶/腰檐 rs=5）在角上原来各铺各的：

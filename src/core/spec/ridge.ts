@@ -197,10 +197,19 @@ export interface RidgeSurround {
   /**
    * 盝顶盖板（源码 `__addLudingBorad`，`buildBeam.py:1729`）
    *
-   * 平顶四周一圈**竖板**，高与围脊筒顶齐，遮住暴露的椽架与围脊内侧；
-   * 沿 X / Y 各两块拼成「井」，四角重叠。位置与尺寸都随围脊交点走。
+   * 四块**红漆竖板**，立在平顶四周、围脊内侧，遮住暴露的椽架与围脊内侧；
+   * 源码 `pCross = purlin_pos[-1]`（末桁/承椽枋中线），板沿 X/Y 各两块镜像成
+   * 封闭矩形 —— 板在**桁正上方**，比围脊交点靠内半柱径，长 = 2·桁半长。
+   * 竖向 z 见 `ludingBoard.z` 注释。
    */
-  ludingBoard: { height: number; thickness: number; z: number }
+  ludingBoard: {
+    /** 桁位（板中心线坐标，源码 `pCross.x/y`） */
+    x: number
+    y: number
+    height: number
+    thickness: number
+    z: number
+  }
   mirrorAxis: Bool3
   mirrorBisect: Bool3
 }
@@ -502,6 +511,10 @@ export function getRidgeData(
     const cy = profEnd.y + half
     const cz = profEnd.z + SURROUND_LIFT_DK * dk
     const boardH = BOARD_H_DK * dk + dim.ridgeBackHeight
+    /** 盖板在**桁正上方**（源码 `__addLudingBorad` 的 `pCross = purlin_pos[-1]`），
+     *  比围脊交点 `ridgeCross` 靠内半个柱径；不能用 `cx/cy`，否则板跑到围脊
+     *  中线上、盖不住内侧也贴不住承椽枋（用户：应该在桁正上方、围脊里面）。 */
+    const pCross = purlinPos[purlinPos.length - 1]
     out.push({
       type: 'ridge_surround',
       ridgeCross: [cx, cy, cz],
@@ -511,6 +524,8 @@ export function getRidgeData(
       // 本数据层的 `ridgeCross` 是围脊口径，比承椽枋中线高 3.2DK（源码 6.2DK − 数据 3DK 的
       // 承椽枋半高），折算到本口径 = `− 2.2DK + h/2`；板顶因此高出脊顶 ≈ 0.27 m（Blender 实测）。
       ludingBoard: {
+        x: pCross.x,
+        y: pCross.y,
         height: boardH,
         thickness: BOARD_THICK_DK * dk,
         z: cz - BOARD_BASE_DK * dk + boardH / 2,

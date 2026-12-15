@@ -530,19 +530,25 @@ function junctionOf(
      *
      * 长度铺到**外角** `(cx+h, cy+h)`（`zhengjiLengthX/Y + half`），而不是只到
      * 角心 `(cx, cy)`：脊筒端头要伸进合角吻吻身里（用户：左面和后面的围脊
-     * 不够长，没有伸到吻兽里面）。角心外侧 `2h×2h` 的方块由一条过**内角**
-     * `(cx−h, cy−h)` 与**外角** `(cx+h, cy+h)` 的 45° 竖面
-     * `x − y = cx − cy` 斜接：X 向留 `x−y ≥ cx−cy`（靠外角下半三角），Y 向留
-     * `x−y ≤ cx−cy`（靠内角上半三角）。两臂各是一个完整 45° 端面，拼满外角
-     * 方块，合角吻跨坐在斜缝上把两个端头盖住。
+     * 不够长，没有伸到吻兽里面）。角部 `2h×2h` 的方块由一条过**内角**
+     * `(cx−h, cy−h)` 与**外角** `(cx+h, cy+h)`、同时也过角心 `(cx, cy)` 的
+     * 45° 竖面 `x − y = cx − cy` 斜接：
+     *   · X 向围脊（沿 +x，断面 y∈[cy−h,cy+h]）：留 `x−y ≤ cx−cy`（`false`）
+     *     —— 外棱 y=cy+h 处留到 x=cx+h（外角），内棱 y=cy−h 处停在 x=cx−h（内角）；
+     *   · Y 向围脊（沿 +y，断面 x∈[cx−h,cx+h]）：留 `x−y ≥ cx−cy`（`true`）
+     *     —— 外棱 x=cx+h 处留到 y=cy+h，内棱 x=cx−h 处停在 y=cy−h。
+     * 这样两臂各是一个完整 45° 端面、拼满外角方块，四边真正拼成封闭矩形，
+     * 矩形顶点 `(±(cx+h), ±(cy+h))` 压在合角吻下。此前两臂的 `keepPositive`
+     * 取反：两臂的保留三角互换，外棱被切掉一大截、内棱反而伸到 cx+h（出现
+     * 缺口与错位，用户：前面和右面缺板子、围脊还是不够长没形成封闭矩形）。
      */
     const miterNo = norm([1, -1, 0])
     return {
       point: [cx, cy, cz],
       isLuding: true,
       cornerClips: [{ co: [cutX, 0, 0], no: [1, 0, 0], keepPositive: true }],
-      miterX: { co: [cx, cy, 0], no: miterNo, keepPositive: true },
-      miterY: { co: [cx, cy, 0], no: miterNo, keepPositive: false },
+      miterX: { co: [cx, cy, 0], no: miterNo, keepPositive: false },
+      miterY: { co: [cx, cy, 0], no: miterNo, keepPositive: true },
     }
   }
   if (cornerItem.isXieshan && corner && corner.length >= 2) {
@@ -1064,10 +1070,16 @@ function buildSurround(
     clipTail: junction?.miterY,
   })
 
-  // 盖板：沿 X 一整块 + 沿 Y 一整块（四角重叠），高与围脊筒顶齐
+  // 盖板（源码 `__addLudingBorad` 叫「盖板」，围脊内侧的**红漆竖板**）：
+  // 中心线在**桁正上方** `pCross = purlin_pos[-1]`（`bd.x / bd.y`，比围脊角心靠内
+  // 半柱径），不是围脊中心线 `ridgeCross`；长 = 2·桁半长，源码 X/Y 各一块再按
+  // 镜像轴展开成四面 —— 四面拼成封闭矩形（此前只铺了 +y / +x 两条、还铺在围脊
+  // 中线上：用户：前面和右面没有那个红色板子，它应该在桁的正上方、围脊的里面）。
   const bd = it.ludingBoard
-  pushBoard(out, [0, cy, bd.z], 2 * cx, bd.thickness, bd.height, 0)
-  pushBoard(out, [cx, 0, bd.z], 2 * cy, bd.thickness, bd.height, Math.PI / 2)
+  pushBoard(out, [0, bd.y, bd.z], 2 * bd.x, bd.thickness, bd.height, 0)
+  pushBoard(out, [0, -bd.y, bd.z], 2 * bd.x, bd.thickness, bd.height, 0)
+  pushBoard(out, [bd.x, 0, bd.z], 2 * bd.y, bd.thickness, bd.height, Math.PI / 2)
+  pushBoard(out, [-bd.x, 0, bd.z], 2 * bd.y, bd.thickness, bd.height, Math.PI / 2)
 
   // 合角吻（源码 `hejiaowen_source` → 资产 `CornerChiwen`）：
   //   · 初始那件 rot z = 180°，再以 45° 斜轴镜像出第二件（朝另一条脊）
