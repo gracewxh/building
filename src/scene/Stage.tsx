@@ -19,11 +19,13 @@ import {
   Box3,
   BoxGeometry,
   BufferGeometry,
+  CylinderGeometry,
   DoubleSide,
   Float32BufferAttribute,
   FrontSide,
   InstancedMesh,
   MeshLambertMaterial,
+  MeshStandardMaterial,
   Object3D,
   Plane,
   Quaternion,
@@ -141,6 +143,18 @@ import {
  * 拖参数时的 p90 帧耗时能反映出来，但要和「静止」区分开就必须有 commit 侧的计时。
  * 生产构建里 Profiler 也有少量开销，故只挂在场景子树一层，且回调里只做加法。
  */
+/** 低端机贴图各向异性降到 1（8× 采样在集显上是纯开销），中高端保留 8 */
+const TEX_ANISOTROPY = (typeof navigator !== 'undefined' && (navigator.hardwareConcurrency ?? 2) <= 4) ? 1 : 8
+
+/** 按设备能力选像素比：低端机锁 1，避免 DPR=2 的 4× 片元量拖垮软件/集显渲染 */
+function pickDpr(): number {
+  if (typeof navigator === 'undefined') return 1
+  const cores = navigator.hardwareConcurrency ?? 2
+  if (cores <= 4) return 1
+  if (cores <= 8) return Math.min(1.25, (typeof devicePixelRatio === 'number' ? devicePixelRatio : 1))
+  return Math.min(1.5, (typeof devicePixelRatio === 'number' ? devicePixelRatio : 1))
+}
+
 const profOnRender = (_id: string, phase: string, actualDuration: number) => {
   const w = window as unknown as {
     __prof?: { n: number; total: number; max: number; phase: Record<string, number> }
@@ -540,6 +554,40 @@ const TaimingPlatform = memo(
     return out
   }, [items])
 
+  /**
+   * 按「颜色 + 透明度」合批：每栋台明的盒子少则几十、多则上百，
+   * 逐个 `<mesh><boxGeometry/><meshStandardMaterial/></mesh>` 就是上百次 draw call
+   * + 上百份材质。这里改成单位盒 + 每实例缩放矩阵，同色只画一次。
+   * `order` 的 polygonOffset 在同一栋内恒定，合批后仍是同一套深度偏移，观感不变。
+   */
+  const batches = useMemo(() => {
+    const map = new Map<string, { key: string; color: string; opacity: number; matrices: Matrix4[]; material: Material }>()
+    for (const box of boxes) {
+      const k = `${box.color}|${box.opacity}`
+      let b = map.get(k)
+      if (!b) {
+        b = {
+          key: k,
+          color: box.color,
+          opacity: box.opacity,
+          matrices: [],
+          material: new MeshStandardMaterial({
+            color: box.color,
+            roughness: 0.96,
+            transparent: box.opacity < 1,
+            opacity: box.opacity,
+            polygonOffset: order > 0,
+            polygonOffsetFactor: -(order + 1),
+            polygonOffsetUnits: -(order + 1) * 2,
+          }),
+        }
+        map.set(k, b)
+      }
+      b.matrices.push(new Matrix4().compose(new Vector3(...up(...box.loc)), new Quaternion(), new Vector3(...box.dim)))
+    }
+    return [...map.values()]
+  }, [boxes, order])
+
   return (
     /**
      * `order` 还兼作竖向微抬（每栋 +1.2 mm）：polygonOffset 只改深度值，
@@ -547,19 +595,14 @@ const TaimingPlatform = memo(
      * 抬 1.2 mm 后深度差远超 24 位深度缓冲精度，且肉眼与柱脚都看不出来。
      */
     <group position={[0, order * 0.0012, 0]}>
-      {boxes.map((box) => (
-        <mesh key={box.key} name={`taiming.${box.key}`} position={up(...box.loc)} receiveShadow castShadow>
-          <boxGeometry args={box.dim} />
-          <meshStandardMaterial
-            color={box.color}
-            roughness={0.96}
-            transparent={box.opacity < 1}
-            opacity={box.opacity}
-            polygonOffset={order > 0}
-            polygonOffsetFactor={-(order + 1)}
-            polygonOffsetUnits={-(order + 1) * 2}
-          />
-        </mesh>
+      {batches.map((b) => (
+        <TileBatch
+          key={b.key}
+          name={`taiming.batch.${b.key}`}
+          geometry={UNIT_BOX}
+          material={b.material}
+          matrices={b.matrices}
+        />
       ))}
     </group>
   )
@@ -1584,30 +1627,36 @@ function Pingbanfangs({ items }: { items: PingbanfangItem[] }) {
  *             一斗三升（`dg_extend == 0`）用小号（高 0.256），其余用普通号（高 0.416）。
  */
 function DgFangs({ items, dgGap, smallBoard }: { items: DgFangItem[]; dgGap: number; smallBoard: boolean }) {
-  const out: React.ReactElement[] = []
-  for (const f of items) {
-    if (f.kind === 'board') {
+  /** 栱垫板按攒切开后逐块合批：每块一幅火焰宝珠、UV 不随长度变，几何材质完全一致 */
+  const boardTpl = useSolidAsset(smallBoard ? 'dg_board_s' : 'dg_board')
+  const boardMatrices = useMemo(() => {
+    const base = SOLID_ASSET_DIM[smallBoard ? 'dg_board_s' : 'dg_board'] ?? SOLID_ASSET_DIM.dg_board
+    const out: Matrix4[] = []
+    const q = new Quaternion()
+    const axisY = new Vector3(0, 1, 0)
+    for (const f of items) {
+      if (f.kind !== 'board') continue
       // 按攒切开：每块一幅火焰宝珠，和源码 __setDgBoard 的复制逻辑同构
       const count = Math.max(1, Math.floor((f.len + 0.001) / (dgGap || f.len)))
       const w = f.len / count
-      const assetKey = smallBoard ? 'dg_board_s' : 'dg_board'
       const alongY = Math.abs(Math.sin(f.rz)) > 0.5
       for (let n = 0; n < count; n++) {
         const off = (n + 0.5) * w - f.len / 2
         out.push(
-          <SolidAsset
-            key={`${f.id}.${n}`}
-            assetKey={assetKey}
-            location={[f.x + (alongY ? 0 : off), f.y + (alongY ? off : 0), f.z]}
-            dim={[w, f.h, f.w]}
-            extraRotY={-f.rz}
-            name={`dgf.board.${f.id}.${n}`}
-            tileLongAxis={false}
-          />,
+          new Matrix4().compose(
+            new Vector3(...up(f.x + (alongY ? 0 : off), f.y + (alongY ? off : 0), f.z)),
+            q.setFromAxisAngle(axisY, -f.rz),
+            new Vector3(w / base[0], f.h / base[1], f.w / base[2]),
+          ),
         )
       }
-      continue
     }
+    return out
+  }, [items, dgGap, smallBoard])
+
+  const out: React.ReactElement[] = []
+  for (const f of items) {
+    if (f.kind === 'board') continue // 上面已按资产合批
     // 枋走 Blender 资产（Paint.Fang / Paint.Cloud）；断面按 golden 的 h/w 缩放，
     // 绕 three Y 转 -rz（与原 box 版本 rotation={[0,-f.rz,0]} 一致）。
     out.push(
@@ -1621,7 +1670,14 @@ function DgFangs({ items, dgGap, smallBoard }: { items: DgFangItem[]; dgGap: num
       />,
     )
   }
-  return <group>{out}</group>
+  return (
+    <group>
+      {boardTpl && boardMatrices.length > 0 && (
+        <AssetInstanceBatch root={boardTpl} matrices={boardMatrices} name="dgf.board.batch" />
+      )}
+      {out}
+    </group>
+  )
 }
 
 
@@ -1881,7 +1937,7 @@ function useFangTextures(): Record<string, Texture> {
     const map: Record<string, Texture> = {}
     list.forEach((t, i) => {
       t.colorSpace = SRGBColorSpace
-      t.anisotropy = 8
+      t.anisotropy = TEX_ANISOTROPY
       t.needsUpdate = true
       map[`${FANG_TEX_KEYS[Math.floor(i / 2)]}${i % 2 ? '_alt' : ''}`] = t
     })
@@ -2091,6 +2147,69 @@ const Beams = memo(
   (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getBeamData),
 )
 
+/** 台明/踏跺盒子合批用的单位立方体（尺寸走实例矩阵） */
+const UNIT_BOX = new BoxGeometry(1, 1, 1)
+
+/**
+ * 资产实例批：把一个 GLB 模板按「部件（几何 + 材质 + 模板内局部矩阵）」拆开，
+ * 每个部件建一个 InstancedMesh，把所有摆件矩阵合进去。
+ *
+ * 旧实现是每件 `<primitive object={tpl.clone(true)} />`：N 件 × 每资产 4~8 个 mesh，
+ * 一殿一卷实测雀替 96 + 霸王拳 64 = 160 个独立 mesh、160 次 draw call。
+ * 现在每类资产的每个部件只画一次（4~8 次 draw call 画完全部同类构件），
+ * 几何与材质仍是资产原样，彩绘贴图、正反面都不变。
+ */
+function AssetInstanceBatch({
+  root,
+  matrices,
+  name,
+}: {
+  root: Object3D
+  matrices: Matrix4[]
+  name: string
+}) {
+  const parts = useMemo(() => {
+    root.updateMatrixWorld(true)
+    const inv = root.matrixWorld.clone().invert()
+    const out: { geometry: BufferGeometry; material: Material; local: Matrix4 }[] = []
+    root.traverse((o) => {
+      const m = o as Mesh
+      if (!m.isMesh || !m.geometry || !m.material) return
+      const local = new Matrix4().multiplyMatrices(inv, m.matrixWorld)
+      const mats = Array.isArray(m.material) ? m.material : [m.material]
+      for (const material of mats) if (material) out.push({ geometry: m.geometry, material, local })
+    })
+    return out
+  }, [root])
+  const split = useMemo(() => splitByHandedness(matrices), [matrices])
+  const batches = useMemo(() => {
+    const out: { key: string; geometry: BufferGeometry; material: Material; matrices: Matrix4[] }[] = []
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i]
+      const proper = split.proper.map((m) => new Matrix4().multiplyMatrices(m, p.local))
+      if (proper.length) out.push({ key: `${i}p`, geometry: p.geometry, material: p.material, matrices: proper })
+      if (split.mirrored.length) {
+        const mirrored = split.mirrored.map((m) => new Matrix4().multiplyMatrices(m, p.local))
+        out.push({ key: `${i}m`, geometry: mirrorGeometryX(p.geometry), material: p.material, matrices: mirrored })
+      }
+    }
+    return out
+  }, [parts, split])
+  return (
+    <>
+      {batches.map((b) => (
+        <TileBatch
+          key={b.key}
+          name={`${name}.${b.key}`}
+          geometry={b.geometry}
+          material={b.material}
+          matrices={b.matrices}
+        />
+      ))}
+    </>
+  )
+}
+
 /* ============================================================================
  * 霸王拳（`getBawangquanData`，docs/46）
  *
@@ -2118,26 +2237,23 @@ const Bawangquans = memo(
       prepareAsset(o)
       return o
     }, [scene])
-    if (!items.length) return null
-    return (
-      <group>
-        {items.map((it, i) => (
-          <group
-            key={`bwq.${it.fangID}.${i}`}
-            name={`bwq.${it.fangID}.${i}`}
-            position={up(it.location[0], it.location[1], it.location[2])}
-            rotation={[0, -it.rotation[2], 0]}
-            scale={[
+    const matrices = useMemo(
+      () =>
+        items.map((it) =>
+          new Matrix4().compose(
+            new Vector3(...up(it.location[0], it.location[1], it.location[2])),
+            new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), -it.rotation[2]),
+            new Vector3(
               it.dimensions[0] / BAWANGQUAN_ASSET_DIM[0],
               it.dimensions[2] / BAWANGQUAN_ASSET_DIM[1],
               it.dimensions[1] / BAWANGQUAN_ASSET_DIM[2],
-            ]}
-          >
-            <primitive object={tpl.clone(true)} />
-          </group>
-        ))}
-      </group>
+            ),
+          ),
+        ),
+      [items],
     )
+    if (!items.length) return null
+    return <AssetInstanceBatch root={tpl} matrices={matrices} name="bwq.batch" />
   },
   (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getBawangquanData),
 )
@@ -2175,25 +2291,29 @@ const Queti = memo(
       }
       return m
     }, [scene])
+    // 三个变体各自合批（不同几何），每个变体一组实例矩阵
+    const groups = useMemo(() => {
+      const g: Record<string, Matrix4[]> = {}
+      for (const it of items) {
+        ;(g[it.variant] ??= []).push(
+          new Matrix4().compose(
+            new Vector3(...up(it.location[0], it.location[1], it.location[2])),
+            new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), -it.rotation[2]),
+            new Vector3(...it.scale),
+          ),
+        )
+      }
+      return g
+    }, [items])
     if (!items.length) return null
     return (
-      <group>
-        {items.map((it) => {
-          const node = tpl[it.variant]
+      <>
+        {Object.entries(groups).map(([variant, matrices]) => {
+          const node = tpl[variant as QuetiItem['variant']]
           if (!node) return null
-          return (
-            <group
-              key={`queti.${it.fangID}.${it.pillarIndex[0]}/${it.pillarIndex[1]}`}
-              name={`queti.${it.fangID}.${it.pillarIndex[0]}/${it.pillarIndex[1]}`}
-              position={up(it.location[0], it.location[1], it.location[2])}
-              rotation={[0, -it.rotation[2], 0]}
-              scale={it.scale}
-            >
-              <primitive object={node.clone(true)} />
-            </group>
-          )
+          return <AssetInstanceBatch key={variant} root={node} matrices={matrices} name={`queti.${variant}.batch`} />
         })}
-      </group>
+      </>
     )
   },
   (a, b) => bEqual(a.b, b.b, SPEC_DEPS.getQuetiData),
@@ -2359,13 +2479,15 @@ function ClipGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode
     gl.localClippingEnabled = true
   }, [gl])
 
-  // 资产是异步加载的（Suspense），所以持续扫描；每 8 帧一次，开销可忽略
-  const tick = useRef(0)
+  // 资产异步落地（Suspense）后才需要补挂裁剪面。改为按「场景结构 + 裁剪签名」
+  // 触发：静止时每帧只比一个字符串，不再每 8 帧扫全子树、反复 clone 材质。
+  const sig = useRef('')
   useFrame(() => {
-    tick.current = (tick.current + 1) % 8
-    if (tick.current !== 0) return
     const root = ref.current
     if (!root) return
+    const s = `${key}|${gl.info.memory.geometries}|${gl.info.memory.textures}|${root.children.length}`
+    if (s === sig.current) return
+    sig.current = s
     root.traverse((o) => {
       const mesh = o as Mesh
       if (!(mesh as unknown as { isMesh?: boolean }).isMesh || !mesh.material) return
@@ -2404,6 +2526,7 @@ function ClipGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode
  */
 function SpliceGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNode }) {
   const ref = useRef<Group>(null)
+  const { gl } = useThree()
   const code = useMemo(() => {
     const f = (v: number) => (Math.abs(v) < 1e-6 ? '0.0' : v.toFixed(5))
     const out: string[] = []
@@ -2419,13 +2542,14 @@ function SpliceGroup({ cuts, children }: { cuts: ClipRegion[]; children: ReactNo
     return out.join('\n  ')
   }, [cuts])
 
-  // 资产异步加载（Suspense），持续扫描；每 8 帧一次
-  const tick = useRef(0)
+  // 资产异步落地后才需要补挂，按「裁剪代码 + 场景结构」签名触发，静止时零遍历
+  const sig = useRef('')
   useFrame(() => {
-    tick.current = (tick.current + 1) % 8
-    if (tick.current !== 0) return
     const root = ref.current
     if (!root || !code) return
+    const s = `${code}|${gl.info.memory.geometries}|${gl.info.memory.textures}|${root.children.length}`
+    if (s === sig.current) return
+    sig.current = s
     root.traverse((o) => {
       const mesh = o as Mesh
       if (!(mesh as unknown as { isMesh?: boolean }).isMesh || !mesh.material) return
@@ -3115,6 +3239,57 @@ function placeSolidSegment(
  */
 const RAFTER_BATCH_KEYS = new Set(['rafter', 'flyrafter'])
 
+/**
+ * 圆椽合批：assetKey 为空、截面为圆的椽（仔角梁旁的圆椽段）原来每根一个
+ * `<mesh><cylinderGeometry/><meshStandardMaterial/></mesh>`，一栋动辄两百根。
+ * 这里按颜色把它们合成单位圆柱实例批：半径/长度都烘进实例矩阵，7 边截面不变。
+ */
+const ROUND_RAFTER_GEO = new CylinderGeometry(1, 1, 1, 7, 1)
+
+const RoundRafterBatch = memo(function RoundRafterBatch({ solids }: { solids: RafterSolid[] }) {
+  const groups = useMemo(() => {
+    const map = new Map<string, { color: string; material: Material; matrices: Matrix4[] }>()
+    for (const s of solids) {
+      if (s.extrudeY || s.assetKey || !s.shape.round) continue
+      const k = s.color
+      let g = map.get(k)
+      if (!g) {
+        g = {
+          color: k,
+          material: new MeshStandardMaterial({ color: k, roughness: 0.8 }),
+          matrices: [],
+        }
+        map.set(k, g)
+      }
+      for (const p of solidAssetParts(s)) {
+        const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), p.dir.clone().normalize())
+        g.matrices.push(
+          new Matrix4().compose(
+            p.mid,
+            q,
+            new Vector3(s.shape.radius, p.len, s.shape.radius),
+          ),
+        )
+      }
+    }
+    return [...map.values()]
+  }, [solids])
+  if (!groups.length) return null
+  return (
+    <>
+      {groups.map((g) => (
+        <TileBatch
+          key={g.color}
+          name={`rafter.round.${g.color}`}
+          geometry={ROUND_RAFTER_GEO}
+          material={g.material}
+          matrices={g.matrices}
+        />
+      ))}
+    </>
+  )
+})
+
 const RafterBatch = memo(function RafterBatch({
   solids,
   castShadow = true,
@@ -3486,17 +3661,20 @@ const RafterSkeleton = memo(
      */
     const batching = useMemo(() => {
       const batch: RafterSolid[] = []
+      const round: RafterSolid[] = []
       const single: RafterSolid[] = []
       for (const s of built.solids) {
         if (!s.extrudeY && s.assetKey && RAFTER_BATCH_KEYS.has(s.assetKey)) batch.push(s)
+        else if (!s.extrudeY && !s.assetKey && s.shape.round) round.push(s)
         else single.push(s)
       }
-      return { batch, single }
+      return { batch, round, single }
     }, [built])
 
     return (
       <group>
         <RafterBatch solids={batching.batch} />
+        <RoundRafterBatch solids={batching.round} />
         {batching.single.map((s, i) => (
           <RafterSolidMesh key={i} s={s} />
         ))}
@@ -3542,7 +3720,7 @@ function useShanhuaTextures() {
     const [map, normalMap, roughnessMap] = list
     map.colorSpace = SRGBColorSpace
     for (const t of list) {
-      t.anisotropy = 8
+      t.anisotropy = TEX_ANISOTROPY
       t.needsUpdate = true
     }
     return { map, normalMap, roughnessMap }
@@ -4277,7 +4455,8 @@ function findShadowLight(scene: Object3D): DirectionalLight | null {
 }
 
 /** 阴影贴图边长（docs/59 §6.5）。静态阴影下这笔填充只在重建时付一次。 */
-const SHADOW_MAP_SIZE = 2048
+/** 阴影贴图边长：低端机 1024²（1/4 填充），中高端 2048²（docs/59 §6.5） */
+const SHADOW_MAP_SIZE = (typeof navigator !== 'undefined' && (navigator.hardwareConcurrency ?? 2) <= 4) ? 1024 : 2048
 /** 包围盒外扩：避免边缘构件正好压在视锥边界上被切掉阴影 */
 const SHADOW_PAD = 1.08
 
@@ -4400,10 +4579,49 @@ function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
     [],
   )
   const saved = useRef(new Map<string, Material | Material[]>())
-  const lastSweep = useRef(0)
+  /**
+   * 裁剪感知的素模材质缓存：key = 裁剪签名（`spliceKey` / `acaSpliceCode`），
+   * value = 继承同一套裁剪状态的素模材质。
+   *
+   * 旧实现把所有 mesh 一律换成**同一个**裸 clay 材质，裁剪面与 `spliceKey`
+   * 一起被抹掉；`ClipGroup` 每 8 帧又把它 clone 回来挂裁剪面，两边反复拉锯：
+   * 每次 clone + `needsUpdate` 都触发一批 shader 重编译，素模反而比彩色更卡，
+   * 且截图里两个屋面互穿、看起来像布尔没算完（用户实测）。
+   *
+   * 现在给每个裁剪组**只建一份**带同款裁剪的 clay 变体：`ClipGroup` / `SpliceGroup`
+   * 扫到时 `spliceKey` 已匹配，直接跳过，不再 clone；静止时零重编译。
+   * 同时素模也正确保留拼接裁剪，不再互穿。
+   */
+  const clayVariants = useRef(new Map<string, Material>())
+  const sig = useRef('')
+
+  const clayFor = useCallback(
+    (src: Material): Material => {
+      const meta = src as Material & {
+        userData: { spliceKey?: string; acaSpliceCode?: string }
+        clipIntersection?: boolean
+        clipShadows?: boolean
+      }
+      const key = meta.userData?.spliceKey ?? meta.userData?.acaSpliceCode ?? ''
+      if (!key) return clay
+      let m = clayVariants.current.get(key)
+      if (m) return m
+      const m2 = clay.clone()
+      m2.clippingPlanes = src.clippingPlanes
+      m2.userData = { ...src.userData, acaClay: true }
+      m = m2
+      // `SpliceGroup` 的着色器裁剪靠 onBeforeCompile 注入（带 acaSpliceCode 标记），必须一起继承
+      if (meta.userData?.acaSpliceCode) {
+        m2.onBeforeCompile = src.onBeforeCompile
+        m2.customProgramCacheKey = src.customProgramCacheKey
+      }
+      clayVariants.current.set(key, m)
+      return m
+    },
+    [clay],
+  )
 
   const apply = useCallback(() => {
-    clay.needsUpdate = true
     scene.traverse((o) => {
       const m = o as Mesh
       if (!m.isMesh || !m.material) return
@@ -4411,11 +4629,13 @@ function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
       const list = Array.isArray(cur) ? cur : [cur]
       // 网格 / 定位线 / 自定义着色器保持原样，只换建筑构件
       if (!list.every(isClayReplaceable)) return
-      if (cur === clay) return
+      const first = list[0] as Material & { userData?: { acaClay?: boolean } }
+      // 已是素模材质（含裁剪变体）就跳过 —— 这是打断拉锯的关键
+      if (first.userData?.acaClay || cur === clay) return
       if (!saved.current.has(m.uuid)) saved.current.set(m.uuid, cur)
-      m.material = clay
+      m.material = Array.isArray(cur) ? cur.map(clayFor) : clayFor(cur)
     })
-  }, [scene, clay])
+  }, [scene, clay, clayFor])
 
   const restore = useCallback(() => {
     scene.traverse((o) => {
@@ -4427,6 +4647,9 @@ function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
       for (const x of Array.isArray(prev) ? prev : [prev]) x.needsUpdate = true
     })
     saved.current.clear()
+    for (const m of clayVariants.current.values()) m.dispose()
+    clayVariants.current.clear()
+    sig.current = ''
   }, [scene])
 
   useEffect(() => {
@@ -4437,22 +4660,25 @@ function ClayMode({ on, rev }: { on: boolean; rev: unknown }) {
     else restore()
   }, [on, rev, apply, restore, gl])
 
-  /** 资产异步加载（Suspense 落地）后新出现的 mesh 会带原材质，定期补扫 */
+  /**
+   * 只在场景结构真的变化时补扫（异步 GLB 落地 / 参数重建），静止时每帧仅比一个字符串。
+   * 旧实现每 500 ms 无条件全场景 traverse + `clay.needsUpdate`，静止也在反复编译 shader。
+   */
   useFrame(() => {
     if (!on) return
-    const now = performance.now()
-    if (now - lastSweep.current < 500) return
-    lastSweep.current = now
+    const s = `${gl.info.memory.geometries}|${gl.info.memory.textures}|${scene.children.length}`
+    if (s === sig.current) return
+    sig.current = s
     apply()
   })
 
-  // 卸载（切走场景）时恢复阴影，别把 renderer 留在半关闭状态
-  useEffect(
-    () => () => {
-      gl.shadowMap.enabled = true
-    },
-    [gl],
-  )
+  // 阴影开关跟着 on 走。旧版在 cleanup 里无条件设回 true，React StrictMode
+  // 的双调用会在素模仍开启时把阴影重新打开 —— 实测素模下 shadowMap.enabled=true、
+  // 每帧多画一遍阴影 pass（draw call 比彩色还高）。这里改为 render 阶段同步，
+  // 不设 cleanup：Canvas 卸载时整个 renderer 一起销毁，无需手动恢复。
+  useLayoutEffect(() => {
+    gl.shadowMap.enabled = !on
+  }, [gl, on])
 
   return null
 }
@@ -4537,13 +4763,20 @@ export function Stage({
 
   return (
     <Canvas
-      shadows
+      /* R3F 每次 Canvas 渲染都会用 shadows prop 重置 gl.shadowMap.enabled，
+         所以素模必须从这个 prop 层关，光在 ClayMode 里写 gl 会被覆盖回去 */
+      shadows={!clay}
       camera={{ position: view.camera, fov: 34 }}
       /* 诊断出口：控制台/无头脚本可以遍历 `window.__scene` 核对象数与材质 */
       onCreated={({ scene }) => {
         ;(window as unknown as { __scene: unknown }).__scene = scene
       }}
-      dpr={[1, 2]}
+      /**
+       * 像素比自适应：DPR=2 在高分屏上是 4 倍片元量，低端集显/软件渲染直接卡死。
+       * 这里按硬件并发数分档 —— 低端机锁 1，中端 1.25，高端才放开到 1.5。
+       * 原来的 [1,2] 对静态建筑没有观感收益（没有细线需要 2× 采样），纯属浪费。
+       */
+      dpr={pickDpr()}
       onPointerMissed={() => onMissPick?.()}
     >
       <color attach="background" args={['#cfd8de']} />

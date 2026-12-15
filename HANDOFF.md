@@ -13,9 +13,21 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 
 **工作目录必须开在 `D:/桌面/building-main`**，否则项目内 `.workbuddy/memory/` 读不到。
 
-## 1. 当前状态（2026-12-14）
+## 1. 当前状态（2026-12-15）
 
-**本轮已闭合（2026-12-14）：翼角椽没有小连檐。**
+**本轮已闭合（2026-12-15）：素模卡顿 + 低端机性能优化（`Stage.tsx`）。**
+用户「一殿一卷垂花门素模屋顶像布尔一直在算、非常卡」。根因两条：
+① `ClayMode.apply` 把所有材质换成同一裸 clay，抹掉裁剪面 → `ClipGroup` 每 8 帧
+   clone 回来，无限拉锯 → shader 反复重编译；且两坡互穿（视觉上像没算完）。
+   改为按裁剪签名缓存带裁剪的素模材质 + `acaClay` 跳过标记，拉锯消除，
+   素模材质 458→13 且静止不增长，裁剪面 0→138（与彩色一致）。
+② R3F `<Canvas shadows>` 每次渲染重置 `gl.shadowMap.enabled`，素模关不掉阴影；
+   改为 `shadows={!clay}`，实测素模 `shadowMap.enabled=false`。
+另做 draw call 合批：雀替/霸王拳、台明盒子、圆椽、栱垫板改为实例批，
+独立 mesh **649→163（−75%）**；设备分档 DPR（≤4 核 1）、阴影贴图（≤4 核 1024²）、
+贴图各向异性（≤4 核 1）。详见 `docs/59 §11`。
+
+**已闭合（2026-12-14）：翼角椽没有小连檐。**
 小连檐不是资产，是 `1.5DK × 1.8DK` 矩形截面沿翼角参考线（`corner_rafter_curve`）扫掠；
 新增 `src/scene/corner-eave.ts`（扫掠 17 环 + 对角裁 + 8 件四角铺装 + 逐面法线），
 `Stage.tsx` 的 `corner_rafter_curve` 分支接线（网格名 `corner.eave`）。
