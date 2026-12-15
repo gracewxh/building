@@ -23,6 +23,11 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 残差 0.30 mm）。自检：`check-corner-eave.ts` 18 栋全过 + `check-corner-eave-scene.mjs`
 运行时 3264 顶点/1088 三角/四象限对称。详见 `docs/64-翼角小连檐.md`。
 
+**本轮已闭合（2026-12-15）：山花板镜像法线反向。**
+`wbItemFinalTris` 的镜像（轴 / 对角，det=−1）只反射坐标没倒绕向，镜像份 `computeVertexNormals`
+出来的法线朝里，山花彩画两半明暗分界明显。改为负行列式时交换 b/c 顶点；`docs/68 §4.5` 有记，
+`check-wangban-geo.ts` 新增不变量 F（修前 25/25 异常 → 修后 0）。
+
 **本轮已闭合（2026-12-14）：三脊交汇处的剪切关系。**
 垂脊 + 戗脊 + 博脊（歇山 rs=2/8）与两条围脊 + 戗脊（盝顶/腰檐 rs=5）在角上原来各铺各的：
 围脊在角上叠成方块并露朝天方口、戗脊端头悬空、歇山垂脊/戗脊互相穿出。改为「交汇处一刀切」：

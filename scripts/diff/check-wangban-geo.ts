@@ -121,6 +121,8 @@ interface Stat {
   bisectBad: string[]
   prismChecked: number
   prismBad: string[]
+  windChecked: number
+  windBad: string[]
   nan: string[]
   empty: string[]
   typeCount: Map<string, number>
@@ -145,6 +147,37 @@ function checkRecord(b: BData, tag: string, st: Stat) {
     // 数据层发了一件但几何为 0 → 上游点列/轮廓是空的（漏画）
     if (!raw.length) st.empty.push(name)
     st.triCount.set(it.type, (st.triCount.get(it.type) ?? 0) + tris.length)
+
+    // F. 镜像绕向：轴镜像件的各镜像份有向体积必须同号且等值。
+    //    反射（det=−1）只改坐标不翻绕向时，镜像份几何法向朝里 → 法线整体反向
+    //    （用户：山花镜像时法线方向不对）。按象限分份比较，任何一份反号即失败。
+    if (it.type === 'shanhua' && (it.mirrorAxis?.[0] || it.mirrorAxis?.[1])) {
+      st.windChecked++
+      const vols = new Map<string, number>()
+      for (const t of tris) {
+        const cx = (t[0][0] + t[1][0] + t[2][0]) / 3
+        const cy = (t[0][1] + t[1][1] + t[2][1]) / 3
+        const k = `${cx >= 0 ? 1 : 0}${cy >= 0 ? 1 : 0}`
+        const [a, b, c] = t
+        const v =
+          (a[0] * (b[1] * c[2] - b[2] * c[1]) +
+            a[1] * (b[2] * c[0] - b[0] * c[2]) +
+            a[2] * (b[0] * c[1] - b[1] * c[0])) /
+          6
+        vols.set(k, (vols.get(k) ?? 0) + v)
+      }
+      const arr = [...vols.entries()]
+      const ref = arr[0]?.[1] ?? 0
+      const tol = 1e-4 * Math.max(1, Math.abs(ref))
+      if (
+        arr.length < 2 ||
+        arr.some(([, v]) => Math.sign(v) !== Math.sign(ref) || Math.abs(v - ref) > tol)
+      ) {
+        st.windBad.push(
+          `${name} 镜像份有向体积异常 ${arr.map(([k, v]) => `${k}:${v.toFixed(3)}`).join(' ')}`,
+        )
+      }
+    }
 
     // D. 数值污染
     for (const t of tris) {
@@ -225,6 +258,8 @@ function main() {
     bisectBad: [],
     prismChecked: 0,
     prismBad: [],
+    windChecked: 0,
+    windBad: [],
     nan: [],
     empty: [],
     typeCount: new Map(),
@@ -268,6 +303,7 @@ function main() {
   console.log(`A 盒体角点  ${st.boxChecked} 件，不符 ${st.boxBad.length}（${pct(st.boxBad.length, st.boxChecked)}%）`)
   console.log(`B bisect    ${st.bisectChecked} 件，越界 ${st.bisectBad.length}（${pct(st.bisectBad.length, st.bisectChecked)}%）`)
   console.log(`C 轮廓挤出  ${st.prismChecked} 件，异常 ${st.prismBad.length}（${pct(st.prismBad.length, st.prismChecked)}%）`)
+  console.log(`F 镜像绕向  ${st.windChecked} 件，异常 ${st.windBad.length}（${pct(st.windBad.length, st.windChecked)}%）`)
   console.log(`D 非数      ${st.nan.length}`)
   console.log(`E 空几何    ${st.empty.length}（有件但三角形为 0）`)
   console.log('')
@@ -282,7 +318,7 @@ function main() {
     console.log(`  ${id.padEnd(22)} ${list || '（空）'}`)
   }
 
-  const badList = [...st.boxBad, ...st.bisectBad, ...st.prismBad, ...st.nan, ...st.empty]
+  const badList = [...st.boxBad, ...st.bisectBad, ...st.prismBad, ...st.windBad, ...st.nan, ...st.empty]
   if (badList.length) {
     console.log('\n--- 问题明细（前 20 条）---')
     for (const x of badList.slice(0, 20)) console.log('  ' + x)

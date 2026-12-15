@@ -665,7 +665,19 @@ export function wbItemFinalTris(it: WangbanItem, dk: number, part?: ShanhuaPart)
           const q = d && dg ? diagMirrorPoint(p, dg.c, dg.phi) : p
           return [q[0] * sx, q[1] * sy, q[2]]
         }
-        for (const t of base) out.push([f(t[0]), f(t[1]), f(t[2])])
+        /**
+         * 反射（对角镜像 / X、Y 镜像，det = −1）会把三角形绕向翻过来：
+         * 只改坐标不换顶点顺序，镜像件几何法向就朝里，`computeVertexNormals`
+         * 得到的法线整体反向（用户：山花镜像时法线方向不对；带切线空间法线贴图时
+         * 凹凸光照也会反）。负行列式时交换后两顶点把绕向倒回去。
+         */
+        const flip = (d ? -1 : 1) * sx * sy < 0
+        for (const t of base) {
+          const a = f(t[0])
+          const b = f(t[1])
+          const c = f(t[2])
+          out.push(flip ? [a, c, b] : [a, b, c])
+        }
       }
     }
   }
