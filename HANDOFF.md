@@ -28,6 +28,22 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 出来的法线朝里，山花彩画两半明暗分界明显。改为负行列式时交换 b/c 顶点；`docs/68 §4.5` 有记，
 `check-wangban-geo.ts` 新增不变量 F（修前 25/25 异常 → 修后 0）。
 
+**本轮已闭合（2026-12-15）：盝顶（rs=5）三脊交汇终版。**
+用户「盝顶还是不对」后照源码 `__buildSurroundRidge` / `__buildCornerRidge` 重定口径
+（`ridge-geo.ts` 的 `junctionOf` isLuding 分支、`buildSurround`、`buildCorner`、`arrayLine`）：
+- 围脊两臂**各铺到角心** `zhengjiLengthX/.y`（撤回「外延半宽」，外延会探出合角吻）；
+  角心内侧 `h×h` 重叠方块用内角 45° 竖面 `x+y = cx+cy−h`（`h=0.212·scale`）切开：
+  X 向 `keepPositive:true`、Y 向 `false`（此前取反，把两臂外侧半截切掉）。
+- 戗脊在源码 `pcut.x = ridgeCross.x − pillar_diameter/2 + 4·DK − tile_width_real/2`
+  竖面截断（留 `x ≥ pcut.x`，封口全包在围脊角块体内），不再切在外皮交点；
+  曲线按末段坡度外推到角心再越过 `0.8·scale` 保证穿过截断面。
+- `arrayLine` 长轴按步距缩放 `sx = step/0.5`（源码 `dimensions.x = tile_width_real`），
+  围脊件长与步距匹配，不再叠 20%。
+- `cornerCurveFrom` 平顶噪声归零（`DEPS=1e-7`、严格异号、`bestD > −DEPS` 停），
+  消除 3 间盝顶戗脊曲线在平顶上的假点/立板。
+验证：`diff:ridge` 50/50 类型序列、`ridge_*` 14/14；`audit-ridge-cut` 五个 rs=5 预设 flip=0；
+截图 `docs/render/ridge-junction/`（楼阁示例-B / 亭子-重檐 / 三间盝顶 围脊角）。详见 `docs/70 §6`。
+
 **本轮已闭合（2026-12-14）：三脊交汇处的剪切关系。**
 垂脊 + 戗脊 + 博脊（歇山 rs=2/8）与两条围脊 + 戗脊（盝顶/腰檐 rs=5）在角上原来各铺各的：
 围脊在角上叠成方块并露朝天方口、戗脊端头悬空、歇山垂脊/戗脊互相穿出。改为「交汇处一刀切」：

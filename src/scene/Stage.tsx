@@ -3809,8 +3809,23 @@ const TileLayer = memo(
        */
       const paoshouFront =
         b.roof_style !== ROOF_STYLE.XIESHAN && b.roof_style !== ROOF_STYLE.XIESHAN_JUANPENG
+      /**
+       * 盝顶/腰檐戗脊的截断面（源码 `__buildCornerRidge`）：
+       * `pcut.x = 末椽位.x + 4DK − tile_width_real/2`
+       * 而数据层 `ridgeCross.x = 末椽位.x + pillar_diameter/2`，所以
+       * `pcut.x = ridgeCross.x − pillar_diameter/2 + 4DK − tile_width_real/2`。
+       */
+      const surroundItem = ridge.find((r) => r.type === 'ridge_surround') as
+        | { type: 'ridge_surround'; ridgeCross: [number, number, number] }
+        | undefined
+      const twReal = b.tile_width_real > 1e-6 ? b.tile_width_real : ridgeWidth
+      const ludingPcutX =
+        surroundItem?.type === 'ridge_surround'
+          ? surroundItem.ridgeCross[0] - b.pillar_diameter / 2 + 4 * b.DK - twReal / 2
+          : undefined
       for (const pc of buildRidgePieces(ridge as RidgeItem[], dim, ridgeWidth, cornerCurve, {
         paoshouFront,
+        ludingPcutX,
       })) {
         // 交汇处的几件带切割面：不能进 InstancedMesh（每件切口不同），单独合批
         if (pc.clips?.length) cutRidge.push(pc)

@@ -400,12 +400,19 @@ export function capArcRange(it: RidgeFront, scale: number): { start: number; end
   const f = frameAt(d, opts.tilt ?? 0)
   const n = Math.max(1, Math.min(MAX_COUNT, Math.round(opts.length / opts.pieceLen)))
   const step = opts.length / n
+  /**
+   * 源码把围脊筒 `dimensions.x = tile_width_real`（`__buildSurroundRidge`）：
+   * 资产局部 x 长 0.5（tileScale=1）。这里把长轴缩放到步距 `step`（铺满时
+   * `step ≈ pieceLen`）、横截面仍按 `scale`；不缩的话件长 0.5·s 通常比步距大，
+   * 相邻脊筒互相叠 20% 叠出重影。
+   */
+  const sx = step / 0.5
   for (let i = 0; i < n; i++) {
     const p = add(origin, mul(d, opts.start + i * step))
     // 角部两条围脊的端头叠在一个方格里：最后两件挂 45° 切割面，拼成斜接
     const tail = opts.clipTail ? (Array.isArray(opts.clipTail) ? opts.clipTail : [opts.clipTail]) : undefined
     const clips = tail && i >= n - 2 ? tail : undefined
-    pushMirrored(out, node, p, f, opts.scale, opts.mirror, opts.scale, clips)
+    pushMirrored(out, node, p, f, opts.scale, opts.mirror, sx, clips)
   }
 }
 
@@ -467,6 +474,8 @@ function buildPaoshou(
 interface RidgeJunction {
   /** 交点（数据层坐标） */
   point: V3
+  /** 盝顶/腰檐交汇（两条围脊 + 戗脊）：戗脊曲线要补到角心、按 x=pcut 截断 */
+  isLuding?: boolean
   /**
    * 戗脊顶端的切口（一刀）：垂直于戗脊**水平轴线**的竖面，过轴线上 `x = 垂脊中线`
    * 的点，留轴线外侧（`keepPositive: false`）。端头沿轴线收在垂脊体内，不穿出。
@@ -490,6 +499,7 @@ function junctionOf(
   items: readonly RidgeItem[],
   corner: readonly V3[] | undefined,
   scale: number,
+  ludingPcutX?: number,
 ): RidgeJunction | null {
   const round = items.find((i) => i.type === 'ridge_surround') as RidgeSurround | undefined
   const cornerItem = items.find((i) => i.type === 'ridge_corner') as RidgeCorner | undefined
@@ -497,21 +507,39 @@ function junctionOf(
   if (cornerItem.isLuding && round) {
     const [cx, cy, cz] = round.ridgeCross
     const half = RIDGE_HALF_W * scale
-    const miterNo = norm([1, -1, 0])
+    /**
+     * 盝顶/腰檐戗脊的切法照源码 `__buildCornerRidge`：
+     *
+     * ```
+     * pcut.x = rafter_pos[-1].x + 4·DK − tile_width_real/2
+     *        = ridgeCross.x − pillar_diameter/2 + 4·DK − tile_width_real/2
+     * 竖直面 x = pcut.x，clear_outer → 留 x ≥ pcut.x
+     * ```
+     *
+     * 即切口在围脊角**体内**（比角心靠内 0.08~0.13 m），戗脊沿角线爬进
+     * 两条围脊的角块里被截断、封口完全包在角块内部，外面只看得到戗脊没入
+     * 围脊角、合角吻坐在上面。之前按「过围脊外皮交点 (cx+h, cy+h) 的对角
+     * 竖面」切，切面落在角块外棱上、外露一条斜断面，延伸段又穿过角块从内角
+     * 伸出来（用户：盝顶还是不对）。
+     */
+    const cutX = ludingPcutX ?? cx - 0.55 * half
+    /**
+     * 两条围脊照源码各铺到角心 `(cx, cy)`（`zhengji_length = ridgeCross.x/.y`，
+     * **不**外延半宽 —— 外延会让围脊端头探出合角吻外，从外面看是一截方头
+     * 横插在吻旁，用户：盝顶还是不对）。
+     *
+     * 两臂在角心内侧各占 `[cx−h,cx]×[cy−h,cy]` 一块重叠区，用一条过内角的
+     * 45° 竖面 `x+y = cx+cy−h` 分开：X 向留靠角心一侧（`x+y ≥ …`），
+     * Y 向留另一侧 —— 斜缝从 (cx−h, cy) 走到 (cx, cy−h)，两臂各保留完整
+     * 断面、不重叠不打架，外角仍是源码那样的直角缺口，由合角吻的吻头盖住。
+     */
+    const miterNo = norm([1, 1, 0])
     return {
       point: [cx, cy, cz],
-      // 戗脊沿角线爬升：在两条围脊**外皮交点**处切平（切口埋进围脊角里）
-      cornerClips: [
-        {
-          co: [cx + half, cy + half, 0],
-          no: norm([1, 1, 0]),
-          keepPositive: false,
-        },
-      ],
-      // 两条围脊的斜接面过角心、沿「内角→外角」的对角线：
-      // X 向留 x−y ≥ cx−cy，Y 向留相反侧；两块 45° 端面共面拼成 L
-      miterX: { co: [cx, cy, 0], no: miterNo, keepPositive: true },
-      miterY: { co: [cx, cy, 0], no: miterNo, keepPositive: false },
+      isLuding: true,
+      cornerClips: [{ co: [cutX, 0, 0], no: [1, 0, 0], keepPositive: true }],
+      miterX: { co: [cx - half, cy, 0], no: miterNo, keepPositive: true },
+      miterY: { co: [cx - half, cy, 0], no: miterNo, keepPositive: false },
     }
   }
   if (cornerItem.isXieshan && corner && corner.length >= 2) {
@@ -599,11 +627,16 @@ export function buildRidgePieces(
      * 歇山卷棚 —— 歇山的垂脊只到山花下沿，兽前段留给戗脊。
      */
     paoshouFront?: boolean
+    /**
+     * 盝顶/腰檐戗脊截断面的 x（源码 `pcut.x` = 末椽位 + 4DK − 瓦垄宽/2）。
+     * 见 `junctionOf` 的 `isLuding` 分支；缺省时按角心内收 0.55·半宽近似。
+     */
+    ludingPcutX?: number
   },
 ): RidgePiece[] {
   const out: RidgePiece[] = []
   const s = dim.tileScale
-  const junction = junctionOf(items, corner, s)
+  const junction = junctionOf(items, corner, s, opts?.ludingPcutX)
   for (const it of items) {
     switch (it.type) {
       case 'ridge_top':
@@ -825,12 +858,28 @@ function buildCorner(
 ): void {
   let pts = (curve && curve.length >= 2 ? curve : it.curvePoints).map((p) => [...p] as V3)
   if (pts.length < 2) return
+  const juncPoint = junction?.isLuding ? junction.point : undefined
   // 交汇处必须让脊筒**越过**切割面，切口才平（否则末件整件在面内、端头还是原方口）
   if (junction) {
     const a = pts[pts.length - 1]
     const b = pts[pts.length - 2]
     const d = norm(sub(a, b))
-    pts = [...pts, add(a, mul(d, JUNCTION_EXT_SCALE * s))]
+    if (junction.isLuding && juncPoint) {
+      /**
+       * 盝顶：瓦面网格行距 ≈0.4 m，求交最后一行停在外角斜下方约 0.7 m 处
+       * （3 间：(4.477,2.276) vs 角心 (3.88,1.768)），直线外延会偏离真角线；
+       * 按源码口径戗脊要伸进围脊角、在 `x = pcut` 处截断，所以先补到角心
+       * （高度按末段坡度外推），再越过角心一截，保证穿过截断面。
+       */
+      const cp = juncPoint
+      const planD = Math.hypot(cp[0] - a[0], cp[1] - a[1])
+      const slope = d[2] / Math.max(1e-6, Math.hypot(d[0], d[1]))
+      const pC: V3 = [cp[0], cp[1], a[2] + planD * slope]
+      const dir = norm(sub(pC, a))
+      pts = [...pts, pC, add(pC, mul(dir, 0.8 * s))]
+    } else {
+      pts = [...pts, add(a, mul(d, JUNCTION_EXT_SCALE * s))]
+    }
   }
   const path = makePath(pts, 'poly')
   if (!path) return
@@ -965,9 +1014,10 @@ function buildSide(out: RidgePiece[], it: RidgeSide, s: number, junction: RidgeJ
 /**
  * 围脊（盝顶/腰檐）：横向 + 纵向两条，用 `ridge_back`。
  *
- * 两条在角点各铺到 `(cx, cy)`，端头是一个整方块互相重叠。交汇处改走 45° 斜接：
- * 两条各挂一个过角心、法向沿角平分线的竖面（`miterX` / `miterY`，保留侧相反），
- * 各切掉外侧半个断面，两块 45° 端面共面拼成「L」，合角吻正好压在这条斜缝上。
+ * 两条在角点各铺到 `(cx, cy)`（源码 `zhengji_length = ridgeCross.x/.y`），端头
+ * 是一个整方块互相重叠。交汇处用一条过**内角**的 45° 竖面 `x+y = cx+cy−h`
+ * （`miterX` / `miterY`，保留侧相反）把角心内侧 `h×h` 的重叠方块分成两半：
+ * 两臂各留完整断面、端面共面不打架，外角仍留源码那样的直角缺口由合角吻盖住。
  */
 function buildSurround(
   out: RidgePiece[],
@@ -978,10 +1028,17 @@ function buildSurround(
 ): void {
   const [cx, cy, cz] = it.ridgeCross
   const dx = wReal > 1e-6 ? wReal : 0.4
+  /**
+   * 两条围脊各铺到角心 `(cx, cy)`（源码 `zhengji_length = ridgeCross.x/.y`）：
+   * 角心内侧的方形重叠区由 `miterX` / `miterY` 45° 斜缝分开。
+   * **不**外延半宽：外延会让脊筒端头探出合角吻之外。
+   */
+  const lenX = it.zhengjiLengthX
+  const lenY = it.zhengjiLengthY
   // 源码只造半条再镜像：这里同样生成 [0, 半长] 再按轴镜像
   arrayLine(out, RIDGE_NODE.back, [0, cy, cz], [1, 0, 0], {
     start: 0,
-    length: it.zhengjiLengthX,
+    length: lenX,
     pieceLen: dx,
     scale: s,
     mirror: [true, false, false],
@@ -989,7 +1046,7 @@ function buildSurround(
   })
   arrayLine(out, RIDGE_NODE.back, [cx, 0, cz], [0, 1, 0], {
     start: 0,
-    length: it.zhengjiLengthY,
+    length: lenY,
     pieceLen: dx,
     scale: s,
     mirror: [false, true, false],
@@ -1097,6 +1154,9 @@ export function cornerCurveFrom(
     let hitB = -1
     let bestI = -1
     let bestD = Infinity
+    // 数值零门槛：盝顶平顶瓦面两片网格 z 完全相同，差值是 ±1e-16 噪声；
+    // 不滤掉会把平台噪声当成变号交点，在平顶上造出假戗脊点。
+    const DEPS = 1e-7
     for (let i = 0; i < row.length; i++) {
       const p = row[i]
       const zy = gy.z(p[0], p[1])
@@ -1104,8 +1164,9 @@ export function cornerCurveFrom(
         prevD = null
         continue
       }
-      const d = p[2] - zy
-      if (prevD !== null && Math.sign(prevD) !== Math.sign(d)) {
+      const d0 = p[2] - zy
+      const d = Math.abs(d0) <= DEPS ? 0 : d0
+      if (prevD !== null && ((prevD < 0 && d > 0) || (prevD > 0 && d < 0))) {
         hitA = prevI
         hitB = i
         break
@@ -1117,8 +1178,9 @@ export function cornerCurveFrom(
       prevD = d
       prevI = i
     }
-    // 无变号且整行前坡高于两山（bestD>0）：没有真交点，戗脊到此为止（歇山止于山花下沿）。
-    if (hitA < 0 && bestD > 0) break
+    // 无变号且整行不低（最小差 ≥ −门槛）：没有真交点，戗脊到此为止（歇山止于山花下沿；
+    // 盝顶平台行 d≡0 也在此停，曲线止于平顶角点前的最后一行）。
+    if (hitA < 0 && bestD > -DEPS) break
     let a: V3 | null = null
     let b: V3 | null = null
     if (hitA >= 0) {
