@@ -524,22 +524,25 @@ function junctionOf(
      */
     const cutX = ludingPcutX ?? cx - 0.55 * half
     /**
-     * 两条围脊照源码各铺到角心 `(cx, cy)`（`zhengji_length = ridgeCross.x/.y`，
-     * **不**外延半宽 —— 外延会让围脊端头探出合角吻外，从外面看是一截方头
-     * 横插在吻旁，用户：盝顶还是不对）。
+     * 围脊：源码每条脊筒阵列 `fit_length = ridgeCross.x/.y` 后再
+     * `use_axis=(True,True,False)` 同时镜像 X、Y —— 四个方向共四条边（之前这里
+     * 只镜像单轴，只铺出「后面 + 左面」两条边，前边和右边整条缺失）。
      *
-     * 两臂在角心内侧各占 `[cx−h,cx]×[cy−h,cy]` 一块重叠区，用一条过内角的
-     * 45° 竖面 `x+y = cx+cy−h` 分开：X 向留靠角心一侧（`x+y ≥ …`），
-     * Y 向留另一侧 —— 斜缝从 (cx−h, cy) 走到 (cx, cy−h)，两臂各保留完整
-     * 断面、不重叠不打架，外角仍是源码那样的直角缺口，由合角吻的吻头盖住。
+     * 长度铺到**外角** `(cx+h, cy+h)`（`zhengjiLengthX/Y + half`），而不是只到
+     * 角心 `(cx, cy)`：脊筒端头要伸进合角吻吻身里（用户：左面和后面的围脊
+     * 不够长，没有伸到吻兽里面）。角心外侧 `2h×2h` 的方块由一条过**内角**
+     * `(cx−h, cy−h)` 与**外角** `(cx+h, cy+h)` 的 45° 竖面
+     * `x − y = cx − cy` 斜接：X 向留 `x−y ≥ cx−cy`（靠外角下半三角），Y 向留
+     * `x−y ≤ cx−cy`（靠内角上半三角）。两臂各是一个完整 45° 端面，拼满外角
+     * 方块，合角吻跨坐在斜缝上把两个端头盖住。
      */
-    const miterNo = norm([1, 1, 0])
+    const miterNo = norm([1, -1, 0])
     return {
       point: [cx, cy, cz],
       isLuding: true,
       cornerClips: [{ co: [cutX, 0, 0], no: [1, 0, 0], keepPositive: true }],
-      miterX: { co: [cx - half, cy, 0], no: miterNo, keepPositive: true },
-      miterY: { co: [cx - half, cy, 0], no: miterNo, keepPositive: false },
+      miterX: { co: [cx, cy, 0], no: miterNo, keepPositive: true },
+      miterY: { co: [cx, cy, 0], no: miterNo, keepPositive: false },
     }
   }
   if (cornerItem.isXieshan && corner && corner.length >= 2) {
@@ -1012,12 +1015,13 @@ function buildSide(out: RidgePiece[], it: RidgeSide, s: number, junction: RidgeJ
 }
 
 /**
- * 围脊（盝顶/腰檐）：横向 + 纵向两条，用 `ridge_back`。
+ * 围脊（盝顶/腰檐）：横向 + 纵向两条，用 `ridge_back`，按 X / Y 两轴镜像成四条边。
  *
- * 两条在角点各铺到 `(cx, cy)`（源码 `zhengji_length = ridgeCross.x/.y`），端头
- * 是一个整方块互相重叠。交汇处用一条过**内角**的 45° 竖面 `x+y = cx+cy−h`
- * （`miterX` / `miterY`，保留侧相反）把角心内侧 `h×h` 的重叠方块分成两半：
- * 两臂各留完整断面、端面共面不打架，外角仍留源码那样的直角缺口由合角吻盖住。
+ * 每条边铺到**外角** `(cx+h, cy+h)`（源码 `fit_length = ridgeCross.x/.y`，端头
+ * 原先只到角心、没伸进吻兽）。交汇处用一条过内角 `(cx−h, cy−h)` 与外角
+ * `(cx+h, cy+h)` 的 45° 竖面 `x−y = cx−cy`（`miterX` / `miterY`，保留侧相反）
+ * 把外角 `2h×2h` 方块分成两块三角形：两臂各留一个完整 45° 端面、拼满外角，
+ * 合角吻跨坐在斜缝上把两个端头压住。
  */
 function buildSurround(
   out: RidgePiece[],
@@ -1029,19 +1033,26 @@ function buildSurround(
   const [cx, cy, cz] = it.ridgeCross
   const dx = wReal > 1e-6 ? wReal : 0.4
   /**
-   * 两条围脊各铺到角心 `(cx, cy)`（源码 `zhengji_length = ridgeCross.x/.y`）：
-   * 角心内侧的方形重叠区由 `miterX` / `miterY` 45° 斜缝分开。
-   * **不**外延半宽：外延会让脊筒端头探出合角吻之外。
+   * 四条边都要铺：源码围脊阵列后再 `mirror use_axis=(True,True,False)`，
+   * 每条脊线镜像出四个方向（±X 两条、±Y 两条）。这里直接按 `it.mirrorAxis`
+   * 展开成四臂 —— 只镜像单轴的话只会有「后 + 左」两条边，前、右两条整条缺失。
    */
-  const lenX = it.zhengjiLengthX
-  const lenY = it.zhengjiLengthY
-  // 源码只造半条再镜像：这里同样生成 [0, 半长] 再按轴镜像
+  const mirror = it.mirrorAxis ?? ([true, true, false] as Bool3)
+  /**
+   * 铺到外角 `(cx+h, cy+h)`：`h = 0.212·s` 是脊筒半宽，长出去的一段伸进合角吻
+   * 吻身里（用户：围脊不够长，没伸到吻兽里面）。角部方块由 45° 斜接面
+   * （`miterX` / `miterY`，过内角与外角对角线）分给两臂。
+   */
+  const half = RIDGE_HALF_W * s
+  const lenX = it.zhengjiLengthX + half
+  const lenY = it.zhengjiLengthY + half
+  // 源码只造半条再镜像：这里同样生成 [0, 半长] 再按 X、Y 两轴镜像
   arrayLine(out, RIDGE_NODE.back, [0, cy, cz], [1, 0, 0], {
     start: 0,
     length: lenX,
     pieceLen: dx,
     scale: s,
-    mirror: [true, false, false],
+    mirror,
     clipTail: junction?.miterX,
   })
   arrayLine(out, RIDGE_NODE.back, [cx, 0, cz], [0, 1, 0], {
@@ -1049,7 +1060,7 @@ function buildSurround(
     length: lenY,
     pieceLen: dx,
     scale: s,
-    mirror: [false, true, false],
+    mirror,
     clipTail: junction?.miterY,
   })
 

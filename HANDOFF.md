@@ -29,14 +29,19 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 `check-wangban-geo.ts` 新增不变量 F（修前 25/25 异常 → 修后 0）。
 
 **本轮已闭合（2026-12-15）：盝顶（rs=5）三脊交汇终版。**
-用户「盝顶还是不对」后照源码 `__buildSurroundRidge` / `__buildCornerRidge` 重定口径
+用户「盝顶还是不对」→「簋顶现在没有前边和右边的围脊，左面和后面的围脊也不够长，
+没有伸到吻兽里面」，照源码 `__buildSurroundRidge` / `__buildCornerRidge` 修正
 （`ridge-geo.ts` 的 `junctionOf` isLuding 分支、`buildSurround`、`buildCorner`、`arrayLine`）：
-- 围脊两臂**各铺到角心** `zhengjiLengthX/.y`（撤回「外延半宽」，外延会探出合角吻）；
-  角心内侧 `h×h` 重叠方块用内角 45° 竖面 `x+y = cx+cy−h`（`h=0.212·scale`）切开：
-  X 向 `keepPositive:true`、Y 向 `false`（此前取反，把两臂外侧半截切掉）。
+- 围脊按 `it.mirrorAxis = [true,true,false]` **镜像 X、Y 两轴**，展开成四条边
+  （X 向 y=±cy 两条 + Y 向 x=±cx 两条）；此前两个 `arrayLine` 各只镜像单轴，
+  只铺出后面 + 左面，前边、右边整条缺失。
+- 两臂长度 = `zhengjiLengthX/Y + h`（`h = RIDGE_HALF_W·s`，铺到外角 `(cx+h, cy+h)`），
+  端头伸进合角吻吻身；角部 45° 斜接面改回**过角心、沿内角—外角对角线**
+  `x − y = cx − cy`（`miterX` 留 `keepPositive: true`、`miterY` 为 `false`），
+  两臂 45° 端面拼满外角方块、被合角吻跨坐盖住。
 - 戗脊在源码 `pcut.x = ridgeCross.x − pillar_diameter/2 + 4·DK − tile_width_real/2`
-  竖面截断（留 `x ≥ pcut.x`，封口全包在围脊角块体内），不再切在外皮交点；
-  曲线按末段坡度外推到角心再越过 `0.8·scale` 保证穿过截断面。
+  竖面截断（留 `x ≥ pcut.x`，封口全包在围脊角块体内）；曲线按末段坡度外推到角心
+  再越过 `0.8·scale`。
 - `arrayLine` 长轴按步距缩放 `sx = step/0.5`（源码 `dimensions.x = tile_width_real`），
   围脊件长与步距匹配，不再叠 20%。
 - `cornerCurveFrom` 平顶噪声归零（`DEPS=1e-7`、严格异号、`bestD > −DEPS` 停），
