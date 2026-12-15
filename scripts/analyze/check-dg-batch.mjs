@@ -256,12 +256,12 @@ function assetOf(kind, style, balcony) {
   return ASSET_CACHE.get(key)
 }
 
-console.log('\n=== 6. 多场景（歇山/庑殿有角科、三跳、平坐） ===')
+console.log('\n=== 6. 多场景（歇山/庑殿/平坐都有角科、三跳） ===')
 const scenes = [
   { label: '3 间歇山 · 单翘单昂', roof: '2', style: '2', balcony: false, expect: ['corner', 'pillar', 'fillgap'] },
   { label: '3 间歇山 · 单翘重昂（三跳）', roof: '2', style: '4', balcony: false, expect: ['corner', 'pillar', 'fillgap'] },
   { label: '3 间庑殿 · 单翘单昂', roof: '1', style: '2', balcony: false, expect: ['corner', 'pillar', 'fillgap'] },
-  { label: '3 间歇山 · 平坐（balcony 资产）', roof: '9', style: '2', balcony: true, expect: ['pillar', 'fillgap'] },
+  { label: '3 间歇山 · 平坐（balcony 资产）', roof: '9', style: '2', balcony: true, expect: ['corner', 'pillar', 'fillgap'] },
 ]
 for (const sc of scenes) {
   await setSelect('屋顶形式', sc.roof)
@@ -309,7 +309,7 @@ for (const sc of scenes) {
         .join(' ')} | drawcall ${s.calls}`,
   )
   ok(tris === want, `  三角形守恒 ${tris.toLocaleString()} = ${want.toLocaleString()}`)
-  // 出现的 kind 必须与预期一致（歇山/庑殿有角科、平坐没有）
+  // 出现的 kind 必须与预期一致（庑殿 / 歇山 / 平坐都是四坡族，四角都有角科）
   const kinds = [...new Set(s.batches.map((x) => x.kind))].sort()
   ok(
     kinds.join(',') === [...sc.expect].sort().join(','),

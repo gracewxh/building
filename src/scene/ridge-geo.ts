@@ -476,6 +476,8 @@ interface RidgeJunction {
   point: V3
   /** 盝顶/腰檐交汇（两条围脊 + 戗脊）：戗脊曲线要补到角心、按 x=pcut 截断 */
   isLuding?: boolean
+  /** 庑殿：戗脊在吻兽座下按中轴 bisect + 轴线横切收口 */
+  isWudian?: boolean
   /**
    * 戗脊顶端的切口（一刀）：垂直于戗脊**水平轴线**的竖面，过轴线上 `x = 垂脊中线`
    * 的点，留轴线外侧（`keepPositive: false`）。端头沿轴线收在垂脊体内，不穿出。
@@ -568,12 +570,17 @@ function junctionOf(
     const sPts = side?.curvePoints ?? []
     const fPts = (items.find((i) => i.type === 'ridge_front') as RidgeFront | undefined)?.curvePoints ?? []
     /**
-     * 博脊数据为了给直线定方向，末点在山花外又多延长一件脊筒
-     * （`y + ridgeFrontLength`，见 `buildSide` 注释），不是真终点 —— 有 3 点以上时
-     * 取倒数第二点。没有博脊（缺件）时退回戗脊末点。
+     * 博脊的终点要取**数据末点**（`p2 = p1 + ridgeFrontLength`），不是倒数第二点。
+     *
+     * 源码 `__buildSideRidge` 把 p2 叫「挂尖的头部，外延一脊筒」，`__arrayRidgeByCurve`
+     * 用 `FIT_CURVE` 一直铺到 p2 —— 最后那件就是伸进垂脊/戗脊接头里的挂尖，
+     * 不是「只为定方向多给的点」。此前渲染在 p1 截断，山面博脊两端各短一件，
+     * 看着没伸到两坡脊下（用户：歇山博脊长度不够）。
+     *
+     * 没有博脊（缺件）时退回戗脊末点。
      */
     const deep =
-      sPts.length >= 3 ? sPts[sPts.length - 2][1] : sPts.length ? sPts[sPts.length - 1][1] : corner[corner.length - 1][1]
+      sPts.length ? sPts[sPts.length - 1][1] : corner[corner.length - 1][1]
     /**
      * 戗脊的切割线取**垂脊中线** `x = 11.885`，不是山花面 12.08。
      *
@@ -614,6 +621,45 @@ function junctionOf(
       point: [xs, deep, 0],
       cornerClips,
       sideEndY: deep,
+    }
+  }
+  /**
+   * 庑殿（rs=1）—— 垂脊（源码叫戗脊）顶端收进正脊两端的螭吻。
+   *
+   * 此前 `junctionOf` 只有盝顶/歇山两支，庑殿直接返回 null：戗脊按
+   * `cornerCurveFrom` 铺过中轴 y=0，镜像后两坡各多一条越轴件，在吻兽座下
+   * 交成菱形（正视是倒 V 中间的方口），端头也没有封口、穿进吻身。源码对
+   * 这条脊用 `use_bisect`（`mirror_bisect=[true,true,false]`）沿中轴切开。
+   *
+   * 两刀：
+   *   · 中轴竖面 y=0，留各半侧 —— 两坡平口对接，由固定在 y=0 的吻兽座盖缝；
+   *   · 垂直于戗脊水平轴线的横切面，过轴线与 `bisectCutPoint.x`（源码
+   *     `L − 1.23·DK`，落在吻身内）的交点 —— 端头沿轴线收在吻兽体内，
+   *     不从中脊另一侧穿出；与歇山同一套「一刀切断，不开第二刀」口径。
+   */
+  if (corner && corner.length >= 2) {
+    const cutX = Math.abs(cornerItem.bisectCutPoint[0])
+    const E = corner[corner.length - 1]
+    const B = corner[corner.length - 2]
+    let ux = E[0] - B[0]
+    let ud = E[1] - B[1]
+    const ul = Math.hypot(ux, ud)
+    const clips: RidgeClip[] = []
+    if (ul > 1e-6 && (E[0] - cutX) * ux < 0) {
+      ux /= ul
+      ud /= ul
+      const sCut = (E[0] - cutX) / -ux
+      clips.push({ co: [cutX, E[1] + ud * sCut, 0], no: [ux, ud, 0], keepPositive: false })
+    } else {
+      clips.push({ co: [cutX, 0, 0], no: [1, 0, 0], keepPositive: true })
+    }
+    // 中轴 bisect：镜像时 co/no 的 y 一起翻号、keepPositive 不变，
+    // 于是正负两半各自只保留 y 同号的一侧，封口面都落在吻兽座下。
+    clips.push({ co: [0, 0, 0], no: [0, 1, 0], keepPositive: true })
+    return {
+      point: [cutX, 0, cornerItem.bisectCutPoint[2]],
+      cornerClips: clips,
+      isWudian: true,
     }
   }
   return null
@@ -944,6 +990,12 @@ function buildCorner(
       clipTail: junction?.cornerClips,
       clipFrom,
       /**
+       * 庑殿戗脊越过中轴到 y<0，镜像后两半各多一条越轴件；源码在这条脊上
+       * 用 `mirror_bisect` 沿中轴切开。不铺越轴件，末段由上面的中轴切面
+       * 在 y=0 齐平封口，两坡由吻兽座盖缝（与山尖直筒停在中轴前同口径）。
+       */
+      stopAtCenter: junction?.isWudian,
+      /**
        * 定步距：曲线在 `buildCorner` 里为切割外延了 `JUNCTION_EXT_SCALE`，
        * 若走「均分铺满」会把整条戗脊的步距一起拉长 2~4%，一路都是缝。
        */
@@ -966,9 +1018,9 @@ function buildCorner(
 /**
  * 博脊（歇山山花下沿）。
  *
- * 数据层为了给直线定方向，第 3 点是在山花外再延长一件脊筒（`y + ridgeFrontLength`），
- * 直接铺到 `path.len` 会让博脊从山花下角探出半米，与戗脊/垂脊的接头叠在一起。
- * 这里按三脊交点的 `y` 截断，并用同一竖面切平（端头藏在戗脊背后）。
+ * 数据第 3 点是从山花下角（p1）再外延一件的「挂尖」头部：源码沿整条曲线
+ * `FIT_CURVE` 铺满，末件伸进垂脊/戗脊的接头里。这里沿整条路径铺到 p2，
+ * 并在 p2 以竖面切平封口 —— 之前在 p1 截断会短一整件（用户：博脊长度不够）。
  */
 function buildSide(out: RidgePiece[], it: RidgeSide, s: number, junction: RidgeJunction | null): void {
   const path = makePath(it.curvePoints)

@@ -67,7 +67,7 @@ import type { BData } from './bdata'
 import { isJuanpeng } from './bdata'
 import { resolveDougong } from './dougong'
 import { getFloorGrid } from './floor'
-import { getLiftRatio, purlinStepCount, stepSpans } from './purlin'
+import { clampShoushan, getLiftRatio, purlinStepCount, stepSpans } from './purlin'
 import type { RafterItem, Triple } from './rafter'
 
 export type WangbanType =
@@ -361,6 +361,9 @@ export function getWangbanData(
 ): WangbanItem[] {
   const items: WangbanItem[] = []
   const pts = rafterPos
+  // 源码 `getPurlinPos` 超限时就地回写 bData.shoushan，博缝/山花读的是回写值；
+  // 本层若继续用原始值，檩位停在限值而裁切面继续抬高，山花板会浮出屋面。
+  const shoushan = clampShoushan(b)
   const nb = pts.length - 1
   if (!b.use_wangban || nb < 1) return items
 
@@ -766,7 +769,7 @@ export function getWangbanData(
       cutPoint = [
         base.x,
         base.y,
-        base.z + b.shoushan * (lift[cbr] ?? lift[lift.length - 1] ?? 0) + BOFENG_CUT_Z_DK * dk,
+        base.z + shoushan * (lift[cbr] ?? lift[lift.length - 1] ?? 0) + BOFENG_CUT_Z_DK * dk,
       ]
     }
 
@@ -833,7 +836,7 @@ export function getWangbanData(
     if (isXs && b.paint_style !== 1 && b.paint_style !== 3) {
       const nStepS = purlinStepCount(b)
       const liftS = getLiftRatio(b, nStepS, stepSpans(b, nStepS))
-      const zCut = pts[0].z + b.shoushan * (liftS[0] ?? 0) + BOFENG_CUT_Z_DK * dk
+      const zCut = pts[0].z + shoushan * (liftS[0] ?? 0) + BOFENG_CUT_Z_DK * dk
       // 源码量到「博脊上皮 + 灰泥」，但那条公式与本地 `ridge_side` 的瓦顶有 ±0.1~0.2 m
       // 的档位差；用户口径：下段红漆不得高于围脊，故取 min(源码值, 调用方给的博脊顶)。
       const paintRaw = zCut + (ROOFMUD_H_DK + RIDGE_FRONT_H_DK - XYB_WIDTH_DK / 2) * dk

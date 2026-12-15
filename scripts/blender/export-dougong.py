@@ -25,10 +25,11 @@ blend, index_path, out_dir = argv[0], argv[1], argv[2]
 NAMES = ['一斗三升', '斗口单昂', '单翘单昂', '斗口重昂', '单翘重昂', '宋-四铺作']
 GROUPS = {'dg_fillgap_': 'fillgap', 'dg_corner_': 'corner', 'dg_pillar_': 'pillar',
           # 平坐专用斗栱（比屋面那套矮一层，源码 roof_style=9 时替换 dg_*_source）。
-          # 资产库里没有「角科.平坐」——源码 `dg_balcony_corner_source` 为空时
-          # `__addCorner` 直接 return None，平坐四角本来就不摆斗栱。
+          # 源码 buildDougong.py:470 把角科切成 dg_balcony_corner_source，
+          # golden2 的平坐样本四角各有 1 朵，资产库也有「角科.平坐」。
           'dg_balcony_fillgap_': 'balcony-fillgap',
-          'dg_balcony_pillar_': 'balcony-pillar'}
+          'dg_balcony_pillar_': 'balcony-pillar',
+          'dg_balcony_corner_': 'balcony-corner'}
 
 with open(index_path, encoding='utf-8') as f:
     assets = json.load(f)['assets']

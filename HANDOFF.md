@@ -15,6 +15,42 @@ Blender：`D:/Program Files/Blender Foundation/Blender 5.3/blender.exe`（5.3 �
 
 ## 1. 当前状态（2026-12-15）
 
+**本轮已闭合（2026-12-15）：收山联动破坏结构 + 歇山博脊长度不足。**
+`App.tsx` 组合模式原来动任意参数就把整张白名单从第一个子建筑（下檐盝顶）
+拷给所有子建筑——改「收山」会把上檐歇山的 `roof_style` 改成盝顶、屋面整层消失。
+改为只下发 `changedKeys` 里真正改过的键，并逐子建筑 `clampShoushan(nb)`；
+`ridge.bojiLoc` / `wangban` 同步夹取（源码在檩位层就地回写收山）。
+博脊长度：`junctionOf` 终点从 p1 改到 p2（`__buildSideRidge` 的挂尖件），
+`buildSide` 在 p2 切平封口，每侧多一件、两端伸进垂脊/戗脊接头。
+自检 `check:combo-param`、`check:boji` 22/22、`build` 全绿，详见 `docs/74`。
+
+**上一轮已闭合（2026-12-15）：歇山两山面博脊（围脊）位置不对。**
+数据层 `ridge_side` 的 Y/Z 原来是「檩位剖面 0.62 处 + 3.1DK」近似，golden
+22 条博脊曲线 0% 命中（重檐低 0.72 m、勾连搭高 0.59 m）。照源码
+`__buildSideRidge` 改为正心椽位 + 收山 + 举折：`ridge.bojiLoc()` 按
+`round((zhengxin.y − shoushan − ridgeLen)/ridgeLen)·ridgeLen` 定 Y、
+`zhengxin.z + shoushan·lift_ratio[cb] + 6.5DK` 定 Z，cb = 8架 ? 1 : 0，
+举折项长度取 `round(rafter_count/2)`；`bojiTopZ` 同口径供山花彩画分界。
+自检 `npm run check:boji` 22/22，`diff:ridge` 博脊四项字段全 100%。
+详见 `docs/73-歇山山面博脊定位.md`。
+
+**已闭合（2026-12-15）：庑殿垂脊与吻兽相交没有剪切。**
+`ridge-geo.junctionOf()` 原来只有盝顶/歇山两支，庑殿返回 null：戗脊铺过中轴
+y=0，镜像后两坡在吻兽座下叠成菱形方口，端头也没封口。新增庑殿分支：
+中轴竖面 y=0 切两半（对应源码 `mirror_bisect`）+ 垂直于脊轴线的横切面
+过 `bisectCutPoint.x = L−1.23DK`（收进吻身），`buildCorner` 对庑殿加
+`stopAtCenter`。自检 `npm run check:wudian-chiwen` 5/5 条庑殿 golden 记录
+带两刀切面、`check/build` 通过；详见 `docs/72-庑殿垂脊与吻兽剪切.md`。
+
+**已闭合（2026-12-15）：歇山改步架基数 + 收山后屋面缺瓦 / 山面脊似断。**
+根因：收山 < 檐步架时檩位 x 先减后增（`purlin.sideX`），两山瓦面按 golden 口径
+截在第一架檩，戗脊求交末点比山花/博脊线靠内 0.5~2.3 m；`hipBoundary` 把近脊
+那段钳成常量 x，前坡瓦整条被裁掉、露出望板。修复只动渲染层裁剪界线：
+`surface.xieshanClipCurve` 把求交末点 |x| 吸附到博脊所在的山花线（够到则不回拉），
+`Stage.TileLayer` 的 `hipInner/hipOuter` 与逐瓦 `hipCutPlane` 同吃这条折线；
+戗脊几何与三脊交汇数据不变。自检 `npm run check:xieshan-clip` 54/54，
+`npm run build` 通过。详见 `docs/71-歇山收山与步架基数.md`。
+
 **本轮已闭合（2026-12-15）：素模卡顿 + 低端机性能优化（`Stage.tsx`）。**
 用户「一殿一卷垂花门素模屋顶像布尔一直在算、非常卡」。根因两条：
 ① `ClayMode.apply` 把所有材质换成同一裸 clay，抹掉裁剪面 → `ClipGroup` 每 8 帧

@@ -57,6 +57,44 @@ export function hipBoundary(
   }
 }
 
+/**
+ * 歇山「收山 < 檐步架」时的瓦面裁剪界线。
+ *
+ * 源码檩位在收山后会退回山花线（x 反而变大，见 `purlin.sideX`），两山瓦面
+ * 的剖面因此在「第一架檩」处截断（`tile.downhillPrefix`），两片瓦面的求交
+ * 戗脊也只爬到那里。可山花 / 博脊是按**收山线**定位的，比求交末点更外：
+ *
+ * ```
+ *   五间歇山 rc=4 / shoushan=0.2：求交末点 x≈10.3, |y|≈3.07
+ *                                 博脊     x≈12.0（收山线）
+ * ```
+ *
+ * `hipBoundary` 把 `|y|` 小于求交末点的部分钳制到同一个 x，于是近脊一条
+ * 宽 1~2 m 的前坡瓦整片被裁掉，露出望板（用户：「有的地方没有瓦」）；
+ * 同一原因让戗脊够不到垂脊，三脊交汇处断在半坡（用户：「山面不出现围脊」）。
+ *
+ * 这里只改**瓦面裁剪与逐瓦切齐**用的界线：把求交末点的 |x| 吸附到博脊所在
+ * 的山花线，末段的 y 保持不动。戗脊 / 博脊 / 三脊交汇本身仍用原始求交结果，
+ * 不动 `ridge-geo` 的数据与剪切关系。
+ */
+export function xieshanClipCurve(
+  hip: readonly Triple[],
+  gableX: number,
+): Triple[] {
+  if (hip.length < 2 || !(gableX > 0)) return hip.map((p) => [p[0], p[1], p[2]] as Triple)
+  const out = hip.map((p) => [p[0], p[1], p[2]] as Triple)
+  // 求交折线按 |y| 递减推进，末点就是最靠脊的那一个（也兼容乱序输入）
+  let k = 0
+  for (let i = 1; i < out.length; i++) {
+    if (Math.abs(out[i][1]) < Math.abs(out[k][1])) k = i
+  }
+  // 求交末点已经够到 / 越过山花线时（架数多、收山大）保持原样，
+  // 不要把已剪好的戗脊接缝往里拉回去（七间重檐歇山上檐即属此档）。
+  if (gableX <= Math.abs(out[k][0]) + 1e-6) return out
+  out[k][0] = (Math.sign(out[k][0]) || 1) * gableX
+  return out
+}
+
 /** 行内按某个坐标线性插值取 z */
 function rowZ(row: readonly Triple[], axis: 'x' | 'y', v: number): number | null {
   if (row.length < 2) return row[0]?.[2] ?? null

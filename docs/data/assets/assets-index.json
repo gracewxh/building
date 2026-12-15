@@ -891,6 +891,587 @@
     }
    ]
   },
+  "dg_balcony_corner_一斗三升": {
+   "key": "dg_balcony_corner_一斗三升",
+   "obj": "一斗三升.角科.平坐",
+   "note": "平坐转角斗栱",
+   "found": [
+    "一斗三升.角科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -31.264,
+     8.3358,
+     0.0
+    ],
+    "max": [
+     -30.736,
+     8.864,
+     0.288
+    ],
+    "size": [
+     0.528,
+     0.5282,
+     0.288
+    ],
+    "center": [
+     -31.0,
+     8.5999,
+     0.144
+    ]
+   },
+   "items": [
+    {
+     "name": "一斗三升.角科.平坐",
+     "type": "MESH",
+     "parent": "平面.一斗三升",
+     "location": [
+      -31.0,
+      8.5,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      0.528,
+      0.5282,
+      0.288
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 1217,
+     "polys": 1167,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -31.264,
+       8.3358,
+       0.0
+      ],
+      "max": [
+       -30.736,
+       8.864,
+       0.288
+      ],
+      "size": [
+       0.528,
+       0.5282,
+       0.288
+      ],
+      "center": [
+       -31.0,
+       8.5999,
+       0.144
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_corner_单翘单昂": {
+   "key": "dg_balcony_corner_单翘单昂",
+   "obj": "单翘单昂.角科.平坐",
+   "note": "平坐转角斗栱",
+   "found": [
+    "单翘单昂.角科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -19.984,
+     8.212,
+     0.0
+    ],
+    "max": [
+     -18.412,
+     9.784,
+     0.608
+    ],
+    "size": [
+     1.572,
+     1.572,
+     0.608
+    ],
+    "center": [
+     -19.198,
+     8.998,
+     0.304
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘单昂.角科.平坐",
+     "type": "MESH",
+     "parent": "平面.单翘单昂",
+     "location": [
+      1.8,
+      1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.572,
+      1.572,
+      0.608
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 8105,
+     "polys": 7648,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -19.984,
+       8.212,
+       0.0
+      ],
+      "max": [
+       -18.412,
+       9.784,
+       0.608
+      ],
+      "size": [
+       1.572,
+       1.572,
+       0.608
+      ],
+      "center": [
+       -19.198,
+       8.998,
+       0.304
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_corner_单翘重昂": {
+   "key": "dg_balcony_corner_单翘重昂",
+   "obj": "单翘重昂.角科.平坐",
+   "note": "平坐转角斗栱",
+   "found": [
+    "单翘重昂.角科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -6.38848,
+     8.24341,
+     0.0
+    ],
+    "max": [
+     -4.34341,
+     10.28848,
+     0.768
+    ],
+    "size": [
+     2.04507,
+     2.04507,
+     0.768
+    ],
+    "center": [
+     -5.36595,
+     9.26595,
+     0.384
+    ]
+   },
+   "items": [
+    {
+     "name": "单翘重昂.角科.平坐",
+     "type": "MESH",
+     "parent": "平面.002",
+     "location": [
+      1.7,
+      1.2,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      2.04507,
+      2.04507,
+      0.768
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 11315,
+     "polys": 10833,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light"
+     ],
+     "bbox": {
+      "min": [
+       -6.38848,
+       8.24341,
+       0.0
+      ],
+      "max": [
+       -4.34341,
+       10.28848,
+       0.768
+      ],
+      "size": [
+       2.04507,
+       2.04507,
+       0.768
+      ],
+      "center": [
+       -5.36595,
+       9.26595,
+       0.384
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_corner_宋-四铺作": {
+   "key": "dg_balcony_corner_宋-四铺作",
+   "obj": "四铺作插昂.转角.平坐",
+   "note": "平坐转角斗栱(宋式对象名)",
+   "found": [
+    "四铺作插昂.转角.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -29.75305,
+     14.66479,
+     0.0
+    ],
+    "max": [
+     -27.98305,
+     16.43479,
+     0.87
+    ],
+    "size": [
+     1.77,
+     1.77,
+     0.87
+    ],
+    "center": [
+     -28.86805,
+     15.54979,
+     0.435
+    ]
+   },
+   "items": [
+    {
+     "name": "四铺作插昂.转角.平坐",
+     "type": "MESH",
+     "parent": "平面.四铺作",
+     "location": [
+      -3.0,
+      1.05,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.77,
+      1.77,
+      0.87
+     ],
+     "props": {
+      "forestation_settings": [],
+      "chinarch_level": 4,
+      "chinarch_obj": 1,
+      "chinarch_name": "栌斗",
+      "chinarch_desc": "栌斗，放置在铺作底层",
+      "chinarch_scale": 3,
+      "cycles": [],
+      "ant_landscape": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 868,
+     "polys": 653,
+     "materials": [
+      "Wood"
+     ],
+     "bbox": {
+      "min": [
+       -29.75305,
+       14.66479,
+       0.0
+      ],
+      "max": [
+       -27.98305,
+       16.43479,
+       0.87
+      ],
+      "size": [
+       1.77,
+       1.77,
+       0.87
+      ],
+      "center": [
+       -28.86805,
+       15.54979,
+       0.435
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_corner_斗口单昂": {
+   "key": "dg_balcony_corner_斗口单昂",
+   "obj": "斗口单昂.角科.平坐",
+   "note": "平坐转角斗栱",
+   "found": [
+    "斗口单昂.角科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -26.036,
+     8.256,
+     0.0
+    ],
+    "max": [
+     -24.956,
+     9.336,
+     0.448
+    ],
+    "size": [
+     1.08,
+     1.08,
+     0.448
+    ],
+    "center": [
+     -25.496,
+     8.796,
+     0.224
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口单昂.角科.平坐",
+     "type": "MESH",
+     "parent": "平面.斗口单昂",
+     "location": [
+      -25.5,
+      8.7,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.08,
+      1.08,
+      0.448
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 3780,
+     "polys": 3570,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -26.036,
+       8.256,
+       0.0
+      ],
+      "max": [
+       -24.956,
+       9.336,
+       0.448
+      ],
+      "size": [
+       1.08,
+       1.08,
+       0.448
+      ],
+      "center": [
+       -25.496,
+       8.796,
+       0.224
+      ]
+     }
+    }
+   ]
+  },
+  "dg_balcony_corner_斗口重昂": {
+   "key": "dg_balcony_corner_斗口重昂",
+   "obj": "斗口重昂.角科.平坐",
+   "note": "平坐转角斗栱",
+   "found": [
+    "斗口重昂.角科.平坐"
+   ],
+   "bbox_total": {
+    "min": [
+     -12.984,
+     8.212,
+     0.0
+    ],
+    "max": [
+     -11.412,
+     9.784,
+     0.608
+    ],
+    "size": [
+     1.572,
+     1.572,
+     0.608
+    ],
+    "center": [
+     -12.198,
+     8.998,
+     0.304
+    ]
+   },
+   "items": [
+    {
+     "name": "斗口重昂.角科.平坐",
+     "type": "MESH",
+     "parent": "平面.斗口重昂",
+     "location": [
+      1.8,
+      1.0,
+      0.0
+     ],
+     "rotation_euler": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "dimensions": [
+      1.572,
+      1.572,
+      0.608
+     ],
+     "props": {
+      "ant_landscape": [],
+      "cycles": [],
+      "d5": [
+       "uuid"
+      ],
+      "ACA_data": []
+     },
+     "verts": 8105,
+     "polys": 7648,
+     "materials": [
+      "Paint.Blue.Dark",
+      "Paint.Gold",
+      "Paint.Blue.Light",
+      "Paint.Green.Dark",
+      "Paint.Green.Light",
+      "Paint.Black"
+     ],
+     "bbox": {
+      "min": [
+       -12.984,
+       8.212,
+       0.0
+      ],
+      "max": [
+       -11.412,
+       9.784,
+       0.608
+      ],
+      "size": [
+       1.572,
+       1.572,
+       0.608
+      ],
+      "center": [
+       -12.198,
+       8.998,
+       0.304
+      ]
+     }
+    }
+   ]
+  },
   "dg_balcony_fillgap_单翘单昂": {
    "key": "dg_balcony_fillgap_单翘单昂",
    "obj": "单翘单昂.平身科.平坐",

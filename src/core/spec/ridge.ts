@@ -93,6 +93,7 @@ import type { BData } from './bdata'
 import { isJuanpeng } from './bdata'
 import type { RafterItem } from './rafter'
 import { getGridData, getTileDim, type Bool3, type TileDim } from './tile'
+import { clampShoushan, getLiftRatio, stepSpans } from './purlin'
 
 export type { Bool3 }
 
@@ -270,8 +271,18 @@ const ARRAY_STEP_DK = 4.97
 /** 排山线首块勾头让出的搭接量（DK）—— 弧长减掉它才是排瓦长度 */
 const ARRAY_TRIM_DK = 0.4077
 
-/** 博脊（山花下沿）相对脊檩的抬升（DK） */
-const SIDE_RIDGE_LIFT_DK = 3.1
+/** 博脊 X：山花中线向外一个山花板厚（源码 `BOFENG_WIDTH·DK`） */
+const BOFENG_WIDTH_DK = 1.2
+
+/**
+ * 博脊 Z 相对正心椽位的抬升（DK）。
+ *
+ * 源码 `__buildSideRidge`：`HENG_COMMON_D/2 + YUANCHUAN_D + WANGBAN_H + ROOFMUD_H`
+ * = 1 + 1.5 + 0.5 + 3.5 = 6.5（桁径 2DK，半桁径即 1DK）。
+ * 旧实现的 `3.1·DK + 檩位剖面插值` 是未解收山时的近似，22 条 golden 博脊
+ * 曲线 0% 命中；按源码口径重算后 21/22 逐点归零（余 2 条约 0.27DK）。
+ */
+const SIDE_RIDGE_LIFT_DK = 6.5
 /**
  * 围脊抬高（DK）—— 相对最后一根椽位（`__buildSurroundRidge`）
  *
@@ -484,19 +495,22 @@ export function getRidgeData(
   }
 
   // ── 5. 博脊 ────────────────────────────────────────────────────────
-  if (hasSide(rs) && purl.length >= 2) {
-    const last = purl[purl.length - 1]
-    const x = last[0] + 1.2 * dk
-    const z = sampleProfile(purl, sideY(purl)) + SIDE_RIDGE_LIFT_DK * dk
-    const y = sideY(purl)
+  if (hasSide(rs) && purl.length >= 2 && rafterPos.length >= 2) {
+    // X：山花中线 + 山花板厚（源码 BOFENG_WIDTH·DK）。原实现拿檩位末点
+    // 算 x，对 golden 恰好命中，这里保持口径。
+    const x = purl[purl.length - 1][0] + BOFENG_WIDTH_DK * dk
+    // Y/Z：源码 __buildSideRidge 用**椽位**的正心桁 + 收山 + 举折，
+    // 不是檩位剖面 0.62 处的瓦面。旧近似让博脊在重檐歇山低 0.72 m、
+    // 勾连搭高 0.59 m（用户：两山面围脊位置不对）。
+    const loc = bojiLoc(b, rafterPos, dim)
     out.push({
       type: 'ridge_side',
       curvePoints: [
-        [x, 0, z],
-        [x, y, z],
-        [x, y + dim.ridgeFrontLength, z],
+        [x, 0, loc.z],
+        [x, loc.y, loc.z],
+        [x, loc.y + dim.ridgeFrontLength, loc.z],
       ],
-      cornerBeamRafter: 0,
+      cornerBeamRafter: loc.cornerBeamRafter,
       mirrorAxis: mBoth,
       mirrorBisect: mBoth,
     })
@@ -711,26 +725,59 @@ function polyline(pts: readonly [number, number, number][]): number {
   return n
 }
 
-/** 博脊的 y 跨度：山花下沿。收山量未解出，按檐口檩进深的一半取 */
-function sideY(purl: readonly [number, number, number][]): number {
-  return purl.length ? purl[0][1] * 0.62 : 0
+/**
+ * 博脊定位 —— 逐字照源码 `buildRooftile.py/__buildSideRidge:2906-2928`：
+ *
+ * ```
+ * cornerBeamRafter = 1 if rafter_count == 8 else 0
+ * zhengxin = rafter_pos[cornerBeamRafter]
+ * y = round((zhengxin.y − shoushan − ridgeLength) / ridgeLength) · ridgeLength
+ * z = zhengxin.z + shoushan·lift_ratio[cornerBeamRafter] + 6.5·DK
+ * ```
+ *
+ * 即博脊在「正心桁沿进深退掉收山和一个挂尖长」处，标高按该架举折加收山举高。
+ * `ridgeLength` = 兽前脊筒长（`ridgeFront` 资产 x=0.5·tileScale）。
+ * 注意输入是**椽位**（已剔挑檐桁），不是檩位剖面；旧实现拿檩位剖面 0.62 处
+ * 插瓦面高度，重檐歇山低 0.72 m、勾连搭高 0.59 m，山花上的围脊就整体错位。
+ */
+export function bojiLoc(
+  b: BData,
+  rafterPos: readonly Vec3[],
+  dim: TileDim,
+): { cornerBeamRafter: number; y: number; z: number; length: number } {
+  const cornerBeamRafter = b.rafter_count === 8 ? 1 : 0
+  const zp = rafterPos[Math.min(cornerBeamRafter, rafterPos.length - 1)] ?? rafterPos[0]
+  const ridgeLength = dim.ridgeFrontLength
+  /**
+   * 与檩位同源收山量：源码 `buildBeam.getPurlinPos` 在收山超限时**就地回写**
+   * `bData.shoushan = shoushanLimit`，后续博脊/山花都读回写后的值；本层
+   * `purlin.sideX` 只在局部 `Math.min`，若这里继续读原始 `b.shoushan`，檩位
+   * 已停在限值、博脊却继续外移抬高，y 还能按整件跳到 0 而整条消失
+   * （用户：调收山会破坏结构）。统一夹取。
+   */
+  const shoushan = clampShoushan(b)
+  const y = Math.round((zp.y - shoushan - ridgeLength) / ridgeLength) * ridgeLength
+  // 源码 juzhe=3 时举折系数长度 = 单侧步架数 round(rafter_count/2)，
+  // 不是固定 4 元；六架歇山只有 3 个系数，取错会让博脊高 0.27·DK。
+  const jia = Math.max(1, Math.round(b.rafter_count / 2))
+  const lift = getLiftRatio(b, jia, stepSpans(b, jia))[cornerBeamRafter]
+  return {
+    cornerBeamRafter,
+    y,
+    z: zp.z + shoushan * lift + SIDE_RIDGE_LIFT_DK * b.DK,
+    length: ridgeLength,
+  }
 }
 
 /**
- * 博脊（`ridge_side`）**瓦顶**标高 —— 与第 5 段同一套口径：
- * `sampleProfile(y = 0.62·檐口y) + 3.1·DK + 脊件高`。
- *
- * 给 `wangban` 的山花彩画分界做兜底：源码 `__setShanhua` 用
- * `灰泥 3.5·DK + 博脊高 − 半板厚` 量分界，但这条公式在不同举架档上会
- * 差半块脊瓦（实测三间歇山高 0.17 m、五间歇山反而低 0.10 m）。用户口径是
- * 「下段红漆不能高于水平的围脊」，故取 `min(源码值, 本条) `。
+ * 博脊**瓦顶**标高（脊底 z + 一件兽前脊筒高）—— 给 `wangban` 的山花彩画
+ * 分界用，与第 5 段 `ridge_side` 严格同一口径，避免彩画分界和博脊错位。
  */
 export function bojiTopZ(
-  purlinPos: readonly { x: number; y: number; z: number }[],
-  dk: number,
+  b: BData,
+  rafterPos: readonly Vec3[],
   dim: TileDim,
 ): number {
-  if (purlinPos.length < 2) return NaN
-  const purl = purlinPos.map((p) => [p.x, p.y, p.z] as [number, number, number])
-  return sampleProfile(purl, sideY(purl)) + SIDE_RIDGE_LIFT_DK * dk + dim.ridgeFrontHeight
+  if (rafterPos.length < 2) return NaN
+  return bojiLoc(b, rafterPos, dim).z + dim.ridgeFrontHeight
 }

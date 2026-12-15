@@ -120,6 +120,7 @@ for _s in DG_STYLES:
     DG_MAP["dg_corner_%s" % _s] = {"obj": "%s.角科" % _s, "note": "角科"}
     DG_MAP["dg_balcony_pillar_%s" % _s] = {"obj": "%s.平坐" % _s, "note": "平坐斗栱(角/柱)"}
     DG_MAP["dg_balcony_fillgap_%s" % _s] = {"obj": "%s.平身科.平坐" % _s, "note": "平坐平身科"}
+    DG_MAP["dg_balcony_corner_%s" % _s] = {"obj": "%s.角科.平坐" % _s, "note": "平坐转角斗栱"}
 
 # 宋式对象名与清式不同，补别名
 DG_ALIAS = {
@@ -128,6 +129,7 @@ DG_ALIAS = {
     "dg_corner_宋-四铺作":  "四铺作插昂.转角",
     "dg_balcony_pillar_宋-四铺作": "四铺作插昂.平坐",
     "dg_balcony_fillgap_宋-四铺作": "四铺作插昂.补间.平坐",
+    "dg_balcony_corner_宋-四铺作": "四铺作插昂.转角.平坐",
 }
 
 

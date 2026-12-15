@@ -104,6 +104,7 @@ import {
   getRidgeData,
   bojiTopZ,
   hipBoundary,
+  xieshanClipCurve,
   ROOF_STYLE,
   type RidgeItem,
   type BData,
@@ -1352,7 +1353,7 @@ const DG_STYLE_EXPORTED = new Set<number>([0, 1, 2, 3, 4, 5])
 
 /** 平坐档已导出的资产（`balcony-*.glb`，见 scripts/blender/export-dougong.py） */
 const DG_BALCONY_EXPORTED: Record<DgAssetKind, Set<number>> = {
-  corner: new Set<number>(), // 资产库没有「角科.平坐」，平坐四角不摆斗栱
+  corner: new Set<number>([0, 1, 2, 3, 4, 5]),
   pillar: new Set<number>([0, 1, 2, 3, 4, 5]),
   fillgap: new Set<number>([1, 2, 3, 4, 5]),
 }
@@ -1368,10 +1369,11 @@ const dgStyleOf = (style: number) => (DG_STYLE_EXPORTED.has(style) ? style : 2)
 function useDgTemplate(kind: DgAssetKind, style: number, balcony = false) {
   /**
    * 平坐斗栱是**另一套资产**（源码 `dg_balcony_pillar_source` /
-   * `dg_balcony_fillgap_source`，对象名 `单翘单昂.平坐` / `单翘单昂.平身科.平坐`），
+   * `dg_balcony_fillgap_source` / `dg_balcony_corner_source`，对象名
+   * `单翘单昂.平坐` / `单翘单昂.平身科.平坐` / `单翘单昂.角科.平坐`），
    * 比屋面那套矮一层 —— 平坐楼板正压在它顶上，用屋面资产会戳穿楼板。
-   * 资产库里没有「角科.平坐」：源码 `dg_balcony_corner_source` 为空时
-   * `__addCorner` 直接 return None，所以平坐四角本来就不摆斗栱。
+   * 角科同样有平坐版：`buildDougong.py:470` 在 rs=9 时切到
+   * `dg_balcony_corner_source`，golden2 的平坐样本四角也都有 1 朵。
    */
   /**
    * 平坐资产只导出了「柱头科（6 档）」和「平身科（1~5 档）」：
@@ -2387,9 +2389,9 @@ const DougongLayer = memo(
       b.roof_style === 9 ? roofOrigin(b) + 2 * b.DK - (b.platform_height + b.pillar_height) : Infinity
     const fangItems = F.items.filter((it) => it.z + it.h / 2 <= deckTopRel + 1e-6)
     const byKind = (k: DgAssetKind) => L.items.filter((i) => i.kind === k)
-    /** 平坐：`dg_balcony_*` 只有柱头科与平身科，四角不摆斗栱（源码 return None） */
+    /** 平坐四角照样有角科，只是换成 `balcony-corner-*.glb` 的矮资产 */
     const balcony = b.roof_style === 9
-    const corner = balcony ? [] : byKind('corner')
+    const corner = byKind('corner')
     const pillar = byKind('pillar')
     const fillgap = byKind('fillgap')
     if (!L.items.length && !L.pingbanfang.length) return null
@@ -2399,7 +2401,14 @@ const DougongLayer = memo(
         <Pingbanfangs items={L.pingbanfang} />
         <Suspense fallback={null}>
           {corner.length > 0 && (
-            <DgKindLayer kind="corner" style={style} items={corner} scale={b.dg_scale} baseZ={L.baseZ} />
+            <DgKindLayer
+              kind="corner"
+              style={style}
+              items={corner}
+              scale={b.dg_scale}
+              baseZ={L.baseZ}
+              balcony={balcony}
+            />
           )}
           {/*
             柱头科走**专用资产**（`pillar-*.glb`）。导出时按 `BeamEnd` 顶点组
@@ -3744,7 +3753,7 @@ const WangbanLayer = memo(
           rp,
           raft,
           getCornerRafterData(bb, pts, raft),
-          bojiTopZ(pts, bb.DK, getTileDim(bb)),
+          bojiTopZ(bb, rp, getTileDim(bb)),
         )
       },
       SPEC_DEPS.getWangbanData,
@@ -3919,6 +3928,8 @@ const TileLayer = memo(
        */
       let hipInner: ((absY: number) => number | null) | null = null
       let hipOuter: ((absY: number) => number | null) | null = null
+      /** 逐瓦切齐用的界线：歇山吸附到山花线，与 `hipInner` 同口径 */
+      let clipCurve: [number, number, number][] | undefined
       const eaveRow = meshes[xi >= 0 ? xi : 0]?.verts[0] ?? []
       let ax = 0
       let ay = 0
@@ -3927,9 +3938,26 @@ const TileLayer = memo(
         ay = Math.max(ay, Math.abs(p[1]))
       }
       if (cornerCurve && cornerCurve.length >= 2) {
-        const bnd = hipBoundary(cornerCurve)
-        hipInner = bnd
-        hipOuter = bnd
+        if (cornerItem?.isXieshan) {
+          /**
+           * 歇山收山 < 檐步架时两山瓦面在第一架檩截断，求交戗脊停得比山花线靠内，
+           * `hipBoundary` 的常量钳制会把近脊一条前坡瓦整片裁掉。裁剪界线取博脊
+           * 所在的山花线（戗脊几何与三脊交汇不动），见 surface.ts。
+           */
+          const bs = ridge.find((r) => r.type === 'ridge_side')
+          const gableX =
+            bs && bs.type === 'ridge_side' && bs.curvePoints.length
+              ? Math.min(...bs.curvePoints.map((p) => Math.abs(p[0])))
+              : 0
+          clipCurve = xieshanClipCurve(cornerCurve, gableX)
+          const bnd = hipBoundary(clipCurve)
+          hipInner = bnd
+          hipOuter = bnd
+        } else {
+          const bnd = hipBoundary(cornerCurve)
+          hipInner = bnd
+          hipOuter = bnd
+        }
       } else if (cornerItem?.isXieshan) {
         const bs = ridge.find((r) => r.type === 'ridge_side')
         const pts = bs && bs.type === 'ridge_side' ? bs.curvePoints : []
@@ -3975,7 +4003,7 @@ const TileLayer = memo(
           for (const pc of cross) {
             const m = tileMatrix(pc, sign, dim.tileScale)
             // 世界系水平两轴是 (x, z)（`up(x,y,z) = [x, z, y]`），高度在 y
-            const plane = hipCutPlane(cornerCurve, m.elements[12], m.elements[14])
+            const plane = hipCutPlane(clipCurve ?? cornerCurve, m.elements[12], m.elements[14])
             if (!plane) continue
             cut.push({ kind: pc.kind, matrix: m, plane, keepInside: !isSideGrid })
           }

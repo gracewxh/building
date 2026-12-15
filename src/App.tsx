@@ -26,6 +26,7 @@ import {
   getTaimingData,
   resolveDougong,
   derivedDougongSize,
+  clampShoushan,
   purlinStepCount,
   buildStepList,
   normalizeStepId,
@@ -48,12 +49,31 @@ const ROOF_NAME: Record<number, string> = {
   9: '平坐',
 }
 
+/**
+ * 组合模式允许联动的标量字段。注意这只是**白名单**：
+ * 不是「动一次就把这些字段全下发一遍」——组合预设里各子实例本来就可能不同
+ * （七间重檐歇山：下檐 rs=5 盝顶、上檐 rs=2 歇山），全量下发会把上檐的
+ * 屋顶形式、架数、斗栱等一起改成下檐的值，屋面整层消失（用户：调收山就坏）。
+ */
+const COMBO_SAFE_KEYS = [
+  'DK', 'pillar_height', 'pillar_diameter', 'platform_height', 'platform_extend',
+  'roof_height', 'juzhe', 'juzhe_var', 'chong', 'qiqiao', 'tuishan', 'shoushan',
+  'roof_style', 'use_flyrafter', 'use_double_eave', 'use_dg', 'dg_style', 'dg_gap',
+  // 第二批活参数（插柱 pillar_insert 属拼装层级，故不在此列）
+  'rafter_count', 'luding_rafterspan', 'liangtou',
+  'hallway_side', 'use_pie', 'use_pingbanfang', 'dg_withbeam',
+  // 踏跺：跟着各子建筑自己的台明走（docs/33）
+  'step_side', 'step_span', 'step_width',
+] as const
+
 export default function App() {
   /** 可编辑参数：单体模式下这就是唯一的 BData 来源 */
   const [params, setParams] = useState<BData>({ ...DEFAULT_BDATA, roof_style: 3 })
   const [presetId, setPresetId] = useState('single')
   /** 记录用户是否动过参数（组合模式据此决定是否覆盖实测实例） */
   const [dirty, setDirty] = useState(false)
+  /** 真正被用户改过的字段：组合模式只联动这些，未改的保留各子实例实测值 */
+  const [changedKeys, setChangedKeys] = useState<readonly (keyof BData)[]>([])
   const preset = useMemo(() => COMBO_PRESETS.find((p) => p.id === presetId), [presetId])
   /**
    * 切换样例 = 换一份编辑基线。用显式函数而非 useEffect：
@@ -64,13 +84,16 @@ export default function App() {
     setPresetId(id)
     setParams(target ? { ...target.instances[0].b } : { ...DEFAULT_BDATA, roof_style: 3 })
     setDirty(false)
+    setChangedKeys([])
   }
   /** 载入预设：恢复样例与完整参数（导入文件可能缺字段，先归一） */
   const loadPreset = (raw: BData, id: string) => {
     const target = COMBO_PRESETS.find((p) => p.id === id)
     setPresetId(COMBO_PRESETS.some((p) => p.id === id) ? id : 'single')
     setParams(normalizeBData({ ...(target?.instances[0].b ?? DEFAULT_BDATA), ...raw }))
+    // 导入的是完整快照：按用户确认的整份参数下发，而不是只下发改动项
     setDirty(true)
+    setChangedKeys(COMBO_SAFE_KEYS)
   }
   const b = params
   /** 踏跺点选：已选柱位（最多 2 根）与操作提示 */
@@ -93,6 +116,12 @@ export default function App() {
   /** 更新单个参数并让整栋建筑重算（柱网/檩位/椽件都由 useMemo 派生） */
   const patchParams = useCallback((patch: Partial<BData>) => {
     setDirty(true)
+    // 只记这次真正改的键；组合模式据此保留各子实例原本不同的字段
+    const keys = Object.keys(patch) as (keyof BData)[]
+    if (patch.dg_style !== undefined || patch.DK !== undefined) {
+      keys.push('dg_height', 'dg_extend')
+    }
+    setChangedKeys((prev) => [...new Set([...prev, ...keys])])
     setParams((prev) => {
       const next = { ...prev, ...patch }
       // 换斗栱档 → 回写 dg_height / dg_extend（否则桁按旧档、枋按新档，桁浮在枋上）
@@ -187,43 +216,31 @@ export default function App() {
   )
 
   /**
-   * 组合模式参数联动：把参数增量应用到每个子实例的 BData。
-   * 扩展柱网 netX/netY 是 golden 实测的拼接结果，不重算；
-   * 只改标量参数（斗口/柱高/举架/屋顶形式/斗栱/出檐…），
-   * 各子实例的檩位、椽件、台明、柱由 Stage 内部按新 BData 派生。
-   * 柱网类字段（x_rooms/x_1…/y_3/pillar_net）在组合界面禁用编辑，
-   * 因为改它们会破坏子建筑之间的拼接关系。
+   * 组合模式参数联动：**只下发用户真正改过的字段**。
+   *
+   * 以前这里把整张白名单从「第一个子建筑」拷给所有子实例；组合预设里各层
+   * 本来就可能不同（七间重檐歇山下檐 rs=5 盝顶、上檐 rs=2 歇山），于是动
+   * 任何参数（包括收山）都会把上檐屋顶形式改成下檐的，整层屋面消失。
+   * netX/netY 仍是 golden 实测的拼接结果，不重算。
    */
-  const COMBO_SAFE_KEYS = [
-    'DK', 'pillar_height', 'pillar_diameter', 'platform_height', 'platform_extend',
-    'roof_height', 'juzhe', 'juzhe_var', 'chong', 'qiqiao', 'tuishan', 'shoushan',
-    'roof_style', 'use_flyrafter', 'use_double_eave', 'use_dg', 'dg_style', 'dg_gap',
-    // 第二批活参数（插柱 pillar_insert 属拼装层级，故不在此列）
-    'rafter_count', 'luding_rafterspan', 'liangtou',
-    'hallway_side', 'use_pie', 'use_pingbanfang', 'dg_withbeam',
-    // 踏跺：跟着各子建筑自己的台明走（docs/33）
-    'step_side', 'step_span', 'step_width',
-  ] as const
-  /** 组合实例 = 预设实例结构 + 当前安全参数覆盖（仅在用户动过参数后） */
   const comboInstances = useMemo(() => {
     if (!preset || !dirty) return preset?.instances
-    // hallway_side 不能无条件联动：组合预设里各子建筑的廊可能不同（如「三间庑殿带月台」
-    // 主体四周廊、月台无廊）。params 取自第一个子建筑，只有用户**真的改过**廊时才下发，
-    // 否则动任何别的参数（如 use_dg）都会把第一个子建筑的廊强加给全部子建筑，
-    // 连带把梁长 / 穿插枋改错。
-    const hallChanged = params.hallway_side !== preset.instances[0].b.hallway_side
     const patch = Object.fromEntries(
-      COMBO_SAFE_KEYS.filter((k) => k !== 'hallway_side').map((k) => [k, params[k]]),
+      COMBO_SAFE_KEYS.filter((k) => changedKeys.includes(k)).map((k) => [k, params[k]]),
     ) as Partial<BData>
-    if (hallChanged) patch.hallway_side = params.hallway_side
     return preset.instances.map((inst) => {
       const nb = { ...inst.b, ...patch }
       // 换档后各子建筑按**自己的** dg_scale 重算派生量（组合预设里各层缩放可能不同）
-      if (patch.dg_style !== undefined) Object.assign(nb, derivedDougongSize(nb))
+      if (patch.dg_style !== undefined || patch.DK !== undefined) {
+        Object.assign(nb, derivedDougongSize(nb))
+      }
       // 廊的派生布尔要跟着 hallway_side 走，否则檩位（读 use_hallway）不同步
       if (patch.hallway_side !== undefined) {
         nb.use_hallway = patch.hallway_side !== 'none'
       }
+      // 源码 getPurlinPos 超限时就地回写收山；逐子建筑按自己的限值夹取，
+      // 不能把第一个子建筑（常是腰檐，限值 ∞）的值原样塞给歇山上檐。
+      nb.shoushan = clampShoushan(nb)
       // 踏跺表要按**各子建筑自己的柱网**重算，不能共用一个字符串
       if (patch.step_side !== undefined || patch.step_span !== undefined) {
         if (nb.step_side !== 'custom') {
@@ -232,11 +249,12 @@ export default function App() {
       }
       return { ...inst, b: nb }
     })
-  }, [preset, params, dirty])
+  }, [preset, params, dirty, changedKeys])
 
   const resetParams = () => {
     setParams(preset ? { ...preset.instances[0].b } : { ...DEFAULT_BDATA, roof_style: 3 })
     setDirty(false)
+    setChangedKeys([])
   }
   const pts = useMemo(() => getPurlinPos(b), [b])
   const g = useMemo(() => getFloorGrid(b), [b])
